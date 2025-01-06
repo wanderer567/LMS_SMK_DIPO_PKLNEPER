@@ -48,7 +48,7 @@ if (isset($_SESSION['id'])) {
 
     $is_bk = mysql_fetch_array(mysql_query("SELECT * FROM rb_guru WHERE nip='$_SESSION[id]' AND id_jenis_ptk=3"));
     if ($is_bk) {
-      var_dump($is_bk);
+      // var_dump($is_bk);
       $_SESSION['is_bk'] = true; // Set flag jika guru juga merangkap kurikulum
       $level = 'Guru BK'; // Ubah level di sini
     }

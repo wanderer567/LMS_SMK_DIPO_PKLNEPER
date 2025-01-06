@@ -9,6 +9,7 @@ include "config/Classes/PHPExcel.php";
 
 if (isset($_SESSION['id'])) {
   $id_mutu = mysql_fetch_array(mysql_query("SELECT * FROM rb_jenis_ptk WHERE jenis_ptk LIKE '%jamin%' "));
+  $id_bk = mysql_fetch_array(mysql_query("SELECT * FROM rb_jenis_ptk WHERE LOWER(jenis_ptk) LIKE LOWER('%BK%') "));
   if ($_SESSION['level'] == 'superuser') {
     $iden = mysql_fetch_array(mysql_query("SELECT * FROM rb_users where id_user='$_SESSION[id]'"));
     $nama = $iden['nama_lengkap'];
@@ -67,6 +68,15 @@ if (isset($_SESSION['id'])) {
     $iden = mysql_fetch_array(mysql_query("SELECT * FROM rb_guru WHERE nip='$_SESSION[id]' AND id_jenis_ptk=$id_mutu[id_jenis_ptk]"));
     $nama = $iden['nama_guru'];
     $level = 'Penjamin Mutu'; // Gabungkan role guru dan kurikulum
+    $foto = (trim($iden['foto']) == '') ? 'foto_siswa/no-image.jpg' : 'foto_pegawai/' . $iden['foto'];
+
+    // guru bk
+  } elseif ($_SESSION['is_bk'] == true) {
+
+    // Jika guru juga kesiswaan, kita bisa beri label tambahan
+    $iden = mysql_fetch_array(mysql_query("SELECT * FROM rb_guru WHERE nip='$_SESSION[id]' AND id_jenis_ptk=$id_bk[id_jenis_ptk]"));
+    $nama = $iden['nama_guru'];
+    $level = 'Guru BK'; // Gabungkan role guru dan kurikulum
     $foto = (trim($iden['foto']) == '') ? 'foto_siswa/no-image.jpg' : 'foto_pegawai/' . $iden['foto'];
 
   } elseif ($_SESSION['level'] == 'siswa') {
@@ -165,6 +175,8 @@ if (isset($_SESSION['id'])) {
             include "menu-kesiswaan.php";
           } elseif (isset($_SESSION['is_penjamin_mutu']) && $_SESSION['is_penjamin_mutu'] == true) {
             include "menu-mutu.php";
+          } elseif (isset($_SESSION['is_bk']) && $_SESSION['is_bk'] == true) {
+            include "menu-bk.php";
             // include "menu-kurikulum.php"; // Include file menu-kurikulum     // Include file menu-mutu
             // renderMenuKurikulum();
           } else {

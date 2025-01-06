@@ -74,7 +74,7 @@ if (isset($_SESSION['id'])) {
   } elseif ($_SESSION['is_bk'] == true) {
 
     // Jika guru juga kesiswaan, kita bisa beri label tambahan
-    $iden = mysql_fetch_array(mysql_query("SELECT * FROM rb_guru WHERE nip='$_SESSION[id]' AND id_jenis_ptk=$id_bk[id_jenis_ptk]"));
+    $iden = mysql_fetch_array(mysql_query("SELECT * FROM rb_guru WHERE nip='$_SESSION[id]' AND id_jenis_ptk=3"));
     $nama = $iden['nama_guru'];
     $level = 'Guru BK'; // Gabungkan role guru dan kurikulum
     $foto = (trim($iden['foto']) == '') ? 'foto_siswa/no-image.jpg' : 'foto_pegawai/' . $iden['foto'];

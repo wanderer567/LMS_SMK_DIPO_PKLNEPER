@@ -186,8 +186,6 @@ if (isset($_SESSION['id'])) {
             include "menu-mutu.php";
           } elseif (isset($_SESSION['is_bk']) && $_SESSION['is_bk'] == true) {
             include "menu-bk.php";
-            // include "menu-kurikulum.php"; // Include file menu-kurikulum     // Include file menu-mutu
-            // renderMenuKurikulum();
           } else {
             include "menu-guru.php"; // Menu reguler untuk Guru
           }

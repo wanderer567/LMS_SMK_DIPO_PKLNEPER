@@ -46,6 +46,12 @@ if (isset($_SESSION['id'])) {
       $level = 'Penjamin Mutu'; // Ubah level di sini
     }
 
+    $is_bk = mysql_fetch_array(mysql_query("SELECT * FROM rb_guru WHERE nip='$_SESSION[id]' AND id_jenis_ptk=$id_bk[id_jenis_ptk]"));
+    if ($penjamin_mutu) {
+      $_SESSION['is_bk'] = true; // Set flag jika guru juga merangkap kurikulum
+      $level = 'Guru BK'; // Ubah level di sini
+    }
+
   } elseif ($_SESSION['is_kurikulum'] == true) {
     // Jika guru juga kurikulum, kita bisa beri label tambahan
     $iden = mysql_fetch_array(mysql_query("SELECT * FROM rb_guru WHERE nip='$_SESSION[id]' AND id_jenis_ptk=6"));
@@ -74,7 +80,7 @@ if (isset($_SESSION['id'])) {
   } elseif ($_SESSION['is_bk'] == true) {
 
     // Jika guru juga kesiswaan, kita bisa beri label tambahan
-    $iden = mysql_fetch_array(mysql_query("SELECT * FROM rb_guru WHERE nip='$_SESSION[id]' AND id_jenis_ptk=3"));
+    $iden = mysql_fetch_array(mysql_query("SELECT * FROM rb_guru WHERE nip='$_SESSION[id]' AND id_jenis_ptk=$id_bk[id_jenis_ptk]"));
     $nama = $iden['nama_guru'];
     $level = 'Guru BK'; // Gabungkan role guru dan kurikulum
     $foto = (trim($iden['foto']) == '') ? 'foto_siswa/no-image.jpg' : 'foto_pegawai/' . $iden['foto'];

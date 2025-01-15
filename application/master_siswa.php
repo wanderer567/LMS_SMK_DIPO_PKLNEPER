@@ -530,10 +530,12 @@ if ($_GET[act] == '') {
   $kelas = mysql_query("SELECT * FROM rb_kelas");
   while ($a = mysql_fetch_array($kelas)) {
     if ($_SESSION[level] == 'siswa') {
-      if ($a[kode_kelas] == $s[kode_kelas]) {
-        // echo "<option value='$a[kode_kelas]' selected>$a[nama_kelas]</option>";
-        echo $a[kode_kelas], $s[kode_kelas];
-      }
+      var_dump($s['kode_kelas']);
+      var_dump($a['kode_kelas']);
+      exit;
+      // if ($a[kode_kelas] == $s[kode_kelas]) {
+      //   echo "<option value='$a[kode_kelas]' selected>$a[nama_kelas]</option>";
+      // }
     } else {
       if ($a[kode_kelas] == $s[kode_kelas]) {
         echo "<option value='$a[kode_kelas]' selected>$a[nama_kelas]</option>";

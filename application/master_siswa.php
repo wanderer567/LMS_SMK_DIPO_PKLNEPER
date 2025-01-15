@@ -531,7 +531,8 @@ if ($_GET[act] == '') {
   while ($a = mysql_fetch_array($kelas)) {
     if ($_SESSION[level] == 'siswa') {
       if ($a[kode_kelas] == $s[kode_kelas]) {
-        echo "<option value='$a[kode_kelas]' selected>$a[nama_kelas]</option>";
+        // echo "<option value='$a[kode_kelas]' selected>$a[nama_kelas]</option>";
+        echo $a[kode_kelas], $s[kode_kelas];
       }
     } else {
       if ($a[kode_kelas] == $s[kode_kelas]) {

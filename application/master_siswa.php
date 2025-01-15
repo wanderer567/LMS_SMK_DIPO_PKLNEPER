@@ -409,7 +409,7 @@ if ($_GET[act] == '') {
                                skhun = '$_POST[bl]',
                                penerima_kps = '$_POST[bm]',
                                no_kps = '$_POST[bn]',
-                               status_siswa = '$_POST[bo]' where nipd='$_POST[id]'");
+                               status_siswa = '$_POST[bo]' where nisn='$_POST[ab]'");
       }
     } else {
       mysql_query("UPDATE rb_siswa SET 
@@ -443,7 +443,7 @@ if ($_GET[act] == '') {
                                skhun = '$_POST[bl]',
                                penerima_kps = '$_POST[bm]',
                                no_kps = '$_POST[bn]',
-                               status_siswa = '$_POST[bo]' where nipd='$_POST[id]'");
+                               status_siswa = '$_POST[bo]' where nisn='$_POST[ab]'");
     }
     echo "<script>document.location='index.php?view=siswa&act=editsiswa&id=" . $_POST[ab] . "';</script>";
   }

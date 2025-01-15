@@ -548,9 +548,10 @@ if ($_GET[act] == '') {
     <option value=''>- Pilih Angkatan -</option>";
     $angkatan_query = mysql_query("SELECT * FROM rb_angkatan");
     while ($angkatan = mysql_fetch_array($angkatan_query)) {
+      vardump($angkatan);
       // Menambahkan logika untuk menjaga pilihan yang dipilih
-      $selected = ($angkatan['tahun_angkatan'] == $s['angkatan']) ? 'selected' : '';
-      echo "<option value='$angkatan[tahun_angkatan]' $selected>$angkatan[tahun_angkatan]</option>";
+      // $selected = ($angkatan['tahun_angkatan'] == $s['angkatan']) ? 'selected' : '';
+      // echo "<option value='$angkatan[tahun_angkatan]' $selected>$angkatan[tahun_angkatan]</option>";
     }
    echo"
   </select>

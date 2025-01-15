@@ -487,6 +487,7 @@ if ($_GET[act] == '') {
                                     LEFT JOIN rb_agama e ON a.id_agama=e.id_agama 
                                       where a.nisn='$nisn'");
   $s = mysql_fetch_array($edit);
+  var_dump($s);
   echo "<div class='col-md-12'>
               <div class='box box-info'>
                 <div class='box-header with-border'>
@@ -530,10 +531,9 @@ if ($_GET[act] == '') {
   $kelas = mysql_query("SELECT * FROM rb_kelas");
   while ($a = mysql_fetch_array($kelas)) {
     if ($_SESSION[level] == 'siswa') {
-     echo $a;
-      // if ($a[kode_kelas] == $s[kode_kelas]) {
-      //   echo "<option value='$a[kode_kelas]' selected>$a[nama_kelas]</option>";
-      // }
+      if ($a[kode_kelas] == $s[kode_kelas]) {
+        echo "<option value='$a[kode_kelas]' selected>$a[nama_kelas]</option>";
+      }
     } else {
       if ($a[kode_kelas] == $s[kode_kelas]) {
         echo "<option value='$a[kode_kelas]' selected>$a[nama_kelas]</option>";

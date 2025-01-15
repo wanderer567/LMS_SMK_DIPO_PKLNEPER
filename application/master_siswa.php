@@ -487,7 +487,7 @@ if ($_GET[act] == '') {
                                     LEFT JOIN rb_agama e ON a.id_agama=e.id_agama 
                                       where a.nisn='$nisn'");
   $s = mysql_fetch_array($edit);
-  var_dump($s);
+  // var_dump($s);
   echo "<div class='col-md-12'>
               <div class='box box-info'>
                 <div class='box-header with-border'>

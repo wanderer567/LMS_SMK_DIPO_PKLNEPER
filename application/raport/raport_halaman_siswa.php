@@ -53,6 +53,7 @@ if ($tahun_terpilih == '') {
 }
 $kelompok = mysql_query("SELECT * FROM rb_kelompok_mata_pelajaran");
 while ($k = mysql_fetch_array($kelompok)) {
+  var_dump($k);
     echo "
     <tr></tr>
     <tr>

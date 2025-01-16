@@ -53,9 +53,8 @@ if ($tahun_terpilih == '') {
 }
 $kelompok = mysql_query("SELECT * FROM rb_kelompok_mata_pelajaran");
 while ($k = mysql_fetch_array($kelompok)) {
-  // var_dump($k);
-  var_dump($k['id_kelompok_mata_pelajaran']);
-  $id_kelompok_mapel = $k['id_kelompok_mata_pelajaran'];
+  var_dump($k);
+  
     echo "
     <tr></tr>
     <tr>
@@ -66,11 +65,12 @@ while ($k = mysql_fetch_array($kelompok)) {
                                     JOIN rb_mata_pelajaran b ON a.kode_pelajaran=b.kode_pelajaran 
                                       where a.kode_kelas='$_SESSION[kode_kelas]' 
                                         AND a.id_tahun_akademik='$tahun_terpilih' 
-                                          AND b.id_kelompok_mata_pelajaran='$id_kelompok_mapel'
+                                          AND b.id_kelompok_mata_pelajaran='$k[id_kelompok_mata_pelajaran]'
                                             AND b.kode_kurikulum='$kurikulum[kode_kurikulum]'");
 
     $no = 1;
     while ($m = mysql_fetch_array($mapel)) {
+      var_dump($m);
         $rapn = mysql_fetch_array(mysql_query("SELECT sum((nilai1+nilai2+nilai3+nilai4+nilai5)/5)/count(nisn) as raport FROM rb_nilai_pengetahuan where kodejdwl='$m[kodejdwl]' AND nisn='$iden[nisn]'"));
         $cekpredikat = mysql_num_rows(mysql_query("SELECT * FROM rb_predikat where kode_kelas='$_SESSION[kelas]'"));
         if ($cekpredikat >= 1) {

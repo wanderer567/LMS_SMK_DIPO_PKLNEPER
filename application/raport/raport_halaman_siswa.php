@@ -55,7 +55,7 @@ $kelompok = mysql_query("SELECT * FROM rb_kelompok_mata_pelajaran");
 while ($k = mysql_fetch_array($kelompok)) {
   // var_dump($k);
   var_dump($k['id_kelompok_mata_pelajaran']);
-  
+  $id_kelompok_mapel = $k['id_kelompok_mata_pelajaran'];
     echo "
     <tr></tr>
     <tr>
@@ -66,7 +66,7 @@ while ($k = mysql_fetch_array($kelompok)) {
                                     JOIN rb_mata_pelajaran b ON a.kode_pelajaran=b.kode_pelajaran 
                                       where a.kode_kelas='$_SESSION[kode_kelas]' 
                                         AND a.id_tahun_akademik='$tahun_terpilih' 
-                                          AND b.id_kelompok_mata_pelajaran='$k[id_kelompok_mata_pelajaran]'
+                                          AND b.id_kelompok_mata_pelajaran='$id_kelompok_mapel'
                                             AND b.kode_kurikulum='$kurikulum[kode_kurikulum]'");
 
     $no = 1;

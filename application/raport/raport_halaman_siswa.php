@@ -42,18 +42,18 @@ echo "</select>
           <th style='border:1px solid #ffffff; background-color:lightblue' width='300px' rowspan='2'><center>Mata Pelajaran</center></th>
           <th style='border:1px solid #ffffff; background-color:lightblue' width='300px' rowspan='2'><center>Nilai</center></th>
         </tr>";
-        echo "SELECT * FROM  rb_jadwal_pelajaran a 
-        JOIN rb_mata_pelajaran b ON a.kode_pelajaran=b.kode_pelajaran 
-          where a.kode_kelas='$_SESSION[kode_kelas]' 
-            AND a.id_tahun_akademik='$tahun_terpilih' 
-              AND b.id_kelompok_mata_pelajaran='$k[id_kelompok_mata_pelajaran]'
-                AND b.kode_kurikulum='$kurikulum[kode_kurikulum]'";
+        // echo "SELECT * FROM  rb_jadwal_pelajaran a 
+        // JOIN rb_mata_pelajaran b ON a.kode_pelajaran=b.kode_pelajaran 
+        //   where a.kode_kelas='$_SESSION[kode_kelas]' 
+        //     AND a.id_tahun_akademik='$tahun_terpilih' 
+        //       AND b.id_kelompok_mata_pelajaran='$k[id_kelompok_mata_pelajaran]'
+        //         AND b.kode_kurikulum='$kurikulum[kode_kurikulum]'";
 if ($tahun_terpilih == '') {
     echo "<tr><td colspan=7><center style='padding:60px; color:red'>Silahkan Memilih Tahun akademik Terlebih dahulu...</center></td></tr>";
 }
 $kelompok = mysql_query("SELECT * FROM rb_kelompok_mata_pelajaran");
 while ($k = mysql_fetch_array($kelompok)) {
-  var_dump($k);
+  // var_dump($k);
   
     echo "
     <tr></tr>
@@ -70,7 +70,7 @@ while ($k = mysql_fetch_array($kelompok)) {
 
     $no = 1;
     while ($m = mysql_fetch_array($mapel)) {
-      var_dump($m['namamatapelajaran'], ' ');
+      // var_dump($m['namamatapelajaran'], ' ');
         $rapn = mysql_fetch_array(mysql_query("SELECT sum((nilai1+nilai2+nilai3+nilai4+nilai5)/5)/count(nisn) as raport FROM rb_nilai_pengetahuan where kodejdwl='$m[kodejdwl]' AND nisn='$iden[nisn]'"));
         $cekpredikat = mysql_num_rows(mysql_query("SELECT * FROM rb_predikat where kode_kelas='$_SESSION[kelas]'"));
         if ($cekpredikat >= 1) {

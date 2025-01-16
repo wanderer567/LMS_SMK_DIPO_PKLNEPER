@@ -70,7 +70,7 @@ while ($k = mysql_fetch_array($kelompok)) {
 
     $no = 1;
     while ($m = mysql_fetch_array($mapel)) {
-      var_dump($m);
+      var_dump($m['namamatapelajaran'], ' ');
         $rapn = mysql_fetch_array(mysql_query("SELECT sum((nilai1+nilai2+nilai3+nilai4+nilai5)/5)/count(nisn) as raport FROM rb_nilai_pengetahuan where kodejdwl='$m[kodejdwl]' AND nisn='$iden[nisn]'"));
         $cekpredikat = mysql_num_rows(mysql_query("SELECT * FROM rb_predikat where kode_kelas='$_SESSION[kelas]'"));
         if ($cekpredikat >= 1) {

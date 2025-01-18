@@ -40,7 +40,7 @@ $s = mysql_fetch_array(mysql_query("SELECT * FROM rb_siswa a LEFT JOIN rb_jenis_
         <tr><td>9.</td>  <td width='190px'>Nomor Telepon Rumah</td>                       <td width='10px'> : </td><td> <?php echo "$s[telepon]"; ?></td></tr>
         <tr><td>10.</td> <td width='190px'>Sekolah Asal (SMP/MTs)</td>                    <td width='10px'> : </td><td> <?php echo ""; ?></td></tr>
         <tr><td>11.</td> <td width='190px'>Diterima di sekolah ini</td>                   <td width='10px'> : </td><td> <?php echo ""; ?></td></tr>
-        <tr><td></td> <td width='190px'>Di Kelas</td>                                     <td width='10px'> : </td><td> <?php echo "$s[kode_kelas]"; ?></td></tr>
+        <tr><td></td> <td width='190px'>Di Kelas</td>                                     <td width='10px'> : </td><td> <?php echo "$s[nama_kelas]"; ?></td></tr>
         <tr><td></td> <td width='190px'>Pada Tanggal</td>                                 <td width='10px'> : </td><td> <?php echo tgl_raport(date('Y-m-d')); ?></td></tr>
         <tr><td>12.</td> <td width='190px'>Orang Tua</td>                                 <td width='10px'> : </td><td> <?php echo ""; ?></td></tr>
         <tr><td></td> <td width='190px'>a. Nama Ayah</td>                                 <td width='10px'> : </td><td> <?php echo "$s[nama_ayah]"; ?></td></tr>
@@ -58,12 +58,17 @@ $s = mysql_fetch_array(mysql_query("SELECT * FROM rb_siswa a LEFT JOIN rb_jenis_
     </table>
     <br><br><br>
     <table width='40%' style='float:right'>
-        <tr><td>Padang, <?php echo tgl_raport(date('Y-m-d')); ?> <br>
+
+    <?php 
+    $kepsek = mysql_fetch_array(mysql_query("SELECT * FROM rb_users where level!='superuser' AND jabatan='Kepala Sekolah' ORDER BY id_user DESC"));
+
+    ?>
+        <tr><td>Brebes, <?php echo tgl_raport(date('Y-m-d')); ?> <br>
                 Kepala Sekolah,<br><br><br><br>
 
 
-                <b>Drs. H.AMRI JUNA, M.Pd<br>
-                NIP : 196209051987031007</b></td></tr>
+                <b><?php echo $kepsek['nama_lengkap'] ?><br>
+                NIP : <?php echo $kepsek['username'] ?></b></td></tr>
     </table>
 </body>
 </html>

@@ -82,19 +82,19 @@ if (isset($_POST['login'])) {
   $pass = hash("sha512", $data);
 
   // Query untuk admin, guru, siswa, dan kurikulum
-  $admin = mysql_query("SELECT * FROM rb_users WHERE username='" . anti_injection($_POST['a']) . "' AND password='$pass'");
-  $guru = mysql_query("SELECT * FROM rb_guru WHERE nip='" . anti_injection($_POST['a']) . "' AND password='$passlain'");
-  $siswa = mysql_query("SELECT * FROM rb_siswa WHERE nisn='" . anti_injection($_POST['a']) . "' AND password='$passlain'");
+  $admin = mysql_query("SELECT * FROM rb_users WHERE username='" . anti_injection($_POST['a']) . "' AND password='$pass'") or die(mysql_error());
+  $guru = mysql_query("SELECT * FROM rb_guru WHERE nip='" . anti_injection($_POST['a']) . "' AND password='$passlain'") or die(mysql_error());
+  $siswa = mysql_query("SELECT * FROM rb_siswa WHERE nisn='" . anti_injection($_POST['a']) . "' AND password='$passlain'") or die(mysql_error());
   
   // Pengecekan jumlah hasil query
   $hitungadmin = mysql_num_rows($admin);
   $hitungguru = mysql_num_rows($guru);
   $hitungsiswa = mysql_num_rows($siswa);
 
-  // var_dump($_POST['a']);
-  // var_dump($_POST['b']);
-  // var_dump($admin);
-  // exit;
+//   var_dump($_POST['a']);
+//   var_dump($_POST['b']);
+//   var_dump($admin);
+//   exit;
 
   if ($hitungadmin >= 1) {
     $r = mysql_fetch_array($admin);

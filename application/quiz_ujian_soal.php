@@ -1027,7 +1027,7 @@ $data = mysql_query("SELECT * FROM rb_nilai_quiz WHERE nisn='$_GET[noinduk]' AND
           <?php if (isset($_GET[kelas]) and isset($_GET[tahun])) {
             echo "Quiz dan Ujian Online";
           } else {
-            echo "Quiz dan Ujian Online " . date('Y');
+            echo "Quiz dan Ujian Online123 " . date('Y');
           } ?>
         </h3>
         <form style="margin-right:5px; margin-top:0px; display: flex; flex-wrap: wrap; justify-content: flex-end;" class="pull-right" action="" method="GET">
@@ -1055,14 +1055,9 @@ $data = mysql_query("SELECT * FROM rb_nilai_quiz WHERE nisn='$_GET[noinduk]' AND
             <thead>
               <tr>
                 <th style="width:20px">No</th>
-                <th>Kode</th>
                 <th>Jadwal Pelajaran</th>
                 <th>Kelas</th>
                 <th>Guru</th>
-                <th>Hari</th>
-                <th>Mulai</th>
-                <th>Selesai</th>
-                <th>Ruangan</th>
                 <th>Semester</th>
                 <th>Total</th>
               </tr>
@@ -1070,20 +1065,20 @@ $data = mysql_query("SELECT * FROM rb_nilai_quiz WHERE nisn='$_GET[noinduk]' AND
             <tbody>
               <?php
               if (isset($_GET[tahun])) {
-                $tampil = mysql_query("SELECT a.*, e.nama_kelas, b.namamatapelajaran, b.kode_pelajaran, b.kode_kurikulum, c.nama_guru, d.nama_ruangan FROM rb_jadwal_pelajaran a 
+                $tampil = mysql_query("SELECT a.*, e.nama_kelas, b.namamatapelajaran, b.kode_pelajaran, b.kode_kurikulum, c.nama_guru, t.nama_tahun FROM rb_jadwal_pelajaran a 
                                               JOIN rb_mata_pelajaran b ON a.kode_pelajaran=b.kode_pelajaran
                                                 JOIN rb_guru c ON a.nip=c.nip 
-                                                  JOIN rb_ruangan d ON a.kode_ruangan=d.kode_ruangan
+                                                JOIN rb_tahun_akademik t ON a.id_tahun_akademik=t.id_tahun_akademik
                                                     JOIN rb_kelas e ON a.kode_kelas=e.kode_kelas 
                                                       where a.kode_kelas='$_SESSION[kode_kelas]' 
                                                         AND a.id_tahun_akademik='$_GET[tahun]'
                                                           AND b.kode_kurikulum='$kurikulum[kode_kurikulum]' 
                                                             ORDER BY a.hari DESC");
               } else {
-                $tampil = mysql_query("SELECT a.*, e.nama_kelas, b.namamatapelajaran, b.kode_pelajaran, b.kode_kurikulum, c.nama_guru, d.nama_ruangan FROM rb_jadwal_pelajaran a 
+                $tampil = mysql_query("SELECT a.*, e.nama_kelas, b.namamatapelajaran, b.kode_pelajaran, b.kode_kurikulum, c.nama_guru, t.nama_tahun FROM rb_jadwal_pelajaran a 
                                               JOIN rb_mata_pelajaran b ON a.kode_pelajaran=b.kode_pelajaran
                                                 JOIN rb_guru c ON a.nip=c.nip 
-                                                  JOIN rb_ruangan d ON a.kode_ruangan=d.kode_ruangan
+                                                JOIN rb_tahun_akademik t ON a.id_tahun_akademik=t.id_tahun_akademik
                                                   JOIN rb_kelas e ON a.kode_kelas=e.kode_kelas 
                                                     where a.kode_kelas='$_SESSION[kode_kelas]' 
                                                       AND b.kode_kurikulum='$kurikulum[kode_kurikulum]'
@@ -1092,19 +1087,33 @@ $data = mysql_query("SELECT * FROM rb_nilai_quiz WHERE nisn='$_GET[noinduk]' AND
               $no = 1;
               while ($r = mysql_fetch_array($tampil)) {
                 $total = mysql_num_rows(mysql_query("SELECT * FROM rb_quiz_ujian where kodejdwl='$r[kodejdwl]'"));
+
+                $jadwal_hari = mysql_query("SELECT * FROM rb_jadwal_hari_pelajaran a
+                                                    JOIN rb_ruangan d ON a.kode_ruangan=d.kode_ruangan
+                                                    WHERE kodejdwl='$r[kodejdwl]'");
+
                 echo "<tr><td>$no</td>
-                                  <td>$r[kode_pelajaran]</td>
                                   <td>$r[namamatapelajaran]</td>
                                   <td>$r[nama_kelas]</td>
                                   <td>$r[nama_guru]</td>
-                                  <td>$r[hari]</td>
-                                  <td>$r[jam_mulai]</td>
-                                  <td>$r[jam_selesai]</td>
-                                  <td>$r[nama_ruangan]</td>
-                                  <td>$r[id_tahun_akademik]</td>
+                                  <td>$r[nama_tahun]</td>
                                   <td style='color:red'>$total Record</td>
                                   <td><a class='btn btn-success btn-xs' title='List QUiz dan Ujian' href='index.php?view=soal&act=listsoalsiswa&jdwl=$r[kodejdwl]&kode_kelas=$r[kode_kelas]&kd=$r[kode_pelajaran]'><span class='glyphicon glyphicon-th'></span> Tampilkan</a></td>
                               </tr>";
+
+                if($jadwal_hari){
+                  while ($j = mysql_fetch_array($jadwal_hari)) {
+                    echo "<tr><td>#</td>
+                        <td>$j[hari]</td>
+                        <td>Mulai : $j[jam_mulai]</td>
+                        <td>Selesai : $j[jam_selesai]</td>
+                        <td>Ruangan : $j[nama_ruangan]</td>
+                        <td></td>
+                        <td></td>";
+                    echo "</tr>";
+                  }
+                }
+
                 $no++;
               }
               ?>

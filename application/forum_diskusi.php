@@ -229,13 +229,15 @@ if ($_GET[act] == '') {
     $id_jawaban = $_GET['id_jawaban'];
     echo "<script>document.location='index.php?view=forum&act=detailtopic&jdwl=" . $_GET[jdwl] . "&idtopic=" . $_GET[idtopic]."&id_jawaban=".$id_jawaban."';</script>";
   }
-
+  
+  // buat hapus forum diskusi 
+// <a href='index.php?view=forum&act=detailtopic&jdwl=$_GET[jdwl]&idtopic=$_GET[idtopic]&id_jawaban=$_GET[id_jawaban]&deletetopic' onclick=\"return confirm('Apakah anda Yakin Data ini Dihapus?')\"><i class='fa fa-remove pull-right'></i></a>
   echo "<div class='col-md-12'>
               <div class='box box-success'>
                 <div class='box-header'>
                   <i class='fa fa-comments-o'></i>
                   <h3 class='box-title'>Topic Forum - $topic[judul_topic] </h3> 
-                  <a href='index.php?view=forum&act=detailtopic&jdwl=$_GET[jdwl]&idtopic=$_GET[idtopic]&id_jawaban=$_GET[id_jawaban]&deletetopic' onclick=\"return confirm('Apakah anda Yakin Data ini Dihapus?')\"><i class='fa fa-remove pull-right'></i></a>
+                  
                 </div>
                 <div class='box-body chat' id='chat-box'>
                   <div class='item'>";

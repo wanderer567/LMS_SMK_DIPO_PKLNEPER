@@ -1,4 +1,7 @@
-<?php if ($_GET[act] == '') { ?>
+<?php if ($_GET[act] == '') { 
+  cek_session_admin();
+  
+  ?>
 
   <div class="container-fluid">
 
@@ -262,6 +265,15 @@
             </form>
             </div>";
 } elseif ($_GET[act] == 'editguru') {
+
+
+  if($_SESSION['level'] != 'superuser'){
+    $nip = $_GET['id'];
+    if($nip != $_SESSION['id']){
+      echo "<script>document.location='index.php';</script>";
+    } 
+  }
+  
   if (isset($_POST[update1])) {
     // exit;
     $rtrw = explode('/', $_POST[al]);

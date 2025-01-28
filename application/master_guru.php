@@ -273,7 +273,7 @@
       echo "<script>document.location='index.php';</script>";
     } 
   }
-  
+
   if (isset($_POST[update1])) {
     // exit;
     $rtrw = explode('/', $_POST[al]);
@@ -557,7 +557,7 @@
                 <div style='clear:both'></div>
                         <div class='box-footer'>
                           <button type='submit' name='update1' class='btn btn-info'>Update</button>
-                          <a href='index.php?view=guru'><button type='button' class='btn btn-default pull-right'>Cancel</button></a>
+                          <a href='index.php'><button type='button' class='btn btn-default pull-right'>Cancel</button></a>
                         </div> 
               </div>
             </form>
@@ -608,7 +608,7 @@
                       <!-- Image for Desktop View -->
                       <tr class='d-none d-md-table-row'> <!-- Hanya tampil di perangkat desktop -->
                         ";
-  if ($_SESSION[level] != 'kepala' && $_SESSION[level] != 'superuser' && $_SESSION[is_kurikulum] == false && $_SESSION[is_kesiswaan] == false) {
+  if ($_SESSION[level] != 'kepala' && $_SESSION[level] != 'superuser' && $_SESSION[is_kurikulum] == false && $_SESSION[is_kesiswaan] == false && $_SESSION[is_penjamin_mutu] == false) {
     echo "<a href='index.php?view=guru&act=izin' class='btn btn-primary btn-block'>Izin</a>";
   }
   echo "<a href='index.php?view=guru&act=editguru&id=$_GET[id]' class='btn btn-success btn-block'>Edit Profile</a>";
@@ -645,7 +645,7 @@
 
               <div class='col-md-5 col-sm-12'>
                 <div class='table-responsive'>";
-  if ($_SESSION['level'] != 'kepala' && $_SESSION['level'] != 'superuser' && $_SESSION[is_kurikulum] == false && $_SESSION[is_kesiswaan] == false) {
+  if ($_SESSION[level] != 'kepala' && $_SESSION[level] != 'superuser' && $_SESSION[is_kurikulum] == false && $_SESSION[is_kesiswaan] == false && $_SESSION[is_penjamin_mutu] == false) {
     echo "
                 <!-- Modal -->
                 <div class='modal fade' id='myModal' tabindex='-1' role='dialog' aria-labelledby='myModalLabel'>

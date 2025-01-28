@@ -281,7 +281,7 @@ if ($_GET[act] == '') {
         echo "<img src='foto_siswa/$k[foto]' alt='user image' class='offline'>";
       }
       echo "<p class='message'><small class='text-muted'>
-                                <a href='index.php?view=forum&act=detailtopic&jdwl=$_GET[jdwl]&idtopic=$_GET[idtopic]&id=$_GET[id]&kd=$_GET[kd]&deletekomentar=$k[id_forum_komentar]'><i class='fa fa-remove pull-right'></i></a> <i class='fa fa-clock-o'></i> $k[waktu_komentar] WIB</small> 
+                                <a href='index.php?view=forum&act=detailtopic&jdwl=$_GET[jdwl]&idtopic=$_GET[idtopic]&id=$_GET[id]&kd=$_GET[kd]&deletekomentar=$k[id_forum_komentar]'></a> <i class='fa fa-clock-o'></i> $k[waktu_komentar] WIB</small> 
                                 <a href='#' class='name'>$k[nama] (Siswa)</a>$k[isi_komentar]</p>
                         </div>";
     }

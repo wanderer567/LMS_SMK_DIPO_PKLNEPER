@@ -556,9 +556,14 @@
                 </div> 
                 <div style='clear:both'></div>
                         <div class='box-footer'>
-                          <button type='submit' name='update1' class='btn btn-info'>Update</button>
-                          <a href='index.php'><button type='button' class='btn btn-default pull-right'>Cancel</button></a>
-                        </div> 
+                          <button type='submit' name='update1' class='btn btn-info'>Update</button>";
+                          if($_SESSION != 'superuser' && $_SESSION[is_penjamin_mutu] == false ){
+                            echo"<a href='index.php'><button type='button' class='btn btn-default pull-right'>Cancel</button></a>";
+                          }else{
+                            echo"<a href='index.php?view=guru'><button type='button' class='btn btn-default pull-right'>Cancel</button></a>";
+
+                          }
+              echo"</div> 
               </div>
             </form>
             </div>";

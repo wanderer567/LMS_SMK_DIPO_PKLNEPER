@@ -225,6 +225,11 @@
                 }
                 echo "</td>";
 
+                $totalHadir = 0;
+                $totalSakit = 0;
+                $totalIzin = 0;
+                $totalAlpa = 0;          
+
     // Isi data absensi per tanggal
     for ($i = 1; $i <= $jumlahHari; $i++) {
         $tanggal = $filterTahun . '-' . $filterBulan . '-' . str_pad($i, 2, '0', STR_PAD_LEFT);

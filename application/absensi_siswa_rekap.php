@@ -109,7 +109,7 @@
                             <td>$r[nama_ruangan]</td>
                             <td>$r[id_tahun_akademik]</td>";
                 echo "<td style='width:70px !important'><center>
-                              <a class='btn btn-success btn-xs' title='Tampil List Absensi' href='index.php?view=rekapabsensiswa&act=tampilabsen&id=$r[kode_kelas]&kd=$r[kode_pelajaran]&jdwl=$r[kodejdwl]&tahun=$_GET[tahun]'><span class='glyphicon glyphicon-th'></span> Tampilkan</a>
+                                <a class='btn btn-success btn-xs' title='Tampil List Absensi' href='index.php?view=rekapabsensiswa&act=tampilabsen&id=$r[kode_kelas]&kd=$r[kode_pelajaran]&jdwl=$r[kodejdwl]&bulan=" . date('m') ."&tahun=". date('y') ."'><span class='glyphicon glyphicon-th'></span> Tampilkan</a>
                             </center></td>";
               echo "</tr>";
               $no++;

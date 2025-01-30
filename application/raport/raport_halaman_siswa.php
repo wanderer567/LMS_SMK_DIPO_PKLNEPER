@@ -66,7 +66,7 @@ while ($k = mysql_fetch_array($kelompok)) {
                                       where a.kode_kelas='$_SESSION[kode_kelas]' 
                                         AND a.id_tahun_akademik='$tahun_terpilih' 
                                           AND b.id_kelompok_mata_pelajaran='$k[id_kelompok_mata_pelajaran]'
-                                            AND b.kode_kurikulum='$kurikulum[kode_kurikulum]'");
+                                            AND b.kode_kurikulum='$kurikulum[kode_kurikulum]' ORDER BY b.urutan ASC");
 
     $no = 1;
     while ($m = mysql_fetch_array($mapel)) {

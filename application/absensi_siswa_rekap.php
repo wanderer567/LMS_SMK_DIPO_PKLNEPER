@@ -192,6 +192,9 @@
                                       <th rowspan='2'>Nama Siswa</th>
                                       <th rowspan='2'>JK</th>
                                       <th colspan='$jumlahHari'>Tanggal</th>
+                                      <th colspan='1'>S</th>
+                                      <th colspan='1'>I</th>
+                                      <th colspan='1'>A</th>
                                   </tr>
                                   <tr>";
 

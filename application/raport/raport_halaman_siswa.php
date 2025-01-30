@@ -89,7 +89,7 @@ while ($k = mysql_fetch_array($kelompok)) {
 
         echo "<tr>
                   <td align=center>$no</td>
-                  <td>$m[namamatapelajaran]123</td>
+                  <td>$m[namamatapelajaran]</td>
                   <td align=center  colspan='2'>" . number_format($rapn['raport']) . "</td>
               </tr>";
         $no++;

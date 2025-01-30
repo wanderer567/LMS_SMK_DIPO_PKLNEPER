@@ -84,6 +84,7 @@
                 <th>Kelas</th>
                 <th>Guru</th>
                 <th>Kktp</th>
+                <th>Urutan</th>
                 <?php 
                 if ($_SESSION['level'] != 'kepala') { ?>
                   <th>Action</th>
@@ -111,7 +112,9 @@
                                         <td>$r[namamatapelajaran]</td>
                                         <td>$r[nama_kelas]</td>
                                         <td>$r[nama_guru]</td>
-                                        <td>$r[kktp]</td>";
+                                        <td>$r[kktp]</td>
+                                        <td>$r[urutan]</td>
+                                        ";
                 if ($_SESSION['level'] != 'kepala') {
                   echo "<td style='width:70px !important'><center>
                                         <a class='btn btn-success btn-xs' title='Edit Jadwal' href='index.php?view=jadwalpelajaran&act=edit&id=$r[kodejdwl]'><span class='glyphicon glyphicon-edit'></span></a>

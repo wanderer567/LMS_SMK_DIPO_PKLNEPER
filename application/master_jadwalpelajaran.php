@@ -130,7 +130,9 @@
                         <td>Mulai : $j[jam_mulai]</td>
                         <td>Selesai : $j[jam_selesai]</td>
                         <td>Ruangan : $j[nama_ruangan]</td>
-                        <td></td>";
+                        <td></td>
+                        <td></td>
+                        ";
                     echo "</tr>";
                   }
                 }

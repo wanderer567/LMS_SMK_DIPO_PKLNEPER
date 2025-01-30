@@ -100,7 +100,7 @@
                                                     JOIN rb_kelas e ON a.kode_kelas=e.kode_kelas 
                                                     where a.kode_kelas='$_GET[kelas]' AND 
                                                     a.id_tahun_akademik='$_GET[tahun]' AND 
-                                                    b.kode_kurikulum='$kurikulum[kode_kurikulum]' ORDER BY a.hari DESC");
+                                                    b.kode_kurikulum='$kurikulum[kode_kurikulum]' ORDER BY a.urutan ASC");
               }
               $no = 1;
               while ($r = mysql_fetch_array($tampil)) {

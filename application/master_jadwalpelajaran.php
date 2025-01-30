@@ -84,7 +84,6 @@
                 <th>Kelas</th>
                 <th>Guru</th>
                 <th>Kktp</th>
-                <th>Urutan</th>
                 <?php 
                 if ($_SESSION['level'] != 'kepala') { ?>
                   <th>Action</th>
@@ -100,7 +99,7 @@
                                                     JOIN rb_kelas e ON a.kode_kelas=e.kode_kelas 
                                                     where a.kode_kelas='$_GET[kelas]' AND 
                                                     a.id_tahun_akademik='$_GET[tahun]' AND 
-                                                    b.kode_kurikulum='$kurikulum[kode_kurikulum]' ORDER BY a.urutan ASC");
+                                                    b.kode_kurikulum='$kurikulum[kode_kurikulum]' ORDER BY a.hari DESC");
               }
               $no = 1;
               while ($r = mysql_fetch_array($tampil)) {
@@ -112,9 +111,7 @@
                                         <td>$r[namamatapelajaran]</td>
                                         <td>$r[nama_kelas]</td>
                                         <td>$r[nama_guru]</td>
-                                        <td>$r[kktp]</td>
-                                        <td>$r[urutan]</td>
-                                        ";
+                                        <td>$r[kktp]</td>";
                 if ($_SESSION['level'] != 'kepala') {
                   echo "<td style='width:70px !important'><center>
                                         <a class='btn btn-success btn-xs' title='Edit Jadwal' href='index.php?view=jadwalpelajaran&act=edit&id=$r[kodejdwl]'><span class='glyphicon glyphicon-edit'></span></a>
@@ -130,9 +127,7 @@
                         <td>Mulai : $j[jam_mulai]</td>
                         <td>Selesai : $j[jam_selesai]</td>
                         <td>Ruangan : $j[nama_ruangan]</td>
-                        <td></td>
-                        <td></td>
-                        ";
+                        <td></td>";
                     echo "</tr>";
                   }
                 }
@@ -175,7 +170,6 @@
           NULL,
           NULL,
           '$_POST[kktp]',
-          '$_POST[urutan]',
           '$_POST[k]'
       )");
 
@@ -301,7 +295,6 @@
 
 
                     <tr style='display:none;'><th scope='row'>KKTP</th><td><input type='text' class='form-control' name='kktp' placeholder='KKTP' value='75'></td></tr>
-                    <tr><th scope='row'>Urutan</th><td><input type='text' class='form-control' name='urutan' placeholder='ex : 1, 2, 3'></td></tr>
                     <tr><th scope='row'>Aktif</th>                <td><input type='radio' name='k' value='Ya' checked> Ya
                                                                              <input type='radio' name='k' value='Tidak'> Tidak
                     </td></tr>
@@ -325,7 +318,6 @@
                                                     nip = '$_POST[e]',
                                                     paralel = '$_POST[f]',
                                                     jadwal_serial = '$_POST[g]',
-                                                    urutan = '$_POST[urutan]',
                                                     aktif = '$_POST[k]' where kodejdwl='$_POST[id]'");
     
 
@@ -492,9 +484,6 @@
                   <br>
                   <button type='button' class='btn btn-primary mb-3' onclick='addRow()'>Tambah Hari dan Jam</button>
                   <br><br>
-
-                    <tr><th scope='row'>Urutan</th><td><input type='text' class='form-control' name='urutan' placeholder='ex : 1, 2, 3' value='$e[urutan]'></td></tr>
-
 
                     <tr><th scope='row'>Aktif</th>                <td>";
   if ($e[aktif] == 'Ya') {

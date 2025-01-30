@@ -57,7 +57,7 @@ echo "          </select>
                                                     WHERE a.kode_kelas = '{$_SESSION['kode_kelas']}' 
                                                       AND a.id_tahun_akademik = '$selectedTahunId' 
                                                       AND b.id_kelompok_mata_pelajaran = '{$kelompokRow['id_kelompok_mata_pelajaran']}'
-                                                      AND b.kode_kurikulum = '{$kurikulum['kode_kurikulum']}'");
+                                                      AND b.kode_kurikulum = '{$kurikulum['kode_kurikulum']}' ORDER BY b.urutan ASC");
 
                               $no = 1;
                               while ($mapelRow = mysql_fetch_array($mapelQuery)) {

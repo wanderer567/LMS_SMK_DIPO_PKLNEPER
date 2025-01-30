@@ -192,10 +192,6 @@
                                       <th rowspan='2'>Nama Siswa</th>
                                       <th rowspan='2'>JK</th>
                                       <th colspan='$jumlahHari'>Tanggal</th>
-                                      <th colspan='1'>H</th>
-                                      <th colspan='1'>S</th>
-                                      <th colspan='1'>I</th>
-                                      <th colspan='1'>A</th>
                                   </tr>
                                   <tr>";
 
@@ -225,12 +221,6 @@
                 }
                 echo "</td>";
 
-
-      $totalHadir = 0;
-      $totalSakit = 0;
-      $totalIzin = 0;
-      $totalAlpa = 0;
-
     // Isi data absensi per tanggal
     for ($i = 1; $i <= $jumlahHari; $i++) {
         $tanggal = $filterTahun . '-' . $filterBulan . '-' . str_pad($i, 2, '0', STR_PAD_LEFT);
@@ -241,27 +231,16 @@
         $statusText = '-';
         if ($status == 'H') {
             $statusText = 'H';
-            $totalHadir++;
         } elseif ($status == 'I') {
             $statusText = 'I';
-            $totalIzin++;
         } elseif ($status == 'S') {
             $statusText = 'S';
-            $totalSakit++;
         } elseif ($status == 'A') {
             $statusText = 'A';
-            $totalAlpa++;
         }
 
         echo "<td align='center'>$statusText</td>";
-
-       
     }
-
-    echo "<td align='center'>$totalHadir</td>";
-    echo "<td align='center'>$totalSakit</td>";
-    echo "<td align='center'>$totalIzin</td>";
-    echo "<td align='center'>$totalAlpa</td>";
 
     echo "</tr>";
     $no++;

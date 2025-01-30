@@ -187,15 +187,15 @@
                           <table class='table table-condensed table-bordered table-striped table-hover'>
                               <thead>
                                   <tr>
-                                      <th rowspan='2' align='center'>No</th>
-                                      <th rowspan='2' align='center'>NISN</th>
-                                      <th rowspan='2'align='center'>Nama Siswa</th>
-                                      <th rowspan='2' align='center' >JK</th>
+                                      <th rowspan='2'>No</th>
+                                      <th rowspan='2'>NISN</th>
+                                      <th rowspan='2'>Nama Siswa</th>
+                                      <th rowspan='2'>JK</th>
                                       <th colspan='$jumlahHari'>Tanggal</th>
-                                      <th colspan='1' rowspan='2' align='center'>H</th>
-                                      <th colspan='1' rowspan='2' align='center'>S</th>
-                                      <th colspan='1' rowspan='2' align='center'>I</th>
-                                      <th colspan='1' rowspan='2' align='center'>A</th>
+                                      <th colspan='1' rowspan='2'>H</th>
+                                      <th colspan='1' rowspan='2'>S</th>
+                                      <th colspan='1' rowspan='2'>I</th>
+                                      <th colspan='1' rowspan='2'>A</th>
                                   </tr>
                                   <tr>";
 

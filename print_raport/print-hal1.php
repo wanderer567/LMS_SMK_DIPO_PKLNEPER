@@ -25,7 +25,7 @@ $s = mysql_fetch_array(mysql_query("SELECT * FROM rb_identitas_sekolah ORDER BY 
 </style>
 </head>
 <body onload="handlePrint()">
-    <h1 align=center>RAPORT <br>SEKOLAH MENENGAH ATAS <br> (SMA)</h1><br>
+    <h1 align=center>RAPORT <br>SEKOLAH MENENGAH KEJURUAN <br> (SMK)</h1><br>
 
     <table style='font-size:23px' width='100%'>
         <tr><td width='180px'>Nama Sekolah</td>   <td width='10px'> : </td><td> <?php echo "$s[nama_sekolah]"; ?></td></tr>

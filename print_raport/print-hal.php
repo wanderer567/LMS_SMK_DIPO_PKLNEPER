@@ -22,7 +22,7 @@ $s = mysql_fetch_array(mysql_query("SELECT * FROM rb_siswa where nisn='$_GET[id]
 <link rel="stylesheet" href="../bootstrap/css/printer.css">
 </head>
 <body onload="handlePrint()">
-    <h1 align=center>RAPORT SISWA <br>SEKOLAH MENENGAH ATAS <br> (SMA)</h1>
+    <h1 align=center>RAPORT SISWA <br>SEKOLAH MENENGAH KEJURUAN <br> (SMK)</h1>
     <center>
         <img width='170px' src='logo.png'><br><br><br><br><br><br><br><br>
         Nama Siswa :<br>

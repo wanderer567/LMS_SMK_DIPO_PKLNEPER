@@ -170,6 +170,7 @@
           NULL,
           NULL,
           '$_POST[kktp]',
+          '$_POST[urutan]',
           '$_POST[k]'
       )");
 
@@ -295,6 +296,7 @@
 
 
                     <tr style='display:none;'><th scope='row'>KKTP</th><td><input type='text' class='form-control' name='kktp' placeholder='KKTP' value='75'></td></tr>
+                    <tr><th scope='row'>Urutan</th><td><input type='text' class='form-control' name='urutan' placeholder='ex : 1, 2, 3'></td></tr>
                     <tr><th scope='row'>Aktif</th>                <td><input type='radio' name='k' value='Ya' checked> Ya
                                                                              <input type='radio' name='k' value='Tidak'> Tidak
                     </td></tr>
@@ -318,6 +320,7 @@
                                                     nip = '$_POST[e]',
                                                     paralel = '$_POST[f]',
                                                     jadwal_serial = '$_POST[g]',
+                                                    urutan = '$_POST[urutan]',
                                                     aktif = '$_POST[k]' where kodejdwl='$_POST[id]'");
     
 
@@ -484,6 +487,9 @@
                   <br>
                   <button type='button' class='btn btn-primary mb-3' onclick='addRow()'>Tambah Hari dan Jam</button>
                   <br><br>
+
+                    <tr><th scope='row'>Urutan</th><td><input type='text' class='form-control' name='urutan' placeholder='ex : 1, 2, 3'></td></tr>
+
 
                     <tr><th scope='row'>Aktif</th>                <td>";
   if ($e[aktif] == 'Ya') {

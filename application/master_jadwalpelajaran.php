@@ -493,7 +493,7 @@
                   <button type='button' class='btn btn-primary mb-3' onclick='addRow()'>Tambah Hari dan Jam</button>
                   <br><br>
 
-                    <tr><th scope='row'>Urutan</th><td><input type='text' class='form-control' name='urutan' placeholder='ex : 1, 2, 3'></td></tr>
+                    <tr><th scope='row'>Urutan</th><td><input type='text' class='form-control' name='urutan' placeholder='ex : 1, 2, 3' value='$e[urutan]'></td></tr>
 
 
                     <tr><th scope='row'>Aktif</th>                <td>";

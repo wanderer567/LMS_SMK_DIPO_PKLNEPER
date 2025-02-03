@@ -309,8 +309,7 @@ cek_session_siswa();
 
                 echo "<td>";
                 $cekNilai = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_srl WHERE kodejdwl='" . mysql_real_escape_string($_GET['idjr']) . "' AND nisn='" . mysql_real_escape_string($r['nisn']) . "'"));
-                if ($cekNilai['nilai'] < $kk['kktp']) {
-                    echo $kk['kktp'];
+                if ($cekNilai && $cekNilai['nilai'] < $kk['kktp']) {
                     echo $cekNilai['nilai'];
                     echo "<a href='#' style='color: red;'>Remedial</a>";
                 } else {

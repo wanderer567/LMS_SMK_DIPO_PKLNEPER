@@ -524,6 +524,7 @@
     $kodejdwl = $_POST['jdwl'];
     $kdhadir = 'Hadir';
     $jam_ke = $_GET['jam'];
+    $tahun_akademik = $_GET['tahun'];
     $guruInserted = false;
 
     // var_dump('test', $_POST);
@@ -555,7 +556,8 @@
                 nilai_sikap='" . (isset($nilai_sikapInput[$i]) ? mysql_real_escape_string($nilai_sikapInput[$i]) : '') . "',
                 nilai_pengetahuan='" . (isset($nilai_pengetahuanInput[$i]) ? mysql_real_escape_string($nilai_pengetahuanInput[$i]) : '') . "',
                 nilai_keterampilan='" . (isset($nilai_keterampilanInput[$i]) ? mysql_real_escape_string($nilai_keterampilanInput[$i]) : '') . "', 
-                total='" . mysql_real_escape_string(round($total_nilai[$i])) . "' 
+                total='" . mysql_real_escape_string(round($total_nilai[$i])) . "',
+                id_tahun_akademik='" . mysql_real_escape_string($tahun_akademik) . "' 
               WHERE nisn='" . $nisn[$i] . "' 
               AND kodejdwl='" . $kodejdwl . "'
               AND tanggal='" . $tgl . "'"
@@ -729,22 +731,23 @@
                     '$nilai_keterampilanInsert', 
                     '$nilaiJadi', 
                     '$tgl', 
+                    '$tahun_akademik ', 
                     '$tgl " . date('H:i:s') . "'
                 )
         ");
-        echo " INSERT INTO rb_absensi_siswa 
-                VALUES (
-                    '', 
-                    '$kodejdwl', 
-                    '$nisn[$i]', 
-                    '$a[$i]', 
-                    '$nilai_sikapInsert', 
-                    '$nilai_pengetahuanInsert', 
-                    '$nilai_keterampilanInsert', 
-                    '$nilaiJadi', 
-                    '$tgl', 
-                    '$tgl " . date('H:i:s') . "'
-                )";
+        // echo " INSERT INTO rb_absensi_siswa 
+        //         VALUES (
+        //             '', 
+        //             '$kodejdwl', 
+        //             '$nisn[$i]', 
+        //             '$a[$i]', 
+        //             '$nilai_sikapInsert', 
+        //             '$nilai_pengetahuanInsert', 
+        //             '$nilai_keterampilanInsert', 
+        //             '$nilaiJadi', 
+        //             '$tgl', 
+        //             '$tgl " . date('H:i:s') . "'
+        //         )";
 
         
       // var_dump('insertAbsensiSiswa : ', $insertAbsensiSiswa);

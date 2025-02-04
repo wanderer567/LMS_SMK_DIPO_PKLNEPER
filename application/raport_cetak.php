@@ -4,7 +4,6 @@
   if($k['nip'] != $_SESSION['id'] && $_SESSION['level'] == 'guru'){
     echo "<script>window.location='index.php';</script>";
   }
-  echo $_SESSION['level'];
 ?>
   <div class="col-xs-12">
     <div class="box">
@@ -25,6 +24,8 @@
             }
             ?>
           </select>
+
+          <?php if ($_SESSION['level'] == 'superuser') { ?>
           <select name='id' style='padding:4px'>
             <?php
             echo "<option value=''>- Filter Kelas -</option>";
@@ -38,6 +39,7 @@
             }
             ?>
           </select>
+          <?php } ?>
           <input type="submit" style='margin-top:-4px' class='btn btn-success btn-sm' value='Lihat'>
         </form>
       </div><!-- /.box-header -->

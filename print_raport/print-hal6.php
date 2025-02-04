@@ -81,7 +81,7 @@ $rekapAbsen = mysql_fetch_array(mysql_query("SELECT
             SUM(CASE WHEN kode_kehadiran = 'S' THEN 1 ELSE 0 END) AS sakit,
             SUM(CASE WHEN kode_kehadiran = 'I' THEN 1 ELSE 0 END) AS izin,
             SUM(CASE WHEN kode_kehadiran = 'A' THEN 1 ELSE 0 END) AS alpa
-          FROM rb_absen_siswa 
+          FROM rb_absensi_siswa 
           WHERE id_tahun_akademik = '$_GET[tahun]' 
           AND nisn = '$_GET[id]' "));
 

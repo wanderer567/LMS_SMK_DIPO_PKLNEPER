@@ -77,12 +77,19 @@ echo "<b>C. Ektrakulikuler</b>
 //               $no++;
 //           }
 //       echo "</table>";
-// $rekapAbsen = mysql_fetch_array("SELECT * FROM rb_absen_siswa WHERE id_tahun_akademik = '$_GET[tahun]' AND nisn = '$_GET[id]' ");
+$rekapAbsen = mysql_fetch_array(mysql_query("SELECT 
+            SUM(CASE WHEN kode_kehadiran = 'S' THEN 1 ELSE 0 END) AS sakit,
+            SUM(CASE WHEN kode_kehadiran = 'I' THEN 1 ELSE 0 END) AS izin,
+            SUM(CASE WHEN kode_kehadiran = 'A' THEN 1 ELSE 0 END) AS alpa
+          FROM rb_absen_siswa 
+          WHERE id_tahun_akademik = '$_GET[tahun]' 
+          AND nisn = '$_GET[id]' "));
+
 echo "<b>D. Ketidak hadiran</b>
       <table id='tablemodul1' width=85% border=1>
-        <tr><td width='70%'>Sakit</td>  <td width='30px' align=center> 0 </td> <td align=center>Hari</td> </tr>
-        <tr><td>Izin</td>               <td> 0 </td>              <td align=center>Hari</td> </tr>
-        <tr><td>Tanpa Keterangan</td>   <td> 0 </td>              <td align=center>Hari</td> </tr>
+        <tr><td width='70%'>Sakit</td>  <td width='30px' align=center>{$rekapAbsen['sakit']}</td> <td align=center>Hari</td> </tr>
+        <tr><td>Izin</td>               <td align=center>{$rekapAbsen['izin']}</td> <td align=center>Hari</td> </tr>
+        <tr><td>Tanpa Keterangan</td>   <td align=center>{$rekapAbsen['alpa']}</td> <td align=center>Hari</td> </tr>
       </table>";
 
 // echo "<b>E. Catatan Wali Kelas</b>

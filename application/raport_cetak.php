@@ -1,11 +1,12 @@
 <?php if ($_GET[act] == '') {
   $k = mysql_fetch_array(mysql_query("SELECT * FROM rb_kelas where kode_kelas='$_GET[id]'"));
   $t = mysql_fetch_array(mysql_query("SELECT * FROM rb_tahun_akademik where id_tahun_akademik='$_GET[tahun]'"));
+  echo $_SESSION['id'];
 ?>
   <div class="col-xs-12">
     <div class="box">
       <div class="box-header">
-        <h3 class="box-title">Cetak Raport Semester Siswa <?php echo $_GET[tahun]; ?></h3>
+        <h3 class="box-title">Cetak Raport Siswa <?php echo $_GET[tahun]; ?></h3>
         <form style='margin-right:5px; margin-top:0px' class='pull-right' action='' method='GET'>
           <input type="hidden" name='view' value='raportcetak'>
           <select name='tahun' style='padding:4px'>

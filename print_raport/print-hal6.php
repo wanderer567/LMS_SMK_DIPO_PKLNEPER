@@ -77,7 +77,7 @@ echo "<b>C. Ektrakulikuler</b>
 //               $no++;
 //           }
 //       echo "</table>";
-
+// $rekapAbsen = mysql_fetch_array("SELECT * FROM rb_absen_siswa WHERE id_tahun_akademik = '$_GET[tahun]' AND nisn = '$_GET[id]' ");
 echo "<b>D. Ketidak hadiran</b>
       <table id='tablemodul1' width=85% border=1>
         <tr><td width='70%'>Sakit</td>  <td width='30px' align=center> 0 </td> <td align=center>Hari</td> </tr>

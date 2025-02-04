@@ -111,7 +111,7 @@ if (strpos($t['nama_tahun'], 'Genap') !== false) {
 <table border=0 width=100%>
   <tr>
     <td width="260" align="left">Orang Tua / Wali</td>
-    <td width="260" align="left">Bukittinggi, <?php echo tgl_raport(date("Y-m-d")); ?> <br> Wali Kelas</td>
+    <td width="260" align="left">Brebes, <?php echo tgl_raport(date("Y-m-d")); ?> <br> Wali Kelas</td>
   </tr>
   <tr>
     <td align="left"><br /><br /><br />

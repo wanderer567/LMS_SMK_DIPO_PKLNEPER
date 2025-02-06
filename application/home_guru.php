@@ -137,7 +137,7 @@
                             Agenda Mengajar
                             </a>
                             <a class='btn btn-primary btn-xs' href='index.php?view=rekapabsensiswa&act=tampilabsen&id=$r[kode_kelas]&kd=$r[kode_pelajaran]&jdwl=$r[kodejdwl]&bulan=" . date('m') ."&tahun=". date('y') ."'>
-                            Rekap Absen ↓ 
+                            Rekap Absen
                             </a>
                         </td>
                         

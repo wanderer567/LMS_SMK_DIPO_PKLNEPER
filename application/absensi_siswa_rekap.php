@@ -134,13 +134,13 @@
 
   // Get the filter values for month and year, default to current month and year
   $filterBulan = isset($_GET['bulan']) ? $_GET['bulan'] : date('m');
-  $filterTahun = isset($_GET['tahun']) ? $_GET['tahun'] : date('Y');
+  $filterTahun = isset($_GET['tahun']) ? (strlen($_GET['tahun']) == 2 ? '20' . $_GET['tahun'] : $_GET['tahun']) : date('Y');
   $jumlahHari = cal_days_in_month(CAL_GREGORIAN, $filterBulan, $filterTahun);
 
   echo "<div class='col-md-12 print-page'>
           <div class='box box-info'>
               <div class='box-header with-border'>
-                  <h3 class='box-title'>Rekap Data Absensi Siswa Tahun $filterTahun Bulan $filterBulan</h3>
+                  <h3 class='box-title'>Rekap Data Absensi Siswa Kelas $d[nama_kelas] Tahun $filterTahun Bulan $filterBulan</h3>
               </div>
               <div class='box-body'>
                   <div class='col-md-12'>

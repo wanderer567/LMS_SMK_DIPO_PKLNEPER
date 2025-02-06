@@ -130,7 +130,20 @@
                           </form>";
                         }
                      
-                        echo"<td><a class='btn btn-success btn-xs' href='index.php?view=journalguru&act=lihat&id=$r[kodejdwl]&tahun=$r[id_tahun_akademik]&kode_kelas=$r[kode_kelas]'>Agenda Mengajar</a></td>
+                        echo"
+                        
+                        <td>
+                            <a class='btn btn-success btn-xs' href='index.php?view=journalguru&act=lihat&id=$r[kodejdwl]&tahun=$r[id_tahun_akademik]&kode_kelas=$r[kode_kelas]'>
+                            Agenda Mengajar
+                            </a>
+                        </td>
+                       
+                        <td>
+                            <a class='btn btn-primary btn-xs' href='index.php?view=rekapabsensiswa&act=tampilabsen&id=$r[kode_kelas]&kd=$r[kode_pelajaran]&jdwl=$r[kodejdwl]&bulan=" . date('m') ."&tahun=". date('y') ."'>
+                            Rekap Absen ↓ 
+                            </a>
+                        </td>
+                        
                         </tr>";
 
                         if($jadwal_hari){

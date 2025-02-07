@@ -444,7 +444,7 @@ while ($r = mysql_fetch_array($tampil)) {
 
   if (isset($_GET['hapus'])) {
     $tahun_akademik = mysql_fetch_array("SELECT * FROM rb_absensi_siswa WHERE kodejdwl = '$_GET[jdwl]' AND tanggal = '$_GET[tanggal]'");
-
+    echo "SELECT * FROM rb_absensi_siswa WHERE kodejdwl = '$_GET[jdwl]' AND tanggal = '$_GET[tanggal]'";
     var_dump($tahun_akademik);
     exit;
     // Ambil nama file berdasarkan ID

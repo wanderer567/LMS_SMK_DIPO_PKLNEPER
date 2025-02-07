@@ -448,8 +448,8 @@ while ($r = mysql_fetch_array($tampil)) {
     
     
     // var_dump($tahun_akademik);
-    echo "DELETE FROM rb_absensi_siswa WHERE kodejdwl='$_GET[jdwl]' AND tanggal='$_GET[tgl]'";
-    exit;
+    // echo "DELETE FROM rb_absensi_siswa WHERE kodejdwl='$_GET[jdwl]' AND tanggal='$_GET[tgl]'";
+    // exit;
     // Ambil nama file berdasarkan ID
     $query = mysql_query("SELECT file,materi FROM rb_journal_list WHERE id_journal='$_GET[hapus]'");
     $data = mysql_fetch_assoc($query);

@@ -468,7 +468,7 @@ while ($r = mysql_fetch_array($tampil)) {
     mysql_query("DELETE FROM rb_absensi_siswa WHERE kodejdwl='$_GET[id]' AND tanggal='$_GET[tanggal]' AND id_tahun_akademik='$tahun_akademik[id_tahun_akademik]'");
     // echo"DELETE FROM rb_forum_topic WHERE judul_topic='$data[materi]";
     // Redirect ke halaman sebelumnya
-    echo "<script>document.location='index.php?view=journalguru&act=lihat&id=$_GET[jdwl]';</script>";
+    // echo "<script>document.location='index.php?view=journalguru&act=lihat&id=$_GET[jdwl]';</script>";
   }
 
 

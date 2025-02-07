@@ -383,7 +383,7 @@ while ($r = mysql_fetch_array($tampil)) {
             <td>{$r['tujuan_pembelajaran']}</td>
             <td>{$Pertemuan}</td>
             <td>{$r['materi']}</td>";
-            echo "DELETE FROM rb_absensi_siswa WHERE kodejdwl='$_GET[idjr]' AND tanggal='$r[tanggal]'";
+            echo "DELETE FROM rb_absensi_siswa WHERE kodejdwl='$_GET[idjr]' AND tanggal='$r[tanggal]' AND id_tahun_akademik='$r[id_tahun_akademik]'";
 
 
         if ($_SESSION['level'] != 'kepala') {
@@ -454,7 +454,7 @@ while ($r = mysql_fetch_array($tampil)) {
     // Hapus data dari database
     mysql_query("DELETE FROM rb_journal_list WHERE id_journal='$_GET[hapus]'");
     mysql_query("DELETE FROM rb_forum_topic WHERE judul_topic='$data[materi]'");
-    mysql_query("DELETE FROM rb_absensi_siswa WHERE kodejdwl='$_GET[idjr]' AND tanggal='$r[tanggal]'");
+    mysql_query("DELETE FROM rb_absensi_siswa WHERE kodejdwl='$_GET[id]' AND tanggal='$r[tanggal]' AND id_tahun_akademik='$r[id_tahun_akademik]'");
     // echo"DELETE FROM rb_forum_topic WHERE judul_topic='$data[materi]";
     // Redirect ke halaman sebelumnya
     echo "<script>document.location='index.php?view=journalguru&act=lihat&id=$_GET[jdwl]';</script>";

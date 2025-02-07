@@ -386,7 +386,7 @@ while ($r = mysql_fetch_array($tampil)) {
             <td>{$r['materi']}</td>";
     $tahun_akademik = mysql_fetch_array("SELECT * FROM rb_absensi_siswa WHERE kodejdwl = '$_GET[id]' AND tanggal = '$r[tanggal]'");
             var_dump($tahun_akademik);
-            echo " DELETE FROM rb_absensi_siswa WHERE kodejdwl='$_GET[id]' AND tanggal='$r[tanggal]' AND id_tahun_akademik='$r[id_tahun_akademik]'";
+            // echo " DELETE FROM rb_absensi_siswa WHERE kodejdwl='$_GET[id]' AND tanggal='$r[tanggal]' AND id_tahun_akademik='$r[id_tahun_akademik]'";
 
 
         if ($_SESSION['level'] != 'kepala') {

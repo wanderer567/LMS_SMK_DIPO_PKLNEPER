@@ -443,6 +443,10 @@ while ($r = mysql_fetch_array($tampil)) {
   }
 
   if (isset($_GET['hapus'])) {
+    $tahun_akademik = mysql_fetch_array("SELECT * FROM rb_absensi_siswa WHERE kodejdwl = '$_GET[id]' AND tanggal = '$_GET[tanggal]'");
+
+    var_dump($tahun_akademik);
+    exit;
     // Ambil nama file berdasarkan ID
     $query = mysql_query("SELECT file,materi FROM rb_journal_list WHERE id_journal='$_GET[hapus]'");
     $data = mysql_fetch_assoc($query);
@@ -457,12 +461,11 @@ while ($r = mysql_fetch_array($tampil)) {
       unlink($file_path); // Menghapus file berdasarkan nama
     }
 
-    $tahun_akademik = mysql_fetch_array("SELECT * FROM rb_absensi_siswa WHERE kodejdwl = '$_GET[id]' AND tanggal = '$r[tanggal]'");
-
+ 
     // Hapus data dari database
     mysql_query("DELETE FROM rb_journal_list WHERE id_journal='$_GET[hapus]'");
     mysql_query("DELETE FROM rb_forum_topic WHERE judul_topic='$data[materi]'");
-    mysql_query("DELETE FROM rb_absensi_siswa WHERE kodejdwl='$_GET[id]' AND tanggal='$r[tanggal]' AND id_tahun_akademik='$r[id_tahun_akademik]'");
+    mysql_query("DELETE FROM rb_absensi_siswa WHERE kodejdwl='$_GET[id]' AND tanggal='$_GET[tanggal]' AND id_tahun_akademik='$tahun_akademik[id_tahun_akademik]'");
     // echo"DELETE FROM rb_forum_topic WHERE judul_topic='$data[materi]";
     // Redirect ke halaman sebelumnya
     echo "<script>document.location='index.php?view=journalguru&act=lihat&id=$_GET[jdwl]';</script>";

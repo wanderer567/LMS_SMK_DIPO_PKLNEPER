@@ -372,6 +372,8 @@ $tampilInput = mysql_query("SELECT jl.*, g.nama_guru
 while ($r = mysql_fetch_array($tampil)) {
   $tahun_akademik = mysql_fetch_array("SELECT * FROM rb_absensi_siswa WHERE kodejdwl = '$_GET[id]' AND tanggal = '$r[tanggal]'");
   var_dump($tahun_akademik);
+
+  echo "SELECT * FROM rb_absensi_siswa WHERE kodejdwl = '$_GET[id]' AND tanggal = '$r[tanggal]'"
   // var_dump($r);
     // Periksa apakah data ini adalah data utama
     $Pertemuan = 1;

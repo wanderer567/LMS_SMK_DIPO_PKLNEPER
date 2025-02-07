@@ -264,8 +264,7 @@ $tampilInput = mysql_query("SELECT jl.*, g.nama_guru
     echo "<input type='hidden' class='form-control' value='$_SESSION[id]' name='nip_users'>";
   }
 
-  echo "DELETE FROM rb_absensi_siswa WHERE kodejdwl='$_GET[idjr]' AND tanggal='$r[tanggal]'";
-
+  
   echo " <tr><th scope='row'>Tanggal</th>  <td><input type='text' style='border-radius:0px; padding-left:12px' class='datepicker form-control' value='" . date('d-m-Y') . "' name='d' data-date-format='dd-mm-yyyy'></td></tr>
                       <tr><th scope='row'>Dari Jam Ke-</th>  <td><input type='number' class='form-control' value='$jam' name='e'></td></tr>
                       <tr><th scope='row'>Sampai Jam Ke-</th>  <td><input type='number' class='form-control' value='$sampai_jam_ke' name='ee'></td></tr>
@@ -384,6 +383,8 @@ while ($r = mysql_fetch_array($tampil)) {
             <td>{$r['tujuan_pembelajaran']}</td>
             <td>{$Pertemuan}</td>
             <td>{$r['materi']}</td>";
+            echo "DELETE FROM rb_absensi_siswa WHERE kodejdwl='$_GET[idjr]' AND tanggal='$r[tanggal]'";
+
 
         if ($_SESSION['level'] != 'kepala') {
             // $buttonDisabled = ($r['tanggal'] > $today) ? 'disabled' : '';

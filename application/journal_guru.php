@@ -370,7 +370,9 @@ $tampilInput = mysql_query("SELECT jl.*, g.nama_guru
   } else {
 
 while ($r = mysql_fetch_array($tampil)) {
-  var_dump($r);
+  $tahun_akademik = mysql_fetch_array("SELECT * FROM rb_absensi_siswa WHERE kodejdwl = '$_GET[id]' AND tanggal = '$r[tanggal]'");
+  var_dump($tahun_akademik);
+  // var_dump($r);
     // Periksa apakah data ini adalah data utama
     $Pertemuan = 1;
     if ($r['id_parent_journal'] == NULL || $r['id_parent_journal'] == '') {
@@ -384,8 +386,7 @@ while ($r = mysql_fetch_array($tampil)) {
             <td>{$r['tujuan_pembelajaran']}</td>
             <td>{$Pertemuan}</td>
             <td>{$r['materi']}</td>";
-    $tahun_akademik = mysql_fetch_array("SELECT * FROM rb_absensi_siswa WHERE kodejdwl = '$_GET[id]' AND tanggal = '$r[tanggal]'");
-            var_dump($tahun_akademik);
+   
             // echo " DELETE FROM rb_absensi_siswa WHERE kodejdwl='$_GET[id]' AND tanggal='$r[tanggal]' AND id_tahun_akademik='$r[id_tahun_akademik]'";
 
 

@@ -384,7 +384,9 @@ while ($r = mysql_fetch_array($tampil)) {
             <td>{$r['tujuan_pembelajaran']}</td>
             <td>{$Pertemuan}</td>
             <td>{$r['materi']}</td>";
-            echo "DELETE FROM rb_absensi_siswa WHERE kodejdwl='$_GET[id]' AND tanggal='$r[tanggal]' AND id_tahun_akademik='$r[id_tahun_akademik]'";
+    $tahun_akademik = mysql_fetch_array("SELECT * FROM rb_absensi_siswa WHERE kodejdwl = '$_GET[id]' AND tanggal = '$r[tanggal]'");
+            var_dump($tahun_akademik);
+            echo " DELETE FROM rb_absensi_siswa WHERE kodejdwl='$_GET[id]' AND tanggal='$r[tanggal]' AND id_tahun_akademik='$r[id_tahun_akademik]'";
 
 
         if ($_SESSION['level'] != 'kepala') {
@@ -451,6 +453,8 @@ while ($r = mysql_fetch_array($tampil)) {
     if (!empty($data['file']) && file_exists($file_path)) {
       unlink($file_path); // Menghapus file berdasarkan nama
     }
+
+    $tahun_akademik = mysql_fetch_array("SELECT * FROM rb_absensi_siswa WHERE kodejdwl = '$_GET[id]' AND tanggal = '$r[tanggal]'");
 
     // Hapus data dari database
     mysql_query("DELETE FROM rb_journal_list WHERE id_journal='$_GET[hapus]'");

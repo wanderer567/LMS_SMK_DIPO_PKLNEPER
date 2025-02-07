@@ -264,11 +264,13 @@ $tampilInput = mysql_query("SELECT jl.*, g.nama_guru
     echo "<input type='hidden' class='form-control' value='$_SESSION[id]' name='nip_users'>";
   }
 
+  echo "DELETE FROM rb_absensi_siswa WHERE kodejdwl='$_GET[idjr]' AND tanggal='$r[tanggal]'";
+
   echo " <tr><th scope='row'>Tanggal</th>  <td><input type='text' style='border-radius:0px; padding-left:12px' class='datepicker form-control' value='" . date('d-m-Y') . "' name='d' data-date-format='dd-mm-yyyy'></td></tr>
                       <tr><th scope='row'>Dari Jam Ke-</th>  <td><input type='number' class='form-control' value='$jam' name='e'></td></tr>
                       <tr><th scope='row'>Sampai Jam Ke-</th>  <td><input type='number' class='form-control' value='$sampai_jam_ke' name='ee'></td></tr>
                       <tr>
-                        <th scope='row'>Tujuan Pembelajaran222</th>  
+                        <th scope='row'>Tujuan Pembelajaran222 </th>  
                          <td>
                               <input type='hidden' name='id_parent_journal' id='id_parent_journal'>
                               <input type='text' id='search_tujuan' name='tujuan_pembelajaran' class='form-control' placeholder='Cari tujuan pembelajaran...'>
@@ -451,6 +453,7 @@ while ($r = mysql_fetch_array($tampil)) {
     // Hapus data dari database
     mysql_query("DELETE FROM rb_journal_list WHERE id_journal='$_GET[hapus]'");
     mysql_query("DELETE FROM rb_forum_topic WHERE judul_topic='$data[materi]'");
+    mysql_query("DELETE FROM rb_absensi_siswa WHERE kodejdwl='$_GET[idjr]' AND tanggal='$r[tanggal]'");
     // echo"DELETE FROM rb_forum_topic WHERE judul_topic='$data[materi]";
     // Redirect ke halaman sebelumnya
     echo "<script>document.location='index.php?view=journalguru&act=lihat&id=$_GET[jdwl]';</script>";

@@ -83,11 +83,20 @@ if ($_GET['act'] == '') {
         for ($i = 1; $i <= $jumlahHari; $i++) {
             $tanggal = $filterTahun . '-' . $filterBulan . '-' . str_pad($i, 2, '0', STR_PAD_LEFT);
             $absen = mysql_fetch_array(mysql_query("SELECT kode_kehadiran FROM rb_absensi_guru WHERE nip='$r[nip]' AND tanggal='$tanggal'"));
+            $halangan = mysql_fetch_array(mysql_query("SELECT kode_kehadiran FROM rb_rekap_absen_guru WHERE nip='$r[nip]' AND tanggal='$tanggal'")); 
             $status = $absen ? $absen['kode_kehadiran'] : '-';
+            $halanganStatus = $halangan ? strtolower($halangan['kode_kehadiran']) : '-';
+
             if($status == 'Hadir'){
-            echo "<td align='center'>H</td>";
-            }else{
-            echo "<td align='center'> - </td>";
+                echo "<td align='center'>H</td>";
+            } elseif($halanganStatus == 'sakit') {
+                echo "<td align='center'>S</td>";
+            } elseif($halanganStatus == 'izin') {
+                echo "<td align='center'>I</td>";
+            } elseif($halanganStatus == 'alpa') {
+                echo "<td align='center'>A</td>";
+            } else {
+                echo "<td align='center'> - </td>";
             }
         }
 

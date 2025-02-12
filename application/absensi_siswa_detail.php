@@ -111,7 +111,15 @@ if ($_GET['act'] == '') {
       } else {
         echo "<td align='center'> - </td>";
       }
+
+      echo "<td align='center'>$statusText</td>";
     }
+
+
+    echo "<td align='center'>$totalHadir</td>";
+    echo "<td align='center'>$totalSakit</td>";
+    echo "<td align='center'>$totalIzin</td>";
+    echo "<td align='center'>$totalAlpa</td>";
 
     echo "</tr>";
     $no++;

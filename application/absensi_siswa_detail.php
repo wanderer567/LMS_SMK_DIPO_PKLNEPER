@@ -111,8 +111,6 @@ if ($_GET['act'] == '') {
       } else {
         echo "<td align='center'> - </td>";
       }
-
-      echo "<td align='center'>$statusText</td>";
     }
 
 

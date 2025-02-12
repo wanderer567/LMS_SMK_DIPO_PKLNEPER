@@ -1,14 +1,14 @@
 <?php
 if ($_GET['act'] == '') {
-    $d = mysql_fetch_array(mysql_query("SELECT * FROM rb_kelas where kode_kelas='$_GET[id]'"));
-    $m = mysql_fetch_array(mysql_query("SELECT * FROM rb_mata_pelajaran where kode_pelajaran='$_GET[kd]'"));
+  $d = mysql_fetch_array(mysql_query("SELECT * FROM rb_kelas where kode_kelas='$_GET[id]'"));
+  $m = mysql_fetch_array(mysql_query("SELECT * FROM rb_mata_pelajaran where kode_pelajaran='$_GET[kd]'"));
 
-    // Ambil filter bulan dan tahun jika ada
-    $filterBulan = isset($_GET['bulan']) ? $_GET['bulan'] : date('m');
-    $filterTahun = isset($_GET['tahun']) ? $_GET['tahun'] : date('Y');
-    $jumlahHari = cal_days_in_month(CAL_GREGORIAN, $filterBulan, $filterTahun);
+  // Ambil filter bulan dan tahun jika ada
+  $filterBulan = isset($_GET['bulan']) ? $_GET['bulan'] : date('m');
+  $filterTahun = isset($_GET['tahun']) ? $_GET['tahun'] : date('Y');
+  $jumlahHari = cal_days_in_month(CAL_GREGORIAN, $filterBulan, $filterTahun);
 
-    echo "<div class='col-md-12 print-page'>
+  echo "<div class='col-md-12 print-page'>
               <div class='box box-info'>
                 <div class='box-header with-border'>
                   <h3 class='box-title'>Rekap Data Absensi Guru Tahun $filterTahun Bulan $filterBulan</h3>
@@ -59,52 +59,65 @@ if ($_GET['act'] == '') {
                         <th rowspan='2'>Nip</th>
                         <th rowspan='2'>Nama Guru</th>
                         <th colspan='$jumlahHari'>Tanggal</th>
+                        <th colspan='1' rowspan='2'>H</th>
+                        <th colspan='1' rowspan='2'>S</th>
+                        <th colspan='1' rowspan='2'>I</th>
+                        <th colspan='1' rowspan='2'>A</th>
                       </tr>
                       <tr>";
 
-    // Generate header tanggal sesuai bulan
-    for ($i = 1; $i <= $jumlahHari; $i++) {
-        echo "<th>$i</th>";
-    }
+  // Generate header tanggal sesuai bulan
+  for ($i = 1; $i <= $jumlahHari; $i++) {
+    echo "<th>$i</th>";
+  }
 
-    echo "        </tr>
+  echo "        </tr>
                     </thead>
                     <tbody>";
 
-    $no = 1;
-    $tampil = mysql_query("SELECT * FROM rb_guru WHERE id_jenis_ptk NOT IN (6, 7) ORDER BY nama_guru ASC");
-    while ($r = mysql_fetch_array($tampil)) {
-        echo "<tr>
+  $no = 1;
+  $tampil = mysql_query("SELECT * FROM rb_guru WHERE id_jenis_ptk NOT IN (6, 7) ORDER BY nama_guru ASC");
+  while ($r = mysql_fetch_array($tampil)) {
+    echo "<tr>
                 <td>$no</td>
                 <td>$r[nip]</td>
                 <td>$r[nama_guru]</td>";
 
-        // Isi data absensi per tanggal
-        for ($i = 1; $i <= $jumlahHari; $i++) {
-            $tanggal = $filterTahun . '-' . $filterBulan . '-' . str_pad($i, 2, '0', STR_PAD_LEFT);
-            $absen = mysql_fetch_array(mysql_query("SELECT kode_kehadiran FROM rb_absensi_guru WHERE nip='$r[nip]' AND tanggal='$tanggal'"));
-            $halangan = mysql_fetch_array(mysql_query("SELECT kode_kehadiran FROM rb_rekap_absen_guru WHERE nip='$r[nip]' AND tanggal='$tanggal'")); 
-            $status = $absen ? $absen['kode_kehadiran'] : '-';
-            $halanganStatus = $halangan ? strtolower($halangan['kode_kehadiran']) : '-';
 
-            if($status == 'Hadir'){
-                echo "<td align='center'>H</td>";
-            } elseif($halanganStatus == 'sakit') {
-                echo "<td align='center'>S</td>";
-            } elseif($halanganStatus == 'izin') {
-                echo "<td align='center'>I</td>";
-            } elseif($halanganStatus == 'alpa') {
-                echo "<td align='center'>A</td>";
-            } else {
-                echo "<td align='center'> - </td>";
-            }
-        }
+                $totalHadir = 0;
+                $totalSakit = 0;
+                $totalIzin = 0;
+                $totalAlpa = 0;  
+    // Isi data absensi per tanggal
+    for ($i = 1; $i <= $jumlahHari; $i++) {
+      $tanggal = $filterTahun . '-' . $filterBulan . '-' . str_pad($i, 2, '0', STR_PAD_LEFT);
+      $absen = mysql_fetch_array(mysql_query("SELECT kode_kehadiran FROM rb_absensi_guru WHERE nip='$r[nip]' AND tanggal='$tanggal'"));
+      $halangan = mysql_fetch_array(mysql_query("SELECT kode_kehadiran FROM rb_rekap_absen_guru WHERE nip='$r[nip]' AND tanggal='$tanggal'"));
+      $status = $absen ? $absen['kode_kehadiran'] : '-';
+      $halanganStatus = $halangan ? strtolower($halangan['kode_kehadiran']) : '-';
 
-        echo "</tr>";
-        $no++;
+      if ($status == 'Hadir') {
+        echo "<td align='center'>H</td>";
+        $totalHadir++;
+      } elseif ($halanganStatus == 'sakit') {
+        $totalSakit++;
+        echo "<td align='center'>S</td>";
+      } elseif ($halanganStatus == 'izin') {
+        $totalIzin++;
+        echo "<td align='center'>I</td>";
+      } elseif ($halanganStatus == 'alpa') {
+        $totalAlpa++;  
+        echo "<td align='center'>A</td>";
+      } else {
+        echo "<td align='center'> - </td>";
+      }
     }
 
-    echo "</tbody>
+    echo "</tr>";
+    $no++;
+  }
+
+  echo "</tbody>
                   </table>
                 </div>
               </div>
@@ -114,19 +127,26 @@ if ($_GET['act'] == '') {
 
 <style>
   @media print {
-    .btn, .box-header, form {
+
+    .btn,
+    .box-header,
+    form {
       display: none;
     }
 
     @page {
-      size: A4 landscape;  /* Ensure A4 size in landscape mode */
-      margin: 0;            /* Remove default margin */
-      margin-top: 4px;            /* Remove default margin */
+      size: A4 landscape;
+      /* Ensure A4 size in landscape mode */
+      margin: 0;
+      /* Remove default margin */
+      margin-top: 4px;
+      /* Remove default margin */
     }
 
     /* Scale the content to fit on A4 landscape */
     .print-page {
-      transform-origin: top center;  /* Scale from the top-center */
+      transform-origin: top center;
+      /* Scale from the top-center */
       width: 100%;
       margin: 0;
     }
@@ -137,11 +157,13 @@ if ($_GET['act'] == '') {
     }
 
     table {
-      width: 100%;  /* Ensure table takes up the full page width */
+      width: 100%;
+      /* Ensure table takes up the full page width */
     }
 
     /* Optional: Remove margin and padding of the page for cleaner printing */
-    html, body {
+    html,
+    body {
       margin: 0;
       padding: 0;
     }

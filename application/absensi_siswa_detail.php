@@ -3,10 +3,10 @@ if ($_GET['act'] == '') {
   $d = mysql_fetch_array(mysql_query("SELECT * FROM rb_kelas where kode_kelas='$_GET[id]'"));
   $m = mysql_fetch_array(mysql_query("SELECT * FROM rb_mata_pelajaran where kode_pelajaran='$_GET[kd]'"));
 
-  // Ambil filter bulan dan tahun jika ada
-  $filterBulan = isset($_GET['bulan']) ? $_GET['bulan'] : date('m');
-  $filterTahun = isset($_GET['tahun']) ? $_GET['tahun'] : date('Y');
-  $jumlahHari = cal_days_in_month(CAL_GREGORIAN, $filterBulan, $filterTahun);
+   // Get the filter values for month and year, default to current month and year
+   $filterBulan = isset($_GET['bulan']) ? $_GET['bulan'] : date('m');
+   $filterTahun = isset($_GET['tahun']) ? (strlen($_GET['tahun']) == 2 ? '20' . $_GET['tahun'] : $_GET['tahun']) : date('Y');
+   $jumlahHari = cal_days_in_month(CAL_GREGORIAN, $filterBulan, $filterTahun);
 
   echo "<div class='col-md-12 print-page'>
               <div class='box box-info'>

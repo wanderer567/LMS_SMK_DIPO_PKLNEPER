@@ -125,7 +125,7 @@ if ($_GET['act'] == '') {
         $totalAlpa++;
         echo "<td align='center'>A</td>";
       } else {
-        echo "<td align='center'>-</td>";
+        echo "<td align='center'>A</td>";
       }
     }
 

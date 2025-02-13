@@ -153,7 +153,7 @@ if ($_GET['act'] == '') {
 }
 ?>
 
-<style>
+<!-- <style>
   @media print {
     .btn,
     .box-header,
@@ -186,4 +186,4 @@ if ($_GET['act'] == '') {
       padding: 5px; /* Tambahkan padding untuk sel */
     }
   }
-</style>
+</style> -->

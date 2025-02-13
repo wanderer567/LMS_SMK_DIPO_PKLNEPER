@@ -54,8 +54,8 @@ if ($_GET['act'] == '') {
               <table border='1' class='print-none' style='border-collapse: collapse; width: 20%; margin-left: 15px;'>
                 <thead>
                     <tr>
-                        <th>Warna</th>
-                        <th>Keterangan</th>
+                        <th align='center'>Warna</th>
+                        <th align='center'>Keterangan</th>
                     </tr>
                 </thead>
                   <tbody>
@@ -88,10 +88,10 @@ if ($_GET['act'] == '') {
                         <th rowspan='2'>Nip</th>
                         <th rowspan='2'>Nama Guru</th>
                         <th colspan='$jumlahHari'>Tanggal</th>
-                        <th colspan='1' rowspan='2'>H</th>
-                        <th colspan='1' rowspan='2'>S</th>
-                        <th colspan='1' rowspan='2'>I</th>
-                        <th colspan='1' rowspan='2'>A</th>
+                        <th colspan='1' rowspan='2' align='center'>H</th>
+                        <th colspan='1' rowspan='2' align='center'>S</th>
+                        <th colspan='1' rowspan='2' align='center'>I</th>
+                        <th colspan='1' rowspan='2' align='center'>A</th>
                       </tr>
                       <tr>";
 

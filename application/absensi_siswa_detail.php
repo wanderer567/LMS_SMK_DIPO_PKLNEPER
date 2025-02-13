@@ -3,10 +3,10 @@ if ($_GET['act'] == '') {
   $d = mysql_fetch_array(mysql_query("SELECT * FROM rb_kelas where kode_kelas='$_GET[id]'"));
   $m = mysql_fetch_array(mysql_query("SELECT * FROM rb_mata_pelajaran where kode_pelajaran='$_GET[kd]'"));
 
-   // Get the filter values for month and year, default to current month and year
-   $filterBulan = isset($_GET['bulan']) ? $_GET['bulan'] : date('m');
-   $filterTahun = isset($_GET['tahun']) ? (strlen($_GET['tahun']) == 2 ? '20' . $_GET['tahun'] : $_GET['tahun']) : date('Y');
-   $jumlahHari = cal_days_in_month(CAL_GREGORIAN, $filterBulan, $filterTahun);
+  // Get the filter values for month and year, default to current month and year
+  $filterBulan = isset($_GET['bulan']) ? $_GET['bulan'] : date('m');
+  $filterTahun = isset($_GET['tahun']) ? (strlen($_GET['tahun']) == 2 ? '20' . $_GET['tahun'] : $_GET['tahun']) : date('Y');
+  $jumlahHari = cal_days_in_month(CAL_GREGORIAN, $filterBulan, $filterTahun);
 
   echo "<div class='col-md-12 print-page'>
               <div class='box box-info'>
@@ -66,53 +66,82 @@ if ($_GET['act'] == '') {
                       </tr>
                       <tr>";
 
+  // Mendapatkan bulan dan tahun saat ini
+  $filterTahun = date('Y');
+  $filterBulan = date('m');
+  $jumlahHari = cal_days_in_month(CAL_GREGORIAN, $filterBulan, $filterTahun);
+
+  // URL API untuk mendapatkan hari libur
+  $apiUrl = "https://api-harilibur.vercel.app/api?month=$filterBulan&year=$filterTahun";
+
+  // Mengambil data dari API
+  $response = file_get_contents($apiUrl);
+  $holidayData = json_decode($response, true);
+
+  // Array untuk menyimpan tanggal-tanggal libur
+  $holidays = [];
+
+  // Menambahkan tanggal-tanggal libur dari API ke array
+  foreach ($holidayData as $holiday) {
+    $holidays[] = $holiday['date'];
+  }
+
   // Generate header tanggal sesuai bulan
   for ($i = 1; $i <= $jumlahHari; $i++) {
     echo "<th>$i</th>";
   }
 
   echo "        </tr>
-                    </thead>
-                    <tbody>";
+            </thead>
+            <tbody>";
 
   $no = 1;
   $tampil = mysql_query("SELECT * FROM rb_guru WHERE id_jenis_ptk NOT IN (6, 7) ORDER BY nama_guru ASC");
   while ($r = mysql_fetch_array($tampil)) {
     echo "<tr>
-                <td>$no</td>
-                <td>$r[nip]</td>
-                <td>$r[nama_guru]</td>";
+            <td>$no</td>
+            <td>$r[nip]</td>
+            <td>$r[nama_guru]</td>";
 
+    $totalHadir = 0;
+    $totalSakit = 0;
+    $totalIzin = 0;
+    $totalAlpa = 0;
 
-                $totalHadir = 0;
-                $totalSakit = 0;
-                $totalIzin = 0;
-                $totalAlpa = 0;  
     // Isi data absensi per tanggal
     for ($i = 1; $i <= $jumlahHari; $i++) {
       $tanggal = $filterTahun . '-' . $filterBulan . '-' . str_pad($i, 2, '0', STR_PAD_LEFT);
+
+      // Cek apakah tanggal adalah hari libur (Sabtu, Minggu, atau hari nasional)
+      $dayOfWeek = date('N', strtotime($tanggal)); // 1 (Senin) hingga 7 (Minggu)
+      $isWeekend = ($dayOfWeek == 6 || $dayOfWeek == 7); // Sabtu atau Minggu
+      $isNationalHoliday = in_array($tanggal, $holidays);
+
+      $isHoliday = $isWeekend || $isNationalHoliday;
+
       $absen = mysql_fetch_array(mysql_query("SELECT kode_kehadiran FROM rb_absensi_guru WHERE nip='$r[nip]' AND tanggal='$tanggal'"));
       $halangan = mysql_fetch_array(mysql_query("SELECT kode_kehadiran FROM rb_rekap_absen_guru WHERE nip='$r[nip]' AND tanggal='$tanggal'"));
       $status = $absen ? $absen['kode_kehadiran'] : '-';
       $halanganStatus = $halangan ? strtolower($halangan['kode_kehadiran']) : '-';
 
+      $cellColor = $isHoliday ? 'background-color: red;' : '';
+
       if ($status == 'Hadir') {
-        echo "<td align='center'>H</td>";
+        echo "<td align='center' style='$cellColor'>H</td>";
         $totalHadir++;
       } elseif ($halanganStatus == 'sakit') {
         $totalSakit++;
-        echo "<td align='center'>S</td>";
+        echo "<td align='center' style='$cellColor'>S</td>";
       } elseif ($halanganStatus == 'izin') {
         $totalIzin++;
-        echo "<td align='center'>I</td>";
+        echo "<td align='center' style='$cellColor'>I</td>";
       } elseif ($halanganStatus == 'alpa') {
-        $totalAlpa++;  
-        echo "<td align='center'>A</td>";
+        $totalAlpa++;
+        echo "<td align='center' style='$cellColor'>A</td>";
       } else {
-        echo "<td align='center'> - </td>";
+        echo "<td align='center' style='$cellColor'>-</td>";
       }
     }
-
 
     echo "<td align='center'>$totalHadir</td>";
     echo "<td align='center'>$totalSakit</td>";
@@ -122,6 +151,7 @@ if ($_GET['act'] == '') {
     echo "</tr>";
     $no++;
   }
+
 
   echo "</tbody>
                   </table>

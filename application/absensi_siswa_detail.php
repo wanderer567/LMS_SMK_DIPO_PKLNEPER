@@ -81,11 +81,10 @@ if ($_GET['act'] == '') {
   $response = file_get_contents($url);
 
   // Generate header tanggal sesuai bulan
-  echo "<tr>";
   for ($i = 1; $i <= $jumlahHari; $i++) {
     echo "<th>$i</th>";
   }
-  echo "</tr>";
+
 
   $no = 1;
   $tampil = mysql_query("SELECT * FROM rb_guru WHERE id_jenis_ptk NOT IN (6, 7) ORDER BY nama_guru ASC");

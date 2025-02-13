@@ -113,17 +113,21 @@ if ($_GET['act'] == '') {
       $halanganStatus = $halangan ? strtolower($halangan['kode_kehadiran']) : '-';
 
       if ($status == 'Hadir') {
-        echo "<td align='center' style='background-color:green;opacity:0.2; color:black;'>H</td>";
+        echo "<td align='center' style='background-color:green;opacity:0.2;'>H</td>";
         $totalHadir++;
       } elseif ($halanganStatus == 'sakit') {
         $totalSakit++;
-        echo "<td align='center'>S</td>";
+        echo "<td align='center' style='background-color:yellow;opacity:0.2;'>S</td>";
+        
       } elseif ($halanganStatus == 'izin') {
+      
         $totalIzin++;
-        echo "<td align='center'>I</td>";
+        echo "<td align='center' style='background-color:blue;opacity:0.2;'>I</td>";
+      
+      
       } elseif ($halanganStatus == 'alpa') {
         $totalAlpa++;
-        echo "<td align='center'>A</td>";
+        echo "<td align='center' style='background-color:grey;opacity:0.2;' >A</td>";
       } else {
         echo "<td align='center'>A</td>";
       }

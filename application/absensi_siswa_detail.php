@@ -158,6 +158,7 @@ if ($_GET['act'] == '') {
 
     .btn,
     .box-header,
+    .box-title,
     form {
       display: none;
     }

@@ -3,10 +3,10 @@ if ($_GET['act'] == '') {
   $d = mysql_fetch_array(mysql_query("SELECT * FROM rb_kelas where kode_kelas='$_GET[id]'"));
   $m = mysql_fetch_array(mysql_query("SELECT * FROM rb_mata_pelajaran where kode_pelajaran='$_GET[kd]'"));
 
-   // Get the filter values for month and year, default to current month and year
-   $filterBulan = isset($_GET['bulan']) ? $_GET['bulan'] : date('m');
-   $filterTahun = isset($_GET['tahun']) ? (strlen($_GET['tahun']) == 2 ? '20' . $_GET['tahun'] : $_GET['tahun']) : date('Y');
-   $jumlahHari = cal_days_in_month(CAL_GREGORIAN, $filterBulan, $filterTahun);
+  // Get the filter values for month and year, default to current month and year
+  $filterBulan = isset($_GET['bulan']) ? $_GET['bulan'] : date('m');
+  $filterTahun = isset($_GET['tahun']) ? (strlen($_GET['tahun']) == 2 ? '20' . $_GET['tahun'] : $_GET['tahun']) : date('Y');
+  $jumlahHari = cal_days_in_month(CAL_GREGORIAN, $filterBulan, $filterTahun);
 
   echo "<div class='col-md-12 print-page'>
               <div class='box box-info'>
@@ -66,23 +66,30 @@ if ($_GET['act'] == '') {
                       </tr>
                       <tr>";
 
- // Mendapatkan bulan dan tahun saat ini
-$filterTahun = date('Y');
-$filterBulan = date('m');
-$jumlahHari = cal_days_in_month(CAL_GREGORIAN, $filterBulan, $filterTahun);
+  // Mendapatkan bulan dan tahun saat ini
+  $filterTahun = date('Y');
+  $filterBulan = date('m');
+  $jumlahHari = cal_days_in_month(CAL_GREGORIAN, $filterBulan, $filterTahun);
 
-// Generate header tanggal sesuai bulan
-for ($i = 1; $i <= $jumlahHari; $i++) {
+  // Mendapatkan bulan dan tahun saat ini
+  $filterTahun = date('Y');
+  $filterBulan = date('m');
+  $jumlahHari = cal_days_in_month(CAL_GREGORIAN, $filterBulan, $filterTahun);
+
+  // Ambil data hari libur dari API
+  $url = "https://api-harilibur.vercel.app/api?month=$filterBulan&year=$filterTahun";
+  $response = file_get_contents($url);
+
+  // Generate header tanggal sesuai bulan
+  echo "<thead><tr>";
+  for ($i = 1; $i <= $jumlahHari; $i++) {
     echo "<th>$i</th>";
-}
+  }
+  echo "</tr></thead><tbody>";
 
-echo "        </tr>
-            </thead>
-            <tbody>";
-
-$no = 1;
-$tampil = mysql_query("SELECT * FROM rb_guru WHERE id_jenis_ptk NOT IN (6, 7) ORDER BY nama_guru ASC");
-while ($r = mysql_fetch_array($tampil)) {
+  $no = 1;
+  $tampil = mysql_query("SELECT * FROM rb_guru WHERE id_jenis_ptk NOT IN (6, 7) ORDER BY nama_guru ASC");
+  while ($r = mysql_fetch_array($tampil)) {
     echo "<tr>
             <td>$no</td>
             <td>$r[nip]</td>
@@ -95,38 +102,41 @@ while ($r = mysql_fetch_array($tampil)) {
 
     // Isi data absensi per tanggal
     for ($i = 1; $i <= $jumlahHari; $i++) {
-        $tanggal = $filterTahun . '-' . $filterBulan . '-' . str_pad($i, 2, '0', STR_PAD_LEFT);
+      $tanggal = $filterTahun . '-' . $filterBulan . '-' . str_pad($i, 2, '0', STR_PAD_LEFT);
 
-        // Cek apakah tanggal adalah hari Sabtu atau Minggu
-        $dayOfWeek = date('N', strtotime($tanggal)); // 1 (Senin) hingga 7 (Minggu)
-        $isWeekend = ($dayOfWeek == 6 || $dayOfWeek == 7); // Sabtu atau Minggu
+      // Cek apakah tanggal adalah hari Sabtu atau Minggu
+      $dayOfWeek = date('N', strtotime($tanggal)); // 1 (Senin) hingga 7 (Minggu)
+      $isWeekend = ($dayOfWeek == 6 || $dayOfWeek == 7); // Sabtu atau Minggu
 
-        // Jika hari libur, tampilkan '-'
-        if ($isWeekend) {
-            echo "<td align='center' style='background-color:red;opacity:0.7;'>-</td>";
-            continue; // Lewati sisa kode untuk hari ini
-        }
+      // Cek apakah tanggal adalah hari libur nasional
+      $isNationalHoliday = strpos($response, $tanggal) !== false;
 
-        $absen = mysql_fetch_array(mysql_query("SELECT kode_kehadiran FROM rb_absensi_guru WHERE nip='$r[nip]' AND tanggal='$tanggal'"));
-        $halangan = mysql_fetch_array(mysql_query("SELECT kode_kehadiran FROM rb_rekap_absen_guru WHERE nip='$r[nip]' AND tanggal='$tanggal'"));
-        $status = $absen ? $absen['kode_kehadiran'] : '-';
-        $halanganStatus = $halangan ? strtolower($halangan['kode_kehadiran']) : '-';
+      // Jika hari libur atau akhir pekan, tampilkan '-'
+      if ($isWeekend || $isNationalHoliday) {
+        echo "<td align='center' style='background-color:red;opacity:0.7;'>-</td>";
+        continue; // Lewati sisa kode untuk hari ini
+      }
 
-        if ($status == 'Hadir') {
-            echo "<td align='center'>H</td>";
-            $totalHadir++;
-        } elseif ($halanganStatus == 'sakit') {
-            $totalSakit++;
-            echo "<td align='center'>S</td>";
-        } elseif ($halanganStatus == 'izin') {
-            $totalIzin++;
-            echo "<td align='center'>I</td>";
-        } elseif ($halanganStatus == 'alpa') {
-            $totalAlpa++;
-            echo "<td align='center'>A</td>";
-        } else {
-            echo "<td align='center'>-</td>";
-        }
+      $absen = mysql_fetch_array(mysql_query("SELECT kode_kehadiran FROM rb_absensi_guru WHERE nip='$r[nip]' AND tanggal='$tanggal'"));
+      $halangan = mysql_fetch_array(mysql_query("SELECT kode_kehadiran FROM rb_rekap_absen_guru WHERE nip='$r[nip]' AND tanggal='$tanggal'"));
+      $status = $absen ? $absen['kode_kehadiran'] : '-';
+      $halanganStatus = $halangan ? strtolower($halangan['kode_kehadiran']) : '-';
+
+      if ($status == 'Hadir') {
+        echo "<td align='center'>H</td>";
+        $totalHadir++;
+      } elseif ($halanganStatus == 'sakit') {
+        $totalSakit++;
+        echo "<td align='center'>S</td>";
+      } elseif ($halanganStatus == 'izin') {
+        $totalIzin++;
+        echo "<td align='center'>I</td>";
+      } elseif ($halanganStatus == 'alpa') {
+        $totalAlpa++;
+        echo "<td align='center'>A</td>";
+      } else {
+        echo "<td align='center'>-</td>";
+      }
     }
 
     echo "<td align='center'>$totalHadir</td>";
@@ -136,7 +146,8 @@ while ($r = mysql_fetch_array($tampil)) {
 
     echo "</tr>";
     $no++;
-}
+  }
+
 
 
   echo "</tbody>

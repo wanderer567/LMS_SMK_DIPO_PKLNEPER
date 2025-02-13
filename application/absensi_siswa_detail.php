@@ -51,7 +51,7 @@ if ($_GET['act'] == '') {
                 <h4>Data Absensi Guru Periode: $filterBulan - $filterTahun</h4>
               </div>
 
-              <table border='1' style='border-collapse: collapse; width: 20%;'>
+              <table border='1' class='print-none' style='border-collapse: collapse; width: 20%; margin-left: 15px;'>
                 <thead>
                     <tr>
                         <th>Warna</th>
@@ -196,7 +196,7 @@ if ($_GET['act'] == '') {
 
 
     .print-none {
-      display: hidden;
+      display: none;
     }
 
     @page {

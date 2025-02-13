@@ -84,14 +84,14 @@ if ($_GET['act'] == '') {
                   <table class='table table-condensed table-bordered table-striped table-hover'>
                     <thead>
                       <tr>
-                        <th rowspan='2'>No</th>
-                        <th rowspan='2'>Nip</th>
-                        <th rowspan='2'>Nama Guru</th>
-                        <th colspan='$jumlahHari'>Tanggal</th>
-                        <th colspan='1' rowspan='2' align='center'>H</th>
-                        <th colspan='1' rowspan='2' align='center'>S</th>
-                        <th colspan='1' rowspan='2' align='center'>I</th>
-                        <th colspan='1' rowspan='2' align='center'>A</th>
+                        <th rowspan='2' style='text-align: center;'>No</th>
+                        <th rowspan='2' style='text-align: center;'>Nip</th>
+                        <th rowspan='2' style='text-align: center;'>Nama Guru</th>
+                        <th colspan='$jumlahHari' style='text-align: center;'>Tanggal</th>
+                        <th colspan='1' rowspan='2' align='center' style='text-align: center;'>H</th>
+                        <th colspan='1' rowspan='2' align='center' style='text-align: center;'>S</th>
+                        <th colspan='1' rowspan='2' align='center' style='text-align: center;'>I</th>
+                        <th colspan='1' rowspan='2' align='center' style='text-align: center;'>A</th>
                       </tr>
                       <tr>";
 

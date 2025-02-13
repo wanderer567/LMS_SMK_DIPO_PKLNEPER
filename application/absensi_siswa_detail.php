@@ -54,8 +54,8 @@ if ($_GET['act'] == '') {
               <table border='1' class='print-none' style='border-collapse: collapse; width: 20%; margin-left: 15px;'>
                 <thead>
                     <tr>
-                        <th align='center'>Warna</th>
-                        <th align='center'>Keterangan</th> 
+                        <th align='center' style='text-align: center;'>Warna</th>
+                        <th align='center'  style='text-align: center;'>Keterangan</th> 
                     </tr>
                 </thead>
                   <tbody>

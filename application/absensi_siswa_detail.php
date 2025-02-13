@@ -81,7 +81,7 @@ if ($_GET['act'] == '') {
   $response = file_get_contents($url);
 
   // Generate header tanggal sesuai bulan
-  echo "<thead><tr>";
+  echo "<tr>";
   for ($i = 1; $i <= $jumlahHari; $i++) {
     echo "<th>$i</th>";
   }

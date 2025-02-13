@@ -10,7 +10,7 @@ if ($_GET['act'] == '') {
 
   echo "<div class='col-md-12 print-page'>
               <div class='box box-info'>
-                <div class='box-header with-border'>
+                <div class='box-header with-border print-none'>
                   <h3 class='box-title'>Rekap Data Absensi Guru Tahun $filterTahun Bulan $filterBulan</h3>
               </div>
               
@@ -162,6 +162,11 @@ if ($_GET['act'] == '') {
     .with-border,
     form {
       display: none; /* Sembunyikan elemen yang tidak perlu */
+    }
+
+
+    .print-none {
+      display: none;
     }
 
     @page {

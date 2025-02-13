@@ -71,10 +71,10 @@ if ($_GET['act'] == '') {
   $filterBulan = date('m');
   $jumlahHari = cal_days_in_month(CAL_GREGORIAN, $filterBulan, $filterTahun);
 
-  // Mendapatkan bulan dan tahun saat ini
-  $filterTahun = date('Y');
-  $filterBulan = date('m');
-  $jumlahHari = cal_days_in_month(CAL_GREGORIAN, $filterBulan, $filterTahun);
+  // // Mendapatkan bulan dan tahun saat ini
+  // $filterTahun = date('Y');
+  // $filterBulan = date('m');
+  // $jumlahHari = cal_days_in_month(CAL_GREGORIAN, $filterBulan, $filterTahun);
 
   // Ambil data hari libur dari API
   $url = "https://api-harilibur.vercel.app/api?month=$filterBulan&year=$filterTahun";

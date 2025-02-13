@@ -74,9 +74,9 @@ if ($_GET['act'] == '') {
   // URL API untuk mendapatkan hari libur
   $apiUrl = "https://api-harilibur.vercel.app/api?month=$filterBulan&year=$filterTahun";
 
-  // Mengambil data dari API
-  $response = file_get_contents($apiUrl);
-  $holidayData = json_decode($response, true);
+  // // Mengambil data dari API
+  // $response = file_get_contents($apiUrl);
+  // $holidayData = json_decode($response, true);
 
   // Array untuk menyimpan tanggal-tanggal libur
   $holidays = [];

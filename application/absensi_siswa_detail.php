@@ -60,20 +60,20 @@ if ($_GET['act'] == '') {
                 </thead>
                   <tbody>
                       <tr>
-                          <td style='background-color: green; color: white;'></td>
-                          <td>Hadir</td>
+                          <td style='background-color: green; color: white; opacity:0.2;'></td>
+                          <td align='center'>Hadir</td>
                       </tr>
                       <tr>
-                          <td style='background-color: yellow; color: black;'></td>
-                          <td>Sakit</td>
+                          <td style='background-color: yellow; color: black; opacity:0.2;'></td>
+                          <td align='center'>Sakit</td>
                       </tr>
                       <tr>
-                          <td style='background-color: blue; color: white;'></td>
-                          <td>Izin</td>
+                          <td style='background-color: blue; color: white; opacity:0.2;'></td>
+                          <td align='center'>Izin</td>
                       </tr>
                       <tr>
-                          <td style='background-color: grey; color: white;'></td>
-                          <td>Alpa</td>
+                          <td style='background-color: grey; color: white; opacity:0.2;'></td>
+                          <td align='center'>Alpa</td>
                       </tr>
                   </tbody>
               </table>

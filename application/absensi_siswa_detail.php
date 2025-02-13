@@ -85,7 +85,7 @@ if ($_GET['act'] == '') {
   for ($i = 1; $i <= $jumlahHari; $i++) {
     echo "<th>$i</th>";
   }
-  echo "</tr></thead><tbody>";
+  echo "</tr>";
 
   $no = 1;
   $tampil = mysql_query("SELECT * FROM rb_guru WHERE id_jenis_ptk NOT IN (6, 7) ORDER BY nama_guru ASC");

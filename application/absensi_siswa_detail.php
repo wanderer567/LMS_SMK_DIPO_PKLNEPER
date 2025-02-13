@@ -166,7 +166,7 @@ if ($_GET['act'] == '') {
 
 
     .print-none {
-      display: none;
+      display: hidden;
     }
 
     @page {

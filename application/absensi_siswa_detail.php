@@ -103,7 +103,7 @@ while ($r = mysql_fetch_array($tampil)) {
 
         // Jika hari libur, tampilkan '-'
         if ($isWeekend) {
-            echo "<td align='center'>-</td>";
+            echo "<td align='center' style='background-color:red;'>-</td>";
             continue; // Lewati sisa kode untuk hari ini
         }
 

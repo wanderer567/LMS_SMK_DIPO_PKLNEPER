@@ -65,29 +65,17 @@ if ($_GET['act'] == '') {
                         <th colspan='1' rowspan='2'>A</th>
                       </tr>
                       <tr>";
-// Mendapatkan bulan dan tahun saat ini
+
+ // Mendapatkan bulan dan tahun saat ini
 $filterTahun = date('Y');
 $filterBulan = date('m');
 $jumlahHari = cal_days_in_month(CAL_GREGORIAN, $filterBulan, $filterTahun);
 
-// Ambil data hari libur dari API
-$url = "https://api-harilibur.vercel.app/api?month=$filterBulan&year=$filterTahun";
-$response = file_get_contents($url);
-$holidaysData = json_decode($response, true);
-
-// Ambil tanggal libur dari data API
-// $holidays = [];
-if (isset($holidaysData['data'])) {
-    foreach ($holidaysData['data'] as $holiday) {
-        $holidays[] = $holiday['date']; // Ambil tanggal dari data
-    }
-}
-
 // Generate header tanggal sesuai bulan
-echo "<thead><tr>";
 for ($i = 1; $i <= $jumlahHari; $i++) {
     echo "<th>$i</th>";
 }
+
 echo "        </tr>
             </thead>
             <tbody>";
@@ -109,35 +97,35 @@ while ($r = mysql_fetch_array($tampil)) {
     for ($i = 1; $i <= $jumlahHari; $i++) {
         $tanggal = $filterTahun . '-' . $filterBulan . '-' . str_pad($i, 2, '0', STR_PAD_LEFT);
 
-        // Cek apakah tanggal adalah hari libur (Sabtu, Minggu, atau hari nasional)
+        // Cek apakah tanggal adalah hari Sabtu atau Minggu
         $dayOfWeek = date('N', strtotime($tanggal)); // 1 (Senin) hingga 7 (Minggu)
         $isWeekend = ($dayOfWeek == 6 || $dayOfWeek == 7); // Sabtu atau Minggu
-        $isNationalHoliday = in_array($tanggal, $holidays);
 
-        // Jika hari libur atau akhir pekan, tampilkan '-'
-        if ($isWeekend || $isNationalHoliday) {
-            echo "<td align='center'>-</td>";
+        // Jika hari libur, tampilkan '-'
+        if ($isWeekend) {
+            echo "<td align='center' style='background-color:red;opacity:0.7;'>-</td>";
+            continue; // Lewati sisa kode untuk hari ini
+        }
+
+        $absen = mysql_fetch_array(mysql_query("SELECT kode_kehadiran FROM rb_absensi_guru WHERE nip='$r[nip]' AND tanggal='$tanggal'"));
+        $halangan = mysql_fetch_array(mysql_query("SELECT kode_kehadiran FROM rb_rekap_absen_guru WHERE nip='$r[nip]' AND tanggal='$tanggal'"));
+        $status = $absen ? $absen['kode_kehadiran'] : '-';
+        $halanganStatus = $halangan ? strtolower($halangan['kode_kehadiran']) : '-';
+
+        if ($status == 'Hadir') {
+            echo "<td align='center'>H</td>";
+            $totalHadir++;
+        } elseif ($halanganStatus == 'sakit') {
+            $totalSakit++;
+            echo "<td align='center'>S</td>";
+        } elseif ($halanganStatus == 'izin') {
+            $totalIzin++;
+            echo "<td align='center'>I</td>";
+        } elseif ($halanganStatus == 'alpa') {
+            $totalAlpa++;
+            echo "<td align='center'>A</td>";
         } else {
-            $absen = mysql_fetch_array(mysql_query("SELECT kode_kehadiran FROM rb_absensi_guru WHERE nip='$r[nip]' AND tanggal='$tanggal'"));
-            $halangan = mysql_fetch_array(mysql_query("SELECT kode_kehadiran FROM rb_rekap_absen_guru WHERE nip='$r[nip]' AND tanggal='$tanggal'"));
-            $status = $absen ? $absen['kode_kehadiran'] : '-';
-            $halanganStatus = $halangan ? strtolower($halangan['kode_kehadiran']) : '-';
-
-            if ($status == 'Hadir') {
-                echo "<td align='center'>H</td>";
-                $totalHadir++;
-            } elseif ($halanganStatus == 'sakit') {
-                $totalSakit++;
-                echo "<td align='center'>S</td>";
-            } elseif ($halanganStatus == 'izin') {
-                $totalIzin++;
-                echo "<td align='center'>I</td>";
-            } elseif ($halanganStatus == 'alpa') {
-                $totalAlpa++;
-                echo "<td align='center'>A</td>";
-            } else {
-                echo "<td align='center'>-</td>";
-            }
+            echo "<td align='center'>-</td>";
         }
     }
 
@@ -149,7 +137,6 @@ while ($r = mysql_fetch_array($tampil)) {
     echo "</tr>";
     $no++;
 }
-
 
 
   echo "</tbody>

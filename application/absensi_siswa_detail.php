@@ -66,68 +66,53 @@ if ($_GET['act'] == '') {
                       </tr>
                       <tr>";
 
- // Mendapatkan bulan dan tahun saat ini
-$filterTahun = date('Y');
-$filterBulan = date('m');
-$jumlahHari = cal_days_in_month(CAL_GREGORIAN, $filterBulan, $filterTahun);
-
-// Generate header tanggal sesuai bulan
-for ($i = 1; $i <= $jumlahHari; $i++) {
+  // Generate header tanggal sesuai bulan
+  for ($i = 1; $i <= $jumlahHari; $i++) {
     echo "<th>$i</th>";
-}
+  }
 
-echo "        </tr>
-            </thead>
-            <tbody>";
+  echo "        </tr>
+                    </thead>
+                    <tbody>";
 
-$no = 1;
-$tampil = mysql_query("SELECT * FROM rb_guru WHERE id_jenis_ptk NOT IN (6, 7) ORDER BY nama_guru ASC");
-while ($r = mysql_fetch_array($tampil)) {
+  $no = 1;
+  $tampil = mysql_query("SELECT * FROM rb_guru WHERE id_jenis_ptk NOT IN (6, 7) ORDER BY nama_guru ASC");
+  while ($r = mysql_fetch_array($tampil)) {
     echo "<tr>
-            <td>$no</td>
-            <td>$r[nip]</td>
-            <td>$r[nama_guru]</td>";
+                <td>$no</td>
+                <td>$r[nip]</td>
+                <td>$r[nama_guru]</td>";
 
-    $totalHadir = 0;
-    $totalSakit = 0;
-    $totalIzin = 0;
-    $totalAlpa = 0;
 
+                $totalHadir = 0;
+                $totalSakit = 0;
+                $totalIzin = 0;
+                $totalAlpa = 0;  
     // Isi data absensi per tanggal
     for ($i = 1; $i <= $jumlahHari; $i++) {
-        $tanggal = $filterTahun . '-' . $filterBulan . '-' . str_pad($i, 2, '0', STR_PAD_LEFT);
+      $tanggal = $filterTahun . '-' . $filterBulan . '-' . str_pad($i, 2, '0', STR_PAD_LEFT);
+      $absen = mysql_fetch_array(mysql_query("SELECT kode_kehadiran FROM rb_absensi_guru WHERE nip='$r[nip]' AND tanggal='$tanggal'"));
+      $halangan = mysql_fetch_array(mysql_query("SELECT kode_kehadiran FROM rb_rekap_absen_guru WHERE nip='$r[nip]' AND tanggal='$tanggal'"));
+      $status = $absen ? $absen['kode_kehadiran'] : '-';
+      $halanganStatus = $halangan ? strtolower($halangan['kode_kehadiran']) : '-';
 
-        // Cek apakah tanggal adalah hari Sabtu atau Minggu
-        $dayOfWeek = date('N', strtotime($tanggal)); // 1 (Senin) hingga 7 (Minggu)
-        $isWeekend = ($dayOfWeek == 6 || $dayOfWeek == 7); // Sabtu atau Minggu
-
-        // Jika hari libur, tampilkan '-'
-        if ($isWeekend) {
-            echo "<td align='center' style='background-color:red;opacity:0.7;'>-</td>";
-            continue; // Lewati sisa kode untuk hari ini
-        }
-
-        $absen = mysql_fetch_array(mysql_query("SELECT kode_kehadiran FROM rb_absensi_guru WHERE nip='$r[nip]' AND tanggal='$tanggal'"));
-        $halangan = mysql_fetch_array(mysql_query("SELECT kode_kehadiran FROM rb_rekap_absen_guru WHERE nip='$r[nip]' AND tanggal='$tanggal'"));
-        $status = $absen ? $absen['kode_kehadiran'] : '-';
-        $halanganStatus = $halangan ? strtolower($halangan['kode_kehadiran']) : '-';
-
-        if ($status == 'Hadir') {
-            echo "<td align='center'>H</td>";
-            $totalHadir++;
-        } elseif ($halanganStatus == 'sakit') {
-            $totalSakit++;
-            echo "<td align='center'>S</td>";
-        } elseif ($halanganStatus == 'izin') {
-            $totalIzin++;
-            echo "<td align='center'>I</td>";
-        } elseif ($halanganStatus == 'alpa') {
-            $totalAlpa++;
-            echo "<td align='center'>A</td>";
-        } else {
-            echo "<td align='center'>-</td>";
-        }
+      if ($status == 'Hadir') {
+        echo "<td align='center'>H</td>";
+        $totalHadir++;
+      } elseif ($halanganStatus == 'sakit') {
+        $totalSakit++;
+        echo "<td align='center'>S</td>";
+      } elseif ($halanganStatus == 'izin') {
+        $totalIzin++;
+        echo "<td align='center'>I</td>";
+      } elseif ($halanganStatus == 'alpa') {
+        $totalAlpa++;  
+        echo "<td align='center'>A</td>";
+      } else {
+        echo "<td align='center'> - </td>";
+      }
     }
+
 
     echo "<td align='center'>$totalHadir</td>";
     echo "<td align='center'>$totalSakit</td>";
@@ -136,8 +121,7 @@ while ($r = mysql_fetch_array($tampil)) {
 
     echo "</tr>";
     $no++;
-}
-
+  }
 
   echo "</tbody>
                   </table>

@@ -55,7 +55,7 @@ if ($_GET['act'] == '') {
                 <thead>
                     <tr>
                         <th align='center'>Warna</th>
-                        <th align='center'>Keterangan</th>
+                        <th align='center'>Keterangan</th> 
                     </tr>
                 </thead>
                   <tbody>

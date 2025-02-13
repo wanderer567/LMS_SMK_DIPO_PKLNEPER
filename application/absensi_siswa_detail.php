@@ -12,7 +12,8 @@ if ($_GET['act'] == '') {
               <div class='box box-info'>
                 <div class='box-header with-border'>
                   <h3 class='box-title'>Rekap Data Absensi Guru Tahun $filterTahun Bulan $filterBulan</h3>
-                </div>
+              </div>
+              
               <div class='box-body'>
 
               <div class='col-md-12'>
@@ -153,11 +154,12 @@ if ($_GET['act'] == '') {
 }
 ?>
 
-<!-- <style>
+<style>
   @media print {
     .btn,
     .box-header,
     .box-title,
+    .with-border,
     form {
       display: none; /* Sembunyikan elemen yang tidak perlu */
     }
@@ -186,4 +188,4 @@ if ($_GET['act'] == '') {
       padding: 5px; /* Tambahkan padding untuk sel */
     }
   }
-</style> -->
+</style>

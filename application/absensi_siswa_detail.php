@@ -73,7 +73,7 @@ if ($_GET['act'] == '') {
 
   // Generate header tanggal sesuai bulan
   for ($i = 1; $i <= $jumlahHari; $i++) {
-    echo "<th>$i</th>";
+    echo "<th align='center'>$i</th>";
   }
 
 
@@ -130,6 +130,7 @@ if ($_GET['act'] == '') {
         echo "<td align='center' style='background-color:grey;opacity:0.2;' >A</td>";
       } else {
         echo "<td align='center'>A</td>";
+        $totalAlpa++;
       }
     }
 

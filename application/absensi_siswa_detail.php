@@ -51,7 +51,7 @@ if ($_GET['act'] == '') {
                 <h4>Data Absensi Guru Periode: $filterBulan - $filterTahun</h4>
               </div>
 
-              <table border='1' style='border-collapse: collapse; width: 50%; margin: 20px auto;'>
+              <table border='1' style='border-collapse: collapse; width: 20%;'>
                 <thead>
                     <tr>
                         <th>Warna</th>
@@ -60,19 +60,19 @@ if ($_GET['act'] == '') {
                 </thead>
                   <tbody>
                       <tr>
-                          <td style='background-color: green; color: white;'>Hijau</td>
+                          <td style='background-color: green; color: white;'></td>
                           <td>Hadir</td>
                       </tr>
                       <tr>
-                          <td style='background-color: yellow; color: black;'>Kuning</td>
+                          <td style='background-color: yellow; color: black;'></td>
                           <td>Sakit</td>
                       </tr>
                       <tr>
-                          <td style='background-color: blue; color: white;'>Biru</td>
+                          <td style='background-color: blue; color: white;'></td>
                           <td>Izin</td>
                       </tr>
                       <tr>
-                          <td style='background-color: red; color: white;'>Merah</td>
+                          <td style='background-color: grey; color: white;'></td>
                           <td>Alpa</td>
                       </tr>
                   </tbody>

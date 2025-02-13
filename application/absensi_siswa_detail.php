@@ -51,6 +51,34 @@ if ($_GET['act'] == '') {
                 <h4>Data Absensi Guru Periode: $filterBulan - $filterTahun</h4>
               </div>
 
+              <table border='1' style='border-collapse: collapse; width: 50%; margin: 20px auto;'>
+                <thead>
+                    <tr>
+                        <th>Warna</th>
+                        <th>Keterangan</th>
+                    </tr>
+                </thead>
+                  <tbody>
+                      <tr>
+                          <td style='background-color: green; color: white;'>Hijau</td>
+                          <td>Hadir</td>
+                      </tr>
+                      <tr>
+                          <td style='background-color: yellow; color: black;'>Kuning</td>
+                          <td>Sakit</td>
+                      </tr>
+                      <tr>
+                          <td style='background-color: blue; color: white;'>Biru</td>
+                          <td>Izin</td>
+                      </tr>
+                      <tr>
+                          <td style='background-color: red; color: white;'>Merah</td>
+                          <td>Alpa</td>
+                      </tr>
+                  </tbody>
+              </table>
+
+
               <div class='col-md-12'>
                 <div class='table-responsive'>
                   <table class='table table-condensed table-bordered table-striped table-hover'>
@@ -78,7 +106,7 @@ if ($_GET['act'] == '') {
   }
 
 
-  $no = 1;  
+  $no = 1;
   $tampil = mysql_query("SELECT * FROM rb_guru WHERE id_jenis_ptk NOT IN (6, 7) ORDER BY nama_guru ASC");
   while ($r = mysql_fetch_array($tampil)) {
     echo "<tr>
@@ -119,13 +147,13 @@ if ($_GET['act'] == '') {
       } elseif ($halanganStatus == 'sakit') {
         $totalSakit++;
         echo "<td align='center' style='background-color:yellow;opacity:0.2;'>S</td>";
-        
+
       } elseif ($halanganStatus == 'izin') {
-      
+
         $totalIzin++;
         echo "<td align='center' style='background-color:blue;opacity:0.2;'>I</td>";
-      
-      
+
+
       } elseif ($halanganStatus == 'alpa') {
         $totalAlpa++;
         echo "<td align='center' style='background-color:grey;opacity:0.2;' >A</td>";
@@ -156,12 +184,14 @@ if ($_GET['act'] == '') {
 
 <style>
   @media print {
+
     .btn,
     .box-header,
     .box-title,
     .with-border,
     form {
-      display: none; /* Sembunyikan elemen yang tidak perlu */
+      display: none;
+      /* Sembunyikan elemen yang tidak perlu */
     }
 
 
@@ -170,27 +200,38 @@ if ($_GET['act'] == '') {
     }
 
     @page {
-      size: A4 landscape; /* Ukuran halaman A4 dalam mode landscape */
-      margin: 0; /* Hapus margin default */
+      size: A4 landscape;
+      /* Ukuran halaman A4 dalam mode landscape */
+      margin: 0;
+      /* Hapus margin default */
     }
 
     /* Skala konten agar muat di halaman A4 landscape */
     .print-page {
-      transform-origin: top center; /* Skala dari atas-tengah */
-      width: 100%; /* Pastikan lebar 100% */
-      margin: 0; /* Hapus margin */
-      page-break-after: avoid; /* Hindari pemisahan halaman setelah elemen ini */
+      transform-origin: top center;
+      /* Skala dari atas-tengah */
+      width: 100%;
+      /* Pastikan lebar 100% */
+      margin: 0;
+      /* Hapus margin */
+      page-break-after: avoid;
+      /* Hindari pemisahan halaman setelah elemen ini */
     }
 
     /* Tambahkan aturan untuk tabel jika diperlukan */
     table {
-      width: 100%; /* Pastikan tabel menggunakan lebar penuh */
-      border-collapse: collapse; /* Gabungkan border tabel */
+      width: 100%;
+      /* Pastikan tabel menggunakan lebar penuh */
+      border-collapse: collapse;
+      /* Gabungkan border tabel */
     }
 
-    th, td {
-      border: 1px solid #000; /* Tambahkan border untuk sel */
-      padding: 5px; /* Tambahkan padding untuk sel */
+    th,
+    td {
+      border: 1px solid #000;
+      /* Tambahkan border untuk sel */
+      padding: 5px;
+      /* Tambahkan padding untuk sel */
     }
   }
 </style>

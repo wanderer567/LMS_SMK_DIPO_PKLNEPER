@@ -2258,9 +2258,9 @@ caption {
   color: #777;
   text-align: left;
 }
-/* th {
-  text-align: left;
-} */
+th {
+  text-align: center;
+}
 .table {
   width: 100%;
   max-width: 100%;

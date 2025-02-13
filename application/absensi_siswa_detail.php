@@ -155,49 +155,35 @@ if ($_GET['act'] == '') {
 
 <style>
   @media print {
-
     .btn,
     .box-header,
+    .box-title,
     form {
-      display: none;
+      display: none; /* Sembunyikan elemen yang tidak perlu */
     }
 
     @page {
-      size: A4 landscape;
-      /* Ensure A4 size in landscape mode */
-      margin: 0;
-      /* Remove default margin */
-      margin-top: 4px;
-      /* Remove default margin */
+      size: A4 landscape; /* Ukuran halaman A4 dalam mode landscape */
+      margin: 0; /* Hapus margin default */
     }
 
-    /* Scale the content to fit on A4 landscape */
+    /* Skala konten agar muat di halaman A4 landscape */
     .print-page {
-      transform-origin: top center;
-      /* Scale from the top-center */
-      width: 100%;
-      margin: 0;
+      transform-origin: top center; /* Skala dari atas-tengah */
+      width: 100%; /* Pastikan lebar 100% */
+      margin: 0; /* Hapus margin */
+      page-break-after: avoid; /* Hindari pemisahan halaman setelah elemen ini */
     }
 
-    .table-responsive {
-      width: 100%;
-      overflow-x: visible;
-    }
-
+    /* Tambahkan aturan untuk tabel jika diperlukan */
     table {
-      width: 100%;
-      /* Ensure table takes up the full page width */
+      width: 100%; /* Pastikan tabel menggunakan lebar penuh */
+      border-collapse: collapse; /* Gabungkan border tabel */
     }
 
-    /* Optional: Remove margin and padding of the page for cleaner printing */
-    html,
-    body {
-      margin: 0;
-      padding: 0;
+    th, td {
+      border: 1px solid #000; /* Tambahkan border untuk sel */
+      padding: 5px; /* Tambahkan padding untuk sel */
     }
-  }
-
-  .table-responsive {
-    overflow-x: auto;
   }
 </style>

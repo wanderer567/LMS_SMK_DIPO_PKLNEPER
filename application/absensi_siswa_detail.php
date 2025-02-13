@@ -103,7 +103,7 @@ if ($_GET['act'] == '') {
 
       // Jika hari libur atau akhir pekan, tampilkan '-'
       if ($isWeekend || $isNationalHoliday) {
-        echo "<td align='center' style='background-color:red;opacity:0.7;'>-</td>";
+        echo "<td align='center' style='background-color:red;opacity:0.2;'>-</td>";
         continue; // Lewati sisa kode untuk hari ini
       }
 
@@ -113,7 +113,7 @@ if ($_GET['act'] == '') {
       $halanganStatus = $halangan ? strtolower($halangan['kode_kehadiran']) : '-';
 
       if ($status == 'Hadir') {
-        echo "<td align='center'>H</td>";
+        echo "<td align='center' style='background-color:green;opacity:0.2;'>H</td>";
         $totalHadir++;
       } elseif ($halanganStatus == 'sakit') {
         $totalSakit++;

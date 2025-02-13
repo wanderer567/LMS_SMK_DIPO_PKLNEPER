@@ -113,7 +113,7 @@ if ($_GET['act'] == '') {
       $halanganStatus = $halangan ? strtolower($halangan['kode_kehadiran']) : '-';
 
       if ($status == 'Hadir') {
-        echo "<td align='center' style='background-color:green;opacity:0.2;'>H</td>";
+        echo "<td align='center' style='background-color:green;opacity:0.2; color:black;'>H</td>";
         $totalHadir++;
       } elseif ($halanganStatus == 'sakit') {
         $totalSakit++;

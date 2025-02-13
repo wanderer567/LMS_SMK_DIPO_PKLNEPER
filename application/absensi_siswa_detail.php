@@ -113,23 +113,23 @@ if ($_GET['act'] == '') {
       $halanganStatus = $halangan ? strtolower($halangan['kode_kehadiran']) : '-';
 
       if ($status == 'Hadir') {
-        echo "<td align='center' style='background-color:green;opacity:0.2;'>H</td>";
+        echo "<td align='center' style='background-color:green;opacity:0.4;'>H</td>";
         $totalHadir++;
       } elseif ($halanganStatus == 'sakit') {
         $totalSakit++;
-        echo "<td align='center' style='background-color:yellow;opacity:0.2;'>S</td>";
+        echo "<td align='center' style='background-color:yellow;opacity:0.4;'>S</td>";
         
       } elseif ($halanganStatus == 'izin') {
       
         $totalIzin++;
-        echo "<td align='center' style='background-color:blue;opacity:0.2;'>I</td>";
+        echo "<td align='center' style='background-color:blue;opacity:0.4;'>I</td>";
       
       
       } elseif ($halanganStatus == 'alpa') {
         $totalAlpa++;
-        echo "<td align='center' style='background-color:grey;opacity:0.2;' >A</td>";
+        echo "<td align='center' style='background-color:grey;opacity:0.4;' >A</td>";
       } else {
-        echo "<td align='center' style='background-color:grey;opacity:0.2;'>A</td>";
+        echo "<td align='center' style='background-color:grey;opacity:0.4;'>A</td>";
         $totalAlpa++;
       }
     }
@@ -155,50 +155,46 @@ if ($_GET['act'] == '') {
 
 <style>
   @media print {
-
     .btn,
     .box-header,
     .box-title,
     form {
-      display: none;
+      display: none; /* Hide buttons, headers, titles, and forms during print */
     }
 
     @page {
-      size: A4 landscape;
-      /* Ensure A4 size in landscape mode */
-      margin: 0;
-      /* Remove default margin */
-      margin-top: 4px;
-      /* Remove default margin */
+      size: A4 landscape; /* Ensure A4 size in landscape mode */
+      margin: 0; /* Remove default margin */
+      margin-top: 4px; /* Set a small top margin */
     }
 
     /* Scale the content to fit on A4 landscape */
     .print-page {
-      transform-origin: top center;
-      /* Scale from the top-center */
-      width: 100%;
-      margin: 0;
+      transform-origin: top center; /* Scale from the top-center */
+      width: 100%; /* Ensure the content takes full width */
+      margin: 0; /* Remove any margin */
     }
 
-    .table-responsive {
-      width: 100%;
-      overflow-x: visible;
-    }
-
+    /* Additional styles for tables */
     table {
-      width: 100%;
-      /* Ensure table takes up the full page width */
+      width: 100%; /* Make tables full width */
+      border-collapse: collapse; /* Collapse borders for a cleaner look */
     }
 
-    /* Optional: Remove margin and padding of the page for cleaner printing */
-    html,
-    body {
-      margin: 0;
-      padding: 0;
+    th, td {
+      border: 1px solid black; /* Add borders to table cells */
+      padding: 8px; /* Add padding for better readability */
+      text-align: left; /* Align text to the left */
     }
-  }
 
-  .table-responsive {
-    overflow-x: auto;
+    /* Style for headings */
+    h1, h2, h3 {
+      page-break-after: avoid; /* Prevent page breaks after headings */
+    }
+
+    /* Hide elements that should not be printed */
+    .no-print {
+      display: none; /* Class to hide elements during print */
+    }
   }
 </style>

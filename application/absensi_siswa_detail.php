@@ -119,6 +119,9 @@ if ($_GET['act'] == '') {
     $totalIzin = 0;
     $totalAlpa = 0;
 
+    // Ambil tanggal hari ini
+    $tanggalSekarang = date('Y-m-d');
+
     // Isi data absensi per tanggal
     for ($i = 1; $i <= $jumlahHari; $i++) {
       $tanggal = $filterTahun . '-' . $filterBulan . '-' . str_pad($i, 2, '0', STR_PAD_LEFT);
@@ -133,35 +136,42 @@ if ($_GET['act'] == '') {
       // Jika hari libur atau akhir pekan, tampilkan '-'
       if ($isWeekend || $isNationalHoliday) {
         echo "<td align='center' style='background-color:red;opacity:0.2;'>-</td>";
-        continue; // Lewati sisa kode untuk hari ini
+        continue;
       }
 
+      // Cek apakah tanggal melebihi hari ini
+      if ($tanggal > $tanggalSekarang) {
+        // Jangan tampilkan "A", cukup kosong atau tanda "-"
+        echo "<td align='center' style='background-color:white;opacity:0.2;'></td>";
+        continue;
+      }
+
+      // Ambil data absensi
       $absen = mysql_fetch_array(mysql_query("SELECT kode_kehadiran FROM rb_absensi_guru WHERE nip='$r[nip]' AND tanggal='$tanggal'"));
       $halangan = mysql_fetch_array(mysql_query("SELECT kode_kehadiran FROM rb_rekap_absen_guru WHERE nip='$r[nip]' AND tanggal='$tanggal'"));
+
       $status = $absen ? $absen['kode_kehadiran'] : '-';
       $halanganStatus = $halangan ? strtolower($halangan['kode_kehadiran']) : '-';
 
+      // Tampilkan hasil absensi
       if ($status == 'Hadir') {
         echo "<td align='center' style='background-color:green;opacity:0.2;'>H</td>";
         $totalHadir++;
       } elseif ($halanganStatus == 'sakit') {
-        $totalSakit++;
         echo "<td align='center' style='background-color:yellow;opacity:0.2;'>S</td>";
-
+        $totalSakit++;
       } elseif ($halanganStatus == 'izin') {
-
-        $totalIzin++;
         echo "<td align='center' style='background-color:blue;opacity:0.2;'>I</td>";
-
-
+        $totalIzin++;
       } elseif ($halanganStatus == 'alpa') {
+        echo "<td align='center' style='background-color:grey;opacity:0.2;'>A</td>";
         $totalAlpa++;
-        echo "<td align='center' style='background-color:grey;opacity:0.2;' >A</td>";
       } else {
         echo "<td align='center' style='background-color:grey;opacity:0.2;'>A</td>";
         $totalAlpa++;
       }
     }
+
 
     echo "<td align='center'>$totalHadir</td>";
     echo "<td align='center'>$totalSakit</td>";

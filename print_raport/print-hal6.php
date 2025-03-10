@@ -77,13 +77,21 @@ echo "<b>C. Ektrakulikuler</b>
 //               $no++;
 //           }
 //       echo "</table>";
-$rekapAbsen = mysql_fetch_array(mysql_query("SELECT 
-            SUM(CASE WHEN kode_kehadiran = 'S' THEN 1 ELSE 0 END) AS sakit,
-            SUM(CASE WHEN kode_kehadiran = 'I' THEN 1 ELSE 0 END) AS izin,
-            SUM(CASE WHEN kode_kehadiran = 'A' THEN 1 ELSE 0 END) AS alpa
-          FROM rb_absensi_siswa 
-          WHERE id_tahun_akademik = '$_GET[tahun]' 
-          AND nisn = '$_GET[id]' "));
+$rekapAbsen = mysql_fetch_array(mysql_query("
+    SELECT 
+        tanggal,
+        SUM(CASE WHEN kode_kehadiran = 'S' THEN 1 ELSE 0 END) AS sakit,
+        SUM(CASE WHEN kode_kehadiran = 'I' THEN 1 ELSE 0 END) AS izin,
+        SUM(CASE WHEN kode_kehadiran = 'A' THEN 1 ELSE 0 END) AS alpa
+    FROM (
+        SELECT DISTINCT tanggal, kode_kehadiran 
+        FROM rb_absensi_siswa 
+        WHERE id_tahun_akademik = '$_GET[tahun]' 
+        AND nisn = '$_GET[id]'
+    ) AS distinct_absen
+"));
+
+
 
 echo "<b>D. Ketidak hadiran</b>
       <table id='tablemodul1' width=85% border=1>

@@ -84,7 +84,8 @@ $rekapAbsen = mysql_fetch_array(mysql_query("SELECT
           FROM rb_absensi_siswa 
           WHERE id_tahun_akademik = '$_GET[tahun]' 
           AND nisn = '$_GET[id]' "));
-
+ var_dump($rekapAbsen);
+ exit;
 echo "<b>D. Ketidak hadiran</b>
       <table id='tablemodul1' width=85% border=1>
         <tr><td width='70%'>Sakit</td>  <td width='30px' align=center>{$rekapAbsen['sakit']}</td> <td align=center>Hari</td> </tr>

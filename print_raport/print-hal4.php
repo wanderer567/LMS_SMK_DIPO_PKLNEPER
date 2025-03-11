@@ -54,7 +54,7 @@ $frt = mysql_fetch_array(mysql_query("SELECT * FROM rb_header_print ORDER BY id_
                           JOIN rb_mata_pelajaran b ON a.kode_pelajaran=b.kode_pelajaran 
                           WHERE a.kode_kelas='$_GET[kelas]' 
                           AND a.id_tahun_akademik='$_GET[tahun]' 
-                          AND b.id_kelompok_mata_pelajaran='$k[id_kelompok_mata_pelajaran]'");
+                          AND b.id_kelompok_mata_pelajaran='$k[id_kelompok_mata_pelajaran]' ORDER BY b.urutan ASC");
     $no = 1;
     while ($m = mysql_fetch_array($mapel)) {
       $rapot = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_pengetahuan WHERE kodejdwl='$m[kodejdwl]' AND nisn='$s[nisn]'"));

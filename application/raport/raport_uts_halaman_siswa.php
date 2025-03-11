@@ -37,56 +37,74 @@ echo "          </select>
                     <th style='border:1px solid #ffffff; background-color:lightblue' width='300px' rowspan='2'><center>Nilai</center></th>
                   </tr>";
 
-  // Check if the academic year is selected
-  if (empty($selectedTahunId)) {
-    echo "<tr><td colspan='8'><center style='padding:60px; color:red'>Silahkan Memilih Tahun akademik Terlebih dahulu...</center></td></tr>";
-  } else {
-    // Fetch subject groups
-    $kelompokQuery = mysql_query("SELECT * FROM rb_kelompok_mata_pelajaran");
-    while ($kelompokRow = mysql_fetch_array($kelompokQuery)) {
-      echo "<tr></tr>
-            <tr>
-              <td style='border:1px solid #e3e3e3; background-color: #f5f5f5; font-weight: bold; text-align: left; padding: 10px;' colspan='8'>
-                {$kelompokRow['nama_kelompok_mata_pelajaran']}
-              </td>
-            </tr>";
-
-      // Fetch subjects based on selected year and class
-      $mapelQuery = mysql_query("SELECT * FROM rb_jadwal_pelajaran a 
+// Check if the academic year is selected
+if (empty($selectedTahunId)) {
+  echo "<tr><td colspan='8'><center style='padding:60px; color:red'>Silahkan Memilih Tahun akademik Terlebih dahulu...</center></td></tr>";
+} else {
+  // Fetch subject groups
+  $kelompokQuery = mysql_query("SELECT * FROM rb_kelompok_mata_pelajaran");
+  while ($kelompokRow = mysql_fetch_array($kelompokQuery)) {
+    // Fetch subjects based on selected year and class
+    $mapelQuery = mysql_query("SELECT * FROM rb_jadwal_pelajaran a 
                                                     JOIN rb_mata_pelajaran b ON a.kode_pelajaran = b.kode_pelajaran 
                                                     WHERE a.kode_kelas = '{$_SESSION['kode_kelas']}' 
                                                       AND a.id_tahun_akademik = '$selectedTahunId' 
                                                       AND b.id_kelompok_mata_pelajaran = '{$kelompokRow['id_kelompok_mata_pelajaran']}'
                                                       AND b.kode_kurikulum = '{$kurikulum['kode_kurikulum']}' ORDER BY b.urutan ASC");
 
-                              $no = 1;
-                              while ($mapelRow = mysql_fetch_array($mapelQuery)) {
-                                $nilaiRow = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_uts WHERE kodejdwl = '{$mapelRow['kodejdwl']}' AND nisn = '{$iden['nisn']}'"));
 
-                                // Fetch predicates
-                                $grade1Query = mysql_query("SELECT * FROM rb_predikat WHERE kode_kelas = '{$_SESSION['kode_kelas']}' AND {$nilaiRow['angka_pengetahuan']} BETWEEN nilai_a AND nilai_b");
+$s = mysql_fetch_array("SELECT * FROM rb_jadwal_pelajaran a 
+                                                    JOIN rb_mata_pelajaran b ON a.kode_pelajaran = b.kode_pelajaran 
+                                                    WHERE a.kode_kelas = '{$_SESSION['kode_kelas']}' 
+                                                      AND a.id_tahun_akademik = '$selectedTahunId' 
+                                                      AND b.id_kelompok_mata_pelajaran = '{$kelompokRow['id_kelompok_mata_pelajaran']}'
+                                                      AND b.kode_kurikulum = '{$kurikulum['kode_kurikulum']}' ORDER BY b.urutan ASC");
+                                                      
+    if ($s[fase] == 'E' && strtolower($kelompokRow['nama_kelompok_mata_pelajaran']) == 'mata pelajaran pilihan') {
+      continue;
+    }
 
-                                $grade1 = mysql_fetch_array($grade1Query);
-                                $grade2 = mysql_fetch_array($grade2Query);
+    if ($s[fase] == 'F' && strtolower($kelompokRow['nama_kelompok_mata_pelajaran']) == 'muatan lokal') {
 
-                                echo "<tr>
+      continue;
+
+    }
+    echo "<tr></tr>
+            <tr>
+              <td style='border:1px solid #e3e3e3; background-color: #f5f5f5; font-weight: bold; text-align: left; padding: 10px;' colspan='8'>
+                {$kelompokRow['nama_kelompok_mata_pelajaran']}
+              </td>
+            </tr>";
+
+
+    $no = 1;
+    while ($mapelRow = mysql_fetch_array($mapelQuery)) {
+      $nilaiRow = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_uts WHERE kodejdwl = '{$mapelRow['kodejdwl']}' AND nisn = '{$iden['nisn']}'"));
+
+      // Fetch predicates
+      $grade1Query = mysql_query("SELECT * FROM rb_predikat WHERE kode_kelas = '{$_SESSION['kode_kelas']}' AND {$nilaiRow['angka_pengetahuan']} BETWEEN nilai_a AND nilai_b");
+
+      $grade1 = mysql_fetch_array($grade1Query);
+      $grade2 = mysql_fetch_array($grade2Query);
+
+      echo "<tr>
                                 <td align='center'>{$no}</td>
                                 <td>{$mapelRow['namamatapelajaran']}</td>
                                 <td align=center>" . number_format($nilaiRow['angka_pengetahuan']) . "</td>
                             </tr>";
-        $no++;
-      }
+      $no++;
     }
   }
+}
 
 echo "        </table>
             </div>
           </div>
         </div>";
-        
-   
+
+
 ?>
- <!-- //      <script>
+<!-- //      <script>
         
     //     window.onload = function () {
     //         window.print();

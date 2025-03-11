@@ -66,13 +66,13 @@ $frt = mysql_fetch_array(mysql_query("SELECT * FROM rb_header_print ORDER BY id_
               <td colspan='2' rowspan='2'>$m[namamatapelajaran]</td>";
 
       // Periksa apakah nilai raport kurang dari KKTp
-      if ($rapot['nilai_akhir'] <= $m['kktp']) {
-          echo "<script>
-              alert('Nilai raport mapel $m[namamatapelajaran] kurang dari KKTp. Harap periksa kembali.');
-              window.close();
-          </script>";
-          exit;
-      }
+      // if ($rapot['nilai_akhir'] <= $m['kktp']) {
+      //     echo "<script>
+      //         alert('Nilai raport mapel $m[namamatapelajaran] kurang dari KKTp. Harap periksa kembali.');
+      //         window.close();
+      //     </script>";
+      //     exit;
+      // }
 
       // Jika nilai raport mencukupi, lanjutkan menampilkan data
       echo "<td rowspan='2' align='center'>

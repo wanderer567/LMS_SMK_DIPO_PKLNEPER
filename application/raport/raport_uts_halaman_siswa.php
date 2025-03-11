@@ -6,7 +6,7 @@ $latestTahunId = $latestTahunRow['id_tahun_akademik'];
 
 // Set the selected year based on the GET parameter or default to the latest year
 $selectedTahunId = !empty($_GET['tahun']) ? $_GET['tahun'] : $latestTahunId;
-var_dump($_SESSION);
+// var_dump($_SESSION);
 echo "<div class='col-xs-12'>  
           <div class='box'>
             <div class='box-header'>

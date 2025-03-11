@@ -59,16 +59,18 @@ $s = mysql_fetch_array("SELECT * FROM rb_jadwal_pelajaran a
                                                       AND a.id_tahun_akademik = '$selectedTahunId' 
                                                       AND b.id_kelompok_mata_pelajaran = '{$kelompokRow['id_kelompok_mata_pelajaran']}'
                                                       AND b.kode_kurikulum = '{$kurikulum['kode_kurikulum']}' ORDER BY b.urutan ASC");
-                                                      
-    if ($s[fase] == 'E' && strtolower($kelompokRow['nama_kelompok_mata_pelajaran']) == 'mata pelajaran pilihan') {
-      continue;
-    }
+                  
+                  
+                  var_dump($s);
+    // if ($s[fase] == 'E' && strtolower($kelompokRow['nama_kelompok_mata_pelajaran']) == 'mata pelajaran pilihan') {
+    //   continue;
+    // }
 
-    if ($s[fase] == 'F' && strtolower($kelompokRow['nama_kelompok_mata_pelajaran']) == 'muatan lokal') {
+    // if ($s[fase] == 'F' && strtolower($kelompokRow['nama_kelompok_mata_pelajaran']) == 'muatan lokal') {
 
-      continue;
+    //   continue;
 
-    }
+    // }
     echo "<tr></tr>
             <tr>
               <td style='border:1px solid #e3e3e3; background-color: #f5f5f5; font-weight: bold; text-align: left; padding: 10px;' colspan='8'>

@@ -47,11 +47,16 @@ $frt = mysql_fetch_array(mysql_query("SELECT * FROM rb_header_print ORDER BY id_
 
 
   while ($k = mysql_fetch_array($kelompok)) {
-    if($s[fase] == 'E' && strtolower($k['nama_kelompok_mata_pelajaran']) == 'mata pelajaran pilihan') {
+    if ($s[fase] == 'E' && strtolower($k['nama_kelompok_mata_pelajaran']) == 'mata pelajaran pilihan') {
       continue;
-    }else if(strtolower($k['nama_kelompok_mata_pelajaran']) == 'muatan lokal') {
-      break; // Stop the loop when reaching mata pelajaran pilihan for non-phase E
     }
+
+    if ($s[fase] == 'F' && strtolower($k['nama_kelompok_mata_pelajaran']) == 'muatan lokal') {
+
+      continue;
+
+    }
+
 
 
     echo "<tr>
@@ -81,7 +86,7 @@ $frt = mysql_fetch_array(mysql_query("SELECT * FROM rb_header_print ORDER BY id_
       //     </script>";
       //     exit;
       // }
-
+  
       // Jika nilai raport mencukupi, lanjutkan menampilkan data
       echo "<td rowspan='2' align='center'>
               " . number_format($rapot['nilai_akhir']) . "
@@ -124,13 +129,13 @@ $frt = mysql_fetch_array(mysql_query("SELECT * FROM rb_header_print ORDER BY id_
 </body>
 
 <script>
-    function handlePrint() {
-      // Membuka dialog cetak
-      window.print();
+  function handlePrint() {
+    // Membuka dialog cetak
+    window.print();
 
-      // Setelah dialog cetak ditutup, kembali ke halaman sebelumnya
-      setTimeout(() => {
-        window.close();
-      }, 500); // Tambahkan sedikit jeda untuk memastikan dialog selesai ditutup
-    }
-  </script>
+    // Setelah dialog cetak ditutup, kembali ke halaman sebelumnya
+    setTimeout(() => {
+      window.close();
+    }, 500); // Tambahkan sedikit jeda untuk memastikan dialog selesai ditutup
+  }
+</script>

@@ -47,7 +47,12 @@ $frt = mysql_fetch_array(mysql_query("SELECT * FROM rb_header_print ORDER BY id_
 
 
   while ($k = mysql_fetch_array($kelompok)) {
+    if($s[fase] == 'E' && strtolower($k['nama_kelompok_mata_pelajaran']) == 'mata pelajaran pilihan') {
+      continue;
+    }
+
     echo "<tr>
+    
   <td colspan='6'><b>$k[nama_kelompok_mata_pelajaran]</b></td>
   </tr>";
     $mapel = mysql_query("SELECT * FROM rb_jadwal_pelajaran a 

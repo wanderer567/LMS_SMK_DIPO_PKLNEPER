@@ -53,12 +53,16 @@ if (empty($selectedTahunId)) {
                                                       AND b.kode_kurikulum = '{$kurikulum['kode_kurikulum']}' ORDER BY b.urutan ASC");
 
 
-$s = mysql_fetch_array("SELECT * FROM rb_jadwal_pelajaran a 
-                                                    JOIN rb_mata_pelajaran b ON a.kode_pelajaran = b.kode_pelajaran 
-                                                    WHERE a.kode_kelas = '{$_SESSION['kode_kelas']}' 
-                                                      AND a.id_tahun_akademik = '$selectedTahunId' 
-                                                      AND b.id_kelompok_mata_pelajaran = '{$kelompokRow['id_kelompok_mata_pelajaran']}'
-                                                      AND b.kode_kurikulum = '{$kurikulum['kode_kurikulum']}' ORDER BY b.urutan ASC");
+// $s = mysql_fetch_array("SELECT * FROM rb_jadwal_pelajaran a 
+//                                                     JOIN rb_mata_pelajaran b ON a.kode_pelajaran = b.kode_pelajaran 
+//                                                     WHERE a.kode_kelas = '{$_SESSION['kode_kelas']}' 
+//                                                       AND a.id_tahun_akademik = '$selectedTahunId' 
+//                                                       AND b.id_kelompok_mata_pelajaran = '{$kelompokRow['id_kelompok_mata_pelajaran']}'
+//                                                       AND b.kode_kurikulum = '{$kurikulum['kode_kurikulum']}' ORDER BY b.urutan ASC");
+
+
+
+$s = mysql_fetch_array("SELECT * FROM rb_kelas WHERE kode_kelas = $_SESSION[kode_kelas]");
                   
                   
                   var_dump($s);

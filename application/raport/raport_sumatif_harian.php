@@ -82,7 +82,7 @@
               LEFT JOIN rb_tahun_akademik t ON a.id_tahun_akademik = t.id_tahun_akademik
               LEFT JOIN rb_kelas e ON a.kode_kelas = e.kode_kelas 
               WHERE a.kode_kelas = '$_SESSION[kode_kelas]' 
-              AND a.id_tahun_akademik = '$_GET[tahun]' 
+              AND a.id_tahun_akademik = '$tahun_paling_baru[id_tahun_akademik]' 
 ORDER BY a.hari DESC;");
             }
             $no = 1;

@@ -23,9 +23,9 @@
 
       <h3 class="box-title">
         <?php if (isset($_GET[tahun])) {
-          echo "Jadwal Pelajaran";
+          echo "Mata Pelajaran";
         } else {
-          echo "Jadwal Pelajaran hari ini " . date('Y');
+          echo "Mata Pelajaran " . date('Y');
         } ?>
       </h3>
       <form style="margin-right:5px; margin-top:0px" class="pull-right" action="" method="GET">

@@ -47,14 +47,27 @@ $frt = mysql_fetch_array(mysql_query("SELECT * FROM rb_header_print ORDER BY id_
 
 
   while ($k = mysql_fetch_array($kelompok)) {
+    if ($s[fase] == 'E' && strtolower($k['nama_kelompok_mata_pelajaran']) == 'mata pelajaran pilihan') {
+      continue;
+    }
+
+    if ($s[fase] == 'F' && strtolower($k['nama_kelompok_mata_pelajaran']) == 'muatan lokal') {
+
+      continue;
+
+    }
+
+
+
     echo "<tr>
+    
   <td colspan='6'><b>$k[nama_kelompok_mata_pelajaran]</b></td>
   </tr>";
     $mapel = mysql_query("SELECT * FROM rb_jadwal_pelajaran a 
                           JOIN rb_mata_pelajaran b ON a.kode_pelajaran=b.kode_pelajaran 
                           WHERE a.kode_kelas='$_GET[kelas]' 
                           AND a.id_tahun_akademik='$_GET[tahun]' 
-                          AND b.id_kelompok_mata_pelajaran='$k[id_kelompok_mata_pelajaran]'");
+                          AND b.id_kelompok_mata_pelajaran='$k[id_kelompok_mata_pelajaran]' ORDER BY b.urutan ASC");
     $no = 1;
     while ($m = mysql_fetch_array($mapel)) {
       $rapot = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_pengetahuan WHERE kodejdwl='$m[kodejdwl]' AND nisn='$s[nisn]'"));
@@ -66,14 +79,14 @@ $frt = mysql_fetch_array(mysql_query("SELECT * FROM rb_header_print ORDER BY id_
               <td colspan='2' rowspan='2'>$m[namamatapelajaran]</td>";
 
       // Periksa apakah nilai raport kurang dari KKTp
-      if ($rapot['nilai_akhir'] <= $m['kktp']) {
-          echo "<script>
-              alert('Nilai raport mapel $m[namamatapelajaran] kurang dari KKTp. Harap periksa kembali.');
-              window.close();
-          </script>";
-          exit;
-      }
-
+      // if ($rapot['nilai_akhir'] <= $m['kktp']) {
+      //     echo "<script>
+      //         alert('Nilai raport mapel $m[namamatapelajaran] kurang dari KKTp. Harap periksa kembali.');
+      //         window.close();
+      //     </script>";
+      //     exit;
+      // }
+  
       // Jika nilai raport mencukupi, lanjutkan menampilkan data
       echo "<td rowspan='2' align='center'>
               " . number_format($rapot['nilai_akhir']) . "
@@ -116,13 +129,13 @@ $frt = mysql_fetch_array(mysql_query("SELECT * FROM rb_header_print ORDER BY id_
 </body>
 
 <script>
-    function handlePrint() {
-      // Membuka dialog cetak
-      window.print();
+  function handlePrint() {
+    // Membuka dialog cetak
+    window.print();
 
-      // Setelah dialog cetak ditutup, kembali ke halaman sebelumnya
-      setTimeout(() => {
-        window.close();
-      }, 500); // Tambahkan sedikit jeda untuk memastikan dialog selesai ditutup
-    }
-  </script>
+    // Setelah dialog cetak ditutup, kembali ke halaman sebelumnya
+    setTimeout(() => {
+      window.close();
+    }, 500); // Tambahkan sedikit jeda untuk memastikan dialog selesai ditutup
+  }
+</script>

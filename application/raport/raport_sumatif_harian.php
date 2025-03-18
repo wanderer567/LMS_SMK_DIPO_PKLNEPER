@@ -63,19 +63,27 @@
             $tahun_paling_baru = mysql_fetch_array(mysql_query("SELECT * FROM rb_tahun_akademik WHERE aktif = 'Ya' ORDER BY id_tahun_akademik DESC"));
 
             if (isset($_GET[tahun])) {
-              $tampil = mysql_query("SELECT a.*, e.nama_kelas, b.namamatapelajaran, b.kode_pelajaran, c.nama_guru, t.nama_tahun  FROM rb_jadwal_pelajaran a 
-                                      JOIN rb_mata_pelajaran b ON a.kode_pelajaran=b.kode_pelajaran
-                                      JOIN rb_guru c ON a.nip=c.nip 
-                                      JOIN rb_tahun_akademik t ON a.id_tahun_akademik=t.id_tahun_akademik
-                                      JOIN rb_kelas e ON a.kode_kelas=e.kode_kelas 
-                                      where a.kode_kelas='$_SESSION[kode_kelas]' AND a.id_tahun_akademik='$_GET[tahun]' ORDER BY a.hari DESC");
+              $tampil = mysql_query("SELECT a.*, e.nama_kelas, b.namamatapelajaran, b.kode_pelajaran, 
+            c.nama_guru, t.nama_tahun  
+            FROM rb_jadwal_pelajaran a 
+            LEFT JOIN rb_mata_pelajaran b ON a.kode_pelajaran = b.kode_pelajaran
+            LEFT JOIN rb_guru c ON a.nip = c.nip 
+            LEFT JOIN rb_tahun_akademik t ON a.id_tahun_akademik = t.id_tahun_akademik
+            LEFT JOIN rb_kelas e ON a.kode_kelas = e.kode_kelas 
+            WHERE a.kode_kelas = '$_SESSION[kode_kelas]' 
+            AND a.id_tahun_akademik = '$_GET[tahun]' 
+            ORDER BY a.hari DESC;");
             } else {
-              $tampil = mysql_query("SELECT a.*, e.nama_kelas, b.namamatapelajaran, b.kode_pelajaran, c.nama_guru, t.nama_tahun FROM rb_jadwal_pelajaran a 
-                                      JOIN rb_mata_pelajaran b ON a.kode_pelajaran=b.kode_pelajaran
-                                      JOIN rb_guru c ON a.nip=c.nip 
-                                      JOIN rb_tahun_akademik t ON a.id_tahun_akademik=t.id_tahun_akademik
-                                      JOIN rb_kelas e ON a.kode_kelas=e.kode_kelas 
-                                            where a.kode_kelas='$_SESSION[kode_kelas]' AND a.id_tahun_akademik='$tahun_paling_baru[id_tahun_akademik]' ORDER BY a.hari DESC");
+              $tampil = mysql_query("SELECT a.*, e.nama_kelas, b.namamatapelajaran, b.kode_pelajaran, 
+              c.nama_guru, t.nama_tahun  
+              FROM rb_jadwal_pelajaran a 
+              LEFT JOIN rb_mata_pelajaran b ON a.kode_pelajaran = b.kode_pelajaran
+              LEFT JOIN rb_guru c ON a.nip = c.nip 
+              LEFT JOIN rb_tahun_akademik t ON a.id_tahun_akademik = t.id_tahun_akademik
+              LEFT JOIN rb_kelas e ON a.kode_kelas = e.kode_kelas 
+              WHERE a.kode_kelas = '$_SESSION[kode_kelas]' 
+              AND a.id_tahun_akademik = '$_GET[tahun]' 
+ORDER BY a.hari DESC;");
             }
             $no = 1;
             while ($r = mysql_fetch_array($tampil)) {

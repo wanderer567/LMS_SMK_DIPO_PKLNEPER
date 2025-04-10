@@ -420,7 +420,7 @@
   <input type='hidden' name='id' value='$s[nip]'>
   ";
 
-  if ($_SESSION['level'] != 'superuser') {
+  if ($_SESSION['level'] == 'superuser') {
     echo "<tr><th width='120px' scope='row'>Nip</th>      <td><input type='text' class='form-control' value='$s[nip]' name='aa'></td></tr>";
   }
   echo "<tr><th scope='row'>Password</th>               <td><input type='text' class='form-control' value='$s[password]' name='ab'></td></tr>

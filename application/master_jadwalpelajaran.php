@@ -168,11 +168,15 @@
       echo "gaada apa apa";
       // echo "<script>alert('Mohon untuk menambahkan Hari dan Ruangan');</script>";
       // echo "<script>window.location='index.php?view=jadwalpelajaran&act=tambah';</script>";
-  }else{
+  // }elseif(count($_POST['hari']) <= 2){
+
+  }
+  else{
+    var_dump($_POST['ruangan']);
     var_dump($_POST['hari']);
     echo $_POST['hari'];
     echo $_POST['ruangan'];
-    echo count($_POST['hari']);
+    // echo count($_POST['hari']) <= 2;
     echo "kesini";
   }
   

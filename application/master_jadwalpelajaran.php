@@ -164,9 +164,8 @@
   if (isset($_POST['tambah'])) {
     if(!isset($_POST['hari']) && !isset($_POST['ruangan']) ){
       echo "tolong tambahkan hari pada jadwal";
+      exit;
     }
-    echo "tes";
-    exit;
       $query1 = mysql_query("INSERT INTO rb_jadwal_pelajaran VALUES(
           '',
           '$_POST[a]',

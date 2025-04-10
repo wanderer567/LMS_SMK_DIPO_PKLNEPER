@@ -194,9 +194,8 @@
     } else {
       var_dump($_POST['ruangan']);
       var_dump($_POST['hari']);
-      echo $_POST['hari'];
-      echo $_POST['ruangan'];
-      // echo count($_POST['hari']) <= 2;
+      echo count($_POST['hari']);
+      echo count($_POST['ruangan']);
       echo "kesini";
     }
 

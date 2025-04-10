@@ -112,7 +112,7 @@
                                                     WHERE kodejdwl='$r[kodejdwl]'");
 
                 echo "<tr><td>$no</td>
-                                        <td>$r[namamatapelajaran]</td>
+                                        <td><b>$r[namamatapelajaran]</b></td>
                                         <td>$r[nama_kelas]</td>
                                         <td>$r[nama_guru]</td>
                                         <td>$r[kktp]</td>";

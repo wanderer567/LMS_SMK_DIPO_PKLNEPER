@@ -350,6 +350,22 @@
             </div>";
 } elseif ($_GET[act] == 'edit') {
   if (isset($_POST[update])) {
+
+    if (!isset($_POST['hari']) && !isset($_POST['ruangan'])) {
+      echo $_POST['hari'];
+      echo $_POST['ruangan'];
+      // echo "gaada apa apa";
+      echo "<script>alert('Mohon untuk menambahkan Hari dan Ruangan');</script>";
+      echo "<script>window.location='index.php?view=jadwalpelajaran&act=tambah';</script>";
+    } elseif ($hariKosong) {
+      echo "<script>alert('Mohon untuk menambahkan Hari');</script>";
+      echo "<script>window.location='index.php?view=jadwalpelajaran&act=tambah';</script>";
+    } elseif ($ruanganKosong) {
+      echo "<script>alert('Mohon untuk menambahkan Ruangan');</script>";
+      echo "<script>window.location='index.php?view=jadwalpelajaran&act=tambah';</script>";
+    } 
+
+    
     // Update data utama di tabel rb_jadwal_pelajaran
     $query1 = mysql_query("UPDATE rb_jadwal_pelajaran SET id_tahun_akademik = '$_POST[a]',
                                                     kode_kelas = '$_POST[b]',

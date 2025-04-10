@@ -162,6 +162,9 @@
 } elseif ($_GET[act] == 'tambah') {
  
   if (isset($_POST['tambah'])) {
+    if(!isset($_POST['hari']) && !isset($_POST['ruangan']) ){
+      echo "tolong tambahkan hari pada jadwal";
+    }
     echo "tes";
     exit;
       $query1 = mysql_query("INSERT INTO rb_jadwal_pelajaran VALUES(
@@ -184,9 +187,11 @@
           $kodejdwl = mysql_insert_id();
 
           $hari = $_POST['hari'];
+          $ruangan = $_POST['ruangan'];  // Tambahan untuk ruangan
           $jam_mulai = $_POST['jam_mulai'];
           $jam_selesai = $_POST['jam_selesai'];
-          $ruangan = $_POST['ruangan']; // Tambahan untuk ruangan
+
+         
 
           foreach ($hari as $key => $value) {
               $query2 = mysql_query("INSERT INTO rb_jadwal_hari_pelajaran VALUES(

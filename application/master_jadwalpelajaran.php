@@ -264,7 +264,7 @@
                         </div>
                         <div class='col-md-2'>
                           <label for='hari' class='form-label'>Hari</label>
-                          <select class='form-control' name='hari[]'>
+                          <select required class='form-control' name='hari[]'>
                             <option value='' selected>- Pilih Hari -</option>
                             <option value='Senin'>Senin</option>
                             <option value='Selasa'>Selasa</option>
@@ -277,7 +277,7 @@
                         </div>
                         <div class='col-md-3'>
                           <label for='ruangan' class='form-label'>Ruangan</label>
-                          <select class='form-control' name='ruangan[]'>
+                          <select required class='form-control' name='ruangan[]'>
                             <option value='0' selected>- Pilih Ruangan -</option>";
                             $ruangan = mysql_query("SELECT * FROM rb_ruangan a JOIN rb_gedung b ON a.kode_gedung=b.kode_gedung");
 

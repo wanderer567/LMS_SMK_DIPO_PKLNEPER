@@ -167,6 +167,11 @@
       echo "<script>window.location='index.php?view=jadwalpelajaran&act=tambah';</script>";
       
       // exit;
+    }elseif(isset($_POST['hari'])){
+      echo "<script>alert('Mohon untuk menambahkan Ruangan');</script>";
+    }else{
+      echo "<script>alert('Mohon untuk menambahkan Hari ');</script>";
+
     }
 
     exit;

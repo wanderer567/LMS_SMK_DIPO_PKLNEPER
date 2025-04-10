@@ -168,21 +168,9 @@
       echo "gaada apa apa";
       // echo "<script>alert('Mohon untuk menambahkan Hari dan Ruangan');</script>";
       // echo "<script>window.location='index.php?view=jadwalpelajaran&act=tambah';</script>";
-  } elseif (!isset($_POST['hari'])) {
-
-    echo $_POST['hari'];
-    echo $_POST['ruangan'];
-
-      // echo "<script>alert('Mohon untuk menambahkan Hari');</script>";
-      // echo "<script>window.location='index.php?view=jadwalpelajaran&act=tambah';</script>";
-  } elseif (!$_POST['ruangan']) {
-
-    echo $_POST['hari'];
-    echo $_POST['ruangan'];
-
-      // echo "<script>alert('Mohon untuk menambahkan Ruangan');</script>";
-      // echo "<script>window.location='index.php?view=jadwalpelajaran&act=tambah';</script>";
   }else{
+    echo $_POST['hari'];
+    echo $_POST['ruangan'];
     echo "kesini";
   }
   

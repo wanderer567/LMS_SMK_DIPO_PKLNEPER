@@ -171,6 +171,7 @@
   }else{
     echo $_POST['hari'];
     echo $_POST['ruangan'];
+    echo count($_POST['hari']);
     echo "kesini";
   }
   

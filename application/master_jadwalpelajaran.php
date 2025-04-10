@@ -528,7 +528,7 @@
       <input type="text" class="form-control" name="jam_selesai[]" placeholder="hh:ii:ss" value="<?php echo date('H:i:s') ?>">
     </div>
     <div class="col-md-2">
-      <select class="form-control" name="hari[]">
+      <select required class="form-control" name="hari[]">
         <option value="" selected>- Pilih Hari -</option>
         <option value="Senin">Senin</option>
         <option value="Selasa">Selasa</option>
@@ -540,7 +540,7 @@
       </select>
     </div>
     <div class="col-md-3">
-      <select class="form-control" name="ruangan[]">
+      <select class="form-control" name="ruangan[]" required>
         <option value="0" selected>- Pilih Ruangan -</option>
         <?php
         $ruangan = mysql_query("SELECT * FROM rb_ruangan a JOIN rb_gedung b ON a.kode_gedung=b.kode_gedung");

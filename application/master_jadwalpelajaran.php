@@ -2,14 +2,14 @@
   <?php
   // Tambahkan kode ini untuk mengarahkan ke URL dengan id_tahun_akademik dan kode_kelas
   if (empty($_GET['tahun']) && empty($_GET['kelas'])) {
-      $data_terakhir = mysql_fetch_array(mysql_query("SELECT * FROM rb_tahun_akademik ORDER BY id_tahun_akademik DESC LIMIT 1"));
-      $tahun_terpilih = $data_terakhir['id_tahun_akademik'];  // Ambil ID tahun terakhir
+    $data_terakhir = mysql_fetch_array(mysql_query("SELECT * FROM rb_tahun_akademik ORDER BY id_tahun_akademik DESC LIMIT 1"));
+    $tahun_terpilih = $data_terakhir['id_tahun_akademik'];  // Ambil ID tahun terakhir
 
-      $data_kelas_terakhir = mysql_fetch_array(mysql_query("SELECT * FROM rb_kelas"));
-      $kelas_terpilih = $data_kelas_terakhir['kode_kelas'];  // Ambil ID kelas terakhir
+    $data_kelas_terakhir = mysql_fetch_array(mysql_query("SELECT * FROM rb_kelas"));
+    $kelas_terpilih = $data_kelas_terakhir['kode_kelas'];  // Ambil ID kelas terakhir
 
-      // Redirect ke URL dengan tahun dan kelas yang dipilih
-      echo "<script>document.location='index.php?view=jadwalpelajaran&tahun=$tahun_terpilih&kelas=$kelas_terpilih';</script>";
+    // Redirect ke URL dengan tahun dan kelas yang dipilih
+    echo "<script>document.location='index.php?view=jadwalpelajaran&tahun=$tahun_terpilih&kelas=$kelas_terpilih';</script>";
   }
   ?>
   <div class="col-xs-12">
@@ -20,27 +20,27 @@
             echo "Jadwal Pelajaran";
           } else {
             echo "Jadwal Pelajaran Pada Tahun " . date('Y');
-          } 
-          
+          }
+
           if (empty($_GET['tahun'])) {
             $data_terakhir = mysql_fetch_array(mysql_query("SELECT * FROM rb_tahun_akademik ORDER BY id_tahun_akademik DESC LIMIT 1"));
             $tahun_terpilih = $data_terakhir['id_tahun_akademik'];  // Ambil ID tahun terakhir
           } else {
-            $data_terakhir = mysql_fetch_array(mysql_query("SELECT * FROM rb_tahun_akademik WHERE id_tahun_akademik = '".$_GET['tahun']."'"));
+            $data_terakhir = mysql_fetch_array(mysql_query("SELECT * FROM rb_tahun_akademik WHERE id_tahun_akademik = '" . $_GET['tahun'] . "'"));
             $tahun_terpilih = $data_terakhir['id_tahun_akademik'];  // Ambil ID tahun terakhir
-          } 
+          }
 
           if (empty($_GET['kelas'])) {
             $data_kelas_terakhir = mysql_fetch_array(mysql_query("SELECT * FROM rb_kelas"));
             $kelas_terpilih = $data_kelas_terakhir['kode_kelas'];  // Ambil ID tahun terakhir
           } else {
-            $data_kelas_terakhir = mysql_fetch_array(mysql_query("SELECT * FROM rb_kelas WHERE kode_kelas = '".$_GET['kelas']."'"));
+            $data_kelas_terakhir = mysql_fetch_array(mysql_query("SELECT * FROM rb_kelas WHERE kode_kelas = '" . $_GET['kelas'] . "'"));
             $kelas_terpilih = $data_kelas_terakhir['kode_kelas'];  // Ambil ID tahun terakhir
-          } 
+          }
           ?>
         </h3>
-          <a class='pull-right btn btn-primary btn-sm' href='index.php?view=jadwalpelajaran&act=tambah'>Tambahkan Jadwal
-            Pelajaran</a>
+        <a class='pull-right btn btn-primary btn-sm' href='index.php?view=jadwalpelajaran&act=tambah'>Tambahkan Jadwal
+          Pelajaran</a>
         <form style='margin-right:5px; margin-top:0px' class='pull-right' action='' method='GET'>
           <input type="hidden" name='view' value='jadwalpelajaran'>
           <select name='tahun' style='padding:4px'>
@@ -84,7 +84,7 @@
                 <th>Kelas</th>
                 <th>Guru</th>
                 <th>Kktp</th>
-                <?php 
+                <?php
                 if ($_SESSION['level'] != 'kepala') { ?>
                   <th>Action</th>
                 <?php } ?>
@@ -124,7 +124,7 @@
                 }
                 echo "</tr>";
 
-                if($jadwal_hari){
+                if ($jadwal_hari) {
                   while ($j = mysql_fetch_array($jadwal_hari)) {
                     echo "<tr><td>#</td>
                         <td>$j[hari]</td>
@@ -158,31 +158,51 @@
   </div>
 
 
-<?php
+  <?php
 } elseif ($_GET[act] == 'tambah') {
-    
+
+  // untuk mengecek agar hari dan ruangan tidak boleh kosong
+  $hariKosong = true;
+  foreach ($_POST['hari'] as $h) {
+    if (trim($h) !== "") {
+      $hariKosong = false;
+      break;
+    }
+  }
+
+  $ruanganKosong = true;
+  foreach ($_POST['ruangan'] as $r) {
+    if (trim($r) !== "") {
+      $ruanganKosong = false;
+      break;
+    }
+  }
+
   if (isset($_POST['tambah'])) {
     if (!isset($_POST['hari']) && !isset($_POST['ruangan'])) {
       echo $_POST['hari'];
       echo $_POST['ruangan'];
       echo "gaada apa apa";
-      // echo "<script>alert('Mohon untuk menambahkan Hari dan Ruangan');</script>";
-      // echo "<script>window.location='index.php?view=jadwalpelajaran&act=tambah';</script>";
-  // }elseif(count($_POST['hari']) <= 2){
+      echo "<script>alert('Mohon untuk menambahkan Hari dan Ruangan');</script>";
+      echo "<script>window.location='index.php?view=jadwalpelajaran&act=tambah';</script>";
+    } elseif ($hariKosong) {
+      echo "<script>alert('Mohon untuk menambahkan Hari');</script>";
+      echo "<script>window.location='index.php?view=jadwalpelajaran&act=tambah';</script>";
+    } elseif ($ruanganKosong) {
+      echo "<script>alert('Mohon untuk menambahkan Ruangan');</script>";
+      echo "<script>window.location='index.php?view=jadwalpelajaran&act=tambah';</script>";
+    } else {
+      var_dump($_POST['ruangan']);
+      var_dump($_POST['hari']);
+      echo $_POST['hari'];
+      echo $_POST['ruangan'];
+      // echo count($_POST['hari']) <= 2;
+      echo "kesini";
+    }
 
-  }
-  else{
-    var_dump($_POST['ruangan']);
-    var_dump($_POST['hari']);
-    echo $_POST['hari'];
-    echo $_POST['ruangan'];
-    // echo count($_POST['hari']) <= 2;
-    echo "kesini";
-  }
-  
 
     exit;
-      $query1 = mysql_query("INSERT INTO rb_jadwal_pelajaran VALUES(
+    $query1 = mysql_query("INSERT INTO rb_jadwal_pelajaran VALUES(
           '',
           '$_POST[a]',
           '$_POST[b]',
@@ -198,18 +218,18 @@
           '$_POST[k]'
       )");
 
-      if ($query1) {
-          $kodejdwl = mysql_insert_id();
+    if ($query1) {
+      $kodejdwl = mysql_insert_id();
 
-          $hari = $_POST['hari'];
-          $ruangan = $_POST['ruangan'];  // Tambahan untuk ruangan
-          $jam_mulai = $_POST['jam_mulai'];
-          $jam_selesai = $_POST['jam_selesai'];
+      $hari = $_POST['hari'];
+      $ruangan = $_POST['ruangan'];  // Tambahan untuk ruangan
+      $jam_mulai = $_POST['jam_mulai'];
+      $jam_selesai = $_POST['jam_selesai'];
 
-         
 
-          foreach ($hari as $key => $value) {
-              $query2 = mysql_query("INSERT INTO rb_jadwal_hari_pelajaran VALUES(
+
+      foreach ($hari as $key => $value) {
+        $query2 = mysql_query("INSERT INTO rb_jadwal_hari_pelajaran VALUES(
                   '',
                   '$kodejdwl',
                   '{$jam_mulai[$key]}', 
@@ -218,16 +238,16 @@
                   '{$ruangan[$key]}' -- Tambahkan data ruangan di sini
               )");
 
-              if (!$query2) {
-                  die("Gagal menyisipkan data ke tabel rb_jadwal_hari_pelajaran: " . mysql_error());
-              }
-          }
-          echo "Data berhasil disimpan ke kedua tabel.";
-      } else {
-          die("Gagal menyisipkan data ke tabel rb_jadwal_pelajaran: " . mysql_error());
+        if (!$query2) {
+          die("Gagal menyisipkan data ke tabel rb_jadwal_hari_pelajaran: " . mysql_error());
+        }
       }
+      echo "Data berhasil disimpan ke kedua tabel.";
+    } else {
+      die("Gagal menyisipkan data ke tabel rb_jadwal_pelajaran: " . mysql_error());
+    }
 
-      echo "<script>document.location='index.php?view=jadwalpelajaran';</script>";
+    echo "<script>document.location='index.php?view=jadwalpelajaran';</script>";
   }
 
   echo "<div class='col-md-12'>
@@ -279,11 +299,11 @@
                       <div class='row mb-3'>
                         <div class='col-md-3'>
                           <label for='jamMulai' class='form-label'>Jam Mulai</label>
-                          <input type='text' class='form-control' name='jam_mulai[]' placeholder='hh:ii:ss' value='".date('H:i:s')."'>
+                          <input type='text' class='form-control' name='jam_mulai[]' placeholder='hh:ii:ss' value='" . date('H:i:s') . "'>
                         </div>
                         <div class='col-md-3'>
                           <label for='jamSelesai' class='form-label'>Jam Selesai</label>
-                          <input type='text' class='form-control' name='jam_selesai[]' placeholder='hh:ii:ss' value='".date('H:i:s')."'>
+                          <input type='text' class='form-control' name='jam_selesai[]' placeholder='hh:ii:ss' value='" . date('H:i:s') . "'>
                         </div>
                         <div class='col-md-2'>
                           <label for='hari' class='form-label'>Hari</label>
@@ -302,13 +322,13 @@
                           <label for='ruangan' class='form-label'>Ruangan</label>
                           <select required class='form-control' name='ruangan[]'>
                             <option value='0' selected>- Pilih Ruangan -</option>";
-                            $ruangan = mysql_query("SELECT * FROM rb_ruangan a JOIN rb_gedung b ON a.kode_gedung=b.kode_gedung");
+  $ruangan = mysql_query("SELECT * FROM rb_ruangan a JOIN rb_gedung b ON a.kode_gedung=b.kode_gedung");
 
-                            while ($a = mysql_fetch_array($ruangan)) {
-                              echo "<option value='$a[kode_ruangan]'>$a[nama_gedung] - $a[nama_ruangan]</option>";
-                            }
+  while ($a = mysql_fetch_array($ruangan)) {
+    echo "<option value='$a[kode_ruangan]'>$a[nama_gedung] - $a[nama_ruangan]</option>";
+  }
 
-                            echo"
+  echo "
                           </select>
                         </div>
                         <div class='col-md-1 d-flex align-items-end'>
@@ -346,7 +366,7 @@
                                                     paralel = '$_POST[f]',
                                                     jadwal_serial = '$_POST[g]',
                                                     aktif = '$_POST[k]' where kodejdwl='$_POST[id]'");
-    
+
 
     // Hapus data lama di tabel rb_jadwal_hari_pelajaran
     mysql_query("DELETE FROM rb_jadwal_hari_pelajaran WHERE kodejdwl = '$_GET[id]'");
@@ -358,7 +378,7 @@
     $ruangan = $_POST['ruangan']; // Tambahan untuk ruangan
 
     foreach ($hari as $key => $value) {
-        $query2 = mysql_query("INSERT INTO rb_jadwal_hari_pelajaran VALUES(
+      $query2 = mysql_query("INSERT INTO rb_jadwal_hari_pelajaran VALUES(
             '',
             '$_GET[id]',
             '{$jam_mulai[$key]}',
@@ -367,16 +387,16 @@
             '{$ruangan[$key]}' -- Tambahkan data ruangan di sini
         )");
 
-        if (!$query2) {
-            die("Gagal menyisipkan data ke tabel rb_jadwal_hari_pelajaran: " . mysql_error());
-        }
+      if (!$query2) {
+        die("Gagal menyisipkan data ke tabel rb_jadwal_hari_pelajaran: " . mysql_error());
+      }
     }
 
     if ($query1) {
-        echo "<script>alert('Data berhasil diupdate.');</script>";
-        echo "<script>document.location='index.php?view=jadwalpelajaran';</script>";
+      echo "<script>alert('Data berhasil diupdate.');</script>";
+      echo "<script>document.location='index.php?view=jadwalpelajaran';</script>";
     } else {
-        die("Gagal mengupdate data: " . mysql_error());
+      die("Gagal mengupdate data: " . mysql_error());
     }
 
     echo "<script>document.location='index.php?view=jadwalpelajaran';</script>";
@@ -444,14 +464,14 @@
                     </tr>
 
                     <div id='scheduleContainer'>";
-                      // Query untuk mendapatkan data jadwal berdasarkan ID tertentu
-                      $kodejdwl = $_GET['id'];
-                      $result = mysql_query("SELECT * FROM rb_jadwal_pelajaran WHERE kodejdwl = '$kodejdwl'");
-                      $row = mysql_fetch_assoc($result);
+  // Query untuk mendapatkan data jadwal berdasarkan ID tertentu
+  $kodejdwl = $_GET['id'];
+  $result = mysql_query("SELECT * FROM rb_jadwal_pelajaran WHERE kodejdwl = '$kodejdwl'");
+  $row = mysql_fetch_assoc($result);
 
-                      // Query untuk mendapatkan data hari dan jam dari tabel rb_jadwal_hari_pelajaran
-                      $hariResult = mysql_query("SELECT * FROM rb_jadwal_hari_pelajaran WHERE kodejdwl = '$kodejdwl'");
-                      echo "
+  // Query untuk mendapatkan data hari dan jam dari tabel rb_jadwal_hari_pelajaran
+  $hariResult = mysql_query("SELECT * FROM rb_jadwal_hari_pelajaran WHERE kodejdwl = '$kodejdwl'");
+  echo "
                           <div class='col-md-3'>
                               <label for='jamMulai' class='form-label'>Jam Mulai</label>
                           </div>
@@ -465,37 +485,37 @@
                                 <label for='ruangan' class='form-label'>Ruangan</label>
                           </div>";
 
-                      while ($hariRow = mysql_fetch_assoc($hariResult)) {
-                        echo "
+  while ($hariRow = mysql_fetch_assoc($hariResult)) {
+    echo "
                           <div class='row mb-3'>
                               <div class='col-md-3'>
-                                  <input type='text' class='form-control' name='jam_mulai[]' placeholder='hh:ii:ss' value='".$hariRow['jam_mulai']."'>
+                                  <input type='text' class='form-control' name='jam_mulai[]' placeholder='hh:ii:ss' value='" . $hariRow['jam_mulai'] . "'>
                               </div>
                               <div class='col-md-3'>
-                                  <input type='text' class='form-control' name='jam_selesai[]' placeholder='hh:ii:ss' value='".$hariRow['jam_selesai']."'>
+                                  <input type='text' class='form-control' name='jam_selesai[]' placeholder='hh:ii:ss' value='" . $hariRow['jam_selesai'] . "'>
                               </div>
                               <div class='col-md-2'>
                                   <select class='form-control' name='hari[]'>
-                                      <option value='' ".($hariRow['hari'] == '' ? 'selected' : '').">- Pilih Hari -</option>
-                                      <option value='Senin' ".($hariRow['hari'] == 'Senin' ? 'selected' : '').">Senin</option>
-                                      <option value='Selasa' ".($hariRow['hari'] == 'Selasa' ? 'selected' : '').">Selasa</option>
-                                      <option value='Rabu' ".($hariRow['hari'] == 'Rabu' ? 'selected' : '').">Rabu</option>
-                                      <option value='Kamis' ".($hariRow['hari'] == 'Kamis' ? 'selected' : '').">Kamis</option>
-                                      <option value='Jumat' ".($hariRow['hari'] == 'Jumat' ? 'selected' : '').">Jumat</option>
-                                      <option value='Sabtu' ".($hariRow['hari'] == 'Sabtu' ? 'selected' : '').">Sabtu</option>
-                                      <option value='Minggu' ".($hariRow['hari'] == 'Minggu' ? 'selected' : '').">Minggu</option>
+                                      <option value='' " . ($hariRow['hari'] == '' ? 'selected' : '') . ">- Pilih Hari -</option>
+                                      <option value='Senin' " . ($hariRow['hari'] == 'Senin' ? 'selected' : '') . ">Senin</option>
+                                      <option value='Selasa' " . ($hariRow['hari'] == 'Selasa' ? 'selected' : '') . ">Selasa</option>
+                                      <option value='Rabu' " . ($hariRow['hari'] == 'Rabu' ? 'selected' : '') . ">Rabu</option>
+                                      <option value='Kamis' " . ($hariRow['hari'] == 'Kamis' ? 'selected' : '') . ">Kamis</option>
+                                      <option value='Jumat' " . ($hariRow['hari'] == 'Jumat' ? 'selected' : '') . ">Jumat</option>
+                                      <option value='Sabtu' " . ($hariRow['hari'] == 'Sabtu' ? 'selected' : '') . ">Sabtu</option>
+                                      <option value='Minggu' " . ($hariRow['hari'] == 'Minggu' ? 'selected' : '') . ">Minggu</option>
                                   </select>
                               </div>
 
                               <div class='col-md-3'>
                                 <select class='form-control' name='ruangan[]'>
                                   <option value='0'>- Pilih Ruangan -</option>";
-                                  $ruangan = mysql_query("SELECT * FROM rb_ruangan a JOIN rb_gedung b ON a.kode_gedung=b.kode_gedung");
-                                  while ($a = mysql_fetch_array($ruangan)) {
-                                      $selected = ($a['kode_ruangan'] == $hariRow['kode_ruangan']) ? "selected" : "";
-                                      echo "<option value='$a[kode_ruangan]' $selected>$a[nama_gedung] - $a[nama_ruangan]</option>";
-                                  }
-                                  echo"
+    $ruangan = mysql_query("SELECT * FROM rb_ruangan a JOIN rb_gedung b ON a.kode_gedung=b.kode_gedung");
+    while ($a = mysql_fetch_array($ruangan)) {
+      $selected = ($a['kode_ruangan'] == $hariRow['kode_ruangan']) ? "selected" : "";
+      echo "<option value='$a[kode_ruangan]' $selected>$a[nama_gedung] - $a[nama_ruangan]</option>";
+    }
+    echo "
                                 </select>
                               </div>
 
@@ -505,9 +525,9 @@
                                   </span>
                               </div>
                           </div>";
-                      }
+  }
 
-                  echo "</div>
+  echo "</div>
                   <br>
                   <button type='button' class='btn btn-primary mb-3' onclick='addRow()'>Tambah Hari dan Jam</button>
                   <br><br>
@@ -537,10 +557,10 @@
 
 <script>
   function addRow() {
-  const container = document.getElementById('scheduleContainer');
-  const row = document.createElement('div');
-  row.classList.add('row', 'mb-3');
-  row.innerHTML = `
+    const container = document.getElementById('scheduleContainer');
+    const row = document.createElement('div');
+    row.classList.add('row', 'mb-3');
+    row.innerHTML = `
     <div class="col-md-3">
       <input type="text" class="form-control" name="jam_mulai[]" placeholder="hh:ii:ss" value="<?php echo date('H:i:s') ?>">
     </div>
@@ -574,10 +594,10 @@
       <span style="cursor: pointer; color: red;" onclick="removeRow(this)">&#10005;</span>
     </div>
   `;
-  container.appendChild(row);
-}
+    container.appendChild(row);
+  }
 
-function removeRow(button) {
-  button.closest('.row').remove();
-}
+  function removeRow(button) {
+    button.closest('.row').remove();
+  }
 </script>

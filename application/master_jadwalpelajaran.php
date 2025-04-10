@@ -194,7 +194,7 @@
     } 
 
 
-    exit;
+    // exit;
     $query1 = mysql_query("INSERT INTO rb_jadwal_pelajaran VALUES(
           '',
           '$_POST[a]',

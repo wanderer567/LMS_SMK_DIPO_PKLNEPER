@@ -162,17 +162,17 @@
 } elseif ($_GET[act] == 'tambah') {
  
   if (isset($_POST['tambah'])) {
-    if(!isset($_POST['hari']) && !isset($_POST['ruangan']) ){
-      echo "<script>alert('Mohon untuk menambahkan Hari dan ruangan');</script>";
+    if (!isset($_POST['hari']) && !isset($_POST['ruangan'])) {
+      echo "<script>alert('Mohon untuk menambahkan Hari dan Ruangan');</script>";
       echo "<script>window.location='index.php?view=jadwalpelajaran&act=tambah';</script>";
-      
-      // exit;
-    }elseif(isset($_POST['hari'])){
+  } elseif (!isset($_POST['hari'])) {
+      echo "<script>alert('Mohon untuk menambahkan Hari');</script>";
+      echo "<script>window.location='index.php?view=jadwalpelajaran&act=tambah';</script>";
+  } elseif (!isset($_POST['ruangan'])) {
       echo "<script>alert('Mohon untuk menambahkan Ruangan');</script>";
-    }else{
-      echo "<script>alert('Mohon untuk menambahkan Hari ');</script>";
-
-    }
+      echo "<script>window.location='index.php?view=jadwalpelajaran&act=tambah';</script>";
+  } 
+  
 
     exit;
       $query1 = mysql_query("INSERT INTO rb_jadwal_pelajaran VALUES(

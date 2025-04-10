@@ -160,9 +160,10 @@
 
 <?php
 } elseif ($_GET[act] == 'tambah') {
-  echo "tes";
-  exit;
+ 
   if (isset($_POST['tambah'])) {
+    echo "tes";
+    exit;
       $query1 = mysql_query("INSERT INTO rb_jadwal_pelajaran VALUES(
           '',
           '$_POST[a]',

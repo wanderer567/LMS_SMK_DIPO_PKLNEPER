@@ -191,13 +191,7 @@
     } elseif ($ruanganKosong) {
       echo "<script>alert('Mohon untuk menambahkan Ruangan');</script>";
       echo "<script>window.location='index.php?view=jadwalpelajaran&act=tambah';</script>";
-    } else {
-      var_dump($_POST['ruangan']);
-      var_dump($_POST['hari']);
-      echo count($_POST['hari']);
-      echo count($_POST['ruangan']);
-      echo "kesini";
-    }
+    } 
 
 
     exit;

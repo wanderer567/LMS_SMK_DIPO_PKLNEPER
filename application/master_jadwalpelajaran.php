@@ -356,13 +356,15 @@
       echo $_POST['ruangan'];
       // echo "gaada apa apa";
       echo "<script>alert('Mohon untuk menambahkan Hari dan Ruangan');</script>";
-      echo "<script>window.location='index.php?view=jadwalpelajaran&act=tambah';</script>";
+echo "<script>window.location='index.php?view=jadwalpelajaran&act=edit&id=" . $_GET['id'] . "';</script>";
     } elseif ($hariKosong) {
       echo "<script>alert('Mohon untuk menambahkan Hari');</script>";
-      echo "<script>window.location='index.php?view=jadwalpelajaran&act=tambah';</script>";
+      echo "<script>window.location='index.php?view=jadwalpelajaran&act=edit&id=" . $_GET['id'] . "';</script>";
+
     } elseif ($ruanganKosong) {
       echo "<script>alert('Mohon untuk menambahkan Ruangan');</script>";
-      echo "<script>window.location='index.php?view=jadwalpelajaran&act=tambah';</script>";
+      echo "<script>window.location='index.php?view=jadwalpelajaran&act=edit&id=" . $_GET['id'] . "';</script>";
+
     } 
 
     

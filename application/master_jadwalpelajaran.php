@@ -167,14 +167,16 @@
       echo "<script>window.location='index.php?view=jadwalpelajaran&act=tambah';</script>";
       
       // exit;
-    }elseif(isset($_POST['hari'])){
+    }elseif(isset($_POST['hari']) && !isset($_POST['ruangan'])){
       echo "<script>alert('Mohon untuk menambahkan Ruangan');</script>";
-    }else{
+    }elseif(!isset($_POST['hari']) && isset($_POST['ruangan'])){
       echo "<script>alert('Mohon untuk menambahkan Hari ');</script>";
+    }else{
+      echo "gatau";
+      exit;
 
     }
 
-    // exit;
       $query1 = mysql_query("INSERT INTO rb_jadwal_pelajaran VALUES(
           '',
           '$_POST[a]',

@@ -1,6 +1,6 @@
-<?php if ($_GET[act] == '') { 
+<?php if ($_GET[act] == '') {
   cek_session_admin();
-  
+
   ?>
 
   <div class="container-fluid">
@@ -80,7 +80,7 @@
   </div><!-- /.container-fluid -->
 
 
-<?php
+  <?php
 } elseif ($_GET[act] == 'tambahguru') {
   if (isset($_POST[tambah])) {
     $id_waka = mysql_fetch_array(mysql_query("SELECT * FROM rb_jenis_ptk WHERE jenis_ptk LIKE '%kulum%' "));
@@ -93,8 +93,8 @@
     // var_dump($id_mapel);
     // echo '</pre>';
     // exit;
-    
-    if(($_POST['as'] == $id_waka['id_jenis_ptk']) || ($_POST['as'] == $id_kesiswaan['id_jenis_ptk']) || ($_POST['as'] == $id_mutu['id_jenis_ptk']) || ($_POST['as'] == $id_bk['id_jenis_ptk'])  ){
+
+    if (($_POST['as'] == $id_waka['id_jenis_ptk']) || ($_POST['as'] == $id_kesiswaan['id_jenis_ptk']) || ($_POST['as'] == $id_mutu['id_jenis_ptk']) || ($_POST['as'] == $id_bk['id_jenis_ptk'])) {
       // var_dump($_POST['as']);
       // echo 'masuk';
       $nip = $_POST['aa'] . rand(10, 99);
@@ -108,33 +108,33 @@
       '$_POST[bq]','$_POST[br]','$_POST[bs]','$_POST[bt]','$_POST[bw]','$_POST[bu]','')");
     }
 
-      $rtrw = explode('/', $_POST[al]);
-      $rt = $rtrw[0];
-      $rw = $rtrw[1];
-      $dir_gambar = 'foto_pegawai/';
-      $filename = basename($_FILES['ax']['name']);
-      $filenamee = date("YmdHis") . '-' . basename($_FILES['ax']['name']);
-      $uploadfile = $dir_gambar . $filenamee;
-      if ($filename != '') {
-        if (move_uploaded_file($_FILES['ax']['tmp_name'], $uploadfile)) {
-          mysql_query("INSERT INTO rb_guru VALUES('$nip','$_POST[ab]','$_POST[ac]','$_POST[af]','$_POST[ad]',
-                             '$_POST[ae]','$_POST[ba]','$_POST[bv]','$_POST[aq]','$_POST[au]','$_POST[as]','$_POST[ar]', 
-                             '$_POST[ag]','$_POST[ak]','$rt','$rw','$_POST[am]','$_POST[an]','$_POST[ao]','$_POST[ap]',
-                             '$_POST[ai]','$_POST[ah]','$_POST[aj]','$_POST[at]','$_POST[av]','$_POST[bb]','$_POST[bc]', 
-                             '$_POST[bd]','$_POST[be]','$_POST[bf]','$_POST[bg]','$_POST[bi]','$_POST[bh]','$_POST[bj]',
-                             '$_POST[aw]','$_POST[bk]','$_POST[bl]','$_POST[bm]','$_POST[bn]','$_POST[bo]','$_POST[bp]',
-                             '$_POST[bq]','$_POST[br]','$_POST[bs]','$_POST[bt]','$_POST[bw]','$_POST[bu]','$filenamee')");
-        }
-      } else {
+    $rtrw = explode('/', $_POST[al]);
+    $rt = $rtrw[0];
+    $rw = $rtrw[1];
+    $dir_gambar = 'foto_pegawai/';
+    $filename = basename($_FILES['ax']['name']);
+    $filenamee = date("YmdHis") . '-' . basename($_FILES['ax']['name']);
+    $uploadfile = $dir_gambar . $filenamee;
+    if ($filename != '') {
+      if (move_uploaded_file($_FILES['ax']['tmp_name'], $uploadfile)) {
         mysql_query("INSERT INTO rb_guru VALUES('$nip','$_POST[ab]','$_POST[ac]','$_POST[af]','$_POST[ad]',
                              '$_POST[ae]','$_POST[ba]','$_POST[bv]','$_POST[aq]','$_POST[au]','$_POST[as]','$_POST[ar]', 
                              '$_POST[ag]','$_POST[ak]','$rt','$rw','$_POST[am]','$_POST[an]','$_POST[ao]','$_POST[ap]',
                              '$_POST[ai]','$_POST[ah]','$_POST[aj]','$_POST[at]','$_POST[av]','$_POST[bb]','$_POST[bc]', 
                              '$_POST[bd]','$_POST[be]','$_POST[bf]','$_POST[bg]','$_POST[bi]','$_POST[bh]','$_POST[bj]',
                              '$_POST[aw]','$_POST[bk]','$_POST[bl]','$_POST[bm]','$_POST[bn]','$_POST[bo]','$_POST[bp]',
-                             '$_POST[bq]','$_POST[br]','$_POST[bs]','$_POST[bt]','$_POST[bw]','$_POST[bu]','')");
+                             '$_POST[bq]','$_POST[br]','$_POST[bs]','$_POST[bt]','$_POST[bw]','$_POST[bu]','$filenamee')");
       }
-    
+    } else {
+      mysql_query("INSERT INTO rb_guru VALUES('$nip','$_POST[ab]','$_POST[ac]','$_POST[af]','$_POST[ad]',
+                             '$_POST[ae]','$_POST[ba]','$_POST[bv]','$_POST[aq]','$_POST[au]','$_POST[as]','$_POST[ar]', 
+                             '$_POST[ag]','$_POST[ak]','$rt','$rw','$_POST[am]','$_POST[an]','$_POST[ao]','$_POST[ap]',
+                             '$_POST[ai]','$_POST[ah]','$_POST[aj]','$_POST[at]','$_POST[av]','$_POST[bb]','$_POST[bc]', 
+                             '$_POST[bd]','$_POST[be]','$_POST[bf]','$_POST[bg]','$_POST[bi]','$_POST[bh]','$_POST[bj]',
+                             '$_POST[aw]','$_POST[bk]','$_POST[bl]','$_POST[bm]','$_POST[bn]','$_POST[bo]','$_POST[bp]',
+                             '$_POST[bq]','$_POST[br]','$_POST[bs]','$_POST[bt]','$_POST[bw]','$_POST[bu]','')");
+    }
+
     echo "<script>document.location='index.php?view=guru&act=detailguru&id=" . $_POST[aa] . "';</script>";
   }
 
@@ -267,11 +267,11 @@
 } elseif ($_GET[act] == 'editguru') {
 
 
-  if($_SESSION['level'] != 'superuser'){
+  if ($_SESSION['level'] != 'superuser') {
     $nip = $_GET['id'];
-    if($nip != $_SESSION['id']){
+    if ($nip != $_SESSION['id']) {
       echo "<script>document.location='index.php';</script>";
-    } 
+    }
   }
 
   if (isset($_POST[update1])) {
@@ -414,12 +414,16 @@
   } else {
     echo "<img class='img-thumbnail img-fluid w-100' src='foto_pegawai/$s[foto]'>";
   }
-  // <tr><th width='120px' scope='row'>Nip</th>      <td><input type='text' class='form-control' value='$s[nip]' name='aa'></td></tr>
   echo "</th>
-                           </center>
-                    </tr>
-                    <input type='hidden' name='id' value='$s[nip]'>
-                    <tr><th scope='row'>Password</th>               <td><input type='text' class='form-control' value='$s[password]' name='ab'></td></tr>
+  </center>
+  </tr>
+  <input type='hidden' name='id' value='$s[nip]'>
+  ";
+
+  if ($_SESSION['level'] != 'superuser') {
+    echo "<tr><th width='120px' scope='row'>Nip</th>      <td><input type='text' class='form-control' value='$s[nip]' name='aa'></td></tr>";
+  }
+  echo "<tr><th scope='row'>Password</th>               <td><input type='text' class='form-control' value='$s[password]' name='ab'></td></tr>
                     <tr><th scope='row'>Nama Lengkap</th>           <td><input type='text' class='form-control' value='$s[nama_guru]' name='ac'></td></tr>
                     <tr><th scope='row'>Tempat Lahir</th>           <td><input type='text' class='form-control' value='$s[tempat_lahir]' name='ad'></td></tr>
                     <tr><th scope='row'>Tanggal Lahir</th>          <td><input type='date' class='form-control' value='$s[tanggal_lahir]' name='ae'></td></tr>
@@ -557,13 +561,13 @@
                 <div style='clear:both'></div>
                         <div class='box-footer'>
                           <button type='submit' name='update1' class='btn btn-info'>Update</button>";
-                          if($_SESSION != 'superuser' && $_SESSION[is_penjamin_mutu] == false ){
-                            echo"<a href='index.php'><button type='button' class='btn btn-default pull-right'>Cancel</button></a>";
-                          }else{
-                            echo"<a href='index.php?view=guru'><button type='button' class='btn btn-default pull-right'>Cancel</button></a>";
+  if ($_SESSION != 'superuser' && $_SESSION[is_penjamin_mutu] == false) {
+    echo "<a href='index.php'><button type='button' class='btn btn-default pull-right'>Cancel</button></a>";
+  } else {
+    echo "<a href='index.php?view=guru'><button type='button' class='btn btn-default pull-right'>Cancel</button></a>";
 
-                          }
-              echo"</div> 
+  }
+  echo "</div> 
               </div>
             </form>
             </div>";
@@ -794,7 +798,7 @@
                                                             <a class='btn btn-primary' href='javascript:;'>
                                                               <span class='glyphicon glyphicon-search'></span> Kirim Surat dokter atau yang lain"; ?>
   <input type='file' class='files' name='c' onchange='$("#upload-file-info").html($(this).val());'>
-<?php echo "</a> <span style='width:155px' class='label label-info' id='upload-file-info'></span>
+  <?php echo "</a> <span style='width:155px' class='label label-info' id='upload-file-info'></span>
                                                           </div>
       </td></tr>
         
@@ -853,7 +857,7 @@
 }
 ?>
 <script>
-  $(document).ready(function() {
+  $(document).ready(function () {
     // Mengecek apakah ada pemberitahuan untuk ditampilkan
     $('#myModal').modal('show');
 
@@ -866,29 +870,29 @@
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
 <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
 <script>
-    document.getElementById('cancelButton').onclick = function() {
-        history.back();
-    };
+  document.getElementById('cancelButton').onclick = function () {
+    history.back();
+  };
 </script>
 
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script>
-    $(document).ready(function () {
-        $("#id_jenis_ptk").change(function () {
-            const selectedValue = $(this).val(); // Ambil value yang dipilih
+  $(document).ready(function () {
+    $("#id_jenis_ptk").change(function () {
+      const selectedValue = $(this).val(); // Ambil value yang dipilih
 
-            // Kirim data menggunakan AJAX
-            $.ajax({
-                url: "", // Kosongkan karena di file yang sama
-                type: "POST",
-                data: { id_jenis_ptk: selectedValue },
-                success: function (response) {
-                    console.log("Respons dari PHP:", response); // Lihat hasilnya di console
-                },
-                error: function (xhr, status, error) {
-                    console.error("Error:", error);
-                },
-            });
-        });
+      // Kirim data menggunakan AJAX
+      $.ajax({
+        url: "", // Kosongkan karena di file yang sama
+        type: "POST",
+        data: { id_jenis_ptk: selectedValue },
+        success: function (response) {
+          console.log("Respons dari PHP:", response); // Lihat hasilnya di console
+        },
+        error: function (xhr, status, error) {
+          console.error("Error:", error);
+        },
+      });
     });
+  });
 </script>

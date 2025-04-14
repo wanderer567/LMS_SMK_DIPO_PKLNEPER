@@ -1,4 +1,7 @@
 <section class="col-lg-7 connectedSortable">
+    <?php
+    echo 'PHP Version: ' . phpversion();
+    ?>
     <?php //include "home_grafik.php"; ?>
 
     <img src="foto/diponegoro.jpg" class="" style="width: 100%; height: auto;" alt="Foto SMK">

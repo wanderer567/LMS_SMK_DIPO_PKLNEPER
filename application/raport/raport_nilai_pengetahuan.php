@@ -72,7 +72,7 @@
         <div class='panel-body' style='overflow-x: auto; display: block;'>
               <table class='table table-bordered table-striped'>
                                 <tr>
-                                  <th style='border:1px solid #e3e3e3' width='30px' rowspan='2'>No111</th>
+                                  <th style='border:1px solid #e3e3e3' width='30px' rowspan='2'>No</th>
                                   <th style='border:1px solid #e3e3e3' width='170px' rowspan='2'>Nama Lengkap</th>
                                   <th style='border:1px solid #e3e3e3' colspan='3'><center>Penilaian</center></th>
                                   <th style='border:1px solid #e3e3e3; width:55px' rowspan='2'><center>Nilai Rapor</center></th>
@@ -91,7 +91,6 @@
                               $no = 1;
                               $tampil = mysql_query("SELECT * FROM rb_siswa where kode_kelas='$_GET[id]' ORDER BY id_siswa");
                               while($r=mysql_fetch_array($tampil)){
-                                var_dump($r);
                                 
                                 $bobotHarian =  mysql_fetch_array(mysql_query("SELECT * FROM rb_bobot_raport WHERE id=1"));
                                 $bobotSTS =  mysql_fetch_array(mysql_query("SELECT * FROM rb_bobot_raport WHERE id=2"));
@@ -179,7 +178,6 @@
 
                                     $pe = mysql_query("SELECT * FROM rb_nilai_pengetahuan where kodejdwl='$_GET[jdwl]' AND nisn='$r[nisn]'");
                                     while ($n = mysql_fetch_array($pe)){
-                                      var_dump('N =  ' . $n);
                                     $ratarata = average(array($n[nilai1],$n[nilai2],$n[nilai3],$n[nilai4],$n[nilai5]));
                                     // $cekpredikat = mysql_num_rows(mysql_query("SELECT * FROM rb_predikat where kode_kelas='$_GET[id]'"));
                                     // if ($cekpredikat >= 1){

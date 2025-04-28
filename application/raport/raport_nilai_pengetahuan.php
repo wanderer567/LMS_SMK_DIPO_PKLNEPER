@@ -179,6 +179,7 @@
 
                                     $pe = mysql_query("SELECT * FROM rb_nilai_pengetahuan where kodejdwl='$_GET[jdwl]' AND nisn='$r[nisn]'");
                                     while ($n = mysql_fetch_array($pe)){
+                                      var_dump('N =  ' . $n);
                                     $ratarata = average(array($n[nilai1],$n[nilai2],$n[nilai3],$n[nilai4],$n[nilai5]));
                                     // $cekpredikat = mysql_num_rows(mysql_query("SELECT * FROM rb_predikat where kode_kelas='$_GET[id]'"));
                                     // if ($cekpredikat >= 1){

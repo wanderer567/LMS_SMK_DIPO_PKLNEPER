@@ -775,7 +775,7 @@
     // Redirect setelah semua proses selesai
     // $kelas = $_POST['kelas'];
     // $kd = $_POST['kelas'];
-    echo "<script>document.location='index.php?view=rekapsrl&id=" . $_POST['kelas'] . "&kd=" . $_POST['pelajaran'] . "&idjr=" . $_POST['jdwl'] . "&tgl=" . $_GET['tgl'] . "&jam=" . $_GET['jam'] . "';</script>";
+    echo "<script>document.location='index.php?view=rekapsrl&id=" . $_POST['kelas'] . "&kd=" . $_POST['pelajaran'] . "&idjr=" . $_POST['jdwl'] . "&tgl=" . $_GET['tgl'] . "&jam=" . $_GET['jam'] . "&status=" . 'absen' . "';</script>";
     // echo "<script>document.location='index.php?view=absensiswa&act=tampilabsen&id=" . $_POST['kelas'] . "&kd=" . $_POST['pelajaran'] . "&idjr=" . $_POST['jdwl'] . "&tgl=" . $_GET['tgl'] . "&jam=" . $_GET['jam'] . "';</script>";
   }
 } elseif ($_GET[act] == 'detailabsenguru') { ?>

@@ -161,6 +161,9 @@
                                             // var_dump($queryInsert);
                     mysql_query($queryInsert);
                   }
+                  if($_GET['status'] == 'absen'){
+                    echo "status absen";
+                  }
 
                   echo round($rataRata, 2); // Tampilkan nilai rata-rata
                 } else {

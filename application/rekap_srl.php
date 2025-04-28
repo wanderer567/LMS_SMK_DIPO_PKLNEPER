@@ -56,9 +56,9 @@
                 $header_count = mysql_num_rows($headers);
 
                 if ($header_count > 0) {
-                    echo "<th colspan='$header_count'>SUMATIF LINGKUP MATERI</th>";
+                  echo "<th colspan='$header_count'>SUMATIF LINGKUP MATERI</th>";
                 } else {
-                    echo "<th colspan='1'>Tidak ada data</th>"; // Menampilkan pesan jika tidak ada data
+                  echo "<th colspan='1'>Tidak ada data</th>"; // Menampilkan pesan jika tidak ada data
                 }
                 ?>
                 <th rowspan="2">Nilai Tertinggi</th>
@@ -72,7 +72,7 @@
                 while ($header = mysql_fetch_array($headers)) {
                   $tanggalArray[] = $header['tanggal'];
                   echo "<th>{$header['tujuan_pembelajaran']}</th>";
-                  $headerCells[] = $header['tujuan_pembelajaran']; 
+                  $headerCells[] = $header['tujuan_pembelajaran'];
                 }
                 ?>
               </tr>
@@ -112,14 +112,14 @@
                   echo "<td>" . (isset($abs['total']) ? $abs['total'] : 0) . "</td>";
 
                 }
-                $maxIndex = array_search(max($nilaiArray), $nilaiArray); 
+                $maxIndex = array_search(max($nilaiArray), $nilaiArray);
                 echo "<td class='nilai-max'>";
                 echo "<input type='hidden' name='header-nilai-tertinggi' value='{$headerCells[$maxIndex]}'/>";
                 $nilaiTertinggi = max($nilaiArray);
                 echo $nilaiTertinggi; // Memastikan nilai tertinggi ditampilkan
                 echo "</td>";
 
-                $minIndex = array_search(min($nilaiArray), $nilaiArray); 
+                $minIndex = array_search(min($nilaiArray), $nilaiArray);
                 echo "<td class='nilai-min'>";
                 echo "<input type='hidden' name='header-nilai-tertinggi' value='{$headerCells[$minIndex]}'/>";
                 $nilaiTerendah = min($nilaiArray);
@@ -128,7 +128,7 @@
 
                 // $minIndex = array_search(min($nilaiArray), $nilaiArray); 
                 // echo"<td class='nilai-min'><input type='hidden' name='header-nilai-terendah' value='{$headerCells[$minIndex]}'/>"
-                
+            
                 // .min($nilaiArray).
                 // "</td>";
                 // Hitung rata-rata
@@ -147,7 +147,7 @@
                     mysql_query($queryUpdate);
                   } else {
                     // echo "else ini";
-
+            
                     // Jika data belum ada, lakukan insert
                     $queryInsert = "INSERT INTO rb_nilai_srl (id_nilai_srl,kodejdwl, nisn, nilai, nilai_tertinggi, nilai_terendah, waktu_input)
 
@@ -158,11 +158,11 @@
                                             '" . mysql_real_escape_string($nilaiTertinggi) . "', 
                                             '" . mysql_real_escape_string($nilaiTerendah) . "', 
                                             NOW())";
-                                            // var_dump($queryInsert);
+                    // var_dump($queryInsert);
                     mysql_query($queryInsert);
                   }
-                  if($_GET['status'] == 'absen'){
-                    echo "status absen";
+                  if ($_GET['absen'] == 'true') {
+                    echo "<script>document.location='index.php?view=absensiswa&act=tampilabsen&id=" . $_GET['id'] . "&kd=" . $_GET['kd'] . "&idjr=" . $_GET['idjr'] . "&tgl=" . $_GET['tgl'] . "&jam=" . $_GET['jam'] . "';</script>";
                   }
 
                   echo round($rataRata, 2); // Tampilkan nilai rata-rata
@@ -174,12 +174,12 @@
                 echo "<td>";
                 $cekNilai = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_srl WHERE kodejdwl='" . mysql_real_escape_string($_GET['idjr']) . "' AND nisn='" . mysql_real_escape_string($r['nisn']) . "'"));
                 if ($cekNilai && $cekNilai['nilai'] < $kk['kktp']) {
-                    echo "<a href='#' style='color: red;'>Remedial</a>";
+                  echo "<a href='#' style='color: red;'>Remedial</a>";
                 } else {
-                    echo "<span style='color: green;'>Lulus</span>";
+                  echo "<span style='color: green;'>Lulus</span>";
                 }
                 echo "</td>";
-                
+
                 echo "</tr>";
 
                 $no++;
@@ -191,12 +191,12 @@
       </div>
     </div>
   </div>
-<?php 
-}elseif($_GET['act'] == 'rekapsiswa') {
-cek_session_siswa();
-?>
+<?php
+} elseif ($_GET['act'] == 'rekapsiswa') {
+  cek_session_siswa();
+  ?>
 
-<div class="col-xs-12">
+  <div class="col-xs-12">
     <div class="box">
       <div class="box-header">
         <h3 class="box-title">
@@ -222,9 +222,9 @@ cek_session_siswa();
                 $header_count = mysql_num_rows($headers);
 
                 // if ($header_count > 0) {
-                    echo "<th colspan='$header_count'>SUMATIF LINGKUP MATERI</th>";
+                echo "<th colspan='$header_count'>SUMATIF LINGKUP MATERI</th>";
                 // } else {
-                    // echo "<th colspan='1'>Tidak ada data</th>"; // Menampilkan pesan jika tidak ada data
+                // echo "<th colspan='1'>Tidak ada data</th>"; // Menampilkan pesan jika tidak ada data
                 // }
                 ?>
                 <th rowspan="2">Nilai Tertinggi</th>
@@ -238,13 +238,13 @@ cek_session_siswa();
                 while ($header = mysql_fetch_array($headers)) {
                   $tanggalArray[] = $header['tanggal'];
                   echo "<th>{$header['tujuan_pembelajaran']}</th>";
-                  $headerCells[] = $header['tujuan_pembelajaran']; 
+                  $headerCells[] = $header['tujuan_pembelajaran'];
                 }
 
-                if($header_count == 0){
+                if ($header_count == 0) {
                   echo "<th>Tidak ada tujuan pemb.</th>";
                 }
-                
+
                 ?>
               </tr>
             </thead>
@@ -264,9 +264,9 @@ cek_session_siswa();
                     <input type='hidden' value='$r[nisn]' name='nisn[$no]'>
                   </td>
                   <td>$kk[kktp]</td>";
-                  if($header_count == 0){
-                    echo "<td>Tidak ada </td>"; 
-                  }
+                if ($header_count == 0) {
+                  echo "<td>Tidak ada </td>";
+                }
 
                 // Loop untuk nilai absensi
                 for ($i = 0; $i < $header_count; $i++) {
@@ -277,25 +277,25 @@ cek_session_siswa();
                   $totalAbsensi += (isset($abs['total']) ? $abs['total'] : 0); // Tambahkan absensi
                   $nilaiArray[] = isset($abs['total']) ? $abs['total'] : 0; // Simpan nilai absensi ke dalam array
                   echo "<td>" . (isset($abs['total']) ? $abs['total'] : 0) . "</td>";
-  
+
                 }
-                $maxIndex = array_search(max($nilaiArray), $nilaiArray); 
+                $maxIndex = array_search(max($nilaiArray), $nilaiArray);
                 echo "<td class='nilai-max'>";
                 echo "<input type='hidden' name='header-nilai-tertinggi' value='{$headerCells[$maxIndex]}'/>";
                 $nilaiTertinggi = max($nilaiArray);
-                echo isset($nilaiTertinggi) ? $nilaiTertinggi : 0 ; // Memastikan nilai tertinggi ditampilkan
+                echo isset($nilaiTertinggi) ? $nilaiTertinggi : 0; // Memastikan nilai tertinggi ditampilkan
                 echo "</td>";
 
-                $minIndex = array_search(min($nilaiArray), $nilaiArray); 
+                $minIndex = array_search(min($nilaiArray), $nilaiArray);
                 echo "<td class='nilai-min'>";
                 echo "<input type='hidden' name='header-nilai-tertinggi' value='{$headerCells[$minIndex]}'/>";
                 $nilaiTerendah = min($nilaiArray);
-                echo isset($nilaiTerendah) ? $nilaiTerendah : 0 ; // Memastikan nilai tertinggi ditampilkan                // Memastikan nilai tertinggi ditampilkan
+                echo isset($nilaiTerendah) ? $nilaiTerendah : 0; // Memastikan nilai tertinggi ditampilkan                // Memastikan nilai tertinggi ditampilkan
                 echo "</td>";
 
                 // $minIndex = array_search(min($nilaiArray), $nilaiArray); 
                 // echo"<td class='nilai-min'><input type='hidden' name='header-nilai-terendah' value='{$headerCells[$minIndex]}'/>"
-                
+            
                 // .min($nilaiArray).
                 // "</td>";
                 // Hitung rata-rata
@@ -313,12 +313,12 @@ cek_session_siswa();
                 echo "<td>";
                 $cekNilai = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_srl WHERE kodejdwl='" . mysql_real_escape_string($_GET['idjr']) . "' AND nisn='" . mysql_real_escape_string($r['nisn']) . "'"));
                 if ($cekNilai && $cekNilai['nilai'] < $kk['kktp']) {
-                    echo "<a href='#' style='color: red;'>Remedial</a>";
+                  echo "<a href='#' style='color: red;'>Remedial</a>";
                 } else {
-                    echo "<span style='color: green;'>Lulus</span>";
+                  echo "<span style='color: green;'>Lulus</span>";
                 }
                 echo "</td>";
-                
+
                 echo "</tr>";
 
                 $no++;
@@ -331,4 +331,3 @@ cek_session_siswa();
     </div>
   </div>
 <?php } ?>
-

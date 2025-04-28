@@ -72,7 +72,7 @@
         <div class='panel-body' style='overflow-x: auto; display: block;'>
               <table class='table table-bordered table-striped'>
                                 <tr>
-                                  <th style='border:1px solid #e3e3e3' width='30px' rowspan='2'>No</th>
+                                  <th style='border:1px solid #e3e3e3' width='30px' rowspan='2'>No111</th>
                                   <th style='border:1px solid #e3e3e3' width='170px' rowspan='2'>Nama Lengkap</th>
                                   <th style='border:1px solid #e3e3e3' colspan='3'><center>Penilaian</center></th>
                                   <th style='border:1px solid #e3e3e3; width:55px' rowspan='2'><center>Nilai Rapor</center></th>

@@ -15,7 +15,7 @@ if ($_GET[act] == '') {
         <form style='margin-right:5px; margin-top:0px' class='pull-right' action='' method='GET'>
           <input type="hidden" name='view' value='raport'>
           <div class="form-inline">
-            <select name='tahun' class='form-control'>
+            <!-- <select name='tahun' class='form-control'>
               <?php
               echo "<option value=''>- Pilih Tahun Akademik -</option>";
               $tahun = mysql_query("SELECT * FROM rb_tahun_akademik");
@@ -40,7 +40,7 @@ if ($_GET[act] == '') {
                 }
               }
               ?>
-            </select>
+            </select> -->
             <input type="submit" class='btn btn-success btn-sm' value='Lihat'>
           </div>
         </form>

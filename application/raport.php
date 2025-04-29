@@ -41,7 +41,7 @@ if ($_GET[act] == '') {
               }
               ?>
             </select> -->
-            <input type="submit" class='btn btn-success btn-sm' value='Lihat'>
+            <!-- <input type="submit" class='btn btn-success btn-sm' value='Lihat'> -->
           </div>
         </form>
       </div><!-- /.box-header -->

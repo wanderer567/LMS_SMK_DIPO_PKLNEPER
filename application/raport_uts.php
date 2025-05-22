@@ -118,7 +118,7 @@ cek_session_guru();
 
 }elseif($_GET[act]=='listsiswa'){
 cek_session_guru();
-    if (isset($_POST[simpan])){
+    if (isset($_POST['simpan'])){
         $jumls = mysql_num_rows(mysql_query("SELECT * FROM rb_siswa where kode_kelas='$_GET[kode_kelas]'"));
         for ($ia=1; $ia<=$jumls; $ia++){
           $a  = $_POST['a'.$ia];
@@ -129,6 +129,9 @@ cek_session_guru();
             if ($cek >= '1'){
               mysql_query("UPDATE rb_nilai_uts SET angka_pengetahuan='$a', deskripsi='$b' where kodejdwl='$_POST[jdwl]' AND nisn='$nisn'");
             }else{
+              var_dump($POST['simpan']);
+              echo "INSERT INTO rb_nilai_uts VALUES('','$_POST[jdwl]','$nisn','$a','$b','','','".date('Y-m-d H:i:s')."')";
+              exit;
               mysql_query("INSERT INTO rb_nilai_uts VALUES('','$_POST[jdwl]','$nisn','$a','$b','','','".date('Y-m-d H:i:s')."')");
             }
           }

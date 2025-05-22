@@ -15,33 +15,36 @@ if ($_GET[act] == '') {
         <form style='margin-right:5px; margin-top:0px' class='pull-right' action='' method='GET'>
           <input type="hidden" name='view' value='raport'>
           <div class="form-inline">
-            <!-- <select name='tahun' class='form-control'>
-              <?php
-              echo "<option value=''>- Pilih Tahun Akademik -</option>";
-              $tahun = mysql_query("SELECT * FROM rb_tahun_akademik");
-              while ($k = mysql_fetch_array($tahun)) {
-                if ($_GET['tahun'] == $k['id_tahun_akademik']) {
-                  echo "<option value='$k[id_tahun_akademik]' selected>$k[nama_tahun]</option>";
-                } else {
-                  echo "<option value='$k[id_tahun_akademik]'>$k[nama_tahun]</option>";
+            <?php
+            if ($_SESSION['level'] == 'superuser') { ?>
+              <select name='tahun' class='form-control'>
+                <?php
+                echo "<option value=''>- Pilih Tahun Akademik -</option>";
+                $tahun = mysql_query("SELECT * FROM rb_tahun_akademik");
+                while ($k = mysql_fetch_array($tahun)) {
+                  if ($_GET['tahun'] == $k['id_tahun_akademik']) {
+                    echo "<option value='$k[id_tahun_akademik]' selected>$k[nama_tahun]</option>";
+                  } else {
+                    echo "<option value='$k[id_tahun_akademik]'>$k[nama_tahun]</option>";
+                  }
                 }
-              }
-              ?>
-            </select>
-            <select name='kelas' class='form-control'>
-              <?php
-              echo "<option value=''>- Pilih Kelas -</option>";
-              $kelas = mysql_query("SELECT * FROM rb_kelas");
-              while ($k = mysql_fetch_array($kelas)) {
-                if ($_GET['kelas'] == $k['kode_kelas']) {
-                  echo "<option value='$k[kode_kelas]' selected>$k[kode_kelas] - $k[nama_kelas]</option>";
-                } else {
-                  echo "<option value='$k[kode_kelas]'>$k[kode_kelas] - $k[nama_kelas]</option>";
+                ?>
+              </select>
+              <select name='kelas' class='form-control'>
+                <?php
+                echo "<option value=''>- Pilih Kelas -</option>";
+                $kelas = mysql_query("SELECT * FROM rb_kelas");
+                while ($k = mysql_fetch_array($kelas)) {
+                  if ($_GET['kelas'] == $k['kode_kelas']) {
+                    echo "<option value='$k[kode_kelas]' selected>$k[kode_kelas] - $k[nama_kelas]</option>";
+                  } else {
+                    echo "<option value='$k[kode_kelas]'>$k[kode_kelas] - $k[nama_kelas]</option>";
+                  }
                 }
-              }
-              ?>
-            </select> -->
-            <!-- <input type="submit" class='btn btn-success btn-sm' value='Lihat'> -->
+                ?>
+              </select>
+              <input type="submit" class='btn btn-success btn-sm' value='Lihat'>
+            <?php } ?>
           </div>
         </form>
       </div><!-- /.box-header -->
@@ -116,7 +119,7 @@ if ($_GET[act] == '') {
   </div>
 
 
-<?php
+  <?php
 } elseif ($_GET[act] == 'listsiswa') {
   cek_session_guru();
   include "raport/raport_nilai_pengetahuan.php";

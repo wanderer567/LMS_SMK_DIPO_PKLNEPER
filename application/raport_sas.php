@@ -123,13 +123,14 @@ cek_session_guru();
         for ($ia=1; $ia<=$jumls; $ia++){
           $a  = $_POST['a'.$ia];
           $b  = $_POST['b'.$ia];
+          $deskripsi_terendah  = $_POST['desk_terendah'.$ia];
           $nisn = $_POST['nisn'.$ia];
-          if ($a != '' OR $b != ''){
+          if ($a != '' OR $b != '' OR $deskripsi_terendah != ''){
             $cek = mysql_num_rows(mysql_query("SELECT * FROM rb_nilai_sas where kodejdwl='$_POST[jdwl]' AND nisn='$nisn'"));
             if ($cek >= '1'){
-              mysql_query("UPDATE rb_nilai_sas SET nilai='$a',deskripsi='$b', waktu_input='".date('Y-m-d H:i:s')."' where kodejdwl='$_POST[jdwl]' AND nisn='$nisn'");
+              mysql_query("UPDATE rb_nilai_sas SET nilai='$a',deskripsi='$b', deskripsi_terendah='$deskripsi_terendah',  waktu_input='".date('Y-m-d H:i:s')."' where kodejdwl='$_POST[jdwl]' AND nisn='$nisn'");
             }else{
-              mysql_query("INSERT INTO rb_nilai_sas VALUES('','$_POST[jdwl]','$nisn','$a','$b','".date('Y-m-d H:i:s')."')");
+              mysql_query("INSERT INTO rb_nilai_sas VALUES('','$_POST[jdwl]','$nisn','$a','$b', $deskripsi_terendah,'".date('Y-m-d H:i:s')."')");
             }
           }
         }
@@ -170,7 +171,8 @@ cek_session_guru();
                   <th style='border:1px solid #e3e3e3' width='90px' rowspan='2'>NISN</th>
                   <th style='border:1px solid #e3e3e3' width='190px' rowspan='2'>Nama Lengkap</th>
                   <th style='border:1px solid #e3e3e3' colspan='2'><center>Nilai Akhir</center></th>
-                  <th style='border:1px solid #e3e3e3' colspan='2'><center>Deskripsi</center></th>
+                  <th style='border:1px solid #e3e3e3' colspan='2'><center>Deskripsi Tertinggi</center></th>
+                  <th style='border:1px solid #e3e3e3' colspan='2'><center>Deskripsi Terendah</center></th>
                 </tr>
             
                 <tbody>";
@@ -214,9 +216,11 @@ cek_session_guru();
 
                            if($cekQuiz && $nilaiQuiz){
                             echo"<td align=center colspan='3'><textarea type='text' name='b".$no."' value='' style='width:350px; text-align:center; padding:20px' placeholder='-' colspan='2'></textarea></td>";
+                            echo"<td align=center colspan='3'><textarea type='text' name='desk_terendah".$no."' value='' style='width:350px; text-align:center; padding:20px' placeholder='-' colspan='2'></textarea></td>";
 
                           }else{
                              echo"<td align=center colspan='3'><textarea type='text' name='b".$no."' value='$n[deskripsi]' style='width:350px; text-align:center; padding:20px' placeholder='-' colspan='2'>$n[deskripsi]</textarea></td>";
+                             echo"<td align=center colspan='3'><textarea type='text' name='desk_terendah".$no."' value='$n[deskripsi_terendah]' style='width:350px; text-align:center; padding:20px' placeholder='-' colspan='2'>$n[deskripsi_terendah]</textarea></td>";
 
                            }
                         echo"</tr>";

@@ -115,7 +115,7 @@ echo "<b>D. Ketidak hadiran</b>
 if (strpos($t['nama_tahun'], 'Genap') !== false) {
     echo "<table border='0' width='100%'>
             <tr>
-                <td>Berdasarkan hasil pencapaian kompetensi peserta didik dinyatakan: Naik / Tinggal di Kelas X / XI</td>
+                <td>Berdasarkan hasil pencapaian kompetensi peserta didik dinyatakan: Naik / Tinggal di Kelas X / XI / XII</td>
             </tr>
             <tr>
                 <td>*) Coret yang tidak perlu.</td>

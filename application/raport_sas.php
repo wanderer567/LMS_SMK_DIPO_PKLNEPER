@@ -145,7 +145,7 @@ if ($_GET[act] == '') {
         }
       }
     }
-    var_dump($_POST['simpan']);
+    var_dump($_POST);
     exit;
 
     // echo "INSERT INTO rb_nilai_sas VALUES('','$_POST[jdwl]','$nisn','$a','$b','".date('Y-m-d H:i:s')."')";

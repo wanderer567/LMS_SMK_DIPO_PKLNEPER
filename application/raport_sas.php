@@ -137,14 +137,15 @@ if ($_GET[act] == '') {
           // $query = mysql_query("UPDATE rb_nilai_sas SET nilai='$a',deskripsi='$b', deskripsi_terendah='$deskripsi_terendah',  waktu_input='" . date('Y-m-d H:i:s') . "' where kodejdwl='$_POST[jdwl]' AND nisn='$nisn'");
           // echo "UPDATE rb_nilai_sas SET nilai='$a',deskripsi='$b', deskripsi_terendah='$deskripsi_terendah',  waktu_input='" . date('Y-m-d H:i:s') . "' where kodejdwl='$_POST[jdwl]' AND nisn='$nisn'";
           // exit;
-          $sql = "INSERT INTO rb_nilai_sas VALUES('', '$_POST[jdwl]', '$nisn', '$a', '$b', '$deskripsi_terendah', '" . date('Y-m-d H:i:s') . "')";
+          $sql = "UPDATE rb_nilai_sas SET nilai='$a', deskripsi='$b', deskripsi_terendah='$deskripsi_terendah', waktu_input='" . date('Y-m-d H:i:s') . "' WHERE kodejdwl='$_POST[jdwl]' AND nisn='$nisn'";
           if (!mysql_query($sql)) {
             die('Query Error: ' . mysql_error());
           }
         } else {
-          mysql_query("INSERT INTO rb_nilai_sas VALUES('','$_POST[jdwl]','$nisn','$a','$b', $deskripsi_terendah,'" . date('Y-m-d H:i:s') . "')");
-          // echo "INSERT INTO rb_nilai_sas VALUES('','$_POST[jdwl]','$nisn','$a','$b', $deskripsi_terendah,'" . date('Y-m-d H:i:s') . "')";
-          // exit;
+          $sql = "INSERT INTO rb_nilai_sas VALUES('', '$_POST[jdwl]', '$nisn', '$a', '$b', '$deskripsi_terendah', '" . date('Y-m-d H:i:s') . "')";
+          if (!mysql_query($sql)) {
+            die('Query Error: ' . mysql_error());
+          }
         }
       }
     }

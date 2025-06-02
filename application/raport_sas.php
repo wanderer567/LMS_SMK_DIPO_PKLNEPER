@@ -127,6 +127,8 @@ cek_session_guru();
           $nisn = $_POST['nisn'.$ia];
           if ($a != '' OR $b != '' OR $deskripsi_terendah != ''){
             $cek = mysql_num_rows(mysql_query("SELECT * FROM rb_nilai_sas where kodejdwl='$_POST[jdwl]' AND nisn='$nisn'"));
+            var_dump($cek);
+            exit;
             if ($cek >= '1'){
               mysql_query("UPDATE rb_nilai_sas SET nilai='$a',deskripsi='$b', deskripsi_terendah='$deskripsi_terendah',  waktu_input='".date('Y-m-d H:i:s')."' where kodejdwl='$_POST[jdwl]' AND nisn='$nisn'");
             }else{

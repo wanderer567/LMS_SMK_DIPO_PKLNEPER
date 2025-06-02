@@ -145,11 +145,11 @@ if ($_GET[act] == '') {
         }
       }
     }
-    var_dump($_POST);
-    exit;
+    // var_dump($_POST);
+    // exit;
 
     // echo "INSERT INTO rb_nilai_sas VALUES('','$_POST[jdwl]','$nisn','$a','$b','".date('Y-m-d H:i:s')."')";
-    // echo "<script>document.location='index.php?view=raportsas&act=listsiswa&jdwl=$_GET[jdwl]&kd=$_GET[kd]&id=$_GET[kode_kelas]&tahun=$_GET[tahun]';</script>";
+    echo "<script>document.location='index.php?view=raportsas&act=listsiswa&jdwl=$_GET[jdwl]&kd=$_GET[kd]&kode_kelas=$_GET[kode_kelas]&tahun=$_GET[tahun]';</script>";
   }
 
   $d = mysql_fetch_array(mysql_query("SELECT * FROM rb_kelas where kode_kelas='$_GET[kode_kelas]'"));

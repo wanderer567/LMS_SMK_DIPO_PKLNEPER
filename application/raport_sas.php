@@ -227,12 +227,12 @@ if ($_GET[act] == '') {
     echo "</td>";
 
     if ($cekQuiz && $nilaiQuiz) {
-      echo "<td align=center colspan='2'><textarea type='text' name='b" . $no . "' value='' style='width:350px; text-align:center; padding:20px' placeholder='-' colspan='2'></textarea></td>";
-      echo "<td align=center colspan='2'><textarea type='text' name='desk_terendah" . $no . "' value='' style='width:350px; text-align:center; padding:20px' placeholder='-' colspan='2'></textarea></td>";
+      echo "<td align=center colspan='2'><textarea type='text' name='b" . $no . "' value='' style='width:350px; text-align:center; padding:20px' placeholder='-' colspan='2'>11</textarea></td>";
+      echo "<td align=center colspan='2'><textarea type='text' name='desk_terendah" . $no . "' value='' style='width:350px; text-align:center; padding:20px' placeholder='-' colspan='2'>11</textarea></td>";
 
     } else {
-      echo "<td align=center colspan='2'><textarea type='text' name='b" . $no . "' value='$n[deskripsi]' style='width:350px; text-align:center; padding:20px' placeholder='-' colspan='2'>$n[deskripsi]</textarea></td>";
-      echo "<td align=center colspan='2'><textarea type='text' name='desk_terendah" . $no . "' value='$n[deskripsi_terendah]' style='width:350px; text-align:center; padding:20px' placeholder='-' colspan='2'>$n[deskripsi_terendah]</textarea></td>";
+      echo "<td align=center colspan='2'><textarea type='text' name='b" . $no . "' value='$n[deskripsi]' style='width:350px; text-align:center; padding:20px' placeholder='-' colspan='2'>$n[deskripsi]22</textarea></td>";
+      echo "<td align=center colspan='2'><textarea type='text' name='desk_terendah" . $no . "' value='$n[deskripsi_terendah]' style='width:350px; text-align:center; padding:20px' placeholder='-' colspan='2'>$n[deskripsi_terendah]22</textarea></td>";
 
     }
     echo "</tr>";

@@ -478,8 +478,12 @@
       }
 
     // Kehadiran
-    echo "<td><select style='width:100px;' name='kehadiran[$no]' class='form-control'";
+    // echo "<td><select style='width:100px;' name='kehadiran[$no]' class='form-control' " . (strtotime(date('Y-m-d')) > strtotime($_GET['tgl']) ? "disabled" : "") . ">";
 
+
+    echo "<td><select style='width:100px;' name='kehadiran[$no]' class='form-control'>";
+
+    
     $kehadiran = mysql_query("SELECT * FROM rb_kehadiran");
     while ($k = mysql_fetch_array($kehadiran)) {
       echo "<option value='$k[kode_kehadiran]' " . ($a['kode_kehadiran'] == $k['kode_kehadiran'] ? "selected" : "") . ">$k[nama_kehadiran]</option>";

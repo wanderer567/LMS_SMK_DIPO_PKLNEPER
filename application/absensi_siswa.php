@@ -429,8 +429,8 @@
                                     WHERE kodejdwl='" . mysql_real_escape_string($_GET['idjr']) . "' 
                                     AND DATE(waktu_input)='" . mysql_real_escape_string($_GET['tgl']) . "' 
                                     AND nisn='" . mysql_real_escape_string($r['nisn']) . "'"));
-    var_dump($a);
-    exit;
+    // var_dump($a);
+    // exit;
     echo "<tr>
               <td>$no</td>
               <td>$r[nipd]</td>

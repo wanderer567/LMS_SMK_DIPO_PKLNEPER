@@ -224,7 +224,7 @@ while ($r = mysql_fetch_array($tampil)) {
 
 echo "</tbody>
                             </table>
-                                        <td align=center><input type='submit' name='simpan-pengetahuan' class='btn btn-xs btn-primary' style='width:65px' value='$name'></td>
+                                        <td align=center><input type='submit' name='simpan-pengetahuan' class='btn btn-xs btn-primary' style='width:65px'></td>
 
                             </form>
                        

@@ -44,9 +44,12 @@
         </h3>
       </div>
       <div class="box-body">
-      <div style="max-width: 100%; overflow-x: auto;">
-        <a href="index.php?view=exportsrl">Export Rekap</a>
-      <table style="width: 100%; border-collapse: collapse;">
+        <div style="max-width: 100%; overflow-x: auto;">
+          <?php $kodejdwl = $_GET[idjr]; ?>
+          <a href="index.php?view=exportsrl" class="btn btn-success">Export Rekap</a>
+          <button onclick="exportTableToExcel('myTable', 'sasa')">Export ke Excel</button>
+
+          <table style="width: 100%; border-collapse: collapse;" id="myTable">
             <thead>
               <tr>
                 <th rowspan="2">No</th>
@@ -192,7 +195,7 @@
       </div>
     </div>
   </div>
-<?php
+  <?php
 } elseif ($_GET['act'] == 'rekapsiswa') {
   cek_session_siswa();
   ?>
@@ -331,4 +334,28 @@
       </div>
     </div>
   </div>
+
+  <script>
+    function exportTableToExcel(tableID, filename = '') {
+      var downloadLink;
+      var dataType = 'application/vnd.ms-excel';
+      var table = document.getElementById(tableID);
+      var tableHTML = table.outerHTML.replace(/ /g, '%20');
+
+      // Nama file default
+      filename = filename ? filename + '.xls' : 'excel_data.xls';
+
+      // Buat link download
+      downloadLink = document.createElement("a");
+      document.body.appendChild(downloadLink);
+
+      // Set atribut untuk link download
+      downloadLink.href = 'data:' + dataType + ', ' + tableHTML;
+      downloadLink.download = filename;
+
+      // Trigger klik
+      downloadLink.click();
+    }
+  </script>
+
 <?php } ?>

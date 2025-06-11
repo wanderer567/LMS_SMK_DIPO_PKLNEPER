@@ -3,7 +3,6 @@ error_reporting(E_ALL);
 ini_set('display_errors', 1);
 
 require_once 'Classes/PHPExcel.php';
-echo 'PHPExcel OK';
 
 $data = [
     ['Nama', 'Email'],
@@ -30,10 +29,11 @@ if (!empty($data) && is_array($data)) {
     }
 }
 
-// Bersihkan buffer sebelum output
-if (ob_get_length()) ob_end_clean();
+// Hapus semua output buffer
+while (ob_get_level()) {
+    ob_end_clean();
+}
 
-// Header untuk download
 header('Content-Type: application/vnd.ms-excel');
 header('Content-Disposition: attachment;filename="data.xls"');
 header('Cache-Control: max-age=0');

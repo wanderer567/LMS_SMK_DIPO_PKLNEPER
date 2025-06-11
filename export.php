@@ -35,7 +35,7 @@ while (ob_get_level()) {
 
 // Set header supaya browser download sebagai Excel (.xls)
 header('Content-Type: application/vnd.ms-excel');
-header('Content-Disposition: attachment;filename="data.xls"');
+header('Content-Disposition: attachment;filename="data.xlsx"');
 header('Cache-Control: max-age=0');
 
 // Simpan ke output

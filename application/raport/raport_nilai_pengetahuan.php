@@ -1,87 +1,79 @@
 <?php
 if (isset($_POST['simpan-pengetahuan'])) {
+  // Koneksi database harus sudah dibuat sebelumnya
+
   $jumls = mysql_num_rows(mysql_query("SELECT * FROM rb_siswa where kode_kelas='" . mysql_real_escape_string($_GET['id']) . "'"));
-  $kode_jdwl = $_GET['jdwl']; // Pindahkan ini ke luar loop karena nilainya sama untuk semua siswa
-  $user_akses = $_SESSION['id'];
+  $kode_jdwl = mysql_real_escape_string($_GET['jdwl']);
+  $user_akses = mysql_real_escape_string($_SESSION['id']);
   $waktu = date('Y-m-d H:i:s');
 
   for ($ia = 1; $ia <= $jumls; $ia++) {
     // Ambil semua data untuk siswa ke-$ia
-    $nisn = isset($_POST['nisn' . $ia]) ? $_POST['nisn' . $ia] : '';
-    $nilai_uh = isset($_POST['nilai_uh' . $ia]) ? $_POST['nilai_uh' . $ia] : '';
-    $sts = isset($_POST['sts' . $ia]) ? $_POST['sts' . $ia] : '';
-    $sas = isset($_POST['sas' . $ia]) ? $_POST['sas' . $ia] : '';
-    $nilai_akhir = isset($_POST['nilai_akhir' . $ia]) ? $_POST['nilai_akhir' . $ia] : '';
-    $nilai_tertinggi = isset($_POST['nilai_tertinggi' . $ia]) ? $_POST['nilai_tertinggi' . $ia] : '';
-    $nilai_terendah = isset($_POST['nilai_terendah' . $ia]) ? $_POST['nilai_terendah' . $ia] : '';
-    $deskripsi_tertinggi = isset($_POST['deskripsi_tertinggi' . $ia]) ? $_POST['deskripsi_tertinggi' . $ia] : '';
-    $deskripsi_terendah = isset($_POST['deskripsi_terendah' . $ia]) ? $_POST['deskripsi_terendah' . $ia] : '';
+    $nisn = isset($_POST['nisn' . $ia]) ? mysql_real_escape_string($_POST['nisn' . $ia]) : '';
+    $nilai_uh = isset($_POST['nilai_uh' . $ia]) ? mysql_real_escape_string($_POST['nilai_uh' . $ia]) : '';
+    $sts = isset($_POST['sts' . $ia]) ? mysql_real_escape_string($_POST['sts' . $ia]) : '';
+    $sas = isset($_POST['sas' . $ia]) ? mysql_real_escape_string($_POST['sas' . $ia]) : '';
+    $nilai_akhir = isset($_POST['nilai_akhir' . $ia]) ? mysql_real_escape_string($_POST['nilai_akhir' . $ia]) : '';
+    $nilai_tertinggi = isset($_POST['nilai_tertinggi' . $ia]) ? mysql_real_escape_string($_POST['nilai_tertinggi' . $ia]) : '';
+    $nilai_terendah = isset($_POST['nilai_terendah' . $ia]) ? mysql_real_escape_string($_POST['nilai_terendah' . $ia]) : '';
+    $deskripsi_tertinggi = isset($_POST['deskripsi_tertinggi' . $ia]) ? mysql_real_escape_string($_POST['deskripsi_tertinggi' . $ia]) : '';
+    $deskripsi_terendah = isset($_POST['deskripsi_terendah' . $ia]) ? mysql_real_escape_string($_POST['deskripsi_terendah' . $ia]) : '';
 
     // Pastikan data tidak kosong sebelum diproses
     if (!empty($nisn)) {
       // Cek apakah data sudah ada
-      $query = mysql_query("SELECT * FROM rb_nilai_pengetahuan WHERE kodejdwl='" . mysql_real_escape_string($kode_jdwl) . "' AND nisn='" . mysql_real_escape_string($nisn) . "'");
+      $query = mysql_query("SELECT * FROM rb_nilai_pengetahuan WHERE kodejdwl='$kode_jdwl' AND nisn='$nisn'");
 
       if (mysql_num_rows($query) > 0) {
         // Update data yang ada
-        $sql = mysql_query("UPDATE rb_nilai_pengetahuan 
-                         SET nilai_ulangan_harian='" . mysql_real_escape_string($nilai_uh) . "', 
-                             nilai_sts='" . mysql_real_escape_string($sts) . "', 
-                             nilai_sas='" . mysql_real_escape_string($sas) . "', 
-                             nilai_akhir='" . mysql_real_escape_string($nilai_akhir) . "', 
-                             nilai_tertinggi='" . mysql_real_escape_string($nilai_tertinggi) . "', 
-                             nilai_terendah='" . mysql_real_escape_string($nilai_terendah) . "', 
-                             deskripsi_tertinggi='" . mysql_real_escape_string($deskripsi_tertinggi) . "', 
-                             deskripsi_terendah='" . mysql_real_escape_string($deskripsi_terendah) . "', 
-                             user_akses='" . mysql_real_escape_string($user_akses) . "', 
-                             waktu='" . mysql_real_escape_string($waktu) . "' 
-                         WHERE kodejdwl='" . mysql_real_escape_string($kode_jdwl) . "' 
-                         AND nisn='" . mysql_real_escape_string($nisn) . "'");
+        $update_query = "UPDATE rb_nilai_pengetahuan 
+                               SET nilai_ulangan_harian='$nilai_uh', 
+                                   nilai_sts='$sts', 
+                                   nilai_sas='$sas', 
+                                   nilai_akhir='$nilai_akhir', 
+                                   nilai_tertinggi='$nilai_tertinggi', 
+                                   nilai_terendah='$nilai_terendah', 
+                                   deskripsi_tertinggi='$deskripsi_tertinggi', 
+                                   deskripsi_terendah='$deskripsi_terendah', 
+                                   user_akses='$user_akses', 
+                                   waktu='$waktu' 
+                               WHERE kodejdwl='$kode_jdwl' 
+                               AND nisn='$nisn'";
 
-        if (!mysql_query($sql)) {
-          echo "UPDATE rb_nilai_pengetahuan 
-                         SET nilai_ulangan_harian='" . mysql_real_escape_string($nilai_uh) . "', 
-                             nilai_sts='" . mysql_real_escape_string($sts) . "', 
-                             nilai_sas='" . mysql_real_escape_string($sas) . "', 
-                             nilai_akhir='" . mysql_real_escape_string($nilai_akhir) . "', 
-                             nilai_tertinggi='" . mysql_real_escape_string($nilai_tertinggi) . "', 
-                             nilai_terendah='" . mysql_real_escape_string($nilai_terendah) . "', 
-                             deskripsi_tertinggi='" . mysql_real_escape_string($deskripsi_tertinggi) . "', 
-                             deskripsi_terendah='" . mysql_real_escape_string($deskripsi_terendah) . "', 
-                             user_akses='" . mysql_real_escape_string($user_akses) . "', 
-                             waktu='" . mysql_real_escape_string($waktu) . "' 
-                         WHERE kodejdwl='" . mysql_real_escape_string($kode_jdwl) . "' 
-                         AND nisn='" . mysql_real_escape_string($nisn) . "'";
-          die('Query Error update: ' . mysql_error());
+        $result = mysql_query($update_query);
+        if (!$result) {
+          die('Query Error update: ' . mysql_error() . '<br>Query: ' . htmlspecialchars($update_query));
         }
       } else {
         // Insert data baru
-        $sql = mysql_query("INSERT INTO rb_nilai_pengetahuan 
-                         (kodejdwl, nisn, nilai_ulangan_harian, nilai_sts, nilai_sas, nilai_akhir, 
-                          nilai_tertinggi, nilai_terendah, deskripsi_tertinggi, deskripsi_terendah, 
-                          user_akses, waktu) 
-                         VALUES 
-                         ('" . mysql_real_escape_string($kode_jdwl) . "', 
-                          '" . mysql_real_escape_string($nisn) . "', 
-                          '" . mysql_real_escape_string($nilai_uh) . "', 
-                          '" . mysql_real_escape_string($sts) . "', 
-                          '" . mysql_real_escape_string($sas) . "', 
-                          '" . mysql_real_escape_string($nilai_akhir) . "', 
-                          '" . mysql_real_escape_string($nilai_tertinggi) . "', 
-                          '" . mysql_real_escape_string($nilai_terendah) . "', 
-                          '" . mysql_real_escape_string($deskripsi_tertinggi) . "', 
-                          '" . mysql_real_escape_string($deskripsi_terendah) . "', 
-                          '" . mysql_real_escape_string($user_akses) . "', 
-                          '" . mysql_real_escape_string($waktu) . "')");
-        if (!mysql_query($sql)) {
-          die('Query Error: ' . mysql_error());
+        $insert_query = "INSERT INTO rb_nilai_pengetahuan 
+                               (kodejdwl, nisn, nilai_ulangan_harian, nilai_sts, nilai_sas, nilai_akhir, 
+                                nilai_tertinggi, nilai_terendah, deskripsi_tertinggi, deskripsi_terendah, 
+                                user_akses, waktu) 
+                               VALUES 
+                               ('$kode_jdwl', 
+                                '$nisn', 
+                                '$nilai_uh', 
+                                '$sts', 
+                                '$sas', 
+                                '$nilai_akhir', 
+                                '$nilai_tertinggi', 
+                                '$nilai_terendah', 
+                                '$deskripsi_tertinggi', 
+                                '$deskripsi_terendah', 
+                                '$user_akses', 
+                                '$waktu')";
+
+        $result = mysql_query($insert_query);
+        if (!$result) {
+          die('Query Error insert: ' . mysql_error() . '<br>Query: ' . htmlspecialchars($insert_query));
         }
       }
     }
   }
 
   // Redirect setelah semua data diproses
-  echo "<script>document.location='index.php?view=raport&act=listsiswa&jdwl=$kode_jdwl&id=$_GET[id]&tahun=$_GET[tahun]';</script>";
+  echo "<script>document.location='index.php?view=raport&act=listsiswa&jdwl=$kode_jdwl&id=" . mysql_real_escape_string($_GET['id']) . "&tahun=" . mysql_real_escape_string($_GET['tahun']) . "';</script>";
   exit;
 }
 

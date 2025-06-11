@@ -173,7 +173,6 @@ while ($r = mysql_fetch_array($tampil)) {
                                         <td align=center><input type='text' name='deskripsi_terendah' value='$nilaiSAS[deskripsi_terendah]' style='width:100%; padding:0px'></td>
                                         <td align=center><input type='submit' name='simpan-pengetahuan' class='btn btn-xs btn-primary' style='width:65px' value='simpan'></td>
                                       </tr>
-                                        <td align=center><input type='submit' name='simpan-pengetahuan' class='btn btn-xs btn-primary' style='width:65px' value='$name'></td>
 
                                       </form>";
 }

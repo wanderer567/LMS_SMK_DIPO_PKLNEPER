@@ -349,7 +349,7 @@
       var tableHTML = table.outerHTML.replace(/ /g, '%20');
 
       // Nama file default
-      filename = filename ? filename + '.xls' : 'excel_data.xls';
+      filename = filename ? filename + '.xlsx' : 'excel_data.xlsx';
 
       // Buat link download
       downloadLink = document.createElement("a");

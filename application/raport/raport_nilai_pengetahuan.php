@@ -9,6 +9,7 @@ if (isset($_POST['simpan-pengetahuan'])) {
     // Debug semua data
     echo "Siswa ke-$ia: ";
     var_dump($nisn);
+    exit;
 
     // Pastikan data tidak kosong sebelum diproses
     if (!empty($nisn)) {

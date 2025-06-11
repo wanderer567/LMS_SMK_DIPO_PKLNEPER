@@ -48,7 +48,7 @@
         <div style="max-width: 100%; overflow-x: auto;">
           <?php $kodejdwl = $_GET[idjr]; ?>
           <a href="index.php?view=exportsrl" class="btn btn-success">Export Rekap</a>
-          <button onclick="exportTableToExcel('myTable', 'sasa')">Export ke Excel</button>
+          <button onclick="exportTableToExcel ('myTable', 'sasa')">Export ke Excel</button>
 
           <table style="width: 100%; border-collapse: collapse;" id="myTable">
             <thead>
@@ -340,11 +340,10 @@
 
 <?php } ?>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-
 <script>
   function exportTableToExcel(tableID, filename = 'data') {
-    var table = document.getElementById(tableID);
-    var workbook = XLSX.utils.table_to_book(table, { sheet: "Sheet1" });
-    XLSX.writeFile(workbook, filename + ".xlsx");
+    const table = document.getElementById(tableID);
+    const workbook = XLSX.utils.table_to_book(table, { sheet: "Sheet1" });
+    XLSX.writeFile(workbook, filename + ".xlsx"); // HARUS .xlsx
   }
 </script>

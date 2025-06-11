@@ -1,11 +1,20 @@
 <?php
 if (isset($_POST['simpan-pengetahuan'])) {
-  $jumls = mysql_num_rows(mysql_query("SELECT * FROM rb_siswa where kode_kelas='$_GET[id]'"));
-  var_dump($jumls);exit;
+  $jumls = mysql_num_rows(mysql_query("SELECT * FROM rb_siswa where kode_kelas='" . mysql_real_escape_string($_GET['id']) . "'"));
+
   for ($ia = 1; $ia <= $jumls; $ia++) {
-    $nisn = $_POST['nisn'. $ia];
-    var_dump( $nisn);
-    exit;
+    // Perhatikan penulisan nama field yang konsisten
+    $nisn = isset($_POST['nisn' . $ia]) ? $_POST['nisn' . $ia] : '';
+
+    // Debug semua data
+    echo "Siswa ke-$ia: ";
+    var_dump($nisn);
+
+    // Pastikan data tidak kosong sebelum diproses
+    if (!empty($nisn)) {
+      // Proses penyimpanan data
+      // ... kode penyimpanan disini
+    }
   }
 
   $nisn = $_POST['nisn'];
@@ -155,7 +164,7 @@ while ($r = mysql_fetch_array($tampil)) {
                                       <tr>
                                         <td>$no</td>
                                         <td style='font-size:12px' id='$r[nisn]'>$r[nama]</td>
-                                        <input type='hidden' name='nisn" . $no . "' value='$r[nisn]'>
+                                        <input type='hidden' name='nisn" . $no . "' value='" . $r['nisn'] . "'>
                                         <input type='hidden' name='id" . $no . "' value='$nilaiResult[id_nilai_pengetahuan]'>
                                         <input type='hidden' name='status' value='$name'>
 

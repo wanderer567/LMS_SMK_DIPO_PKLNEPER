@@ -24,7 +24,7 @@ if (isset($_POST['simpan-pengetahuan'])) {
 
       if (mysql_num_rows($query) > 0) {
         // Update data yang ada
-        mysql_query("UPDATE rb_nilai_pengetahuan 
+        $sql = mysql_query("UPDATE rb_nilai_pengetahuan 
                          SET nilai_ulangan_harian='" . mysql_real_escape_string($nilai_uh) . "', 
                              nilai_sts='" . mysql_real_escape_string($sts) . "', 
                              nilai_sas='" . mysql_real_escape_string($sas) . "', 
@@ -37,9 +37,13 @@ if (isset($_POST['simpan-pengetahuan'])) {
                              waktu='" . mysql_real_escape_string($waktu) . "' 
                          WHERE kodejdwl='" . mysql_real_escape_string($kode_jdwl) . "' 
                          AND nisn='" . mysql_real_escape_string($nisn) . "'");
+
+        if (!mysql_query($sql)) {
+          die('Query Error: ' . mysql_error());
+        }
       } else {
         // Insert data baru
-        mysql_query("INSERT INTO rb_nilai_pengetahuan 
+        $sql = mysql_query("INSERT INTO rb_nilai_pengetahuan 
                          (kodejdwl, nisn, nilai_ulangan_harian, nilai_sts, nilai_sas, nilai_akhir, 
                           nilai_tertinggi, nilai_terendah, deskripsi_tertinggi, deskripsi_terendah, 
                           user_akses, waktu) 
@@ -56,6 +60,9 @@ if (isset($_POST['simpan-pengetahuan'])) {
                           '" . mysql_real_escape_string($deskripsi_terendah) . "', 
                           '" . mysql_real_escape_string($user_akses) . "', 
                           '" . mysql_real_escape_string($waktu) . "')");
+        if (!mysql_query($sql)) {
+          die('Query Error: ' . mysql_error());
+        }
       }
     }
   }

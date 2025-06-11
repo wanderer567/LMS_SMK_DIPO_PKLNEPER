@@ -335,7 +335,11 @@
     </div>
   </div>
 
-  <script>
+  
+
+<?php } ?>
+
+<script>
     console.log('dsd');
     
     function exportTableToExcel(tableID, filename = '') {
@@ -359,5 +363,3 @@
       downloadLink.click();
     }
   </script>
-
-<?php } ?>

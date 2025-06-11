@@ -120,159 +120,173 @@ if (isset($_POST['simpan-pengetahuan'])) {
 // }
 
 if (isset($_GET['delete_pengetahuan'])) {
-  $id_to_delete = intval($_GET['delete_pengetahuan']); // Sanitize input
-  $redirect_url = "index.php?view=raport&act=listsiswa&jdwl=$_GET[jdwl]&kd=$_GET[kd]&id=$_GET[id]&tahun=$_GET[tahun]#$_GET[nisn]";
+  $id_to_delete = intval($_GET['delete_pengetahuan']);
+  $redirect_url = "index.php?view=raport&act=listsiswa&jdwl=" . $_GET['jdwl'] . "&kd=" . $_GET['kd'] . "&id=" . $_GET['id'] . "&tahun=" . $_GET['tahun'] . "#" . $_GET['nisn'];
 
-  // Perform deletion
-  $delete_query = mysql_query("DELETE FROM rb_nilai_pengetahuan WHERE id_nilai_pengetahuan='$id_to_delete'");
+  $delete_query = mysql_query("DELETE FROM rb_nilai_pengetahuan WHERE id_nilai_pengetahuan='" . mysql_real_escape_string($id_to_delete) . "'");
 
   if ($delete_query) {
-    echo "<script>document.location='$redirect_url';</script>";
+    echo "<script>document.location='" . $redirect_url . "';</script>";
   } else {
-    echo "<script>alert('Gagal menghapus data: " . mysql_error() . "'); document.location='$redirect_url';</script>";
+    echo "<script>alert('Gagal menghapus data: " . mysql_error() . "'); document.location='" . $redirect_url . "';</script>";
   }
   exit();
 }
-$d = mysql_fetch_array(mysql_query("SELECT * FROM rb_kelas WHERE kode_kelas='$_GET[id]'"));
-$m = mysql_fetch_array(mysql_query("SELECT * FROM rb_mata_pelajaran WHERE kode_pelajaran='$_GET[kd]'"));
+
+// FETCH DATA - Tetap menggunakan mysql_*
+$d = mysql_fetch_array(mysql_query("SELECT * FROM rb_kelas WHERE kode_kelas='" . mysql_real_escape_string($_GET['id']) . "'"));
+$m = mysql_fetch_array(mysql_query("SELECT * FROM rb_mata_pelajaran WHERE kode_pelajaran='" . mysql_real_escape_string($_GET['kd']) . "'"));
 
 // DISPLAY FORM
-echo "<div class='col-md-12'>
-      <div class='box box-info'>
-        <div class='box-header with-border'>
-          <h3 class='box-title'>Input Nilai Raport Siswa</b></h3>
+echo '<div class="col-md-12">
+      <div class="box box-info">
+        <div class="box-header with-border">
+          <h3 class="box-title">Input Nilai Raport Siswa</b></h3>
         </div>
-        <div class='panel-body' style='overflow-x: auto; display: block;'>
-          <table class='table table-bordered table-striped'>
+        <div class="panel-body" style="overflow-x: auto; display: block;">
+          <table class="table table-bordered table-striped">
             <tr>
-              <th style='border:1px solid #e3e3e3' width='30px' rowspan='2'>No</th>
-              <th style='border:1px solid #e3e3e3' width='170px' rowspan='2'>Nama Lengkap</th>
-              <th style='border:1px solid #e3e3e3' colspan='3'><center>Penilaian</center></th>
-              <th style='border:1px solid #e3e3e3; width:55px' rowspan='2'><center>Nilai Rapor</center></th>
-              <th style='border:1px solid #e3e3e3; width:55px' rowspan='2'><center>Nilai Tertinggi</center></th>
-              <th style='border:1px solid #e3e3e3' rowspan='2'><center>Deskripsi</center></th>
-              <th style='border:1px solid #e3e3e3; width:55px' rowspan='2'><center>Nilai Terendah</center></th>
-              <th style='border:1px solid #e3e3e3' rowspan='2'><center>Deskripsi</center></th>
-              <th style='border:1px solid #e3e3e3; width:65px' rowspan='2'><center>Action</center></th>
+              <th style="border:1px solid #e3e3e3" width="30px" rowspan="2">No</th>
+              <th style="border:1px solid #e3e3e3" width="170px" rowspan="2">Nama Lengkap</th>
+              <th style="border:1px solid #e3e3e3" colspan="3"><center>Penilaian</center></th>
+              <th style="border:1px solid #e3e3e3; width:55px" rowspan="2"><center>Nilai Rapor</center></th>
+              <th style="border:1px solid #e3e3e3; width:55px" rowspan="2"><center>Nilai Tertinggi</center></th>
+              <th style="border:1px solid #e3e3e3" rowspan="2"><center>Deskripsi</center></th>
+              <th style="border:1px solid #e3e3e3; width:55px" rowspan="2"><center>Nilai Terendah</center></th>
+              <th style="border:1px solid #e3e3e3" rowspan="2"><center>Deskripsi</center></th>
+              <th style="border:1px solid #e3e3e3; width:65px" rowspan="2"><center>Action</center></th>
             </tr>
             <tr>
-              <th style='border:1px solid #e3e3e3; width:55px'><center>UH</center></th>
-              <th style='border:1px solid #e3e3e3; width:55px'><center>STS</center></th>
-              <th style='border:1px solid #e3e3e3; width:55px'><center>SAS</center></th>
+              <th style="border:1px solid #e3e3e3; width:55px"><center>UH</center></th>
+              <th style="border:1px solid #e3e3e3; width:55px"><center>STS</center></th>
+              <th style="border:1px solid #e3e3e3; width:55px"><center>SAS</center></th>
             </tr>
-            <tbody>";
+            <tbody>';
 
 $no = 1;
-$tampil = mysql_query("SELECT * FROM rb_siswa WHERE kode_kelas='$_GET[id]' ORDER BY id_siswa");
+$tampil = mysql_query("SELECT * FROM rb_siswa WHERE kode_kelas='" . mysql_real_escape_string($_GET['id']) . "' ORDER BY id_siswa");
 while ($r = mysql_fetch_array($tampil)) {
-    // GET WEIGHT VALUES
-    $bobotHarian = mysql_fetch_array(mysql_query("SELECT * FROM rb_bobot_raport WHERE id=1"));
-    $bobotSTS = mysql_fetch_array(mysql_query("SELECT * FROM rb_bobot_raport WHERE id=2"));
-    $bobotSAS = mysql_fetch_array(mysql_query("SELECT * FROM rb_bobot_raport WHERE id=3"));
+  // GET WEIGHT VALUES
+  $bobotHarian = mysql_fetch_array(mysql_query("SELECT * FROM rb_bobot_raport WHERE id=1"));
+  $bobotSTS = mysql_fetch_array(mysql_query("SELECT * FROM rb_bobot_raport WHERE id=2"));
+  $bobotSAS = mysql_fetch_array(mysql_query("SELECT * FROM rb_bobot_raport WHERE id=3"));
 
-    // GET STUDENT SCORES
-    $nilaiUH = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_srl WHERE kodejdwl='$_GET[jdwl]' AND nisn='$r[nisn]'"));
-    $nilaiSTS = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_uts WHERE kodejdwl='$_GET[jdwl]' AND nisn='$r[nisn]'"));
-    $nilaiSAS = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_sas WHERE kodejdwl='$_GET[jdwl]' AND nisn='$r[nisn]'"));
+  // GET STUDENT SCORES
+  $nilaiUH = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_srl WHERE kodejdwl='" . mysql_real_escape_string($_GET['jdwl']) . "' AND nisn='" . mysql_real_escape_string($r['nisn']) . "'"));
+  $nilaiSTS = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_uts WHERE kodejdwl='" . mysql_real_escape_string($_GET['jdwl']) . "' AND nisn='" . mysql_real_escape_string($r['nisn']) . "'"));
+  $nilaiSAS = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_sas WHERE kodejdwl='" . mysql_real_escape_string($_GET['jdwl']) . "' AND nisn='" . mysql_real_escape_string($r['nisn']) . "'"));
 
-    // CALCULATE FINAL SCORE
-    $nilaiAkhir = bcdiv($bobotHarian['bobot'], 100, 2) * $nilaiUH['nilai'] + 
-                  bcdiv($bobotSTS['bobot'], 100, 2) * $nilaiSTS['angka_pengetahuan'] + 
-                  bcdiv($bobotSAS['bobot'], 100, 2) * $nilaiSAS['nilai'];
-    
-    $nilaiResult = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_pengetahuan WHERE kodejdwl='$_GET[jdwl]' AND nisn='$r[nisn]'"));
+  // CALCULATE FINAL SCORE
+  $nilaiAkhir = bcdiv($bobotHarian['bobot'], 100, 2) * $nilaiUH['nilai'] +
+    bcdiv($bobotSTS['bobot'], 100, 2) * $nilaiSTS['angka_pengetahuan'] +
+    bcdiv($bobotSAS['bobot'], 100, 2) * $nilaiSAS['nilai'];
 
-    // DETERMINE IF EDIT MODE
-    $is_edit_mode = isset($_GET['edit_pengetahuan']) && $_GET['nisn'] == $r['nisn'];
-    $button_text = $is_edit_mode ? 'Update' : 'Simpan';
+  $nilaiResult = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_pengetahuan WHERE kodejdwl='" . mysql_real_escape_string($_GET['jdwl']) . "' AND nisn='" . mysql_real_escape_string($r['nisn']) . "'"));
 
-    // DISPLAY FORM ROW
-    echo "<form action='index.php?view=raport&act=listsiswa&jdwl=$_GET[jdwl]&kd=$_GET[kd]&id=$_GET[id]&tahun=$_GET[tahun]' method='POST'>
+  // DETERMINE EDIT MODE
+  $is_edit_mode = isset($_GET['edit_pengetahuan']) && isset($_GET['nisn']) && $_GET['nisn'] == $r['nisn'];
+  $button_text = $is_edit_mode ? 'Update' : 'Simpan';
+
+  // START FORM
+  echo '<form action="index.php?view=raport&act=listsiswa&jdwl=' . $_GET['jdwl'] . '&kd=' . $_GET['kd'] . '&id=' . $_GET['id'] . '&tahun=' . $_GET['tahun'] . '" method="POST">
           <tr>
-            <td>$no</td>
-            <td style='font-size:12px' id='$r[nisn]'>$r[nama]</td>
-            <input type='hidden' name='nisn' value='$r[nisn]'>";
+            <td>' . $no . '</td>
+            <td style="font-size:12px" id="' . $r['nisn'] . '">' . $r['nama'] . '</td>
+            <input type="hidden" name="nisn" value="' . $r['nisn'] . '">';
 
-    if ($is_edit_mode) {
-        $e = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_pengetahuan WHERE id_nilai_pengetahuan='$_GET[edit_pengetahuan]'"));
-        echo "<input type='hidden' name='id' value='$e[id_nilai_pengetahuan]'>";
+  if ($is_edit_mode && isset($_GET['edit_pengetahuan'])) {
+    $e = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_pengetahuan WHERE id_nilai_pengetahuan='" . mysql_real_escape_string($_GET['edit_pengetahuan']) . "'"));
+    echo '<input type="hidden" name="id" value="' . $e['id_nilai_pengetahuan'] . '">';
+  }
+
+  // SCORE INPUT FIELDS
+  $fields = array(
+    'nilai_uh' => isset($nilaiUH['nilai']) ? $nilaiUH['nilai'] : 0,
+    'sts' => isset($nilaiSTS['angka_pengetahuan']) ? $nilaiSTS['angka_pengetahuan'] : 0,
+    'sas' => isset($nilaiSAS['nilai']) ? $nilaiSAS['nilai'] : 0
+  );
+
+  foreach ($fields as $field => $value) {
+    $disabled = (!isset($_GET['nisn']) || $_GET['nisn'] != $r['nisn']) ? 'disabled' : '';
+    echo '<td align="center">
+                <input type="number" name="' . $field . '" value="' . $value . '" style="width:35px; text-align:center; padding:0px" ' . $disabled . '>';
+
+    if ($disabled) {
+      echo '<input type="hidden" name="' . $field . '" value="' . $value . '">';
     }
 
-    // DISPLAY INPUT FIELDS
-    $fields = ['nilai_uh', 'sts', 'sas'];
-    foreach ($fields as $field) {
-        $value = ${'nilai'.strtoupper($field)}[$field == 'sts' ? 'angka_pengetahuan' : 'nilai'];
-        $disabled = ($_GET['nisn'] != $r['nisn']) ? 'disabled' : '';
-        
-        echo "<td align=center>
-                <input type='number' name='$field' value='$value' style='width:35px; text-align:center; padding:0px' $disabled>
-                ".($disabled ? "<input type='hidden' name='$field' value='$value'>" : "")."
-              </td>";
-    }
+    echo '</td>';
+  }
 
-    // DISPLAY FINAL SCORE AND OTHER FIELDS
-    echo "<td align=center>
-            <input type='number' name='nilai_akhir' value='$nilaiAkhir' style='width:35px; border:1px solid #e3e3e3;' ".($_GET['nisn'] != $r['nisn'] ? 'disabled' : '').">
-            ".($_GET['nisn'] != $r['nisn'] ? "<input type='hidden' name='nilai_akhir' value='$nilaiAkhir'>" : "")."
-          </td>";
+  // FINAL SCORE
+  $disabled_final = (!isset($_GET['nisn']) || $_GET['nisn'] != $r['nisn']) ? 'disabled' : '';
+  echo '<td align="center">
+            <input type="number" name="nilai_akhir" value="' . number_format($nilaiAkhir, 2) . '" style="width:35px; border:1px solid #e3e3e3;" ' . $disabled_final . '>';
 
-    // DISPLAY HIGHEST/LOWEST SCORES AND DESCRIPTIONS
-    $score_fields = [
-        'nilai_tertinggi' => $nilaiUH['nilai_tertinggi'],
-        'deskripsi_tertinggi' => $nilaiResult['deskripsi_tertinggi'] ? $nilaiResult['deskripsi_tertinggi'] : '',
-        'nilai_terendah' => $nilaiUH['nilai_terendah'],
-        'deskripsi_terendah' => $nilaiResult['deskripsi_terendah'] ? $nilaiResult['deskripsi_terendah'] : ''
-    ];
-    
-    foreach ($score_fields as $field => $value) {
-        $is_number = strpos($field, 'nilai') !== false;
-        $input_type = $is_number ? 'number' : 'text';
-        $style = $is_number ? 'width:35px; background:#e3e3e3; border:1px solid #e3e3e3;' : 'width:100%; padding:0px';
-        
-        echo "<td align=center>
-                <input type='$input_type' name='$field' value='$value' style='$style' ".($is_number ? 'readonly' : '').">
-              </td>";
-    }
+  if ($disabled_final) {
+    echo '<input type="hidden" name="nilai_akhir" value="' . number_format($nilaiAkhir, 2) . '">';
+  }
 
-    // SUBMIT BUTTON
-    echo "<td align=center>
-            <input type='submit' name='simpan-pengetahuan' class='btn btn-xs btn-primary' style='width:65px' value='$button_text'>
+  echo '</td>';
+
+  // HIGHEST/LOWEST SCORES AND DESCRIPTIONS
+  $score_fields = array(
+    'nilai_tertinggi' => isset($nilaiUH['nilai_tertinggi']) ? $nilaiUH['nilai_tertinggi'] : 0,
+    'deskripsi_tertinggi' => isset($nilaiResult['deskripsi_tertinggi']) ? $nilaiResult['deskripsi_tertinggi'] : '',
+    'nilai_terendah' => isset($nilaiUH['nilai_terendah']) ? $nilaiUH['nilai_terendah'] : 0,
+    'deskripsi_terendah' => isset($nilaiResult['deskripsi_terendah']) ? $nilaiResult['deskripsi_terendah'] : ''
+  );
+
+  foreach ($score_fields as $field => $value) {
+    $is_number = strpos($field, 'nilai') !== false;
+    $input_type = $is_number ? 'number' : 'text';
+    $style = $is_number ? 'width:35px; background:#e3e3e3; border:1px solid #e3e3e3;' : 'width:100%; padding:0px';
+    $readonly = $is_number ? 'readonly' : '';
+
+    echo '<td align="center">
+                <input type="' . $input_type . '" name="' . $field . '" value="' . $value . '" style="' . $style . '" ' . $readonly . '>
+              </td>';
+  }
+
+  // SUBMIT BUTTON
+  echo '<td align="center">
+            <input type="submit" name="simpan-pengetahuan" class="btn btn-xs btn-primary" style="width:65px" value="' . $button_text . '">
           </td>
         </tr>
-        </form>";
+        </form>';
 
-    // DISPLAY EXISTING RECORDS
-    $pe = mysql_query("SELECT * FROM rb_nilai_pengetahuan WHERE kodejdwl='$_GET[jdwl]' AND nisn='$r[nisn]'");
-    while ($n = mysql_fetch_array($pe)) {
-        echo "<tr>
+  // DISPLAY EXISTING RECORDS
+  $pe = mysql_query("SELECT * FROM rb_nilai_pengetahuan WHERE kodejdwl='" . mysql_real_escape_string($_GET['jdwl']) . "' AND nisn='" . mysql_real_escape_string($r['nisn']) . "'");
+  while ($n = mysql_fetch_array($pe)) {
+    echo '<tr>
                 <td></td>
                 <td></td>
-                <td align=center>$n[nilai_ulangan_harian]</td>
-                <td align=center>$n[nilai_sts]</td>
-                <td align=center>$n[nilai_sas]</td>
-                <td align=center>$n[nilai_akhir]</td>
-                <td align=center>$n[nilai_tertinggi]</td>
-                <td align=center>$n[deskripsi_tertinggi]</td>
-                <td align=center>$n[nilai_terendah]</td>
-                <td align=center>$n[deskripsi_terendah]</td>
-                <td align=center>
-                    <a href='index.php?view=raport&act=listsiswa&jdwl=$_GET[jdwl]&id=$_GET[id]&tahun=$_GET[tahun]&delete_pengetahuan=$n[id_nilai_pengetahuan]&nisn=$r[nisn]' 
-                       class='btn btn-xs btn-danger' 
-                       onclick=\"return confirm('Apakah anda yakin untuk menghapus Data ini?')\">
-                       <span class='glyphicon glyphicon-remove'></span>
+                <td align="center">' . $n['nilai_ulangan_harian'] . '</td>
+                <td align="center">' . $n['nilai_sts'] . '</td>
+                <td align="center">' . $n['nilai_sas'] . '</td>
+                <td align="center">' . $n['nilai_akhir'] . '</td>
+                <td align="center">' . $n['nilai_tertinggi'] . '</td>
+                <td align="center">' . $n['deskripsi_tertinggi'] . '</td>
+                <td align="center">' . $n['nilai_terendah'] . '</td>
+                <td align="center">' . $n['deskripsi_terendah'] . '</td>
+                <td align="center">
+                    <a href="index.php?view=raport&act=listsiswa&jdwl=' . $_GET['jdwl'] . '&id=' . $_GET['id'] . '&tahun=' . $_GET['tahun'] . '&delete_pengetahuan=' . $n['id_nilai_pengetahuan'] . '&nisn=' . $r['nisn'] . '" 
+                       class="btn btn-xs btn-danger" 
+                       onclick="return confirm(\'Apakah anda yakin untuk menghapus Data ini?\')">
+                       <span class="glyphicon glyphicon-remove"></span>
                     </a>
                 </td>
-              </tr>";
-    }
+              </tr>';
+  }
 
-    $no++;
+  $no++;
 }
 
-echo "</tbody>
+echo '</tbody>
       </table>
       </div>
       </div>
-      </div>";
+      </div>';
 ?>
 
 <!-- echo "<tr>

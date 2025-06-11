@@ -2,22 +2,43 @@
 error_reporting(E_ALL);
 ini_set('display_errors', 1);
 
+// Pastikan path PHPExcel benar
+require_once 'Classes/PHPExcel.php';
+
+// Data
 $data = array(
     array('Nama', 'Email'),
     array('Ali', 'ali@example.com'),
     array('Budi', 'budi@example.com')
 );
 
-while (ob_get_level()) ob_end_clean();
+// Buat objek PHPExcel
+$objPHPExcel = new PHPExcel();
+$objPHPExcel->setActiveSheetIndex(0);
+$sheet = $objPHPExcel->getActiveSheet();
 
-header('Content-Type: text/csv');
-header('Content-Disposition: attachment; filename="data.csv"');
-header('Pragma: no-cache');
-header('Expires: 0');
-
-$output = fopen('php://output', 'w');
-foreach ($data as $row) {
-    fputcsv($output, $row);
+// Tulis data ke Excel
+$row = 1;
+foreach ($data as $baris) {
+    $col = 0;
+    foreach ($baris as $cell) {
+        $sheet->setCellValueByColumnAndRow($col, $row, $cell);
+        $col++;
+    }
+    $row++;
 }
-fclose($output);
+
+// Bersihkan buffer
+while (ob_get_level()) {
+    ob_end_clean();
+}
+
+// Set header supaya browser download sebagai Excel (.xls)
+header('Content-Type: application/vnd.ms-excel');
+header('Content-Disposition: attachment;filename="data.xls"');
+header('Cache-Control: max-age=0');
+
+// Simpan ke output
+$objWriter = PHPExcel_IOFactory::createWriter($objPHPExcel, 'Excel5');
+$objWriter->save('php://output');
 exit;

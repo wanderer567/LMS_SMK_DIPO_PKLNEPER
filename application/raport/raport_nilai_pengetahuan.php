@@ -9,6 +9,7 @@ if (isset($_POST['simpan-pengetahuan'])) {
 
   for ($ia = 1; $ia <= $jumls; $ia++) {
     // Ambil semua data untuk siswa ke-$ia
+    $id_pengetahuan = isset($_POST['id' . $ia]) ? mysql_real_escape_string($_POST['id' . $ia]) : '';
     $nisn = isset($_POST['nisn' . $ia]) ? mysql_real_escape_string($_POST['nisn' . $ia]) : '';
     $nilai_uh = isset($_POST['nilai_uh' . $ia]) ? mysql_real_escape_string($_POST['nilai_uh' . $ia]) : '';
     $sts = isset($_POST['sts' . $ia]) ? mysql_real_escape_string($_POST['sts' . $ia]) : '';
@@ -37,7 +38,7 @@ if (isset($_POST['simpan-pengetahuan'])) {
                                    deskripsi_terendah='$deskripsi_terendah', 
                                    user_akses='$user_akses', 
                                    waktu='$waktu' 
-                               WHERE kodejdwl='$kode_jdwl' 
+                               WHERE id_nilai_pengetahuan = '$id_pengetahuan' AND kodejdwl='$kode_jdwl' 
                                AND nisn='$nisn'";
 
         // echo "UPDATE rb_nilai_pengetahuan 

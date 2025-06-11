@@ -154,8 +154,8 @@ while ($r = mysql_fetch_array($tampil)) {
                                       <tr>
                                         <td>$no</td>
                                         <td style='font-size:12px' id='$r[nisn]'>$r[nama]</td>
-                                        <input type='hidden' name='nisn' value='$r[nisn]'>
-                                        <input type='hidden' name='id' value='$nilaiResult[id_nilai_pengetahuan]'>
+                                        <input type='hidden' name='nisn" . $no . "' value='$r[nisn]'>
+                                        <input type='hidden' name='id" . $no . "' value='$nilaiResult[id_nilai_pengetahuan]'>
                                         <input type='hidden' name='status' value='$name'>
 
                                         <td align=center><input type='number' value='$nilaiUH[nilai]' style='width:35px; text-align:center; padding:0px' disabled>

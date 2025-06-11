@@ -219,9 +219,9 @@ while ($r = mysql_fetch_array($tampil)) {
     // DISPLAY HIGHEST/LOWEST SCORES AND DESCRIPTIONS
     $score_fields = [
         'nilai_tertinggi' => $nilaiUH['nilai_tertinggi'],
-        'deskripsi_tertinggi' => $nilaiResult['deskripsi_tertinggi'] ?? '',
+        'deskripsi_tertinggi' => $nilaiResult['deskripsi_tertinggi'] ? $nilaiResult['deskripsi_tertinggi'] : '',
         'nilai_terendah' => $nilaiUH['nilai_terendah'],
-        'deskripsi_terendah' => $nilaiResult['deskripsi_terendah'] ?? ''
+        'deskripsi_terendah' => $nilaiResult['deskripsi_terendah'] ? $nilaiResult['deskripsi_terendah'] : ''
     ];
     
     foreach ($score_fields as $field => $value) {

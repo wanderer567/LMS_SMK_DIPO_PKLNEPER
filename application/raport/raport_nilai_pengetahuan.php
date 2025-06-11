@@ -144,7 +144,7 @@ while ($r = mysql_fetch_array($tampil)) {
 
   //                                     </form>";
   // } else {
-    echo "<form action='index.php?view=raport&act=listsiswa&jdwl=$_GET[jdwl]&kd=$_GET[kd]&id=$_GET[id]&tahun=$_GET[tahun]' method='POST'>
+  echo "<form action='index.php?view=raport&act=listsiswa&jdwl=$_GET[jdwl]&kd=$_GET[kd]&id=$_GET[id]&tahun=$_GET[tahun]' method='POST'>
                                       <tr>
                                         <td>$no</td>
                                         <td style='font-size:12px' id='$r[nisn]'>$r[nama]</td>
@@ -173,7 +173,7 @@ while ($r = mysql_fetch_array($tampil)) {
                                         <td align=center><input type='text' name='deskripsi_terendah' value='$nilaiSAS[deskripsi_terendah]' style='width:100%; padding:0px'></td>
                                       </tr>
 
-                                      </form>";
+                                      ";
   // }
 
   $pe = mysql_query("SELECT * FROM rb_nilai_pengetahuan where kodejdwl='$_GET[jdwl]' AND nisn='$r[nisn]'");

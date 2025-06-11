@@ -33,12 +33,12 @@ while (ob_get_level()) {
     ob_end_clean();
 }
 
-// Set header supaya browser download sebagai Excel (.xls)
-header('Content-Type: application/vnd.ms-excel');
+// Set header supaya browser download sebagai Excel (.xlsx)
+header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
 header('Content-Disposition: attachment;filename="data.xlsx"');
 header('Cache-Control: max-age=0');
 
 // Simpan ke output
-$objWriter = PHPExcel_IOFactory::createWriter($objPHPExcel, 'Excel5');
+$objWriter = PHPExcel_IOFactory::createWriter($objPHPExcel, 'Excel2007');
 $objWriter->save('php://output');
 exit;

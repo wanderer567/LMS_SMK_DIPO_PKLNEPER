@@ -1,6 +1,7 @@
 <?php
 if (isset($_POST['simpan-pengetahuan'])) {
   $jumls = mysql_num_rows(mysql_query("SELECT * FROM rb_siswa where kode_kelas='$_GET[id]'"));
+  var_dump($jumls);exit;
   for ($ia = 1; $ia <= $jumls; $ia++) {
     $nisn = $_POST['nisn'. $ia];
     var_dump( $nisn);

@@ -8,11 +8,12 @@ $data = [
     ['Budi', 'budi@example.com']
 ];
 
-while (ob_get_level()) ob_end_clean(); // pastikan buffer bersih
+while (ob_get_level()) ob_end_clean();
 
 header('Content-Type: text/csv');
-header('Content-Disposition: attachment;filename="data.csv"');
-header('Cache-Control: max-age=0');
+header('Content-Disposition: attachment; filename="data.csv"');
+header('Pragma: no-cache');
+header('Expires: 0');
 
 $output = fopen('php://output', 'w');
 foreach ($data as $row) {

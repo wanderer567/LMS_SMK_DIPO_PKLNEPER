@@ -39,7 +39,19 @@ if (isset($_POST['simpan-pengetahuan'])) {
                          AND nisn='" . mysql_real_escape_string($nisn) . "'");
 
         if (!mysql_query($sql)) {
-          echo $sql;
+          echo "UPDATE rb_nilai_pengetahuan 
+                         SET nilai_ulangan_harian='" . mysql_real_escape_string($nilai_uh) . "', 
+                             nilai_sts='" . mysql_real_escape_string($sts) . "', 
+                             nilai_sas='" . mysql_real_escape_string($sas) . "', 
+                             nilai_akhir='" . mysql_real_escape_string($nilai_akhir) . "', 
+                             nilai_tertinggi='" . mysql_real_escape_string($nilai_tertinggi) . "', 
+                             nilai_terendah='" . mysql_real_escape_string($nilai_terendah) . "', 
+                             deskripsi_tertinggi='" . mysql_real_escape_string($deskripsi_tertinggi) . "', 
+                             deskripsi_terendah='" . mysql_real_escape_string($deskripsi_terendah) . "', 
+                             user_akses='" . mysql_real_escape_string($user_akses) . "', 
+                             waktu='" . mysql_real_escape_string($waktu) . "' 
+                         WHERE kodejdwl='" . mysql_real_escape_string($kode_jdwl) . "' 
+                         AND nisn='" . mysql_real_escape_string($nisn) . "'";
           die('Query Error update: ' . mysql_error());
         }
       } else {

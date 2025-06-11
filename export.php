@@ -5,29 +5,31 @@ $excel = new PHPExcel();
 $excel->setActiveSheetIndex(0);
 $sheet = $excel->getActiveSheet();
 // Data
-// $data = [
-//     ['Nama', 'Email'],
-//     ['Ali', 'ali@example.com'],
-//     ['Budi', 'budi@example.com']
-// ];
+$data = [
+    ['Nama', 'Email'],
+    ['Ali', 'ali@example.com'],
+    ['Budi', 'budi@example.com']
+];
 
-// Buat objek Excel
 $objPHPExcel = new PHPExcel();
 $objPHPExcel->setActiveSheetIndex(0);
 $sheet = $objPHPExcel->getActiveSheet();
-$data = [];
-// Isi data
-$row = 1;
-foreach ($data as $baris) {
-    $col = 0;
-    foreach ($baris as $cell) {
-        $sheet->setCellValueByColumnAndRow($col++, $row, $cell);
+
+if (!empty($data) && is_array($data)) {
+    $row = 1;
+    foreach ($data as $baris) {
+        if (!is_array($baris))
+            continue; // skip baris tidak valid
+        $col = 0;
+        foreach ($baris as $cell) {
+            $sheet->setCellValueExplicitByColumnAndRow($col++, $row, (string) $cell, PHPExcel_Cell_DataType::TYPE_STRING);
+        }
+        $row++;
     }
-    $row++;
 }
 
 
 $objWriter = PHPExcel_IOFactory::createWriter($objPHPExcel, 'Excel5');
 $objWriter->save('php://output');
-    exit;
+exit;
 ?>

@@ -40,19 +40,19 @@ if (isset($_POST['simpan-pengetahuan'])) {
                                WHERE kodejdwl='$kode_jdwl' 
                                AND nisn='$nisn'";
 
-        echo "UPDATE rb_nilai_pengetahuan 
-                               SET nilai_ulangan_harian='$nilai_uh', 
-                                   nilai_sts='$sts', 
-                                   nilai_sas='$sas', 
-                                   nilai_akhir='$nilai_akhir', 
-                                   nilai_tertinggi='$nilai_tertinggi', 
-                                   nilai_terendah='$nilai_terendah', 
-                                   deskripsi_tertinggi='$deskripsi_tertinggi', 
-                                   deskripsi_terendah='$deskripsi_terendah', 
-                                   user_akses='$user_akses', 
-                                   waktu='$waktu' 
-                               WHERE kodejdwl='$kode_jdwl' 
-                               AND nisn='$nisn'";
+        // echo "UPDATE rb_nilai_pengetahuan 
+        //                        SET nilai_ulangan_harian='$nilai_uh', 
+        //                            nilai_sts='$sts', 
+        //                            nilai_sas='$sas', 
+        //                            nilai_akhir='$nilai_akhir', 
+        //                            nilai_tertinggi='$nilai_tertinggi', 
+        //                            nilai_terendah='$nilai_terendah', 
+        //                            deskripsi_tertinggi='$deskripsi_tertinggi', 
+        //                            deskripsi_terendah='$deskripsi_terendah', 
+        //                            user_akses='$user_akses', 
+        //                            waktu='$waktu' 
+        //                        WHERE kodejdwl='$kode_jdwl' 
+        //                        AND nisn='$nisn'";
                               //  $result = mysql_query($update_query);
                               //  echo $result;
                               //  exit;

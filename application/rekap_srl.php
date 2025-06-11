@@ -45,6 +45,7 @@
       </div>
       <div class="box-body">
       <div style="max-width: 100%; overflow-x: auto;">
+        <a href="index.php?view=exportsrl">Export Rekap</a>
       <table style="width: 100%; border-collapse: collapse;">
             <thead>
               <tr>

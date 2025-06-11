@@ -440,6 +440,12 @@ if (isset($_SESSION['id'])) {
             echo "<div class='row'>";
             include "application/absensi_siswa.php";
             echo "</div>";
+          } elseif ($_GET[view] == 'exportsrl') {
+            // cek_session_guru();
+            echo "<div class='row'>";
+            if (file_exists("application/export_srl.php")) {
+              include "application/export_srl.php";
+            }
           } elseif ($_GET[view] == 'rekapsrl') {
             // cek_session_guru();
             echo "<div class='row'>";

@@ -47,8 +47,7 @@
       <div class="box-body">
         <div style="max-width: 100%; overflow-x: auto;">
           <?php $kodejdwl = $_GET[idjr]; ?>
-          <a href="index.php?view=exportsrl" class="btn btn-success">Export Rekap</a>
-          <button onclick="exportTableToExcel ('myTable', 'sasa')">Export ke Excel</button>
+          <button onclick="exportTableToExcel ('myTable', 'sasa')" class="btn btn-success">Export ke Excel</button>
 
           <table style="width: 100%; border-collapse: collapse;" id="myTable">
             <thead>

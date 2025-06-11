@@ -53,9 +53,9 @@ if (isset($_POST['simpan-pengetahuan'])) {
                                    waktu='$waktu' 
                                WHERE kodejdwl='$kode_jdwl' 
                                AND nisn='$nisn'";
-                               $result = mysql_query($update_query);
-                               echo $result;
-                               exit;
+                              //  $result = mysql_query($update_query);
+                              //  echo $result;
+                              //  exit;
                                
 
         if (!$result) {

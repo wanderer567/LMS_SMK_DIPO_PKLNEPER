@@ -44,8 +44,8 @@
         </h3>
       </div>
       <div class="box-body">
-        <div class="table-responsive">
-          <table style="overflow-x:auto;">
+      <div style="max-width: 100%; overflow-x: auto;">
+      <table style="width: 100%; border-collapse: collapse;">
             <thead>
               <tr>
                 <th rowspan="2">No</th>

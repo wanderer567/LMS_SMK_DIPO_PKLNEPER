@@ -1,28 +1,35 @@
 <?php
-require 'Classes/PHPExcel.php';
+// Pastikan path PHPExcel.php sesuai
+require_once 'Classes/PHPExcel.php';
 
+// Data untuk diekspor
 $data = [
     ['Nama', 'Email'],
     ['Ali', 'ali@example.com'],
     ['Budi', 'budi@example.com']
 ];
 
+// Buat objek PHPExcel
 $excel = new PHPExcel();
+$excel->setActiveSheetIndex(0);
 $sheet = $excel->getActiveSheet();
 
+// Masukkan data ke sel
 $row = 1;
-foreach ($data as $line) {
+foreach ($data as $baris) {
     $col = 0;
-    foreach ($line as $cell) {
-        $sheet->setCellValueByColumnAndRow($col++, $row, $cell);
+    foreach ($baris as $sel) {
+        $sheet->setCellValueByColumnAndRow($col++, $row, $sel);
     }
     $row++;
 }
 
+// Header untuk download file
 header('Content-Type: application/vnd.ms-excel');
 header('Content-Disposition: attachment;filename="data.xls"');
 header('Cache-Control: max-age=0');
 
+// Tulis file ke output
 $writer = PHPExcel_IOFactory::createWriter($excel, 'Excel5');
 $writer->save('php://output');
 exit;

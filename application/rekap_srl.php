@@ -26,6 +26,7 @@
     background-color: #f2f2f2;
   }
 </style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 
 
 <?php if ($_GET['act'] == '') { ?>
@@ -338,28 +339,12 @@
   
 
 <?php } ?>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 
 <script>
-    console.log('dsd');
-    
-    function exportTableToExcel(tableID, filename = '') {
-      var downloadLink;
-      var dataType = 'application/vnd.ms-excel';
-      var table = document.getElementById(tableID);
-      var tableHTML = table.outerHTML.replace(/ /g, '%20');
-
-      // Nama file default
-      filename = filename ? filename + '.xlsx' : 'excel_data.xlsx';
-
-      // Buat link download
-      downloadLink = document.createElement("a");
-      document.body.appendChild(downloadLink);
-
-      // Set atribut untuk link download
-      downloadLink.href = 'data:' + dataType + ', ' + tableHTML;
-      downloadLink.download = filename;
-
-      // Trigger klik
-      downloadLink.click();
-    }
-  </script>
+  function exportTableToExcel(tableID, filename = 'data') {
+    var table = document.getElementById(tableID);
+    var workbook = XLSX.utils.table_to_book(table, { sheet: "Sheet1" });
+    XLSX.writeFile(workbook, filename + ".xlsx");
+  }
+</script>

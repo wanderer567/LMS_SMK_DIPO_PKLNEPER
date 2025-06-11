@@ -42,12 +42,12 @@
             echo "Rekap Sumatif Ruang Lingkup " . date('Y');
           }
           ?>
+          <button onclick="exportTableToExcel ('myTable', 'rekap_srl')" class="btn btn-success">Export ke Excel</button>
         </h3>
       </div>
       <div class="box-body">
         <div style="max-width: 100%; overflow-x: auto;">
-          <?php $kodejdwl = $_GET[idjr]; ?>
-          <button onclick="exportTableToExcel ('myTable', 'sasa')" class="btn btn-success">Export ke Excel</button>
+          <?php $kodejdwl = $_GET[idjr]; ?> 
 
           <table style="width: 100%; border-collapse: collapse;" id="myTable">
             <thead>

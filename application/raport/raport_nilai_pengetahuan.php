@@ -39,7 +39,8 @@ if (isset($_POST['simpan-pengetahuan'])) {
                          AND nisn='" . mysql_real_escape_string($nisn) . "'");
 
         if (!mysql_query($sql)) {
-          die('Query Error: ' . mysql_error());
+          echo $sql;
+          die('Query Error update: ' . mysql_error());
         }
       } else {
         // Insert data baru

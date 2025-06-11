@@ -1,4 +1,7 @@
 <?php
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
+
 // Pastikan path PHPExcel.php sesuai
 require_once 'Classes/PHPExcel.php';
 

@@ -5,11 +5,6 @@ ini_set('display_errors', 1);
 require_once 'Classes/PHPExcel.php';
 echo 'PHPExcel OK';
 
-$excel = new PHPExcel();
-$excel->setActiveSheetIndex(0);
-$sheet = $excel->getActiveSheet();
-
-// Data
 $data = [
     ['Nama', 'Email'],
     ['Ali', 'ali@example.com'],
@@ -23,7 +18,7 @@ $sheet = $objPHPExcel->getActiveSheet();
 if (!empty($data) && is_array($data)) {
     $row = 1;
     foreach ($data as $baris) {
-        if (!is_array($baris)) continue; // skip baris tidak valid
+        if (!is_array($baris)) continue;
         $col = 0;
         foreach ($baris as $cell) {
             $sheet->setCellValueExplicitByColumnAndRow(
@@ -35,7 +30,10 @@ if (!empty($data) && is_array($data)) {
     }
 }
 
-// Header agar file terdownload sebagai Excel
+// Bersihkan buffer sebelum output
+if (ob_get_length()) ob_end_clean();
+
+// Header untuk download
 header('Content-Type: application/vnd.ms-excel');
 header('Content-Disposition: attachment;filename="data.xls"');
 header('Cache-Control: max-age=0');
@@ -43,4 +41,3 @@ header('Cache-Control: max-age=0');
 $objWriter = PHPExcel_IOFactory::createWriter($objPHPExcel, 'Excel5');
 $objWriter->save('php://output');
 exit;
-?>

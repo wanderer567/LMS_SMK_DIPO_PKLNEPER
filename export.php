@@ -2,11 +2,11 @@
 error_reporting(E_ALL);
 ini_set('display_errors', 1);
 
-$data = [
-    ['Nama', 'Email'],
-    ['Ali', 'ali@example.com'],
-    ['Budi', 'budi@example.com']
-];
+$data = array(
+    array('Nama', 'Email'),
+    array('Ali', 'ali@example.com'),
+    array('Budi', 'budi@example.com')
+);
 
 while (ob_get_level()) ob_end_clean();
 

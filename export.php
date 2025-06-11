@@ -5,11 +5,11 @@ $excel = new PHPExcel();
 $excel->setActiveSheetIndex(0);
 $sheet = $excel->getActiveSheet();
 // Data
-// $data = [
-//     ['Nama', 'Email'],
-//     ['Ali', 'ali@example.com'],
-//     ['Budi', 'budi@example.com']
-// ];
+$data = [
+    ['Nama', 'Email'],
+    ['Ali', 'ali@example.com'],
+    ['Budi', 'budi@example.com']
+];
 
 // Buat objek Excel
 $objPHPExcel = new PHPExcel();

@@ -336,6 +336,8 @@
   </div>
 
   <script>
+    console.log('dsd');
+    
     function exportTableToExcel(tableID, filename = '') {
       var downloadLink;
       var dataType = 'application/vnd.ms-excel';

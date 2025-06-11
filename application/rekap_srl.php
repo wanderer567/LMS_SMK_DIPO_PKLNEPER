@@ -45,7 +45,7 @@
       </div>
       <div class="box-body">
         <div class="table-responsive">
-          <table>
+          <table style="overflow-x:auto;">
             <thead>
               <tr>
                 <th rowspan="2">No</th>

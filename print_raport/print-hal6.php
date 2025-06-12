@@ -134,7 +134,7 @@ if (strpos($t['nama_tahun'], 'Genap') !== false) {
       ................................... <br /><br /></td>
     <td align="left" valign="top"><br /><br /><br />
       <b><?php echo $s['walikelas']; ?><br />
-      NIP : - ?></b>
+      NIP : -</b>
       <!-- NIP : <?php echo $s['nip']; ?></b> -->
     </td>
   </tr>

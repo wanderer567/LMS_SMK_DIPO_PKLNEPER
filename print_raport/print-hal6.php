@@ -126,21 +126,24 @@ if (strpos($t['nama_tahun'], 'Genap') !== false) {
 <table border=0 width=100%>
   <tr>
     <td width="260" align="left">Orang Tua / Wali</td>
-    <td width="260" align="left">Brebes, <?php echo tgl_raport(date("Y-m-d")); ?> <br> Wali Kelas</td>
+    <td width="260" align="left">Brebes, <?php echo tgl_raport(date("Y-07-21")); ?> <br> Wali Kelas</td>
+    <!-- <td width="260" align="left">Brebes, <?php echo tgl_raport(date("Y-m-d")); ?> <br> Wali Kelas</td> -->
   </tr>
   <tr>
     <td align="left"><br /><br /><br />
       ................................... <br /><br /></td>
     <td align="left" valign="top"><br /><br /><br />
       <b><?php echo $s['walikelas']; ?><br />
-      NIP : <?php echo $s['nip']; ?></b>
+      NIP : - ?></b>
+      <!-- NIP : <?php echo $s['nip']; ?></b> -->
     </td>
   </tr>
   <tr>
     <td colspan="2" align="center" valign="top"><br /><br /><br />
       Mengetahui <br> Kepala  <?php echo $identitas['nama_sekolah']; ?> <br /><br /><br><br><br>
       <b><?php echo $kepsek['nama_lengkap']; ?><br>
-      NIP : <?php echo $kepsek['username']; ?></b>
+      NIP : - </b>
+      <!-- NIP : <?php echo $kepsek['username']; ?></b> -->
     </td>
   </tr>
 </table>

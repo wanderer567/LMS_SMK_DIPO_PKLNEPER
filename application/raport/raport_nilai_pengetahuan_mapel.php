@@ -203,7 +203,7 @@ while ($r = mysql_fetch_array($tampil)) {
 
                                         <td align=center><input type='number' value='$nilaiUH[nilai_tertinggi]' style='width:35px; text-align:center; background:#e3e3e3; border:1px solid #e3e3e3;' disabled>
                                         <input type='hidden' name='nilai_tertinggi" . $no . "' value='$nilaiUH[nilai_tertinggi]' style='width:35px; background:#e3e3e3; border:1px solid #e3e3e3;' disabled></td>
-                                        <td align=center><input type='text'   name='deskripsi_tertinggi" . $no . "' value='$nilaiSAS[deskripsi]' style='width:100%; padding:0px'></td>
+                                        <td align=center><input type='text'   name='deskripsi_tertinggi" . $no . "' value='$nilaiSAS[deskripsi]' style='width:100%; padding:0px' disabled></td>
 
                                         <td align=center><input type='number' value='$nilaiUH[nilai_terendah]' style='width:35px; background:#e3e3e3; text-align:center; border:1px solid #e3e3e3;' disabled>
                                         <input type='hidden' name='nilai_terendah" . $no . "' value='$nilaiUH[nilai_terendah]' style='width:35px; background:#e3e3e3; border:1px solid #e3e3e3;' disabled></td>

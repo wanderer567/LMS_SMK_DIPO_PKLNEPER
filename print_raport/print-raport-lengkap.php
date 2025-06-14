@@ -4,11 +4,11 @@ $kelas = $_GET['kelas'];
 $tahun = $_GET['tahun'];
 
 // Panggil semua file halaman raport
-include 'print_raport/print-hal.php';
-include 'print_raport/print-hal1.php';
-include 'print_raport/print-hal2.php';
-include 'print_raport/print-hal4.php';
-include 'print_raport/print-hal6.php';
+include 'print-hal.php';
+include 'print-hal1.php';
+include 'print-hal2.php';
+include 'print-hal4.php';
+include 'print-hal6.php';
 // Tambahkan lagi jika ada halaman lainnya
 ?>
 

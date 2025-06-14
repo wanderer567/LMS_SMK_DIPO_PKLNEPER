@@ -1,9 +1,9 @@
 <?php if ($_GET[act] == '') {
   $k = mysql_fetch_array(mysql_query("SELECT * FROM rb_kelas where kode_kelas='$_GET[id]'"));
   $t = mysql_fetch_array(mysql_query("SELECT * FROM rb_tahun_akademik where id_tahun_akademik='$_GET[tahun]'"));
-  if($k['nip'] != $_SESSION['id'] && $_SESSION['level'] == 'guru'){
-    echo "<script>window.location='index.php';</script>";
-  }
+  // if($k['nip'] != $_SESSION['id'] && $_SESSION['level'] == 'guru'){
+  //   echo "<script>window.location='index.php';</script>";
+  // }
 ?>
   <div class="col-xs-12">
     <div class="box">

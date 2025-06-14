@@ -1,4 +1,4 @@
-<?php
+<!-- <?php
 $id    = $_GET['id']; // NISN
 $kelas = $_GET['kelas'];
 $tahun = $_GET['tahun'];
@@ -16,4 +16,4 @@ include 'print_raport/print-hal6.php';
   window.onload = function () {
     window.print();
   }
-</script>
+</script> -->

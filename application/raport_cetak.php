@@ -26,6 +26,8 @@
           </select>
 
           <select name='id' style='padding:4px'>
+                    <?php if ($_SESSION['level'] == 'superuser') { ?>
+         
             <?php
             echo "<option value=''>- Filter Kelas -</option>";
             $kelas = mysql_query("SELECT * FROM rb_kelas");
@@ -37,6 +39,18 @@
               }
             }
             ?>
+            <?php }elseif ($_SESSION['walikelas'] == true) { ?>            
+                <?php
+           echo "<option value=''>- Filter Kelas -</option>";
+
+$kelas = mysql_fetch_array(mysql_query("SELECT * FROM rb_kelas WHERE kode_kelas = '" . $_SESSION['kode_kelas_wali'] . "'"));
+if ($kelas) {
+    $selected = ($_GET['id'] == $kelas['kode_kelas']) ? 'selected' : '';
+    echo "<option value='{$kelas['kode_kelas']}' $selected>{$kelas['nama_kelas']}</option>";
+}
+            ?>
+              <?php }?>
+
           </select>
           <input type="submit" style='margin-top:-4px' class='btn btn-success btn-sm' value='Lihat'>
         </form>

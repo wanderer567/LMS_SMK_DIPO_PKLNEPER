@@ -59,13 +59,17 @@ if (isset($_SESSION['id'])) {
     }
 
     // ✅ Tambahan: Cek apakah guru adalah wali kelas
-    $cek_wali = mysql_query("SELECT * FROM rb_kelas WHERE nip='$_SESSION[id]'");
-    if (mysql_num_rows($cek_wali) > 0) {
-        $_SESSION['walikelas'] = true;
-        $level = 'Wali Kelas';
-    } else {
-        unset($_SESSION['walikelas']);
-    }
+   $cek_wali = mysql_query("SELECT * FROM rb_kelas WHERE nip='$_SESSION[id]'");
+if (mysql_num_rows($cek_wali) > 0) {
+    $data_wali = mysql_fetch_array($cek_wali);
+    $_SESSION['walikelas'] = true;
+    $_SESSION['kode_kelas_wali'] = $data_wali['kode_kelas']; // ✅ simpan kode kelas wali ke session
+    $level = 'Wali Kelas';
+} else {
+    unset($_SESSION['walikelas']);
+    unset($_SESSION['kode_kelas_wali']); // ✅ pastikan juga unset jika bukan wali
+}
+
 
 
   } elseif ($_SESSION['is_kurikulum'] == true) {

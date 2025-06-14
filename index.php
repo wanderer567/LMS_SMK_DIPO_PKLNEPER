@@ -66,7 +66,7 @@ if (isset($_SESSION['id'])) {
     } else {
         unset($_SESSION['walikelas']);
     }
-}
+
 
   } elseif ($_SESSION['is_kurikulum'] == true) {
     // Jika guru juga kurikulum, kita bisa beri label tambahan

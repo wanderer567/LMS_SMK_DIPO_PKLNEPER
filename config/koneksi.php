@@ -28,15 +28,25 @@ function cek_session_admin(){
 function cek_walikelas(){
 	session_start();
 	$id = $_SESSION['id'];
-	$cek = mysql_query("SELECT * FROM rb_kelas WHERE nip='$id'");
+	$kd = isset($_GET['kd']) ? $_GET['kd'] : '';
+
+	$cek = mysql_query("SELECT kode_kelas FROM rb_kelas WHERE nip='$id'");
 	if (mysql_num_rows($cek) > 0){
+		$data = mysql_fetch_array($cek);
 		$_SESSION['walikelas'] = true;
+
+		// Jika parameter kd tidak cocok dengan kode_kelas, tendang
+		if ($kd != '' && $kd != $data['kode_kelas']) {
+			echo "<script>alert('Akses ditolak!'); document.location='index.php';</script>";
+			exit;
+		}
 	} else {
 		unset($_SESSION['walikelas']);
 		echo "<script>document.location='index.php';</script>";
 		exit;
 	}
 }
+
 
 
 function cek_session_guru(){

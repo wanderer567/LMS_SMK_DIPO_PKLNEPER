@@ -57,7 +57,8 @@ function cek_session_adminkhusus(){
 		$level == 'admin' || $level == 'superuser' || $level == 'kepala' ||
 		isset($_SESSION['is_bk']) && $_SESSION['is_bk'] === true ||
 		isset($_SESSION['is_kurikulum']) && $_SESSION['is_kurikulum'] === true || 
-		isset($_SESSION['is_penjamin_mutu']) && $_SESSION['is_penjamin_mutu'] === true
+		isset($_SESSION['is_penjamin_mutu']) && $_SESSION['is_penjamin_mutu'] === true ||
+		isset($_SESSION['is_kesiswaan']) && $_SESSION['is_kesiswaan'] === true ||
 		) {
 		// Akses diperbolehkan
 		return;

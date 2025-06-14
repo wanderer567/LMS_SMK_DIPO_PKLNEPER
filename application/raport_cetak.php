@@ -9,6 +9,7 @@
     <div class="box">
       <div class="box-header">
         <h3 class="box-title">Cetak Raport Siswa <?php echo $_GET[tahun]; ?></h3>
+        <?php if ($_SESSION['level'] == 'superuser') { ?>
         <form style='margin-right:5px; margin-top:0px' class='pull-right' action='' method='GET'>
           <input type="hidden" name='view' value='raportcetak'>
           <select name='tahun' style='padding:4px'>
@@ -25,7 +26,6 @@
             ?>
           </select>
 
-          <?php if ($_SESSION['level'] == 'superuser') { ?>
           <select name='id' style='padding:4px'>
             <?php
             echo "<option value=''>- Filter Kelas -</option>";
@@ -39,8 +39,8 @@
             }
             ?>
           </select>
-          <?php } ?>
           <input type="submit" style='margin-top:-4px' class='btn btn-success btn-sm' value='Lihat'>
+          <?php } ?>
         </form>
       </div><!-- /.box-header -->
       <div class="box-body">

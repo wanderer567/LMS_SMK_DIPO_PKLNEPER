@@ -100,7 +100,7 @@ if ($_GET[act] == '') {
     if (isset($_SESSION['walikelas']) && $_SESSION['walikelas'] == true) {
 
         echo "<a class='btn btn-warning btn-xs' title='Lihat Nilai Raport Siswa' href='index.php?view=raport&act=listsiswa&jdwl=$r[kodejdwl]&kd=$r[kode_pelajaran]&id=$r[kode_kelas]&tahun=$_GET[tahun]'><span class='glyphicon glyphicon-th-list'></span> Input Raport Wali</a>";
-    } else {
+    } elseif($_SESSION['level'] == 'superuser' || $_SESSION['is_penjamin_mutu'] == true || $_SESSION['level'] == 'kepala' || $_SESSION['is_kurikulum'] == true || $_SESSION['is_kesiswaan'] == true) {
       //       var_dump($_SESSION);
       // exit;
         // Jika bukan wali kelas

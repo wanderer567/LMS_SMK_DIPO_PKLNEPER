@@ -23,48 +23,50 @@ if (isset($_SESSION['id'])) {
     $foto = (trim($gu['foto']) == '') ? 'foto_siswa/no-image.jpg' : 'foto_pegawai/' . $gu['foto'];
     
   } elseif ($_SESSION['level'] == 'guru') {
-    $iden = mysql_fetch_array(mysql_query("SELECT * FROM rb_guru where nip='$_SESSION[id]'"));
+    $iden = mysql_fetch_array(mysql_query("SELECT * FROM rb_guru WHERE nip='$_SESSION[id]'"));
     $nama = $iden['nama_guru'];
-    $level = 'Guru / Pengajar'; // Tetap ini dulu
     $foto = (trim($iden['foto']) == '') ? 'foto_siswa/no-image.jpg' : 'foto_pegawai/' . $iden['foto'];
-// Setelah login sukses dan session diset
-$_SESSION['id'] = $data['nip'];
-$_SESSION['level'] = $data['level'];
-$_SESSION['nama'] = $data['nama_guru']; // opsional
 
-// Cek apakah guru adalah wali kelas
-$cek = mysql_query("SELECT * FROM rb_kelas WHERE nip='$_SESSION[id]'");
-if (mysql_num_rows($cek) > 0) {
-    $_SESSION['walikelas'] = true;
-} else {
-    unset($_SESSION['walikelas']);
-}
+    // Default level
+    $level = 'Guru / Pengajar';
 
     // Cek apakah guru juga memiliki jabatan kurikulum
     $kurikulum = mysql_fetch_array(mysql_query("SELECT * FROM rb_guru WHERE nip='$_SESSION[id]' AND id_jenis_ptk=6"));
     if ($kurikulum) {
-      $_SESSION['is_kurikulum'] = true; // Set flag jika guru juga merangkap kurikulum
-      $level = 'Guru / Waka Kurikulum'; // Ubah level di sini
+        $_SESSION['is_kurikulum'] = true;
+        $level = 'Guru / Waka Kurikulum';
     }
+
     // Cek kesiswaan
     $kesiswaan = mysql_fetch_array(mysql_query("SELECT * FROM rb_guru WHERE nip='$_SESSION[id]' AND id_jenis_ptk=7"));
     if ($kesiswaan) {
-      $_SESSION['is_kesiswaan'] = true; // Set flag jika guru juga merangkap kurikulum
-      $level = 'Waka Kesiswaan'; // Ubah level di sini
+        $_SESSION['is_kesiswaan'] = true;
+        $level = 'Waka Kesiswaan';
     }
 
+    // Cek penjamin mutu (pastikan $id_mutu tersedia sebelumnya)
     $penjamin_mutu = mysql_fetch_array(mysql_query("SELECT * FROM rb_guru WHERE nip='$_SESSION[id]' AND id_jenis_ptk=$id_mutu[id_jenis_ptk]"));
     if ($penjamin_mutu) {
-      $_SESSION['is_penjamin_mutu'] = true; // Set flag jika guru juga merangkap kurikulum
-      $level = 'Penjamin Mutu'; // Ubah level di sini
+        $_SESSION['is_penjamin_mutu'] = true;
+        $level = 'Penjamin Mutu';
     }
 
+    // Cek guru BK
     $is_bk = mysql_fetch_array(mysql_query("SELECT * FROM rb_guru WHERE nip='$_SESSION[id]' AND id_jenis_ptk=3"));
     if ($is_bk) {
-      // var_dump($is_bk);
-      $_SESSION['is_bk'] = true; // Set flag jika guru juga merangkap kurikulum
-      $level = 'Guru BK'; // Ubah level di sini
+        $_SESSION['is_bk'] = true;
+        $level = 'Guru BK';
     }
+
+    // ✅ Tambahan: Cek apakah guru adalah wali kelas
+    $cek_wali = mysql_query("SELECT * FROM rb_kelas WHERE nip='$_SESSION[id]'");
+    if (mysql_num_rows($cek_wali) > 0) {
+        $_SESSION['walikelas'] = true;
+        $level = 'Wali Kelas';
+    } else {
+        unset($_SESSION['walikelas']);
+    }
+}
 
   } elseif ($_SESSION['is_kurikulum'] == true) {
     // Jika guru juga kurikulum, kita bisa beri label tambahan

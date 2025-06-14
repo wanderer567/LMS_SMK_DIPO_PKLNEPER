@@ -25,7 +25,7 @@
             ?>
           </select>
 
-          <?php if ($_SESSION['level'] == 'superuser' || $_SESSION['level'] == 'kepala' ) { ?>
+          <!-- <?php if ($_SESSION['level'] == 'superuser' || $_SESSION['level'] == 'kepala' ) { ?> -->
           <select name='id' style='padding:4px'>
             <?php
             echo "<option value=''>- Filter Kelas -</option>";
@@ -39,7 +39,7 @@
             }
             ?>
           </select>
-          <?php } ?>
+          <!-- <?php } ?> -->
           <input type="submit" style='margin-top:-4px' class='btn btn-success btn-sm' value='Lihat'>
         </form>
       </div><!-- /.box-header -->

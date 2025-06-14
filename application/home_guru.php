@@ -139,6 +139,11 @@
                             <a class='btn btn-primary btn-xs' href='index.php?view=rekapabsensiswa&act=tampilabsen&id=$r[kode_kelas]&kd=$r[kode_pelajaran]&jdwl=$r[kodejdwl]&bulan=" . date('m') ."&tahun=". date('y') ."'>
                             Rekap Absen
                             </a>
+
+                            <a class='btn btn-primary btn-xs' href='index.php?view=raport&act=listsiswa&jdwl=$r[kodejdwl]&kd=$r[kode_pelajaran]&id=$r[kode_kelas]&tahun=$r[id_tahun_akademik]'>
+                            Nilai Raport
+                            </a>
+
                         </td>
                         
                         </tr>";

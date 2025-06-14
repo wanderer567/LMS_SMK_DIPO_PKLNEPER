@@ -4,7 +4,7 @@
   // if($k['nip'] != $_SESSION['id'] && $_SESSION['level'] == 'guru'){
   //   echo "<script>window.location='index.php';</script>";
   // }
-  cek_session_adminkhusus();
+  // cek_session_adminkhusus();
 ?>
   <div class="col-xs-12">
     <div class="box">

@@ -94,11 +94,18 @@ if ($_GET[act] == '') {
                                     <td>$r[nama_ruangan]</td>";
                 if (isset($_GET['tahun']) and isset($_GET['kelas'])) {
                   if ($_SESSION['level'] != 'kepala') {
-                    echo "<td style='width:280px !important'><center>
-                                        <a class='btn btn-success btn-xs' title='Lihat Nilai Pengetahuan Siswa' href='index.php?view=raport&act=listsiswaadmin&jdwl=$r[kodejdwl]&kd=$r[kode_pelajaran]&id=$r[kode_kelas]&tahun=$_GET[tahun]'><span class='glyphicon glyphicon-th-list'></span> Input Nilai Raport</a>
-                                        
-                                        </center></td>";
-                  }
+    echo "<td style='width:280px !important'><center>";
+
+    // Jika wali kelas
+    if (isset($_SESSION['walikelas']) && $_SESSION['walikelas'] == true) {
+        echo "<a class='btn btn-warning btn-xs' title='Lihat Nilai Raport Siswa' href='index.php?view=raport&act=listsiswa&jdwl=$r[kodejdwl]&kd=$r[kode_pelajaran]&id=$r[kode_kelas]&tahun=$_GET[tahun]'><span class='glyphicon glyphicon-th-list'></span> Input Raport Wali</a>";
+    } else {
+        // Jika bukan wali kelas
+        echo "<a class='btn btn-success btn-xs' title='Lihat Nilai Pengetahuan Siswa' href='index.php?view=raport&act=listsiswaadmin&jdwl=$r[kodejdwl]&kd=$r[kode_pelajaran]&id=$r[kode_kelas]&tahun=$_GET[tahun]'><span class='glyphicon glyphicon-th-list'></span> Input Nilai Raport</a>";
+    }
+
+    echo "</center></td>";
+}
                 }
                 echo "</tr>";
                 $no++;

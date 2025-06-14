@@ -123,7 +123,13 @@ if ($_GET[act] == '') {
 } elseif ($_GET[act] == 'listsiswa') {
   cek_session_guru();
   include "raport/raport_nilai_pengetahuan.php";
-} elseif ($_GET[act] == 'listsiswaketerampilan') {
+} 
+ elseif ($_GET[act] == 'siswa') {
+  cek_session_guru();
+  include "raport/raport_nilai_pengetahuan_mapel.php";
+} 
+
+elseif ($_GET[act] == 'listsiswaketerampilan') {
   cek_session_guru();
   include "raport/raport_nilai_keterampilan.php";
 } elseif ($_GET[act] == 'detailguru') {

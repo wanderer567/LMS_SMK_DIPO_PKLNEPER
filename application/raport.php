@@ -125,7 +125,7 @@ if ($_GET[act] == '') {
   include "raport/raport_nilai_pengetahuan.php";
 } 
  elseif ($_GET[act] == 'siswa') {
-  cek_session_guru();
+  cek_session_admin();
   include "raport/raport_nilai_pengetahuan_mapel.php";
 } 
 

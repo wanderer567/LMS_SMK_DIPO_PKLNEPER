@@ -28,7 +28,7 @@ function cek_session_admin(){
 function cek_walikelas(){
 	session_start();
 	$id = $_SESSION['id'];
-	$kd = isset($_GET['kd']) ? $_GET['kd'] : '';
+	$kd = isset($_GET['id']) ? $_GET['id'] : '';
 
 	$cek = mysql_query("SELECT kode_kelas FROM rb_kelas WHERE nip='$id'");
 	if (mysql_num_rows($cek) > 0){

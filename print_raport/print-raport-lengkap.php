@@ -1,49 +1,62 @@
 <?php
-$id    = $_GET['id'];
-$kelas = $_GET['kelas'];
-$tahun = $_GET['tahun'];
-
-ob_start(); // Start buffer output
+session_start();
+error_reporting(0);
+include "../config/koneksi.php"; 
+include "../config/fungsi_indotgl.php";
+$s = mysql_fetch_array(mysql_query("SELECT * FROM rb_siswa where nisn='$_GET[id]'"));
 ?>
 
 <!DOCTYPE html>
 <html>
 <head>
-  <title>Cetak Raport Lengkap</title>
-  <style>
-    /* Tambahkan CSS yang diperlukan di sini */
-    @media print {
-      .page-break { page-break-before: always; }
-    }
-  </style>
+    <title>Raport Lengkap Siswa</title>
+    <link rel="stylesheet" href="../bootstrap/css/printer.css">
+    <style>
+        @media print {
+            .page-break { page-break-before: always; }
+        }
+    </style>
+    <script>
+        function handlePrint() {
+            window.print();
+            setTimeout(() => { window.close(); }, 500);
+        }
+    </script>
 </head>
-<body>
+<body onload="handlePrint()">
 
-<?php
-include 'print-hal.php';
-echo "<div class='page-break'></div>";
+<!-- Cover -->
+<h1 align=center>RAPORT SISWA <br>SEKOLAH MENENGAH KEJURUAN <br> (SMK)</h1>
+    <center>
+        <img width='170px' src='logo.png'><br><br><br><br><br><br><br><br>
+        Nama Siswa :<br>
+        <h3 style='border:1px solid #000; width:82%; padding:6px'><?php echo $s[nama]; ?></h3><br><br>
 
-include 'print-hal1.php';
-echo "<div class='page-break'></div>";
+        NIS / NISN<br>
+        <h3 style='border:1px solid #000; width:82%; padding:3px'><?php echo "$s[nipd] / $s[nisn]"; ?></h3><br><br><br><br><br><br>
 
-include 'print-hal2.php';
-echo "<div class='page-break'></div>";
+        <p style='font-size:22px'>KEMENTERIAN PENDIDIKAN DAN KEBUDAYAAN <br>REPUBLIK INDONESIA</p>
+    </center>
 
-include 'print-hal4.php';
-echo "<div class='page-break'></div>";
+<div class="page-break"></div>
 
-include 'print-hal6.php';
-?>
+<!-- Halaman 1 -->
+<h1>sdjhd</h1>
 
-<script>
-  window.onload = function () {
-    window.print();
-  }
-</script>
+<div class="page-break"></div>
+
+<!-- Halaman 2 -->
+<?php include 'print-hal2.php'; ?>
+
+<div class="page-break"></div>
+
+<!-- Halaman 4 -->
+<?php include 'print-hal4.php'; ?>
+
+<div class="page-break"></div>
+
+<!-- Halaman 6 -->
+<?php include 'print-hal6.php'; ?>
 
 </body>
 </html>
-
-<?php
-ob_end_flush(); // Output buffer end
-?>

@@ -4,6 +4,8 @@ error_reporting(0);
 include "../config/koneksi.php"; 
 include "../config/fungsi_indotgl.php";
 $s = mysql_fetch_array(mysql_query("SELECT * FROM rb_siswa where nisn='$_GET[id]'"));
+$identitas = mysql_fetch_array(mysql_query("SELECT * FROM rb_identitas_sekolah ORDER BY id_identitas_sekolah DESC LIMIT 1"));
+
 ?>
 
 <!DOCTYPE html>
@@ -44,17 +46,17 @@ $s = mysql_fetch_array(mysql_query("SELECT * FROM rb_siswa where nisn='$_GET[id]
 <h1 align=center>RAPORT <br>SEKOLAH MENENGAH KEJURUAN <br> (SMK)</h1><br>
 
     <table style='font-size:23px' width='100%'>
-        <tr><td width='180px'>Nama Sekolah</td>   <td width='10px'> : </td><td> <?php echo "$s[nama_sekolah]"; ?></td></tr>
-        <tr><td width='180px'>NPSN/NSS</td>       <td width='10px'> : </td><td> <?php echo "$s[npsn]"; ?></td></tr>
-        <tr><td width='180px'>NSS</td>            <td width='10px'> : </td><td> <?php echo "$s[nss]"; ?></td></tr>
-        <tr><td width='180px'>Alamat Sekolah</td> <td width='10px'> : </td><td> <?php echo "$s[alamat_sekolah]"; ?></td></tr>
-        <tr><td width='180px'></td>               <td width='10px'>   </td><td> <?php echo "Kode Pos $s[kode_pos], Telp. $s[no_telpon]"; ?></td></tr>
-        <tr><td width='180px'>Kelurahan</td>      <td width='10px'> : </td><td> <?php echo "$s[kelurahan]"; ?></td></tr>
-        <tr><td width='180px'>Kecamatan</td>      <td width='10px'> : </td><td> <?php echo "$s[kecamatan]"; ?></td></tr>
-        <tr><td width='180px'>Kabupaten/Kota</td> <td width='10px'> : </td><td> <?php echo "$s[kabupaten_kota]"; ?></td></tr>
-        <tr><td width='180px'>Provinsi</td>       <td width='10px'> : </td><td> <?php echo "$s[provinsi]"; ?></td></tr>
-        <tr><td width='180px'>Website</td>        <td width='10px'> : </td><td> <?php echo "$s[website]"; ?></td></tr>
-        <tr><td width='180px'>E-Mail</td>         <td width='10px'> : </td><td> <?php echo "$s[email]"; ?></td></tr>
+        <tr><td width='180px'>Nama Sekolah</td>   <td width='10px'> : </td><td> <?php echo "$identitas[nama_sekolah]"; ?></td></tr>
+        <tr><td width='180px'>NPSN/NSS</td>       <td width='10px'> : </td><td> <?php echo "$identitas[npsn]"; ?></td></tr>
+        <tr><td width='180px'>NSS</td>            <td width='10px'> : </td><td> <?php echo "$identitas[nss]"; ?></td></tr>
+        <tr><td width='180px'>Alamat Sekolah</td> <td width='10px'> : </td><td> <?php echo "$identitas[alamat_sekolah]"; ?></td></tr>
+        <tr><td width='180px'></td>               <td width='10px'>   </td><td> <?php echo "Kode Pos $identitas[kode_pos], Telp. $identitas[no_telpon]"; ?></td></tr>
+        <tr><td width='180px'>Kelurahan</td>      <td width='10px'> : </td><td> <?php echo "$identitas[kelurahan]"; ?></td></tr>
+        <tr><td width='180px'>Kecamatan</td>      <td width='10px'> : </td><td> <?php echo "$identitas[kecamatan]"; ?></td></tr>
+        <tr><td width='180px'>Kabupaten/Kota</td> <td width='10px'> : </td><td> <?php echo "$identitas[kabupaten_kota]"; ?></td></tr>
+        <tr><td width='180px'>Provinsi</td>       <td width='10px'> : </td><td> <?php echo "$identitas[provinsi]"; ?></td></tr>
+        <tr><td width='180px'>Website</td>        <td width='10px'> : </td><td> <?php echo "$identitas[website]"; ?></td></tr>
+        <tr><td width='180px'>E-Mail</td>         <td width='10px'> : </td><td> <?php echo "$identitas[email]"; ?></td></tr>
     </table>
 
 <div class="page-break"></div>

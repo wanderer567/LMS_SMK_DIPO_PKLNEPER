@@ -21,11 +21,24 @@ if (isset($_SESSION['id'])) {
     $nama = $iden['nama_lengkap'];
     $level = 'Kepala Sekolah';
     $foto = (trim($gu['foto']) == '') ? 'foto_siswa/no-image.jpg' : 'foto_pegawai/' . $gu['foto'];
+    
   } elseif ($_SESSION['level'] == 'guru') {
     $iden = mysql_fetch_array(mysql_query("SELECT * FROM rb_guru where nip='$_SESSION[id]'"));
     $nama = $iden['nama_guru'];
     $level = 'Guru / Pengajar'; // Tetap ini dulu
     $foto = (trim($iden['foto']) == '') ? 'foto_siswa/no-image.jpg' : 'foto_pegawai/' . $iden['foto'];
+// Setelah login sukses dan session diset
+$_SESSION['id'] = $data['nip'];
+$_SESSION['level'] = $data['level'];
+$_SESSION['nama'] = $data['nama_guru']; // opsional
+
+// Cek apakah guru adalah wali kelas
+$cek = mysql_query("SELECT * FROM rb_kelas WHERE nip='$_SESSION[id]'");
+if (mysql_num_rows($cek) > 0) {
+    $_SESSION['walikelas'] = true;
+} else {
+    unset($_SESSION['walikelas']);
+}
 
     // Cek apakah guru juga memiliki jabatan kurikulum
     $kurikulum = mysql_fetch_array(mysql_query("SELECT * FROM rb_guru WHERE nip='$_SESSION[id]' AND id_jenis_ptk=6"));

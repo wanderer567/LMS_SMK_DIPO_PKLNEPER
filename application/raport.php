@@ -16,7 +16,7 @@ if ($_GET[act] == '') {
           <input type="hidden" name='view' value='raport'>
           <div class="form-inline">
             <?php
-            if ($_SESSION['level'] == 'superuser') { ?>
+            if ($_SESSION['level'] == 'superuser' || $_SESSION['is_penjamin_mutu'] == true || $_SESSION['level'] == 'kepala' || $_SESSION['is_kurikulum'] == true || $_SESSION['is_kesiswaan'] == true) { ?>
               <select name='tahun' class='form-control'>
                 <?php
                 echo "<option value=''>- Pilih Tahun Akademik -</option>";

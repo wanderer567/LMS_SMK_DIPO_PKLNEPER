@@ -47,6 +47,17 @@ function cek_walikelas(){
 	}
 }
 
+function cek_session_adminkhusus(){
+	session_start();
+	$level = $_SESSION['level'];
+
+	if ($level == 'siswa' || $level == 'guru') {
+		// bisa ditambahkan cek_walikelas juga jika perlu
+		echo "<script>alert('Akses ditolak!'); document.location='index.php';</script>";
+		exit;
+	}
+}
+
 
 
 function cek_session_guru(){

@@ -125,6 +125,11 @@ if ($_GET[act] == '') {
   // cek_session_guru();
   include "raport/raport_nilai_pengetahuan.php";
 } 
+elseif ($_GET[act] == 'listsiswaadmin') {
+  cek_session_adminkhusus();
+  // cek_session_guru();
+  include "raport/raport_nilai_pengetahuan_admin.php";
+} 
  elseif ($_GET[act] == 'siswa') {
   cek_session_guru();
   include "raport/raport_nilai_pengetahuan_mapel.php";

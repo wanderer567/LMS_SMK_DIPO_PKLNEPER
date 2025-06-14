@@ -86,6 +86,10 @@ if ($kelas) {
                                 <a target='_BLANK' class='btn btn-success btn-xs' href='print_raport/print-hal2.php?id=$r[nisn]&kelas=$r[kode_kelas]&tahun=$_GET[tahun]'><span class='glyphicon glyphicon-print'></span> Hal 2</a>
                                 <a target='_BLANK' class='btn btn-success btn-xs' href='print_raport/print-hal4.php?id=$r[nisn]&kelas=$r[kode_kelas]&tahun=$_GET[tahun]'><span class='glyphicon glyphicon-print'></span> Hal 3</a>
                                 <a target='_BLANK' class='btn btn-success btn-xs' href='print_raport/print-hal6.php?id=$r[nisn]&kelas=$r[kode_kelas]&tahun=$_GET[tahun]'><span class='glyphicon glyphicon-print'></span> Hal 4</a>
+                                <a target='_BLANK' class='btn btn-primary btn-xs' href='print_raport/print-raport-lengkap.php?id=$r[nisn]&kelas=$r[kode_kelas]&tahun=$_GET[tahun]'>
+  <span class='glyphicon glyphicon-print'></span> Cetak Semua
+</a>
+
                                 </center></td>";
                 echo "</tr>";
                 $no++;

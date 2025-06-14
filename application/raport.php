@@ -101,8 +101,8 @@ if ($_GET[act] == '') {
 
         echo "<a class='btn btn-warning btn-xs' title='Lihat Nilai Raport Siswa' href='index.php?view=raport&act=listsiswa&jdwl=$r[kodejdwl]&kd=$r[kode_pelajaran]&id=$r[kode_kelas]&tahun=$_GET[tahun]'><span class='glyphicon glyphicon-th-list'></span> Input Raport Wali</a>";
     } else {
-            var_dump($_SESSION);
-      exit;
+      //       var_dump($_SESSION);
+      // exit;
         // Jika bukan wali kelas
         echo "<a class='btn btn-success btn-xs' title='Lihat Nilai Pengetahuan Siswa' href='index.php?view=raport&act=listsiswaadmin&jdwl=$r[kodejdwl]&kd=$r[kode_pelajaran]&id=$r[kode_kelas]&tahun=$_GET[tahun]'><span class='glyphicon glyphicon-th-list'></span> Input Nilai Raport</a>";
     }

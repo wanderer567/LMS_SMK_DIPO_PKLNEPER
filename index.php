@@ -1,3 +1,6 @@
+  <!DOCTYPE html>
+
+
 <?php
 session_start();
 error_reporting(0);
@@ -117,7 +120,6 @@ if (mysql_num_rows($cek_wali) > 0) {
   ?>
 
 
-  <!DOCTYPE html>
   <html>
 
   <head>

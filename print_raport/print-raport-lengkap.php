@@ -12,9 +12,9 @@ include 'print-hal6.php';
 // Tambahkan lagi jika ada halaman lainnya
 ?>
 
-<script>
+<!-- <script>
   window.onload = function () {
     window.print();
   }
-</script>
+</script> -->
 

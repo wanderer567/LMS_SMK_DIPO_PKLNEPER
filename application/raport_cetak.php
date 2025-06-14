@@ -26,7 +26,7 @@
           </select>
 
           <select name='id' style='padding:4px'>
-                    <?php if ($_SESSION['level'] == 'superuser' || $_SESSION['is_penjamin_mutu'] == true) { ?>
+                    <?php if ($_SESSION['level'] == 'superuser' || $_SESSION['is_penjamin_mutu'] == true || $_SESSION['level'] == 'kepala' || $_SESSION['is_kurikulum'] == true || $_SESSION['is_kesiswaan'] == true) { ?>
          
             <?php
             echo "<option value=''>- Filter Kelas -</option>";

@@ -1,20 +1,49 @@
 <?php
-$id    = $_GET['id']; // NISN
+$id    = $_GET['id'];
 $kelas = $_GET['kelas'];
 $tahun = $_GET['tahun'];
 
-// Panggil semua file halaman raport
-include 'print-hal.php';
-include 'print-hal1.php';
-include 'print-hal2.php';
-include 'print-hal4.php';
-include 'print-hal6.php';
-// Tambahkan lagi jika ada halaman lainnya
+ob_start(); // Start buffer output
 ?>
 
-<!-- <script>
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Cetak Raport Lengkap</title>
+  <style>
+    /* Tambahkan CSS yang diperlukan di sini */
+    @media print {
+      .page-break { page-break-before: always; }
+    }
+  </style>
+</head>
+<body>
+
+<?php
+include 'print-hal.php';
+echo "<div class='page-break'></div>";
+
+include 'print-hal1.php';
+echo "<div class='page-break'></div>";
+
+include 'print-hal2.php';
+echo "<div class='page-break'></div>";
+
+include 'print-hal4.php';
+echo "<div class='page-break'></div>";
+
+include 'print-hal6.php';
+?>
+
+<script>
   window.onload = function () {
     window.print();
   }
-</script> -->
+</script>
 
+</body>
+</html>
+
+<?php
+ob_end_flush(); // Output buffer end
+?>

@@ -47,27 +47,27 @@ function cek_walikelas(){
 	}
 }
 
-// function cek_session_adminkhusus(){
-// 	session_start();
+function cek_session_adminkhusus(){
+	session_start();
 
-// 	$level = $_SESSION['level'];
+	$level = $_SESSION['level'];
 
-// 	// Izinkan hanya jika level termasuk allowed ATAU punya flag tertentu
-// 	if (
-// 		$level == 'admin' || $level == 'superuser' || $level == 'kepala' ||
-// 		isset($_SESSION['is_bk']) && $_SESSION['is_bk'] === true ||
-// 		isset($_SESSION['is_kurikulum']) && $_SESSION['is_kurikulum'] === true || 
-// 		isset($_SESSION['is_penjamin_mutu']) && $_SESSION['is_penjamin_mutu'] === true ||
-// 		isset($_SESSION['is_kesiswaan']) && $_SESSION['is_kesiswaan'] === true ||
-// 		) {
-// 		// Akses diperbolehkan
-// 		return;
-// 	}
+	// Izinkan hanya jika level termasuk allowed ATAU punya flag tertentu
+	if (
+		$level == 'admin' || $level == 'superuser' || $level == 'kepala' ||
+		isset($_SESSION['is_bk']) && $_SESSION['is_bk'] == true ||
+		isset($_SESSION['is_kurikulum']) && $_SESSION['is_kurikulum'] == true || 
+		isset($_SESSION['is_penjamin_mutu']) && $_SESSION['is_penjamin_mutu'] == true ||
+		isset($_SESSION['is_kesiswaan']) && $_SESSION['is_kesiswaan'] == true
+		) {
+		// Akses diperbolehkan
+		return;
+	}
 
-// 	// Selain itu, tendang
-// 	echo "<script>alert('Akses ditolak!'); document.location='index.php';</script>";
-// 	exit;
-// }
+	// Selain itu, tendang
+	echo "<script>alert('Akses ditolak!'); document.location='index.php';</script>";
+	exit;
+}
 
 
 

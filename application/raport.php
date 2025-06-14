@@ -93,7 +93,7 @@ if ($_GET[act] == '') {
                                     <td>$r[jam_selesai]</td>
                                     <td>$r[nama_ruangan]</td>";
                 if (isset($_GET['tahun']) and isset($_GET['kelas'])) {
-                  if ($_SESSION['level'] != 'kepala') {
+                  // if ($_SESSION['level'] != 'kepala') {
     echo "<td style='width:280px !important'><center>";
 
     // Jika wali kelas
@@ -108,7 +108,7 @@ if ($_GET[act] == '') {
     }
 
     echo "</center></td>";
-}
+// }
                 }
                 echo "</tr>";
                 $no++;

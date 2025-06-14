@@ -282,7 +282,7 @@ if (strpos($t['nama_tahun'], 'Genap') !== false) {
   </tr>
 </table>
 
-<div class="page-break"></div>
+<!-- <div class="page-break"></div> -->
 
 </body>
 </html>

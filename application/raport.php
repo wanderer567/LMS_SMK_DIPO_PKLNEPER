@@ -95,7 +95,7 @@ if ($_GET[act] == '') {
                 if (isset($_GET['tahun']) and isset($_GET['kelas'])) {
                   if ($_SESSION['level'] != 'kepala') {
                     echo "<td style='width:280px !important'><center>
-                                        <a class='btn btn-success btn-xs' title='Lihat Nilai Pengetahuan Siswa' href='index.php?view=raport&act=listsiswa&jdwl=$r[kodejdwl]&kd=$r[kode_pelajaran]&id=$r[kode_kelas]&tahun=$_GET[tahun]'><span class='glyphicon glyphicon-th-list'></span> Input Nilai Raport</a>
+                                        <a class='btn btn-success btn-xs' title='Lihat Nilai Pengetahuan Siswa' href='index.php?view=raport&act=listsiswaadmin&jdwl=$r[kodejdwl]&kd=$r[kode_pelajaran]&id=$r[kode_kelas]&tahun=$_GET[tahun]'><span class='glyphicon glyphicon-th-list'></span> Input Nilai Raport</a>
                                         
                                         </center></td>";
                   }

@@ -25,6 +25,20 @@ function cek_session_admin(){
 	}
 }
 
+function cek_walikelas(){
+	session_start();
+	$id = $_SESSION['id'];
+	$cek = mysql_query("SELECT * FROM rb_kelas WHERE nip='$id'");
+	if (mysql_num_rows($cek) > 0){
+		$_SESSION['walikelas'] = true;
+	} else {
+		unset($_SESSION['walikelas']);
+		echo "<script>document.location='index.php';</script>";
+		exit;
+	}
+}
+
+
 function cek_session_guru(){
 	$level = $_SESSION[level];
 	if ($level != 'guru' AND $level != 'superuser' AND $level != 'kepala'){

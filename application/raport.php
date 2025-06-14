@@ -121,11 +121,12 @@ if ($_GET[act] == '') {
 
   <?php
 } elseif ($_GET[act] == 'listsiswa') {
-  cek_session_guru();
+  cek_walikelas();
+  // cek_session_guru();
   include "raport/raport_nilai_pengetahuan.php";
 } 
  elseif ($_GET[act] == 'siswa') {
-  cek_session_admin();
+  cek_session_guru();
   include "raport/raport_nilai_pengetahuan_mapel.php";
 } 
 

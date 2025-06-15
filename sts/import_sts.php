@@ -46,7 +46,7 @@ if ($_FILES['excel_file']['error'] == 0) {
         }
     }
 
-  echo "<script>alert('Import berhasil!'); window.location='index.php';</script>";
+   echo "<script>alert('Import berhasil!'); history.back();</script>";
 } else {
-    echo "<script>alert('Upload gagal.'); window.location='index.php';</script>";
+    echo "<script>alert('Upload gagal.'); history.back();</script>";
 }

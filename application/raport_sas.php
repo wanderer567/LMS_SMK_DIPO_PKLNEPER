@@ -315,7 +315,7 @@ if ($_GET[act] == '') {
           </div>
         </div>
         <div class="modal-footer">
-        <a href='https://lms.smki-diponegoro.com/format_export_sas.php?kodejdwl=$_GET[jdwl]&kode_kelas=$_GET[kode_kelas]' class='btn btn-success'>Unduh Format</a>
+        <a href='https://lms.smki-diponegoro.com/format_export_sas.php?kodejdwl=<?= $_GET['jdwl'] ?>&kode_kelas= <?= $_GET['kode_kelas'] ?>' class='btn btn-success'>Unduh Format</a>
 
           <button type="submit" class="btn btn-primary">Import</button>
           <button type="button" class="btn btn-secondary" data-dismiss="modal">Batal</button>

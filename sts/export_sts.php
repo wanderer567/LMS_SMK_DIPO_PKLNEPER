@@ -25,7 +25,7 @@ $sheet = $objPHPExcel->setActiveSheetIndex(0);
 $sheet->setCellValue('A1', 'kodejdwl');
 $sheet->setCellValue('B1', 'NISN');
 $sheet->setCellValue('C1', 'Nama');
-$sheet->setCellValue('D1', 'Nilai SAS');
+$sheet->setCellValue('D1', 'Nilai STS');
 $sheet->setCellValue('E1', 'Deskripsi');
 
 // Tulis data ke baris berikutnya
@@ -44,7 +44,7 @@ while (ob_get_level()) {
     ob_end_clean();
 }
 $nama_kelas = str_replace(' ', '_', $_GET['kelas']);
-$filename = 'nilai_sas_' . $nama_kelas;
+$filename = 'nilai_STS_' . $nama_kelas;
 
 // Download file Excel
 header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');

@@ -107,7 +107,6 @@ echo "<div class='col-md-12'>
                 </div>
             
         <div class='panel-body' style='overflow-x: auto; display: block;'>
-        <button onclick="exportTableToExcel()">Export ke Excel</button>
 
               <table id='nilaiRaport' class='table table-bordered table-striped'>
                                 <tr>

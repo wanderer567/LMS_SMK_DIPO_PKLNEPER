@@ -289,25 +289,57 @@ echo "</tbody>
 function exportTableToExcel(tableID = 'nilaiRaport', filename = 'nilai_rapor.xlsx') {
     const table = document.getElementById(tableID);
     const data = [];
-    
-    // Ambil baris tabel
-    const rows = table.querySelectorAll('tr');
-    rows.forEach(row => {
-        const rowData = [];
-        row.querySelectorAll('td,th').forEach(cell => {
-            const input = cell.querySelector('input');
-            rowData.push(input ? input.value : cell.innerText);
-        });
+
+    // Header 2 baris manual
+    data.push([
+        "No", "Nama Lengkap", "Penilaian", "", "", "Nilai Rapor", "Nilai Tertinggi", "Deskripsi", "Nilai Terendah"
+    ]);
+    data.push([
+        "", "", "UH", "STS", "SAS", "", "", "", ""
+    ]);
+
+    // Ambil data dari tbody tabel
+    const rows = table.querySelectorAll('tbody tr');
+    rows.forEach((row, index) => {
+        const cells = row.querySelectorAll('td');
+        const rowData = [index + 1]; // No
+        rowData.push(cells[1]?.innerText.trim()); // Nama
+
+        // UH, STS, SAS dari input
+        rowData.push(
+            cells[2]?.querySelector('input')?.value || "", // UH
+            cells[3]?.querySelector('input')?.value || "", // STS
+            cells[4]?.querySelector('input')?.value || ""  // SAS
+        );
+
+        // Nilai Rapor, Tertinggi, Deskripsi, Terendah
+        rowData.push(
+            cells[5]?.querySelector('input')?.value || "",
+            cells[6]?.querySelector('input')?.value || "",
+            cells[7]?.querySelector('input')?.value || "",
+            cells[8]?.querySelector('input')?.value || ""
+        );
+
         data.push(rowData);
     });
 
-    // Buat worksheet & workbook
+    // Buat worksheet dan merge
     const ws = XLSX.utils.aoa_to_sheet(data);
-    const wb = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb, ws, 'Sheet1');
+    ws['!merges'] = [
+        { s: { r:0, c:2 }, e: { r:0, c:4 } }, // Merge Penilaian
+        { s: { r:0, c:0 }, e: { r:1, c:0 } }, // Merge No
+        { s: { r:0, c:1 }, e: { r:1, c:1 } }, // Merge Nama
+        { s: { r:0, c:5 }, e: { r:1, c:5 } },
+        { s: { r:0, c:6 }, e: { r:1, c:6 } },
+        { s: { r:0, c:7 }, e: { r:1, c:7 } },
+        { s: { r:0, c:8 }, e: { r:1, c:8 } },
+    ];
 
-    // Simpan file .xlsx
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, "Nilai Siswa");
+
     XLSX.writeFile(wb, filename);
 }
+
 </script>
 

@@ -24,7 +24,7 @@ $sheet->setCellValue('F1', 'Deskripsi_terendah');
 
 // Tulis data ke baris berikutnya
 $row = 2;
-while ($data = mysql_fetch_assoc($result)) {
+while ($data = mysql_fetch_array($result)) {
     $sheet->setCellValue('A' . $row, $kodejdwl);
     $sheet->setCellValue('B' . $row, $data['nisn']);
     $sheet->setCellValue('C' . $row, $data['nama']);

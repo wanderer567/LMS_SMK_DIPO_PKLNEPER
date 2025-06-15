@@ -297,7 +297,7 @@ if ($_GET[act] == '') {
 
                           <!-- Tombol untuk membuka modal -->
 
-<!-- Modal -->
+<!-- Modal Import -->
 <div class="modal fade" id="importModal" tabindex="-1" role="dialog" aria-labelledby="importModalLabel" aria-hidden="true">
   <div class="modal-dialog" role="document">
     <form action="https://lms.smki-diponegoro.com/import_sas.php?kodejdwl=$_GET[jdwl]&kode_kelas=$_GET[kode_kelas]" method="POST" enctype="multipart/form-data">

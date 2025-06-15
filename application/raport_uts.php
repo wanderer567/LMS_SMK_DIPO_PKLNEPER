@@ -163,6 +163,10 @@ cek_session_guru();
           </div>
 
           <div class='col-md-12'>
+            <button type='button' class='btn btn-success' data-toggle='modal' data-target='#importModal'>
+            Import Excel
+        </button>
+        <a href='https://lms.smki-diponegoro.com/sts/export_sts.php?kodejdwl=$_GET[jdwl]&kode_kelas=$_GET[kode_kelas]&kelas=$d[nama_kelas]' class='btn btn-success'>Export Data</a>
             <div class='table-responsive'>
               <table class='table table-bordered table-striped'>
                 <tr>
@@ -266,3 +270,32 @@ cek_session_siswa();
                           <td align=center><input type='text' value='$grade1[grade]' style='width:90px; text-align:center; padding:0px' placeholder='-' disabled></td>
                           <td align=center><input type='number' name='b".$no."' value='$n[angka_keterampilan]' style='width:90px; text-align:center; padding:0px' placeholder='-'></td>
                           <td align=center><input type='text' value='$grade2[grade]' style='width:90px; text-align:center; padding:0px' placeholder='-' disabled></td> -->
+
+
+                          <!-- Modal -->
+<div class="modal fade" id="importModal" tabindex="-1" role="dialog" aria-labelledby="importModalLabel" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <form action="https://lms.smki-diponegoro.com/sts/import_sts.php?kodejdwl=$_GET[jdwl]&kode_kelas=$_GET[kode_kelas]" method="POST" enctype="multipart/form-data">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="importModalLabel">Import Data Excel</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Tutup">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="form-group">
+            <label>Pilih File Excel (.xlsx)</label>
+            <input type="file" name="excel_file" class="form-control" accept=".xlsx,.xls" required>
+          </div>
+        </div>
+        <div class="modal-footer">
+        <a href='https://lms.smki-diponegoro.com/sts/format_import_sts.php?kodejdwl=<?= $_GET['jdwl'] ?>&kode_kelas=<?= $_GET['kode_kelas'] ?>' class='btn btn-success'>Unduh Format</a>
+
+          <button type="submit" class="btn btn-primary">Import</button>
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">Batal</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

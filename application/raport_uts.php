@@ -290,7 +290,7 @@ cek_session_siswa();
           </div>
         </div>
         <div class="modal-footer">
-        <a href='https://lms.smki-diponegoro.com/sts/format_import_sts.php?kodejdwl=<?= $_GET['jdwl'] ?>&kode_kelas=<?= $_GET['kode_kelas'] ?>&kelas<?= $d['nama_kelas'] ?>' class='btn btn-success'>Unduh Format</a>
+        <a href='https://lms.smki-diponegoro.com/sts/format_import_sts.php?kodejdwl=<?= $_GET['jdwl'] ?>&kode_kelas=<?= $_GET['kode_kelas'] ?>&kelas=<?= $d['nama_kelas'] ?>' class='btn btn-success'>Unduh Format</a>
 
           <button type="submit" class="btn btn-primary">Import</button>
           <button type="button" class="btn btn-secondary" data-dismiss="modal">Batal</button>

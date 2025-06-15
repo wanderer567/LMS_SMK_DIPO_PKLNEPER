@@ -104,11 +104,10 @@ echo "<div class='col-md-12'>
               <div class='box box-info'>
                 <div class='box-header with-border'>
                   <h3 class='box-title'>Data Nilai Raport Siswa Kelas $d[nama_kelas]</b></h3>
-                        <button onclick='exportTableToExcel()'>Export ke Excel</button>
-              <table id='nilaiRaport' class='table table-bordered table-striped'>
-                </div>
-            
-        <div class='panel-body' style='overflow-x: auto; display: block;'>
+                  </div>
+                  
+                  <div class='panel-body' style='overflow-x: auto; display: block;'>
+                  <button class='btn btn-success' onclick='exportTableToExcel()'>Export ke Excel</button>
               <table id='nilaiRaport' class='table table-bordered table-striped'>
                                 <tr>
                                   <th style='border:1px solid #e3e3e3' width='30px' rowspan='2'>No</th>

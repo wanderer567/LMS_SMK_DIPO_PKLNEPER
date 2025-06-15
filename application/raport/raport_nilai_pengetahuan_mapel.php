@@ -300,27 +300,28 @@ function exportTableToExcel(tableID = 'nilaiRaport', filename = 'nilai_rapor.xls
 
     // Ambil data dari tbody
     const rows = table.querySelectorAll('tbody tr');
-    rows.forEach((row, index) => {
-        const cells = row.querySelectorAll('td');
-        const rowData = [index + 1];
-        rowData.push(cells[1]?.innerText.trim());
+    rows.forEach((row) => {
+    const cells = row.querySelectorAll('td');
+    const rowData = [data.length - 1]; // Ganti index + 1 jadi data.length - 1
+    rowData.push(cells[1]?.innerText.trim());
 
-        rowData.push(
-            cells[2]?.querySelector('input')?.value || "", // UH
-            cells[3]?.querySelector('input')?.value || "", // STS
-            cells[4]?.querySelector('input')?.value || ""  // SAS
-        );
+    rowData.push(
+        cells[2]?.querySelector('input')?.value || "",
+        cells[3]?.querySelector('input')?.value || "",
+        cells[4]?.querySelector('input')?.value || ""
+    );
 
-        rowData.push(
-            cells[5]?.querySelector('input')?.value || "", // Rapor
-            cells[6]?.querySelector('input')?.value || "", // Tertinggi
-            cells[7]?.querySelector('input')?.value || "", // Deskripsi
-            cells[8]?.querySelector('input')?.value || "", // Terendah
-            cells[9]?.querySelector('input')?.value || ""  // Deskripsi Terendah
-        );
+    rowData.push(
+        cells[5]?.querySelector('input')?.value || "",
+        cells[6]?.querySelector('input')?.value || "",
+        cells[7]?.querySelector('input')?.value || "",
+        cells[8]?.querySelector('input')?.value || "",
+        cells[9]?.querySelector('input')?.value || ""
+    );
 
-        data.push(rowData);
-    });
+    data.push(rowData);
+});
+
 
     // Merge cell
     const ws = XLSX.utils.aoa_to_sheet(data);

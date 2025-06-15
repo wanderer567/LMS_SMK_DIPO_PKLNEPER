@@ -1,4 +1,8 @@
 <?php
+if (!isset($_GET['kodejdwl']) || !isset($_GET['kode_kelas'])) {
+    echo "<script>document.location='index.php';</script>";
+    exit;
+}
 require_once 'Classes/PHPExcel.php';
 include "config/koneksi.php";
 cek_session_guru();
@@ -7,10 +11,6 @@ $kode_kelas = $_GET['kode_kelas'];
 $kodejdwl = $_GET['kodejdwl'];
 // $nama_kelas = ;
 
-if (!isset($_GET['kodejdwl']) || !isset($_GET['kode_kelas'])) {
-    echo "<script>document.location='index.php';</script>";
-    exit;
-}
 
 
 // Ambil data siswa dari database

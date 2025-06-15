@@ -1,11 +1,11 @@
 <?php
-require_once 'Classes/PHPExcel.php';
-require_once 'config/koneksi.php'; // koneksi ke MySQL
-
 if (!isset($_GET['kodejdwl']) || !isset($_GET['kode_kelas'])) {
     echo "<script>document.location='index.php';</script>";
     exit;
 }
+require_once 'Classes/PHPExcel.php';
+require_once 'config/koneksi.php'; // koneksi ke MySQL
+
 
 
 if ($_FILES['excel_file']['error'] == 0) {

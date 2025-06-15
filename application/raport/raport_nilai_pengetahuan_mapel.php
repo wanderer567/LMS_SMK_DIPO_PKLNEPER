@@ -284,12 +284,3 @@ echo "</tbody>
 
 
 
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<script>
-function exportTableToExcel() {
-    var table = document.getElementById("nilaiRaport");
-    var wb = XLSX.utils.table_to_book(table, { sheet: "Sheet1" });
-    XLSX.writeFile(wb, "nilai_raport.xlsx");
-}
-</script>

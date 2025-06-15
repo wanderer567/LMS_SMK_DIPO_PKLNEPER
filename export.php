@@ -8,9 +8,10 @@ $query = "SELECT * FROM rb_siswa WHERE kode_kelas = '$kode_kelas'";
 $result = mysqli_query($koneksi, $query);
 
 // Debug: cek hasil query dulu
-$data = [];
+$data = array();
 while ($row = mysqli_fetch_assoc($result)) {
-    $data[] = $row;
+   $data[] = $row;
+
 }
 var_dump($data);
 exit; // Stop di sini dulu agar tidak lanjut download file

@@ -17,9 +17,23 @@ if ($_FILES['excel_file']['error'] == 0) {
         $deskripsi_tertinggi = $sheet->getCell("E$i")->getValue();
         $deskripsi_terendah = $sheet->getCell("F$i")->getValue();
 
-        $query = "INSERT INTO nilai_sas (kodejdwl, nisn, nilai_sas, deskripsi_tertinggi, deskripsi_terendah, waktu_input)
-                  VALUES ('$kodejdwl', '$nisn', '$nilai_sas', '$deskripsi_tertinggi', '$deskripsi_terendah', NOW())";
-        mysql_query($query);
+       // Cek apakah data sudah ada
+$cek = mysql_query("SELECT * FROM nilai_sas WHERE kodejdwl = '$kodejdwl' AND nisn = '$nisn'");
+if (mysql_num_rows($cek) > 0) {
+    // Update
+    $query = "UPDATE nilai_sas SET 
+                nilai_sas = '$nilai_sas', 
+                deskripsi_tertinggi = '$deskripsi_tertinggi', 
+                deskripsi_terendah = '$deskripsi_terendah',
+                waktu_input = NOW()
+              WHERE kodejdwl = '$kodejdwl' AND nisn = '$nisn'";
+} else {
+    // Insert
+    $query = "INSERT INTO nilai_sas (kodejdwl, nisn, nilai_sas, deskripsi_tertinggi, deskripsi_terendah, waktu_input)
+              VALUES ('$kodejdwl', '$nisn', '$nilai_sas', '$deskripsi_tertinggi', '$deskripsi_terendah', NOW())";
+}
+mysql_query($query);
+
     }
 
     echo "Import berhasil!";

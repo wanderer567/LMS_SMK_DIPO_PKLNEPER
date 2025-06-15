@@ -284,9 +284,22 @@ echo "</tbody>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
-function exportTableToExcel() {
-    var table = document.getElementById("nilaiRaport");
-    var wb = XLSX.utils.table_to_book(table, { sheet: "Sheet1" });
-    XLSX.writeFile(wb, "nilai_raport.xlsx");
+function exportTableToExcel(tableID = 'nilaiRaport', filename = 'nilai_rapor') {
+    var table = document.getElementById(tableID);
+    var clone = table.cloneNode(true);
+
+    // Ganti semua input menjadi nilai (value)
+    Array.from(clone.querySelectorAll("input")).forEach(input => {
+        var td = document.createElement("td");
+        td.textContent = input.value;
+        input.parentNode.replaceChild(td, input);
+    });
+
+    var html = clone.outerHTML.replace(/ /g, '%20');
+
+    var a = document.createElement('a');
+    a.href = 'data:application/vnd.ms-excel,' + html;
+    a.download = filename + '.xls';
+    a.click();
 }
 </script>

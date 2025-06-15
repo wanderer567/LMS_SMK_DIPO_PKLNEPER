@@ -183,7 +183,7 @@ if ($_GET[act] == '') {
         <button type='button' class='btn btn-success' data-toggle='modal' data-target='#importModal'>
             Import Excel
         </button>
-        <a href='https://lms.smki-diponegoro.com/export_sas.php?kodejdwl=$_GET[jdwl]&kode_kelas=$_GET[kode_kelas]' class='btn btn-success'>Export Data</a>
+        <a href='https://lms.smki-diponegoro.com/export_sas.php?kodejdwl=$_GET[jdwl]&kode_kelas=$_GET[kode_kelas]&kelas=$d[nama_kelas]' class='btn btn-success'>Export Data</a>
 
             <div class='table-responsive'>
               <table class='table table-bordered table-striped'>

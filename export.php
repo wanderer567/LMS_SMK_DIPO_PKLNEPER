@@ -1,6 +1,6 @@
 <?php
 require_once 'Classes/PHPExcel.php';
-require_once 'koneksi.php'; // koneksi ke MySQL
+require_once 'config/koneksi.php'; // koneksi ke MySQL
 
 $kode_kelas = $_GET['kode_kelas'];
 

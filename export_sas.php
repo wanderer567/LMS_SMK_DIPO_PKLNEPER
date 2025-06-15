@@ -1,4 +1,5 @@
 <?php
+cek_session_guru();
 require_once 'Classes/PHPExcel.php';
 require_once 'config/koneksi.php'; // koneksi ke MySQL
 

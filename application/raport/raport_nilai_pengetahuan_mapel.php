@@ -292,47 +292,47 @@ function exportTableToExcel(tableID = 'nilaiRaport', filename = 'nilai_rapor.xls
 
     // Header 2 baris manual
     data.push([
-        "No", "Nama Lengkap", "Penilaian", "", "", "Nilai Rapor", "Nilai Tertinggi", "Deskripsi", "Nilai Terendah"
+        "No", "Nama Lengkap", "Penilaian", "", "", "Nilai Rapor", "Nilai Tertinggi", "Deskripsi", "Nilai Terendah", "Deskripsi Terendah"
     ]);
     data.push([
-        "", "", "UH", "STS", "SAS", "", "", "", ""
+        "", "", "UH", "STS", "SAS", "", "", "", "", ""
     ]);
 
-    // Ambil data dari tbody tabel
+    // Ambil data dari tbody
     const rows = table.querySelectorAll('tbody tr');
     rows.forEach((row, index) => {
         const cells = row.querySelectorAll('td');
-        const rowData = [index + 1]; // No
-        rowData.push(cells[1]?.innerText.trim()); // Nama
+        const rowData = [index + 1];
+        rowData.push(cells[1]?.innerText.trim());
 
-        // UH, STS, SAS dari input
         rowData.push(
             cells[2]?.querySelector('input')?.value || "", // UH
             cells[3]?.querySelector('input')?.value || "", // STS
             cells[4]?.querySelector('input')?.value || ""  // SAS
         );
 
-        // Nilai Rapor, Tertinggi, Deskripsi, Terendah
         rowData.push(
-            cells[5]?.querySelector('input')?.value || "",
-            cells[6]?.querySelector('input')?.value || "",
-            cells[7]?.querySelector('input')?.value || "",
-            cells[8]?.querySelector('input')?.value || ""
+            cells[5]?.querySelector('input')?.value || "", // Rapor
+            cells[6]?.querySelector('input')?.value || "", // Tertinggi
+            cells[7]?.querySelector('input')?.value || "", // Deskripsi
+            cells[8]?.querySelector('input')?.value || "", // Terendah
+            cells[9]?.querySelector('input')?.value || ""  // Deskripsi Terendah
         );
 
         data.push(rowData);
     });
 
-    // Buat worksheet dan merge
+    // Merge cell
     const ws = XLSX.utils.aoa_to_sheet(data);
     ws['!merges'] = [
-        { s: { r:0, c:2 }, e: { r:0, c:4 } }, // Merge Penilaian
-        { s: { r:0, c:0 }, e: { r:1, c:0 } }, // Merge No
-        { s: { r:0, c:1 }, e: { r:1, c:1 } }, // Merge Nama
-        { s: { r:0, c:5 }, e: { r:1, c:5 } },
-        { s: { r:0, c:6 }, e: { r:1, c:6 } },
-        { s: { r:0, c:7 }, e: { r:1, c:7 } },
-        { s: { r:0, c:8 }, e: { r:1, c:8 } },
+        { s: { r:0, c:0 }, e: { r:1, c:0 } }, // No
+        { s: { r:0, c:1 }, e: { r:1, c:1 } }, // Nama Lengkap
+        { s: { r:0, c:2 }, e: { r:0, c:4 } }, // Penilaian
+        { s: { r:0, c:5 }, e: { r:1, c:5 } }, // Nilai Rapor
+        { s: { r:0, c:6 }, e: { r:1, c:6 } }, // Nilai Tertinggi
+        { s: { r:0, c:7 }, e: { r:1, c:7 } }, // Deskripsi
+        { s: { r:0, c:8 }, e: { r:1, c:8 } }, // Nilai Terendah
+        { s: { r:0, c:9 }, e: { r:1, c:9 } }, // Deskripsi Terendah
     ];
 
     const wb = XLSX.utils.book_new();
@@ -340,6 +340,7 @@ function exportTableToExcel(tableID = 'nilaiRaport', filename = 'nilai_rapor.xls
 
     XLSX.writeFile(wb, filename);
 }
+
 
 </script>
 

@@ -41,7 +41,7 @@ while (ob_get_level()) {
 }
 
 $nama_kelas = str_replace(' ', '_', $_GET['kelas']);
-$filename = 'input_nilai_STS_' . $nama_kelas;
+$filename = 'format_nilai_STS_' . $nama_kelas;
 
 // Download file Excel
 header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');

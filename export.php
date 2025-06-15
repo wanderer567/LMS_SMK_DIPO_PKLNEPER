@@ -1,6 +1,6 @@
-<!-- <?php
+<?php
 require_once 'Classes/PHPExcel.php';
-include 'config/koneksi.php';
+require_once 'config/koneksi';
 
 $kode_kelas = $_GET['kode_kelas'];
 

@@ -24,7 +24,7 @@ if ($_FILES['excel_file']['error'] == 0) {
 
         if (mysql_num_rows($cek) > 0) {
             // Update
-            $query = "UPDATE nilai_sas SET 
+            $query = "UPDATE rb_nilai_sas SET 
                         nilai_sas = '$nilai_sas', 
                         deskripsi_tertinggi = '$deskripsi_tertinggi', 
                         deskripsi_terendah = '$deskripsi_terendah',
@@ -32,7 +32,7 @@ if ($_FILES['excel_file']['error'] == 0) {
                       WHERE kodejdwl = '$kodejdwl' AND nisn = '$nisn'";
         } else {
             // Insert
-            $query = "INSERT INTO nilai_sas (kodejdwl, nisn, nilai_sas, deskripsi_tertinggi, deskripsi_terendah, waktu_input)
+            $query = "INSERT INTO rb_nilai_sas (kodejdwl, nisn, nilai_sas, deskripsi_tertinggi, deskripsi_terendah, waktu_input)
                       VALUES ('$kodejdwl', '$nisn', '$nilai_sas', '$deskripsi_tertinggi', '$deskripsi_terendah', NOW())";
         }
 

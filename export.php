@@ -19,7 +19,7 @@ $sheet->setCellValue('B1', 'kodejdwl');
 
 // Tulis data ke baris berikutnya
 $row = 2;
-while ($data = mysqli_fetch_assoc($result)) {
+while ($data = mysql_fetch_assoc($result)) {
     $sheet->setCellValue('A' . $row, $data['nama']);
     $sheet->setCellValue('B' . $row, $kodejdwl);
     $row++;

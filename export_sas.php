@@ -7,7 +7,7 @@ $kode_kelas = $_GET['kode_kelas'];
 $kodejdwl = $_GET['kodejdwl'];
 
 // Ambil data siswa dari database
-$query = "SELECT * FROM rb_siswa WHERE kode_kelas = '$kode_kelas'";
+$query = "SELECT * FROM rb_nilai_sas WHERE kodejdwl = '$kodejdwl'";
 $result = mysql_query($query);
 
 // Buat objek PHPExcel
@@ -28,6 +28,9 @@ while ($data = mysql_fetch_assoc($result)) {
     $sheet->setCellValue('A' . $row, $kodejdwl);
     $sheet->setCellValue('B' . $row, $data['nisn']);
     $sheet->setCellValue('C' . $row, $data['nama']);
+    $sheet->setCellValue('D' . $row, $data['nilai']);
+    $sheet->setCellValue('E' . $row, $data['deskripsi']);
+    $sheet->setCellValue('F' . $row, $data['deskripsi_terendah']);
     $row++;
 }
 

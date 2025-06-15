@@ -1,32 +1,25 @@
 <?php
-
-$kodejdwl = $_GET['kodejdwl'];
-error_reporting(E_ALL);
-ini_set('display_errors', 1);
-
-// Pastikan path PHPExcel benar
 require_once 'Classes/PHPExcel.php';
+require_once 'koneksi.php'; // koneksi ke MySQL
 
-// Data
-$data = array(
-    array('Nama', 'Email'),
-    array('Ali', 'ali@example.com'),
-    array('Budi', 'budi@example.com')
-);
+$kode_kelas = $_GET['kode_kelas'];
+
+// Ambil data siswa dari database
+$query = "SELECT * FROM rb_siswa WHERE kode_kelas = '$kode_kelas'";
+$result = mysqli_query($koneksi, $query);
 
 // Buat objek PHPExcel
 $objPHPExcel = new PHPExcel();
-$objPHPExcel->setActiveSheetIndex(0);
-$sheet = $objPHPExcel->getActiveSheet();
+$sheet = $objPHPExcel->setActiveSheetIndex(0);
 
-// Tulis data ke Excel
-$row = 1;
-foreach ($data as $baris) {
-    $col = 0;
-    foreach ($baris as $cell) {
-        $sheet->setCellValueByColumnAndRow($col, $row, $cell);
-        $col++;
-    }
+// Header kolom
+$sheet->setCellValue('A1', 'Nama');
+// $sheet->setCellValue('B1', 'Email');
+
+// Tulis data ke baris berikutnya
+$row = 2;
+while ($data = mysqli_fetch_assoc($result)) {
+    $sheet->setCellValue('A' . $row, $data['nama']);
     $row++;
 }
 
@@ -35,12 +28,11 @@ while (ob_get_level()) {
     ob_end_clean();
 }
 
-// Set header supaya browser download sebagai Excel (.xlsx)
+// Download file Excel
 header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
-header('Content-Disposition: attachment;filename="data.xlsx"');
+header('Content-Disposition: attachment;filename="data_siswa.xlsx"');
 header('Cache-Control: max-age=0');
 
-// Simpan ke output
 $objWriter = PHPExcel_IOFactory::createWriter($objPHPExcel, 'Excel2007');
 $objWriter->save('php://output');
 exit;

@@ -1,7 +1,7 @@
 <?php
 require_once 'Classes/PHPExcel.php';
 require_once 'config/koneksi.php'; // koneksi ke MySQL
-cek_session_guru();
+// cek_session_guru();
 
 $kode_kelas = $_GET['kode_kelas'];
 $kodejdwl = $_GET['kodejdwl'];

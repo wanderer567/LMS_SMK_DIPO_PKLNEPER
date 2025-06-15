@@ -7,7 +7,7 @@ $kode_kelas = $_GET['kode_kelas'];
 $kodejdwl = $_GET['kodejdwl'];
 // $nama_kelas = ;
 
-if (empty($kode_kelas) && empty($kodejdwl)) {
+if (!isset($kode_kelas) && !isset($kodejdwl)) {
    echo "<script>document.location='index.php';</script>";
 }
 

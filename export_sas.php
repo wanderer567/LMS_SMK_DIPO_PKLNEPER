@@ -7,6 +7,10 @@ $kode_kelas = $_GET['kode_kelas'];
 $kodejdwl = $_GET['kodejdwl'];
 // $nama_kelas = ;
 
+if (empty($kode_kelas) && empty($kodejdwl)) {
+   echo "<script>document.location='index.php';</script>";
+}
+
 // Ambil data siswa dari database
 $query = "SELECT * FROM rb_nilai_sas sa LEFT JOIN rb_siswa si ON sa.nisn= si.nisn WHERE sa.kodejdwl = '$kodejdwl'";
 $result = mysql_query($query);

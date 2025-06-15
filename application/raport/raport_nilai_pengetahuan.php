@@ -283,23 +283,69 @@ echo "</tbody>
                                             </tr>"; -->
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<script>
-function exportTableToExcel(tableID = 'nilaiRaport', filename = 'nilai_rapor') {
-    var table = document.getElementById(tableID);
-    var clone = table.cloneNode(true);
 
-    // Ganti semua input menjadi nilai (value)
-    Array.from(clone.querySelectorAll("input")).forEach(input => {
-        var td = document.createElement("td");
-        td.textContent = input.value;
-        input.parentNode.replaceChild(td, input);
+<script>
+function exportTableToExcel(tableID = 'nilaiRaport', filename = 'nilai_rapor.xlsx') {
+    const table = document.getElementById(tableID);
+    const data = [];
+
+    // Header 2 baris
+    data.push([
+        "No", "Nama Lengkap", "Penilaian", "", "", "Nilai Rapor", "Nilai Tertinggi", "Deskripsi", "Nilai Terendah", "Deskripsi Terendah"
+    ]);
+    data.push([
+        "", "", "UH", "STS", "SAS", "", "", "", "", ""
+    ]);
+
+    // Ambil data dari tbody
+    const rows = table.querySelectorAll('tbody tr');
+    let nomor = 1;
+    rows.forEach((row) => {
+        const cells = row.querySelectorAll('td');
+        if (cells.length === 0) return; // Skip baris kosong
+
+        const rowData = [nomor++]; // No
+        rowData.push(cells[1]?.innerText.trim()); // Nama Lengkap
+
+        // Penilaian: UH, STS, SAS
+        rowData.push(
+            cells[2]?.querySelector('input')?.value || "",
+            cells[3]?.querySelector('input')?.value || "",
+            cells[4]?.querySelector('input')?.value || ""
+        );
+
+        // Nilai Rapor, Tertinggi, Deskripsi, Terendah, Deskripsi Terendah
+        rowData.push(
+            cells[5]?.querySelector('input')?.value || "",
+            cells[6]?.querySelector('input')?.value || "",
+            cells[7]?.querySelector('input')?.value || "",
+            cells[8]?.querySelector('input')?.value || "",
+            cells[9]?.querySelector('input')?.value || ""
+        );
+
+        data.push(rowData);
     });
 
-    var html = clone.outerHTML.replace(/ /g, '%20');
+    // Buat worksheet dan merge header
+    const ws = XLSX.utils.aoa_to_sheet(data);
+    ws['!merges'] = [
+        { s: { r:0, c:2 }, e: { r:0, c:4 } }, // Merge "Penilaian"
+        { s: { r:0, c:0 }, e: { r:1, c:0 } }, // Merge "No"
+        { s: { r:0, c:1 }, e: { r:1, c:1 } }, // Merge "Nama Lengkap"
+        { s: { r:0, c:5 }, e: { r:1, c:5 } }, // Merge "Nilai Rapor"
+        { s: { r:0, c:6 }, e: { r:1, c:6 } }, // Merge "Nilai Tertinggi"
+        { s: { r:0, c:7 }, e: { r:1, c:7 } }, // Merge "Deskripsi"
+        { s: { r:0, c:8 }, e: { r:1, c:8 } }, // Merge "Nilai Terendah"
+        { s: { r:0, c:9 }, e: { r:1, c:9 } }, // Merge "Deskripsi Terendah"
+    ];
 
-    var a = document.createElement('a');
-    a.href = 'data:application/vnd.ms-excel,' + html;
-    a.download = filename + '.xls';
-    a.click();
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, "Nilai Siswa");
+
+    XLSX.writeFile(wb, filename);
 }
+
+
 </script>
+
+

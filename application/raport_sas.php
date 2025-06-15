@@ -299,7 +299,7 @@ if ($_GET[act] == '') {
 <!-- Modal -->
 <div class="modal fade" id="importModal" tabindex="-1" role="dialog" aria-labelledby="importModalLabel" aria-hidden="true">
   <div class="modal-dialog" role="document">
-    <form action="import.php" method="POST" enctype="multipart/form-data">
+    <form action="https://lms.smki-diponegoro.com/import_sas.php?kodejdwl=$_GET[jdwl]&kode_kelas=$_GET[kode_kelas]" method="POST" enctype="multipart/form-data">
       <div class="modal-content">
         <div class="modal-header">
           <h5 class="modal-title" id="importModalLabel">Import Data Excel</h5>

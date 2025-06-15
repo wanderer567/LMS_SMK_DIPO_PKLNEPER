@@ -10,30 +10,35 @@ if ($_FILES['excel_file']['error'] == 0) {
     foreach ($sheet->getRowIterator() as $i => $row) {
         if ($i == 1) continue; // Lewati header
 
-        $kodejdwl = $sheet->getCell("A$i")->getValue();
-        $nisn = $sheet->getCell("B$i")->getValue();
-        // $nama = $sheet->getCell("C$i")->getValue();
-        $nilai_sas = $sheet->getCell("D$i")->getValue();
-        $deskripsi_tertinggi = $sheet->getCell("E$i")->getValue();
-        $deskripsi_terendah = $sheet->getCell("F$i")->getValue();
+        $kodejdwl = trim($sheet->getCell("A$i")->getValue());
+        $nisn = trim($sheet->getCell("B$i")->getValue());
+        $nilai_sas = trim($sheet->getCell("D$i")->getValue());
+        $deskripsi_tertinggi = trim($sheet->getCell("E$i")->getValue());
+        $deskripsi_terendah = trim($sheet->getCell("F$i")->getValue());
 
-       // Cek apakah data sudah ada
-$cek = mysql_query("SELECT * FROM nilai_sas WHERE kodejdwl = '$kodejdwl' AND nisn = '$nisn'");
-if (mysql_num_rows($cek) > 0) {
-    // Update
-    $query = "UPDATE nilai_sas SET 
-                nilai_sas = '$nilai_sas', 
-                deskripsi_tertinggi = '$deskripsi_tertinggi', 
-                deskripsi_terendah = '$deskripsi_terendah',
-                waktu_input = NOW()
-              WHERE kodejdwl = '$kodejdwl' AND nisn = '$nisn'";
-} else {
-    // Insert
-    $query = "INSERT INTO nilai_sas (kodejdwl, nisn, nilai_sas, deskripsi_tertinggi, deskripsi_terendah, waktu_input)
-              VALUES ('$kodejdwl', '$nisn', '$nilai_sas', '$deskripsi_tertinggi', '$deskripsi_terendah', NOW())";
-}
-mysql_query($query);
+        // Cek apakah data sudah ada
+        $cek = mysql_query("SELECT * FROM nilai_sas WHERE kodejdwl = '$kodejdwl' AND nisn = '$nisn'");
+        if (!$cek) {
+            die("Query cek gagal: " . mysql_error());
+        }
 
+        if (mysql_num_rows($cek) > 0) {
+            // Update
+            $query = "UPDATE nilai_sas SET 
+                        nilai_sas = '$nilai_sas', 
+                        deskripsi_tertinggi = '$deskripsi_tertinggi', 
+                        deskripsi_terendah = '$deskripsi_terendah',
+                        waktu_input = NOW()
+                      WHERE kodejdwl = '$kodejdwl' AND nisn = '$nisn'";
+        } else {
+            // Insert
+            $query = "INSERT INTO nilai_sas (kodejdwl, nisn, nilai_sas, deskripsi_tertinggi, deskripsi_terendah, waktu_input)
+                      VALUES ('$kodejdwl', '$nisn', '$nilai_sas', '$deskripsi_tertinggi', '$deskripsi_terendah', NOW())";
+        }
+
+        if (!mysql_query($query)) {
+            echo "Gagal menyimpan data baris ke-$i: " . mysql_error() . "<br>";
+        }
     }
 
     echo "Import berhasil!";

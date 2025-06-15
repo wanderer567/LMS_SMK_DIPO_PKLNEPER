@@ -290,7 +290,7 @@ function exportTableToExcel(tableID = 'nilaiRaport', filename = 'nilai_rapor.xls
     const table = document.getElementById(tableID);
     const data = [];
 
-    // Header 2 baris manual
+    // Header 2 baris
     data.push([
         "No", "Nama Lengkap", "Penilaian", "", "", "Nilai Rapor", "Nilai Tertinggi", "Deskripsi", "Nilai Terendah", "Deskripsi Terendah"
     ]);
@@ -300,40 +300,44 @@ function exportTableToExcel(tableID = 'nilaiRaport', filename = 'nilai_rapor.xls
 
     // Ambil data dari tbody
     const rows = table.querySelectorAll('tbody tr');
+    let nomor = 1;
     rows.forEach((row) => {
-    const cells = row.querySelectorAll('td');
-    const rowData = [data.length - 1]; // Ganti index + 1 jadi data.length - 1
-    rowData.push(cells[1]?.innerText.trim());
+        const cells = row.querySelectorAll('td');
+        if (cells.length === 0) return; // Skip baris kosong
 
-    rowData.push(
-        cells[2]?.querySelector('input')?.value || "",
-        cells[3]?.querySelector('input')?.value || "",
-        cells[4]?.querySelector('input')?.value || ""
-    );
+        const rowData = [nomor++]; // No
+        rowData.push(cells[1]?.innerText.trim()); // Nama Lengkap
 
-    rowData.push(
-        cells[5]?.querySelector('input')?.value || "",
-        cells[6]?.querySelector('input')?.value || "",
-        cells[7]?.querySelector('input')?.value || "",
-        cells[8]?.querySelector('input')?.value || "",
-        cells[9]?.querySelector('input')?.value || ""
-    );
+        // Penilaian: UH, STS, SAS
+        rowData.push(
+            cells[2]?.querySelector('input')?.value || "",
+            cells[3]?.querySelector('input')?.value || "",
+            cells[4]?.querySelector('input')?.value || ""
+        );
 
-    data.push(rowData);
-});
+        // Nilai Rapor, Tertinggi, Deskripsi, Terendah, Deskripsi Terendah
+        rowData.push(
+            cells[5]?.querySelector('input')?.value || "",
+            cells[6]?.querySelector('input')?.value || "",
+            cells[7]?.querySelector('input')?.value || "",
+            cells[8]?.querySelector('input')?.value || "",
+            cells[9]?.querySelector('input')?.value || ""
+        );
 
+        data.push(rowData);
+    });
 
-    // Merge cell
+    // Buat worksheet dan merge header
     const ws = XLSX.utils.aoa_to_sheet(data);
     ws['!merges'] = [
-        { s: { r:0, c:0 }, e: { r:1, c:0 } }, // No
-        { s: { r:0, c:1 }, e: { r:1, c:1 } }, // Nama Lengkap
-        { s: { r:0, c:2 }, e: { r:0, c:4 } }, // Penilaian
-        { s: { r:0, c:5 }, e: { r:1, c:5 } }, // Nilai Rapor
-        { s: { r:0, c:6 }, e: { r:1, c:6 } }, // Nilai Tertinggi
-        { s: { r:0, c:7 }, e: { r:1, c:7 } }, // Deskripsi
-        { s: { r:0, c:8 }, e: { r:1, c:8 } }, // Nilai Terendah
-        { s: { r:0, c:9 }, e: { r:1, c:9 } }, // Deskripsi Terendah
+        { s: { r:0, c:2 }, e: { r:0, c:4 } }, // Merge "Penilaian"
+        { s: { r:0, c:0 }, e: { r:1, c:0 } }, // Merge "No"
+        { s: { r:0, c:1 }, e: { r:1, c:1 } }, // Merge "Nama Lengkap"
+        { s: { r:0, c:5 }, e: { r:1, c:5 } }, // Merge "Nilai Rapor"
+        { s: { r:0, c:6 }, e: { r:1, c:6 } }, // Merge "Nilai Tertinggi"
+        { s: { r:0, c:7 }, e: { r:1, c:7 } }, // Merge "Deskripsi"
+        { s: { r:0, c:8 }, e: { r:1, c:8 } }, // Merge "Nilai Terendah"
+        { s: { r:0, c:9 }, e: { r:1, c:9 } }, // Merge "Deskripsi Terendah"
     ];
 
     const wb = XLSX.utils.book_new();

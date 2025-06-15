@@ -14,14 +14,19 @@ $objPHPExcel = new PHPExcel();
 $sheet = $objPHPExcel->setActiveSheetIndex(0);
 
 // Header kolom
-$sheet->setCellValue('A1', 'Nama');
-$sheet->setCellValue('B1', 'kodejdwl');
+$sheet->setCellValue('A1', 'kodejdwl');
+$sheet->setCellValue('B1', 'NISN');
+$sheet->setCellValue('C1', 'Nama');
+$sheet->setCellValue('D1', 'Nilai SAS');
+$sheet->setCellValue('E1', 'Deskripsi_tertinggi');
+$sheet->setCellValue('F1', 'Deskripsi_terendah');
 
 // Tulis data ke baris berikutnya
 $row = 2;
 while ($data = mysql_fetch_assoc($result)) {
-    $sheet->setCellValue('A' . $row, $data['nama']);
-    $sheet->setCellValue('B' . $row, $kodejdwl);
+    $sheet->setCellValue('A' . $row, $kodejdwl);
+    $sheet->setCellValue('B' . $row, $data['nisn']);
+    $sheet->setCellValue('C' . $row, $data['nama']);
     $row++;
 }
 

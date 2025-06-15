@@ -284,24 +284,30 @@ echo "</tbody>
 
 
                                             <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<script>
-<script>
-function exportTableToExcel(tableID = 'nilaiRaport', filename = 'nilai_rapor') {
-    var table = document.getElementById(tableID);
-    var clone = table.cloneNode(true);
 
-    // Ganti semua input menjadi nilai (value)
-    Array.from(clone.querySelectorAll("input")).forEach(input => {
-        var td = document.createElement("td");
-        td.textContent = input.value;
-        input.parentNode.replaceChild(td, input);
+<script>
+function exportTableToExcelXLSX(tableID = 'nilaiRaport', filename = 'nilai_rapor.xlsx') {
+    const table = document.getElementById(tableID);
+    const data = [];
+    
+    // Ambil baris tabel
+    const rows = table.querySelectorAll('tr');
+    rows.forEach(row => {
+        const rowData = [];
+        row.querySelectorAll('td,th').forEach(cell => {
+            const input = cell.querySelector('input');
+            rowData.push(input ? input.value : cell.innerText);
+        });
+        data.push(rowData);
     });
 
-    var html = clone.outerHTML.replace(/ /g, '%20');
+    // Buat worksheet & workbook
+    const ws = XLSX.utils.aoa_to_sheet(data);
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, 'Sheet1');
 
-    var a = document.createElement('a');
-    a.href = 'data:application/vnd.ms-excel,' + html;
-    a.download = filename + '.xls';
-    a.click();
+    // Simpan file .xlsx
+    XLSX.writeFile(wb, filename);
 }
 </script>
+

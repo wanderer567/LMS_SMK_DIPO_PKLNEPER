@@ -40,9 +40,12 @@ while (ob_get_level()) {
     ob_end_clean();
 }
 
+$nama_kelas = str_replace(' ', '_', $_GET['kelas']);
+$filename = 'input_nilai_STS_' . $nama_kelas;
+
 // Download file Excel
 header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
-header('Content-Disposition: attachment;filename="data_siswa.xlsx"');
+header('Content-Disposition: attachment;filename="' . $filename . '.xlsx');
 header('Cache-Control: max-age=0');
 
 $objWriter = PHPExcel_IOFactory::createWriter($objPHPExcel, 'Excel2007');

@@ -286,7 +286,7 @@ echo "</tbody>
                                             <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 
 <script>
-function exportTableToExcelXLSX(tableID = 'nilaiRaport', filename = 'nilai_rapor.xlsx') {
+function exportTableToExcel(tableID = 'nilaiRaport', filename = 'nilai_rapor.xlsx') {
     const table = document.getElementById(tableID);
     const data = [];
     

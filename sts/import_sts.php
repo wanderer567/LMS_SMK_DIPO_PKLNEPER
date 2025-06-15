@@ -4,7 +4,7 @@ if (!isset($_GET['kodejdwl']) || !isset($_GET['kode_kelas'])) {
     exit;
 }
 require_once '../Classes/PHPExcel.php';
-require_once 'config/koneksi.php'; // koneksi ke MySQL
+require_once '../config/koneksi.php'; // koneksi ke MySQL
 
 
 

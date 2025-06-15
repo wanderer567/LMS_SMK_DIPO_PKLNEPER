@@ -166,8 +166,9 @@ if ($_GET[act] == '') {
             <input type='hidden' name='id' value='$_GET[kode_kelas]'>
             <input type='hidden' name='jdwl' value='$_GET[jdwl]'>
         </div>
-        <div class='box-body'>
 
+        <div class='box-body'>
+          <a href='https://lms.smki-diponegoro.com/export.php'>Unduh Format Import</a>
           <div class='col-md-12'>
             <table class='table table-condensed table-hover'>
               <tbody>

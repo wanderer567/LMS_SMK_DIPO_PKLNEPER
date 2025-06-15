@@ -107,6 +107,7 @@ echo "<div class='col-md-12'>
                 </div>
             
         <div class='panel-body' style='overflow-x: auto; display: block;'>
+        
               <table id='nilaiRaport' class='table table-bordered table-striped'>
                                 <tr>
                                   <th style='border:1px solid #e3e3e3' width='30px' rowspan='2'>No</th>
@@ -279,3 +280,14 @@ echo "</tbody>
                                               <td align=center colspan='6'>Raport</td>
                                               <td align=center>".number_format($rapn[raport])."</td>
                                             </tr>"; -->
+
+
+
+                                            <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+function exportTableToExcel() {
+    var table = document.getElementById("nilaiRaport");
+    var wb = XLSX.utils.table_to_book(table, { sheet: "Sheet1" });
+    XLSX.writeFile(wb, "nilai_raport.xlsx");
+}
+</script>

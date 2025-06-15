@@ -180,7 +180,7 @@ if ($_GET[act] == '') {
         </div>
         
         <div class='col-md-12'>
-        <a href='https://lms.smki-diponegoro.com/export.php' class='btn btn-success'>Unduh Format Import</a>
+        <a href='https://lms.smki-diponegoro.com/export.php?kodejdwl=$_GET[jdwl]&kode_kelas=$_GET[kode_kelas]' class='btn btn-success'>Unduh Format Import</a>
             <div class='table-responsive'>
               <table class='table table-bordered table-striped'>
                 <tr>

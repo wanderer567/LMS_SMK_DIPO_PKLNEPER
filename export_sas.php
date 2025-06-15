@@ -1,15 +1,17 @@
 <?php
 require_once 'Classes/PHPExcel.php';
 include "config/koneksi.php";
-// cek_session_guru();
+cek_session_guru();
 
 $kode_kelas = $_GET['kode_kelas'];
 $kodejdwl = $_GET['kodejdwl'];
 // $nama_kelas = ;
 
-if (!isset($kode_kelas) && !isset($kodejdwl)) {
-   echo "<script>document.location='index.php';</script>";
+if (!isset($_GET['kodejdwl']) || !isset($_GET['kode_kelas'])) {
+    echo "<script>document.location='index.php';</script>";
+    exit;
 }
+
 
 // Ambil data siswa dari database
 $query = "SELECT * FROM rb_nilai_sas sa LEFT JOIN rb_siswa si ON sa.nisn= si.nisn WHERE sa.kodejdwl = '$kodejdwl'";

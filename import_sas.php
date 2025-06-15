@@ -2,6 +2,12 @@
 require_once 'Classes/PHPExcel.php';
 require_once 'config/koneksi.php'; // koneksi ke MySQL
 
+if (!isset($_GET['kodejdwl']) || !isset($_GET['kode_kelas'])) {
+    echo "<script>document.location='index.php';</script>";
+    exit;
+}
+
+
 if ($_FILES['excel_file']['error'] == 0) {
     $file = $_FILES['excel_file']['tmp_name'];
     $excel = PHPExcel_IOFactory::load($file);

@@ -6,6 +6,11 @@ require_once 'config/koneksi.php'; // koneksi ke MySQL
 $kode_kelas = $_GET['kode_kelas'];
 $kodejdwl = $_GET['kodejdwl'];
 
+if (!isset($_GET['kodejdwl']) || !isset($_GET['kode_kelas'])) {
+    echo "<script>document.location='index.php';</script>";
+    exit;
+}
+
 // Ambil data siswa dari database
 $query = "SELECT * FROM rb_siswa WHERE kode_kelas = '$kode_kelas'";
 $result = mysql_query($query);

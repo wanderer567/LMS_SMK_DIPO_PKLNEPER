@@ -7,7 +7,7 @@ $kode_kelas = $_GET['kode_kelas'];
 $kodejdwl = $_GET['kodejdwl'];
 
 // Ambil data siswa dari database
-$query = "SELECT * FROM rb_nilai_sas WHERE kodejdwl = '$kodejdwl'";
+$query = "SELECT * FROM rb_nilai_sas sa LEFT_JOIN rb_siswa si ON sa.nisn= si.nisn WHERE sa.kodejdwl = '$kodejdwl'";
 $result = mysql_query($query);
 
 // Buat objek PHPExcel

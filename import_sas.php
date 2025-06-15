@@ -17,7 +17,7 @@ if ($_FILES['excel_file']['error'] == 0) {
         $deskripsi_terendah = trim($sheet->getCell("F$i")->getValue());
 
         // Cek apakah data sudah ada
-        $cek = mysql_query("SELECT * FROM nilai_sas WHERE kodejdwl = '$kodejdwl' AND nisn = '$nisn'");
+        $cek = mysql_query("SELECT * FROM rb_nilai_sas WHERE kodejdwl = '$kodejdwl' AND nisn = '$nisn'");
         if (!$cek) {
             die("Query cek gagal: " . mysql_error());
         }

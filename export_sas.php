@@ -40,7 +40,7 @@ while (ob_get_level()) {
     ob_end_clean();
 }
 $nama_kelas = str_replace(' ', '_', $_GET['kelas']);
-$filename = 'nilai_sas_siswa_' . $nama_kelas;
+$filename = 'nilai_sas_' . $nama_kelas;
 
 // Download file Excel
 header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');

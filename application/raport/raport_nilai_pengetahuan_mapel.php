@@ -107,8 +107,7 @@ echo "<div class='col-md-12'>
                 </div>
             
         <div class='panel-body' style='overflow-x: auto; display: block;'>
-
-              <table id='nilaiRaport' class='table table-bordered table-striped'>
+              <table class='table table-bordered table-striped'>
                                 <tr>
                                   <th style='border:1px solid #e3e3e3' width='30px' rowspan='2'>No</th>
                                   <th style='border:1px solid #e3e3e3' width='170px' rowspan='2'>Nama Lengkap</th>

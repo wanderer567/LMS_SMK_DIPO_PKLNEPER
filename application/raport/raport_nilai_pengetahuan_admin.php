@@ -75,7 +75,7 @@ if (isset($_POST['simpan-pengetahuan'])) {
   }
 
   // Redirect setelah semua data diproses
-  echo "<script>document.location='index.php?view=raport&act=listsiswaadmin&jdwl=$kode_jdwl&id=" . mysql_real_escape_string($_GET['id']) . "&tahun=" . mysql_real_escape_string($_GET['tahun']) . "';</script>";
+  echo "<script>document.location='index.php?view=raport&act=listsiswaadminadmin&jdwl=$kode_jdwl&id=" . mysql_real_escape_string($_GET['id']) . "&tahun=" . mysql_real_escape_string($_GET['tahun']) . "';</script>";
   exit;
 }
 
@@ -95,7 +95,7 @@ if (isset($_GET['delete_pengetahuan'])) {
 
 
   mysql_query("DELETE FROM rb_nilai_pengetahuan where id_nilai_pengetahuan='$_GET[delete_pengetahuan]'");
-  echo "<script>document.location='index.php?view=raport&act=listsiswa&jdwl=$_GET[jdwl]&kd=$_GET[kd]&id=$_GET[id]&tahun=$_GET[tahun]#$_GET[nisn]';</script>";
+  echo "<script>document.location='index.php?view=raport&act=listsiswaadmin&jdwl=$_GET[jdwl]&kd=$_GET[kd]&id=$_GET[id]&tahun=$_GET[tahun]#$_GET[nisn]';</script>";
 }
 
 $d = mysql_fetch_array(mysql_query("SELECT * FROM rb_kelas where kode_kelas='$_GET[id]'"));
@@ -162,7 +162,7 @@ while ($r = mysql_fetch_array($tampil)) {
     $name = 'Simpan';
   }
   // if ($_GET[nisn] == $r[nisn]) {
-  //   echo "<form action='index.php?view=raport&act=listsiswa&jdwl=$_GET[jdwl]&kd=$_GET[kd]&id=$_GET[id]&tahun=$_GET[tahun]' method='POST'>
+  //   echo "<form action='index.php?view=raport&act=listsiswaadmin&jdwl=$_GET[jdwl]&kd=$_GET[kd]&id=$_GET[id]&tahun=$_GET[tahun]' method='POST'>
   //                                     <tr>
   //                                       <td>$no</td>
   //                                       <td style='font-size:12px' id='$r[nisn]'>$r[nama]</td>
@@ -182,7 +182,7 @@ while ($r = mysql_fetch_array($tampil)) {
 
   //                                     </form>";
   // } else {
-  echo "<form action='index.php?view=raport&act=listsiswa&jdwl=$_GET[jdwl]&kd=$_GET[kd]&id=$_GET[id]&tahun=$_GET[tahun]' method='POST'>
+  echo "<form action='index.php?view=raport&act=listsiswaadmin&jdwl=$_GET[jdwl]&kd=$_GET[kd]&id=$_GET[id]&tahun=$_GET[tahun]' method='POST'>
                                       <tr>
                                         <td>$no</td>
                                         <td style='font-size:12px' id='$r[nisn]'>$r[nama]</td>
@@ -236,9 +236,9 @@ while ($r = mysql_fetch_array($tampil)) {
   //                                             <td align=center>$n[nilai_terendah]</td>
   //                                             <td align=center>$n[deskripsi_terendah]</td>
   //                                             <td align=center>
-  //                                                             <a href='index.php?view=raport&act=listsiswa&jdwl=" . $_GET[jdwl] . "&id=" . $_GET[id] . "&tahun=" . $_GET[tahun] . "&delete_pengetahuan=" . $n[id_nilai_pengetahuan] . "&nisn=" . $r[nisn] . "' class='btn btn-xs btn-danger' onclick=\"return confirm('Apa anda yakin untuk hapus Data ini?')\"><span class='glyphicon glyphicon-remove'></span></a></td>
+  //                                                             <a href='index.php?view=raport&act=listsiswaadmin&jdwl=" . $_GET[jdwl] . "&id=" . $_GET[id] . "&tahun=" . $_GET[tahun] . "&delete_pengetahuan=" . $n[id_nilai_pengetahuan] . "&nisn=" . $r[nisn] . "' class='btn btn-xs btn-danger' onclick=\"return confirm('Apa anda yakin untuk hapus Data ini?')\"><span class='glyphicon glyphicon-remove'></span></a></td>
   //                                           </tr>";
-  //   // <a href='index.php?view=raport&act=listsiswa&jdwl=".$_GET[jdwl]."&id=".$_GET[id]."&tahun=".$_GET[tahun]."&edit_pengetahuan=".$n[id_nilai_pengetahuan]."&nisn=".$r[nisn]."#$r[nisn]' class='btn btn-xs btn-success'><span class='glyphicon glyphicon-edit'></span></a>
+  //   // <a href='index.php?view=raport&act=listsiswaadmin&jdwl=".$_GET[jdwl]."&id=".$_GET[id]."&tahun=".$_GET[tahun]."&edit_pengetahuan=".$n[id_nilai_pengetahuan]."&nisn=".$r[nisn]."#$r[nisn]' class='btn btn-xs btn-success'><span class='glyphicon glyphicon-edit'></span></a>
   // }
   // $maxn = mysql_fetch_array(mysql_query("SELECT ((nilai1+nilai2+nilai3+nilai4+nilai5)/5) as rata_rata, deskripsi FROM rb_nilai_pengetahuan where kodejdwl='$_GET[jdwl]' AND nisn='$r[nisn]' ORDER BY rata_rata DESC LIMIT 1"));
   // $cekpredikat1 = mysql_num_rows(mysql_query("SELECT * FROM rb_predikat where kode_kelas='$_GET[id]'"));

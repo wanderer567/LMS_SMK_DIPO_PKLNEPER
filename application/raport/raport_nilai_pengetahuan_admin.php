@@ -75,7 +75,7 @@ if (isset($_POST['simpan-pengetahuan'])) {
   }
 
   // Redirect setelah semua data diproses
-  echo "<script>document.location='index.php?view=raport&act=listsiswaadminadmin&jdwl=$kode_jdwl&id=" . mysql_real_escape_string($_GET['id']) . "&tahun=" . mysql_real_escape_string($_GET['tahun']) . "';</script>";
+  // echo "<script>document.location='index.php?view=raport&act=listsiswaadminadmin&jdwl=$kode_jdwl&id=" . mysql_real_escape_string($_GET['id']) . "&tahun=" . mysql_real_escape_string($_GET['tahun']) . "';</script>";
   exit;
 }
 

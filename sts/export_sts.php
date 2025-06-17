@@ -14,7 +14,7 @@ $kodejdwl = $_GET['kodejdwl'];
 
 
 // Ambil data siswa dari database
-$query = "SELECT * FROM rb_nilai_uts sa LEFT JOIN rb_siswa si ON sa.nisn= si.nisn WHERE sa.kodejdwl = '$kodejdwl'";
+$query = "SELECT * FROM rb_nilai_uts sa LEFT JOIN rb_siswa si ON sa.nisn= si.nisn WHERE sa.kodejdwl = '$kodejdwl' ORDER BY si.nama ASC";
 $result = mysql_query($query);
 
 // Buat objek PHPExcel

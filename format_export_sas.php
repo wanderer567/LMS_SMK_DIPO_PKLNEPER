@@ -12,7 +12,7 @@ $kodejdwl = $_GET['kodejdwl'];
 
 
 // Ambil data siswa dari database
-$query = "SELECT * FROM rb_siswa WHERE kode_kelas = '$kode_kelas'";
+$query = "SELECT * FROM rb_siswa WHERE kode_kelas = '$kode_kelas' ORDER BY nama ASC";
 $result = mysql_query($query);
 
 // Buat objek PHPExcel

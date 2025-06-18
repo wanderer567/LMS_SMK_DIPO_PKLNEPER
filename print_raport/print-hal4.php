@@ -1,4 +1,6 @@
 <?php
+header('Content-Type: text/html; charset=utf-8');
+
 session_start();
 error_reporting(0);
 include "../config/koneksi.php";

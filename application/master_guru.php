@@ -689,48 +689,41 @@
     // Query pemberitahuan seperti sebelumnya
     // $pemberitahuan = mysql_query("SELECT * FROM rb_pemberitahuan_guru WHERE is_read=0 AND nip_guru = $_SESSION[id]");
 
-    $id = $_SESSION['id']; // ambil id session-nya
-    // echo "SELECT * FROM rb_pemberitahuan_guru WHERE is_read=0 AND nip_guru = $_SESSION[id]";
-    // var_dump(mysql_fetch_array("SELECT * FROM rb_pemberitahuan_guru WHERE is_read=0 AND nip_guru = '$_SESSION[id]'"));
-    $query = mysql_query("SELECT * FROM rb_pemberitahuan_guru WHERE is_read=0 AND nip_guru = '$id'");
+    // $id = $_SESSION['id'];
+    $query = mysql_query("SELECT * FROM rb_pemberitahuan_guru WHERE is_read=0 AND nip_guru = '$nip'");
 
-    // cek error
     if (!$query) {
       echo "<script>alert('Gagal mengambil data pemberitahuan');</script>";
     }
 
-
-    $data = mysql_fetch_array($query);
-    // var_dump($data);
-
-    // Tampilkan tabel pemberitahuan
     echo "<table id='example1' class='table table-bordered table-striped'>
-                          <tr>
-                              <th>No</th>
-                              <th>Pesan</th>
-                              <th>Waktu Dikirim</th>
-                              <th>Action</th>
-                          </tr>";
+        <tr>
+            <th>No</th>
+            <th>Pesan</th>
+            <th>Waktu Dikirim</th>
+            <th>Action</th>
+        </tr>";
 
-    // Cek apakah ada pemberitahuan
     $no = 1;
-    if (mysql_num_rows($data) > 0) {
-      while ($p = mysql_fetch_array($data)) {
-
+    if (mysql_num_rows($query) > 0) {
+      while ($p = mysql_fetch_array($query)) {
         echo "<tr>
-                                <td>$no </td>
-                                <td>$p[pesan]</td>
-                                <td>$p[waktu_dikirim]</td>
-                                <td><a class='btn btn-warning btn-xs' name='absen' 
-                                href='index.php?view=absensiswa&act=tampilabsen&id=$p[kode_kelas]&kd=$p[kode_mapel]&idjr=$p[id_tujuan_pembelajaran]&tgl=$p[tanggal_absen]&jam=$p[jam_ke]&id_pemberitahuan=$p[id_pemberitahuan_guru]'>Absen</a></td>
-                                </tr>";
+                <td>$no</td>
+                <td>$p[pesan]</td>
+                <td>$p[waktu_dikirim]</td>
+                <td>
+                    <a class='btn btn-warning btn-xs' name='absen' 
+                    href='index.php?view=absensiswa&act=tampilabsen&id=$p[kode_kelas]&kd=$p[kode_mapel]&idjr=$p[id_tujuan_pembelajaran]&tgl=$p[tanggal_absen]&jam=$p[jam_ke]&id_pemberitahuan=$p[id_pemberitahuan_guru]'>Absen</a>
+                </td>
+              </tr>";
         $no++;
       }
     } else {
-      echo "<tr>
-                            <td>Tidak ada data</td>
-                          </tr>";
+      echo "<tr><td colspan='4'>Tidak ada data</td></tr>";
     }
+
+    // echo "</table>";
+
 
 
     echo "
@@ -743,6 +736,7 @@
                   </div>
                 </div>";
   }
+
   echo "
                 
 

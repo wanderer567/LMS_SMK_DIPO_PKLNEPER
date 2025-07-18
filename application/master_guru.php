@@ -687,17 +687,18 @@
                             </div>";
 
     // Query pemberitahuan seperti sebelumnya
-    $pemberitahuan = mysql_query("SELECT * FROM rb_pemberitahuan_guru WHERE is_read=0 AND nip_guru = $_SESSION[id]");
+    // $pemberitahuan = mysql_query("SELECT * FROM rb_pemberitahuan_guru WHERE is_read=0 AND nip_guru = $_SESSION[id]");
 
-    echo "SELECT * FROM rb_pemberitahuan_guru WHERE is_read=0 AND nip_guru = $_SESSION[id]";
-    // var_dump(mysql_fetch_array("SELECT * FROM rb_pemberitahuan_guru WHERE is_read=0 AND nip_guru = '$_SESSION[id]'"));
     $id = $_SESSION['id']; // ambil id session-nya
+    // echo "SELECT * FROM rb_pemberitahuan_guru WHERE is_read=0 AND nip_guru = $_SESSION[id]";
+    // var_dump(mysql_fetch_array("SELECT * FROM rb_pemberitahuan_guru WHERE is_read=0 AND nip_guru = '$_SESSION[id]'"));
     $query = mysql_query("SELECT * FROM rb_pemberitahuan_guru WHERE is_read=0 AND nip_guru = '$id'");
 
     // cek error
     if (!$query) {
-      die('Query error: ' . mysql_error());
+      echo "<script>alert('Gagal mengambil data pemberitahuan');</script>";
     }
+
 
     $data = mysql_fetch_array($query);
     var_dump($data);
@@ -713,10 +714,9 @@
 
     // Cek apakah ada pemberitahuan
     $no = 1;
-    if (mysql_num_rows($pemberitahuan) > 0) {
-      while ($p = mysql_fetch_array($pemberitahuan)) {
-        var_dump($p);
-        // exit;
+    if (mysql_num_rows($data) > 0) {
+      while ($p = mysql_fetch_array($data)) {
+
         echo "<tr>
                                 <td>$no </td>
                                 <td>$p[pesan]</td>

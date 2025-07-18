@@ -701,7 +701,7 @@
 
 
     $data = mysql_fetch_array($query);
-    var_dump($data);
+    // var_dump($data);
 
     // Tampilkan tabel pemberitahuan
     echo "<table id='example1' class='table table-bordered table-striped'>

@@ -690,8 +690,17 @@
     $pemberitahuan = mysql_query("SELECT * FROM rb_pemberitahuan_guru WHERE is_read=0 AND nip_guru = $_SESSION[id]");
 
     echo "SELECT * FROM rb_pemberitahuan_guru WHERE is_read=0 AND nip_guru = $_SESSION[id]";
-    var_dump(mysql_fetch_array("SELECT * FROM rb_pemberitahuan_guru WHERE is_read=0 AND nip_guru = '$_SESSION[id]'"));
+    // var_dump(mysql_fetch_array("SELECT * FROM rb_pemberitahuan_guru WHERE is_read=0 AND nip_guru = '$_SESSION[id]'"));
+    $id = $_SESSION['id']; // ambil id session-nya
+    $query = mysql_query("SELECT * FROM rb_pemberitahuan_guru WHERE is_read=0 AND nip_guru = '$id'");
 
+    // cek error
+    if (!$query) {
+      die('Query error: ' . mysql_error());
+    }
+
+    $data = mysql_fetch_array($query);
+    var_dump($data);
 
     // Tampilkan tabel pemberitahuan
     echo "<table id='example1' class='table table-bordered table-striped'>

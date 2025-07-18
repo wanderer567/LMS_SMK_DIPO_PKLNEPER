@@ -690,6 +690,7 @@
     $pemberitahuan = mysql_query("SELECT * FROM rb_pemberitahuan_guru WHERE is_read=0 AND nip_guru = $_SESSION[id]");
 
     echo "SELECT * FROM rb_pemberitahuan_guru WHERE is_read=0 AND nip_guru = $_SESSION[id]";
+    var_dump($pemberitahuan);
   
 
     // Tampilkan tabel pemberitahuan

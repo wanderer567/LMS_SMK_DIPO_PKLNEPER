@@ -690,8 +690,7 @@
     $pemberitahuan = mysql_query("SELECT * FROM rb_pemberitahuan_guru WHERE is_read=0 AND nip_guru = $_SESSION[id]");
 
     echo "SELECT * FROM rb_pemberitahuan_guru WHERE is_read=0 AND nip_guru = $_SESSION[id]";
-    var_dump($pemberitahuan);
-  
+    
 
     // Tampilkan tabel pemberitahuan
     echo "<table id='example1' class='table table-bordered table-striped'>
@@ -706,7 +705,7 @@
     $no = 1;
     if (mysql_num_rows($pemberitahuan) > 0) {
       while ($p = mysql_fetch_array($pemberitahuan)) {
-        // var_dump($p);
+        var_dump($p);
         // exit;
         echo "<tr>
                                 <td>$no </td>

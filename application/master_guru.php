@@ -702,6 +702,8 @@
     $no = 1;
     if (mysql_num_rows($pemberitahuan) > 0) {
       while ($p = mysql_fetch_array($pemberitahuan)) {
+        var_dump($p);
+        exit;
         echo "<tr>
                                 <td>$no</td>
                                 <td>$p[pesan]</td>

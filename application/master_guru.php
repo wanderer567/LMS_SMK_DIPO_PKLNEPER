@@ -687,9 +687,8 @@
                             </div>";
 
     // Query pemberitahuan seperti sebelumnya
-    $pemberitahuan = mysql_query("SELECT * FROM rb_pemberitahuan_guru WHERE is_read=0 AND $_SESSION[id]=nip_guru");
-    var_dump($pemberitahuan);
-    exit;
+    $pemberitahuan = mysql_query("SELECT * FROM rb_pemberitahuan_guru WHERE is_read=0 AND nip_guru = $_SESSION[id]");
+  
 
     // Tampilkan tabel pemberitahuan
     echo "<table id='example1' class='table table-bordered table-striped'>
@@ -707,7 +706,7 @@
         // var_dump($p);
         // exit;
         echo "<tr>
-                                <td>$no</td>
+                                <td>$no </td>
                                 <td>$p[pesan]</td>
                                 <td>$p[waktu_dikirim]</td>
                                 <td><a class='btn btn-warning btn-xs' name='absen' 

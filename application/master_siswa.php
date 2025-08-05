@@ -15,16 +15,21 @@ if ($_GET[act] == '') {
     $kelas = $_POST['kelaspindah'];
     $angkatan = $_POST['angkatanpindah'];
 
-    var_dump($kelas,$angkatan, $_POST['angkatan'], $_POST['kelas']);
-    exit;
+   
     for ($i = 0; $i <= $n; $i++) {
       if (isset($_POST['pilih' . $i])) {
         $nisn = $_POST['pilih' . $i];
-        if ($angkatan != '' and $kelas != '') {\
+        if ($angkatan != '' and $kelas != '') {
+          var_dump('kondisi 1', $kelas,$angkatan, $_POST['angkatan'], $_POST['kelas']);
+          exit;
           mysql_query("UPDATE rb_siswa SET angkatan='$angkatan', kode_kelas='$kelas' where nisn='$nisn'");
         } elseif ($angkatan == '' and $kelas != '') {
+          var_dump('kondisi 2', $kelas,$angkatan, $_POST['angkatan'], $_POST['kelas']);
+          exit;
           mysql_query("UPDATE rb_siswa SET kode_kelas='$kelas' where nisn='$nisn'");
         } elseif ($angkatan != '' and $kelas == '') {
+          var_dump('kondisi 3', $kelas,$angkatan, $_POST['angkatan'], $_POST['kelas']);
+          exit;
           mysql_query("UPDATE rb_siswa SET angkatan='$angkatan' where nisn='$nisn'");
         }
       }

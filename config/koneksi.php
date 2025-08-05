@@ -1,10 +1,14 @@
 <?php
-date_default_timezone_set('Asia/Jakarta');
+// date_default_timezone_set('Asia/Jakarta');
 $server = "127.0.0.1";
-$username = "u610515881_db_diponegoro";
-$password = "SMKI-Dipo@1";
-$database = "u610515881_db_diponegoro";
-
+$username = "root";
+$password = "";
+$database = "perpus-dipo";
+// $server = "127.0.0.1";
+// $username = "u610515881_db_diponegoro";
+// $password = "SMKI-Dipo@1";
+// $database = "u610515881_db_diponegoro";
+ 
 mysql_connect($server,$username,$password);
 mysql_select_db($database);
 

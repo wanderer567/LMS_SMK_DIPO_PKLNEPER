@@ -20,6 +20,8 @@
 # Node modules (if you use npm or yarn)
 node_modules/
 
+config/koneksi.php
+
 # Laravel mix
 /public/mix-manifest.json
 /public/css/

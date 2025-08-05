@@ -1,42 +1,45 @@
 <?php
-if ($_GET[act] == '') {
+if (!isset($_GET['act']) || $_GET['act'] == '') {
   cek_session_admin();
-  if (isset($_POST[pindahkelas])) {
-    if ($_POST[angkatan] != '' and $_POST[kelas] != '') {
-      $jml = mysql_fetch_array(mysql_query("SELECT count(*) as jmlp FROM rb_siswa where kode_kelas='$_POST[kelas]' AND angkatan='$_POST[angkatan]'"));
-    } elseif ($_POST[angkatan] == '' and $_POST[kelas] != '') {
-      $jml = mysql_fetch_array(mysql_query("SELECT count(*) as jmlp FROM rb_siswa where kode_kelas='$_POST[kelas]'"));
-    } elseif ($_POST[angkatan] != '' and $_POST[kelas] == '') {
-      $jml = mysql_fetch_array(mysql_query("SELECT count(*) as jmlp FROM rb_siswa where angkatan='$_POST[angkatan]'"));
+
+  if (isset($_POST['pindahkelas'])) {
+    if ($_POST['angkatan'] != '' && $_POST['kelas'] != '') {
+      $jml = mysql_fetch_array(mysql_query("SELECT count(*) as jmlp FROM rb_siswa WHERE kode_kelas='$_POST[kelas]' AND angkatan='$_POST[angkatan]'"));
+    } elseif ($_POST['angkatan'] == '' && $_POST['kelas'] != '') {
+      $jml = mysql_fetch_array(mysql_query("SELECT count(*) as jmlp FROM rb_siswa WHERE kode_kelas='$_POST[kelas]'"));
+    } elseif ($_POST['angkatan'] != '' && $_POST['kelas'] == '') {
+      $jml = mysql_fetch_array(mysql_query("SELECT count(*) as jmlp FROM rb_siswa WHERE angkatan='$_POST[angkatan]'"));
     }
 
-    $n = $jml[jmlp];
-    
+    $n = $jml['jmlp'];
     $kelas = $_POST['kelaspindah'];
     $angkatan = $_POST['angkatanpindah'];
 
-   
     for ($i = 0; $i <= $n; $i++) {
       if (isset($_POST['pilih' . $i])) {
         $nisn = $_POST['pilih' . $i];
-        if ($angkatan != '' and $kelas != '') {
-          var_dump('kondisi 1', $kelas,$angkatan, $_POST['angkatan'], $_POST['kelas']);
+
+        if ($angkatan != '' && $kelas != '') {
+          // mysql_query("UPDATE rb_siswa SET angkatan='$angkatan', kode_kelas='$kelas' WHERE nisn='$nisn'");
+          var_dump('kondisi 1', $kelas, $angkatan, $_POST['angkatan'], $_POST['kelas']);
           exit;
-          mysql_query("UPDATE rb_siswa SET angkatan='$angkatan', kode_kelas='$kelas' where nisn='$nisn'");
-        } elseif ($angkatan == '' and $kelas != '') {
-          var_dump('kondisi 2', $kelas,$angkatan, $_POST['angkatan'], $_POST['kelas']);
+        } elseif ($angkatan == '' && $kelas != '') {
+          // mysql_query("UPDATE rb_siswa SET kode_kelas='$kelas' WHERE nisn='$nisn'");
+          var_dump('kondisi 2', $kelas, $angkatan, $_POST['angkatan'], $_POST['kelas']);
           exit;
-          mysql_query("UPDATE rb_siswa SET kode_kelas='$kelas' where nisn='$nisn'");
-        } elseif ($angkatan != '' and $kelas == '') {
-          var_dump('kondisi 3', $kelas,$angkatan, $_POST['angkatan'], $_POST['kelas']);
+        } elseif ($angkatan != '' && $kelas == '') {
+          // mysql_query("UPDATE rb_siswa SET angkatan='$angkatan' WHERE nisn='$nisn'");
+          var_dump('kondisi 3', $kelas, $angkatan, $_POST['angkatan'], $_POST['kelas']);
           exit;
-          mysql_query("UPDATE rb_siswa SET angkatan='$angkatan' where nisn='$nisn'");
         }
       }
     }
-    echo "<script>document.location='index.php?view=siswa&angkatan=" . $angkatan . "&kelas=" . $kelas . "';</script>";
+
+    echo "<script>document.location='index.php?view=siswa&angkatan=$angkatan&kelas=$kelas';</script>";
   }
+}
 ?>
+
   <div class="col-xs-12">
     <div class="box">
       <div class="box-header">

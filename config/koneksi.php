@@ -11,12 +11,13 @@ $password = "SMKI-Dipo@1";
 $database = "u610515881_db_diponegoro";
 
 
-
 $server2 = "127.0.0.1";
 $username2 = "diponegoro";
 $password2 = "diponegoro@12smk";
 $database2 = "diponegoro";
+
 $mode = "dev";
+
 if ($mode == "production") {
 	mysql_connect($server, $username, $password);
 	mysql_select_db($database);

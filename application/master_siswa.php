@@ -11,10 +11,12 @@ if ($_GET[act] == '') {
     }
 
     $n = $jml[jmlp];
-    var_dump($n);
-    exit;
+    
     $kelas = $_POST['kelaspindah'];
     $angkatan = $_POST['angkatanpindah'];
+
+    var_dump($kelas,$angkatan, $_POST['angkatan'], $_POST['kelas']);
+    exit;
     for ($i = 0; $i <= $n; $i++) {
       if (isset($_POST['pilih' . $i])) {
         $nisn = $_POST['pilih' . $i];

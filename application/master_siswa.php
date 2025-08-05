@@ -1,14 +1,7 @@
 <?php
 if ($_GET[act] == '') {
   cek_session_admin();
-
   if (isset($_POST[pindahkelas])) {
-    echo "<pre>";
-    print_r($_POST);
-    echo "</pre>";
-    exit;
-    var_dump($_POST[pindahkelas]);
-    exit;
     if ($_POST[angkatan] != '' and $_POST[kelas] != '') {
       $jml = mysql_fetch_array(mysql_query("SELECT count(*) as jmlp FROM rb_siswa where kode_kelas='$_POST[kelas]' AND angkatan='$_POST[angkatan]'"));
     } elseif ($_POST[angkatan] == '' and $_POST[kelas] != '') {
@@ -23,8 +16,6 @@ if ($_GET[act] == '') {
     for ($i = 0; $i <= $n; $i++) {
       if (isset($_POST['pilih' . $i])) {
         $nisn = $_POST['pilih' . $i];
-        var_dump($nisn);
-        exit;
         if ($angkatan != '' and $kelas != '') {
           mysql_query("UPDATE rb_siswa SET angkatan='$angkatan', kode_kelas='$kelas' where nisn='$nisn'");
         } elseif ($angkatan == '' and $kelas != '') {
@@ -36,16 +27,14 @@ if ($_GET[act] == '') {
     }
     echo "<script>document.location='index.php?view=siswa&angkatan=" . $angkatan . "&kelas=" . $kelas . "';</script>";
   }
-  ?>
+?>
   <div class="col-xs-12">
     <div class="box">
       <div class="box-header">
         <h3 class="box-title">Semua Data Siswa </h3>
         <?php if ($_SESSION[level] != 'kepala') { ?>
-          <a class='pull-right btn btn-success btn-sm' target='_BLANK'
-            href='print-siswa.php?kelas=<?php echo $_GET[kelas]; ?>&angkatan=<?php echo $_GET[angkatan]; ?>'>Print Siswa</a>
-          <a style='margin-right:5px' class='pull-right btn btn-primary btn-sm'
-            href='index.php?view=siswa&act=tambahsiswa'>Tambahkan Data Siswa</a>
+          <a class='pull-right btn btn-success btn-sm' target='_BLANK' href='print-siswa.php?kelas=<?php echo $_GET[kelas]; ?>&angkatan=<?php echo $_GET[angkatan]; ?>'>Print Siswa</a>
+          <a style='margin-right:5px' class='pull-right btn btn-primary btn-sm' href='index.php?view=siswa&act=tambahsiswa'>Tambahkan Data Siswa</a>
         <?php } ?>
 
         <form style='margin-right:5px; margin-top:0px' class='pull-right' action='' method='GET'>
@@ -171,33 +160,29 @@ if ($_GET[act] == '') {
       }
       ?>
     </div><!-- /.box -->
-    <?php if ($_SESSION['level'] != 'kepala') {
-      if (isset($_GET['kelas'])) { ?>
+    <?php if ($_SESSION[level] != 'kepala') {
+      if (isset($_GET[kelas])) { ?>
         <div class='box-footer'>
-          <form action='' method='POST' style='display:inline-block'>
-            <input type="hidden" name='angkatan' value='<?php echo $_GET['angkatan']; ?>'>
-            <input type="hidden" name='kelas' value='<?php echo $_GET['kelas']; ?>'>
-            Pindah Ke :
-            <input type="number" name='angkatanpindah' style='padding:3px' placeholder='Angkatan'
-              value='<?php echo $_GET['angkatan']; ?>'>
-            <select name='kelaspindah' style='padding:4px' required>
-              <?php
-              echo "<option value=''>- Pilih Kelas -</option>";
-              $kelas = mysql_query("SELECT * FROM rb_kelas");
-              while ($k = mysql_fetch_array($kelas)) {
-                echo "<option value='$k[kode_kelas]'>$k[kode_kelas] - $k[nama_kelas]</option>";
-              }
-              ?>
-            </select>
-            <input type='submit' name='pindahkelas' value='Proses' class='btn btn-sm btn-info'>
-            <a href='index.php?view=siswa'><button type='button' class='btn btn-sm btn-default pull-right'>Cancel</button></a>
-          </form>
+          Pindah Ke :
+          <input type="number" name='angkatanpindah' style='padding:3px' placeholder='Angkatan' value='<?php echo $_GET[angkatan]; ?>'>
+          <select name='kelaspindah' style='padding:4px' required>
+            <?php
+            echo "<option value=''>- Pilih Kelas -</option>";
+            $kelas = mysql_query("SELECT * FROM rb_kelas");
+            while ($k = mysql_fetch_array($kelas)) {
+              echo "<option value='$k[kode_kelas]'>$k[kode_kelas] - $k[nama_kelas]</option>";
+            }
+            ?>
+          </select>
+          <button style='margin-top:-5px' type='submit' name='pindahkelas' class='btn btn-sm btn-info'>Proses</button>
+          <a href='index.php?view=siswa'><button type='button' class='btn btn-sm  btn-default pull-right'>Cancel</button></a>
         </div>
-      <?php }
+    <?php }
     } ?>
 
+    </form>
   </div>
-  <?php
+<?php
 } elseif ($_GET[act] == 'tambahsiswa') {
   cek_session_admin();
   if (isset($_POST[tambah])) {
@@ -562,13 +547,13 @@ if ($_GET[act] == '') {
 <td>
   <select class='form-control' name='af'>
     <option value=''>- Pilih Angkatan -</option>";
-  $angkatan_query = mysql_query("SELECT * FROM rb_angkatan");
-  while ($angkatan = mysql_fetch_array($angkatan_query)) {
-    // Menambahkan logika untuk menjaga pilihan yang dipilih
-    $selected = ($angkatan['tahun_angkatan'] == $s['angkatan']) ? 'selected' : '';
-    echo "<option value='$angkatan[tahun_angkatan]' $selected>$angkatan[tahun_angkatan]</option>";
-  }
-  echo "
+    $angkatan_query = mysql_query("SELECT * FROM rb_angkatan");
+    while ($angkatan = mysql_fetch_array($angkatan_query)) {
+      // Menambahkan logika untuk menjaga pilihan yang dipilih
+      $selected = ($angkatan['tahun_angkatan'] == $s['angkatan']) ? 'selected' : '';
+      echo "<option value='$angkatan[tahun_angkatan]' $selected>$angkatan[tahun_angkatan]</option>";
+    }
+   echo"
   </select>
 </td>
 </tr>
@@ -991,7 +976,7 @@ if ($_GET[act] == '') {
         </div><!-- /.box-body -->
     </div><!-- /.box -->
   </div>
-  <?php
+<?php
 }
 ?>
 

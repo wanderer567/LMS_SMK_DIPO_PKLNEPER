@@ -1,4 +1,5 @@
 <?php
+// prod
 date_default_timezone_set('Asia/Jakarta');
 // $server = "127.0.0.1";
 // $username = "root";

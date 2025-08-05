@@ -4,7 +4,7 @@ if ($_GET[act] == '') {
   echo "<pre>";
   print_r($_POST);
   echo "</pre>";
-  exit; 
+  exit;
   if (isset($_POST[pindahkelas])) {
     var_dump($_POST[pindahkelas]);
     exit;
@@ -170,28 +170,31 @@ if ($_GET[act] == '') {
       }
       ?>
     </div><!-- /.box -->
-    <?php if ($_SESSION[level] != 'kepala') {
-      if (isset($_GET[kelas])) { ?>
+    <?php if ($_SESSION['level'] != 'kepala') {
+      if (isset($_GET['kelas'])) { ?>
         <div class='box-footer'>
-          Pindah Ke :
-          <input type="number" name='angkatanpindah' style='padding:3px' placeholder='Angkatan'
-            value='<?php echo $_GET[angkatan]; ?>'>
-          <select name='kelaspindah' style='padding:4px' required>
-            <?php
-            echo "<option value=''>- Pilih Kelas -</option>";
-            $kelas = mysql_query("SELECT * FROM rb_kelas");
-            while ($k = mysql_fetch_array($kelas)) {
-              echo "<option value='$k[kode_kelas]'>$k[kode_kelas] - $k[nama_kelas]</option>";
-            }
-            ?>
-          </select>
-          <button style='margin-top:-5px' type='submit' name='pindahkelas' class='btn btn-sm btn-info'>Proses</button>
-          <a href='index.php?view=siswa'><button type='button' class='btn btn-sm  btn-default pull-right'>Cancel</button></a>
+          <form action='' method='POST' style='display:inline-block'>
+            <input type="hidden" name='angkatan' value='<?php echo $_GET['angkatan']; ?>'>
+            <input type="hidden" name='kelas' value='<?php echo $_GET['kelas']; ?>'>
+            Pindah Ke :
+            <input type="number" name='angkatanpindah' style='padding:3px' placeholder='Angkatan'
+              value='<?php echo $_GET['angkatan']; ?>'>
+            <select name='kelaspindah' style='padding:4px' required>
+              <?php
+              echo "<option value=''>- Pilih Kelas -</option>";
+              $kelas = mysql_query("SELECT * FROM rb_kelas");
+              while ($k = mysql_fetch_array($kelas)) {
+                echo "<option value='$k[kode_kelas]'>$k[kode_kelas] - $k[nama_kelas]</option>";
+              }
+              ?>
+            </select>
+            <input type='submit' name='pindahkelas' value='Proses' class='btn btn-sm btn-info'>
+            <a href='index.php?view=siswa'><button type='button' class='btn btn-sm btn-default pull-right'>Cancel</button></a>
+          </form>
         </div>
       <?php }
     } ?>
 
-    </form>
   </div>
   <?php
 } elseif ($_GET[act] == 'tambahsiswa') {

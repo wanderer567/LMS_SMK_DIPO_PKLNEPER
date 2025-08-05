@@ -16,7 +16,8 @@ if ($_GET[act] == '') {
     for ($i = 0; $i <= $n; $i++) {
       if (isset($_POST['pilih' . $i])) {
         $nisn = $_POST['pilih' . $i];
-        dd($nisn);
+        var_dump($nisn);
+        exit;
         if ($angkatan != '' and $kelas != '') {
           mysql_query("UPDATE rb_siswa SET angkatan='$angkatan', kode_kelas='$kelas' where nisn='$nisn'");
         } elseif ($angkatan == '' and $kelas != '') {

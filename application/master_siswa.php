@@ -11,12 +11,14 @@ if ($_GET[act] == '') {
     }
 
     $n = $jml[jmlp];
+    var_dump($n);
+    exit;
     $kelas = $_POST['kelaspindah'];
     $angkatan = $_POST['angkatanpindah'];
     for ($i = 0; $i <= $n; $i++) {
       if (isset($_POST['pilih' . $i])) {
         $nisn = $_POST['pilih' . $i];
-        if ($angkatan != '' and $kelas != '') {
+        if ($angkatan != '' and $kelas != '') {\
           mysql_query("UPDATE rb_siswa SET angkatan='$angkatan', kode_kelas='$kelas' where nisn='$nisn'");
         } elseif ($angkatan == '' and $kelas != '') {
           mysql_query("UPDATE rb_siswa SET kode_kelas='$kelas' where nisn='$nisn'");

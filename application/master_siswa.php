@@ -1,11 +1,12 @@
 <?php
 if ($_GET[act] == '') {
   cek_session_admin();
-  echo "<pre>";
-  print_r($_POST);
-  echo "</pre>";
-  exit;
+
   if (isset($_POST[pindahkelas])) {
+    echo "<pre>";
+    print_r($_POST);
+    echo "</pre>";
+    exit;
     var_dump($_POST[pindahkelas]);
     exit;
     if ($_POST[angkatan] != '' and $_POST[kelas] != '') {

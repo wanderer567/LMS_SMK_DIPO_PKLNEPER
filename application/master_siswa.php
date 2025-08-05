@@ -2,6 +2,7 @@
 if ($_GET[act] == '') {
   cek_session_admin();
   if (isset($_POST[pindahkelas])) {
+    dd($_POST[pindahkelas]);
     if ($_POST[angkatan] != '' and $_POST[kelas] != '') {
       $jml = mysql_fetch_array(mysql_query("SELECT count(*) as jmlp FROM rb_siswa where kode_kelas='$_POST[kelas]' AND angkatan='$_POST[angkatan]'"));
     } elseif ($_POST[angkatan] == '' and $_POST[kelas] != '') {

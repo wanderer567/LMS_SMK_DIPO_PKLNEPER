@@ -297,7 +297,7 @@
 
     echo "<tr><td>$no</td>
       <td>$r[pertanyaan]</td>
-    </tr>
+    </tr> 
 
     <tr><td></td>
       <input type='hidden' value='$t[kode_kelas]' name='kelas" . $no . "'>

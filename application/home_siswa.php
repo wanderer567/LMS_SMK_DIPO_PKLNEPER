@@ -260,7 +260,7 @@
           continue; // Lewati input jika sudah ada
         }
 
-        $insert_query = "INSERT INTO rb_pertanyaan_penilaian_jawab VALUES('', '$pertanyaan', '$_SESSION[id]', '$guru[users]', '', '$jawab', '$id_rating', '$_GET[kodejdwl]', 'refleksi', '$kelas', '" . date('Y-m-d H:i:s') . "', '$_GET[id_journal]')";
+        $insert_query = "INSERT INTO rb_pertanyaan_penilaian_jawab VALUES('$pertanyaan', '$_SESSION[id]', '$guru[users]', '', '$jawab', '$id_rating', '$_GET[kodejdwl]', 'refleksi', '$kelas', '" . date('Y-m-d H:i:s') . "', '$_GET[id_journal]')";
         var_dump($insert_query); // Cek query insert
 
         $coba = mysql_query($insert_query) or die(mysql_error());

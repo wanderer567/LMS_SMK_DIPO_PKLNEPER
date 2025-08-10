@@ -169,7 +169,7 @@
                               <td>$r[nama_guru]</td>
                               <td>$r[tujuan_pembelajaran]</td>
                               <td>$r[materi]</td>
-                              <td><a class='btn btn-success btn-xs' title='Lihat Data' href='index.php?view=home&act=\\&kodejdwl=$r[kodejdwl]&tanggal=$r[tanggal]&jam_ke=$r[jam_ke]&idtopic=$r[id_forum_topic]&id_journal=$r[id_journal]'><span class='glyphicon glyphicon-list'></span> Detail</a></td>
+                              <td><a class='btn btn-success btn-xs' title='Lihat Data' href='index.php?view=home&act=detailpembelajaran&kodejdwl=$r[kodejdwl]&tanggal=$r[tanggal]&jam_ke=$r[jam_ke]&idtopic=$r[id_forum_topic]&id_journal=$r[id_journal]'><span class='glyphicon glyphicon-list'></span> Detail</a></td>
                           </tr>";
       $no++;
     }

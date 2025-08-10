@@ -56,7 +56,7 @@ if ($_GET['act'] == '') {
       $count_query = mysql_query("SELECT COUNT(*) as total FROM rb_pertanyaan_penilaian_jawab WHERE nip='$nip' AND id_rating='$ratingID'") or die(mysql_error());
       $count_result = mysql_fetch_array($count_query);
 
-      var_dump($count_result);
+      // var_dump($count_result);
 
       echo "<td>" . ($count_result['total'] > 0 ? $count_result['total'] : '-') . "</td>";
     }

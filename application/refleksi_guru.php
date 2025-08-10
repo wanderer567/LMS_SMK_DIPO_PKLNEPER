@@ -49,12 +49,18 @@ if ($_GET['act'] == '') {
 
     // Loop untuk menampilkan jawaban berdasarkan ratingArray
     foreach ($ratingArray as $ratingID) {
-      // Ambil jawaban berdasarkan nip dan id rating
-      $jawaban_query = mysql_query("SELECT * FROM rb_pertanyaan_penilaian_jawab WHERE nip='$r[nip]' AND id_rating='$ratingID'");
-      $jawaban = mysql_fetch_array($jawaban_query);
-      var_dump($jawaban);
-      echo "<td>" . ($jawaban ? count($jawaban['jawaban']) : '-') . "</td>"; // Tampilkan jawaban atau '-' jika tidak ada  echo
+      $nip = $r['nip']; // pastikan ini ada dan valid
+      $jawaban_query = mysql_query("SELECT * FROM rb_pertanyaan_penilaian_jawab WHERE nip='$nip' AND id_rating='$ratingID'") or die(mysql_error());
+
+      // Cek jumlah jawaban untuk rating ini & nip ini
+      $count_query = mysql_query("SELECT COUNT(*) as total FROM rb_pertanyaan_penilaian_jawab WHERE nip='$nip' AND id_rating='$ratingID'") or die(mysql_error());
+      $count_result = mysql_fetch_array($count_query);
+
+      var_dump($count_result);
+
+      echo "<td>" . ($count_result['total'] > 0 ? $count_result['total'] : '-') . "</td>";
     }
+
 
     echo "</tr>";
     $no++;
@@ -66,4 +72,3 @@ if ($_GET['act'] == '') {
               </div>
             </div>";
 }
-?>

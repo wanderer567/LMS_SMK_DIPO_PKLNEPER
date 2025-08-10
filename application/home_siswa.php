@@ -293,28 +293,30 @@
   $tampil = mysql_query("SELECT * FROM rb_pertanyaan_penilaian where status='refleksi' ORDER BY id_pertanyaan_penilaian DESC");
   $no = 1;
   while ($r = mysql_fetch_array($tampil)) {
-    $jwb = mysql_fetch_array(mysql_query("SELECT * FROM rb_pertanyaan_penilaian_jawab where nisn='$_SESSION[id]' AND id_pertanyaan_penilaian='$r[id_pertanyaan_penilaian]' AND status='refleksi' AND kode_kelas='$t[kode_kelas]' AND id_journal='$_GET[id_journal]'"));
-    var_dump($jwb);
+    $jwb = mysql_fetch_array(mysql_query("SELECT * FROM rb_pertanyaan_penilaian_jawab WHERE nisn='$_SESSION[id]' AND id_pertanyaan_penilaian='$r[id_pertanyaan_penilaian]' AND status='refleksi' AND kode_kelas='$t[kode_kelas]' AND id_journal='$_GET[id_journal]'"));
+
     echo "<tr><td>$no</td>
-                              <td>$r[pertanyaan]</td>
-                          </tr>
+      <td>$r[pertanyaan]</td>
+    </tr>
 
-                          <tr><td></td>
-                                  <input type='hidden' value='$t[kode_kelas]' name='kelas" . $no . "'>
-                                  <input type='hidden' value='$r[id_pertanyaan_penilaian]' name='id" . $no . "'>
-                                  <td>
-                                <select class='form-control' name='jawab" . $no . "' style='background: none; width: 300px;'> <!-- Ganti width sesuai kebutuhan -->
-                                  <option value='' disabled>- Pilih Rating -</option>";
+    <tr><td></td>
+      <input type='hidden' value='$t[kode_kelas]' name='kelas" . $no . "'>
+      <input type='hidden' value='$r[id_pertanyaan_penilaian]' name='id" . $no . "'>
+      <td>
+        <select class='form-control' name='jawab" . $no . "' style='background: none; width: 300px;'>
+          <option value='' disabled " . (empty($jwb['jawaban']) ? 'selected' : '') . ">- Pilih Rating -</option>";
 
-    // Ambil nilai bintang dari rb_rating
     $rating_query = mysql_query("SELECT * FROM rb_rating");
     while ($rating = mysql_fetch_array($rating_query)) {
-      $stars = str_repeat('⭐', $rating['bintang']); // Mengulangi bintang sesuai nilai
-      echo "<option value='{$rating['kesan']}' style='background: url(star-icon.png) no-repeat left center; padding-left: 20px;'>$stars - {$rating['kesan']}</option>";
+      $stars = str_repeat('⭐', $rating['bintang']);
+      $selected = ($jwb['jawaban'] == $rating['kesan']) ? 'selected' : '';
+      echo "<option value='{$rating['kesan']}' $selected style='background: url(star-icon.png) no-repeat left center; padding-left: 20px;'>$stars - {$rating['kesan']}</option>";
     }
+
     echo "    </select>
-                              </td>
-                          </tr>";
+      </td>
+    </tr>";
+
     $no++;
   }
 

@@ -52,6 +52,7 @@ if ($_GET['act'] == '') {
       // Ambil jawaban berdasarkan nip dan id rating
       $jawaban_query = mysql_query("SELECT * FROM rb_pertanyaan_penilaian_jawab WHERE nip='$r[nip]' AND id_rating='$ratingID'");
       $jawaban = mysql_fetch_array($jawaban_query);
+      var_dump($jawaban);
       echo "<td>" . ($jawaban ? count($jawaban['jawaban']) : '-') . "</td>"; // Tampilkan jawaban atau '-' jika tidak ada  echo
     }
 

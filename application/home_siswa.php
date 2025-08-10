@@ -243,7 +243,7 @@
         $pertanyaan = $_POST['id' . $i];
         $kelas = $_POST['kelas' . $i];
 
-        // var_dump($jawab, $pertanyaan, $kelas); // Cek tiap data yg mau dimasukkan
+        var_dump($jawab, $pertanyaan, $kelas); // Cek tiap data yg mau dimasukkan
 
         $id_rating_result = mysql_fetch_array(mysql_query("SELECT id FROM rb_rating WHERE kesan='$jawab'")) or die(mysql_error());
         if ($id_rating_result) {

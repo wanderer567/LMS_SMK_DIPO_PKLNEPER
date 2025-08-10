@@ -235,7 +235,7 @@
     $guru = mysql_fetch_array(mysql_query("SELECT * FROM rb_journal_list jl JOIN rb_guru gt ON jl.users=gt.nip JOIN rb_forum_topic fd ON jl.materi=fd.judul_topic WHERE jl.kodejdwl='$_GET[kodejdwl]'")) or die(mysql_error());
     $n = $jml['jmlp'];
 
-    // var_dump($_POST); // Cek semua data post dulu
+    var_dump($jml); // Cek semua data post dulu
 
     for ($i = 0; $i < $n; $i++) {
       if (isset($_POST['jawab' . $i])) {
@@ -243,7 +243,7 @@
         $pertanyaan = $_POST['id' . $i];
         $kelas = $_POST['kelas' . $i];
 
-        var_dump($jawab, $pertanyaan, $kelas); // Cek tiap data yg mau dimasukkan
+        // var_dump($jawab, $pertanyaan, $kelas); // Cek tiap data yg mau dimasukkan
 
         $id_rating_result = mysql_fetch_array(mysql_query("SELECT id FROM rb_rating WHERE kesan='$jawab'")) or die(mysql_error());
         if ($id_rating_result) {

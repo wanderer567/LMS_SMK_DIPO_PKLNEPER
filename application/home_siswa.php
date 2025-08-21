@@ -46,17 +46,17 @@
       <div class="box-body">
         <div class="table-responsive">
           <table id="example1" class="table table-bordered table-striped">
-              <tr>
-                <th style='width:20px'>No123</th>
-                <th>Jadwal Pelajaran</th>
-                <th>Kelas</th>
-                <th>Guru</th>
-                <th>Semester</th>
-                <th>Action</th>
-              </tr>
-              <?php
-              if (isset($_GET[tahun])) {
-                $tampil = mysql_query("SELECT a.*, e.nama_kelas, b.namamatapelajaran, b.kode_pelajaran, 
+            <tr>
+              <th style='width:20px'>No123</th>
+              <th>Jadwal Pelajaran</th>
+              <th>Kelas</th>
+              <th>Guru</th>
+              <th>Semester</th>
+              <th>Action</th>
+            </tr>
+            <?php
+            if (isset($_GET[tahun])) {
+              $tampil = mysql_query("SELECT a.*, e.nama_kelas, b.namamatapelajaran, b.kode_pelajaran, 
                           c.nama_guru, t.nama_tahun 
                           FROM rb_jadwal_pelajaran a 
                           LEFT JOIN rb_mata_pelajaran b ON a.kode_pelajaran = b.kode_pelajaran
@@ -66,8 +66,8 @@
                           WHERE a.kode_kelas = '$_SESSION[kode_kelas]' 
                           AND a.id_tahun_akademik = '$tahun_dipilih' 
                           ORDER BY a.hari DESC");
-              } else {
-                $tampil = mysql_query("SELECT a.*, e.nama_kelas, b.namamatapelajaran, b.kode_pelajaran, 
+            } else {
+              $tampil = mysql_query("SELECT a.*, e.nama_kelas, b.namamatapelajaran, b.kode_pelajaran, 
                 c.nama_guru, t.nama_tahun 
                 FROM rb_jadwal_pelajaran a 
                 LEFT JOIN rb_mata_pelajaran b ON a.kode_pelajaran = b.kode_pelajaran
@@ -77,16 +77,16 @@
                 WHERE a.kode_kelas = '$_SESSION[kode_kelas]' 
                 AND a.id_tahun_akademik = '$tahun_dipilih' 
                 ORDER BY a.hari DESC");
-              }
-              $no = 1;
-              while ($r = mysql_fetch_array($tampil)) {
+            }
+            $no = 1;
+            while ($r = mysql_fetch_array($tampil)) {
 
-                $jadwal_hari = mysql_query("SELECT * FROM rb_jadwal_hari_pelajaran a
+              $jadwal_hari = mysql_query("SELECT * FROM rb_jadwal_hari_pelajaran a
                                                     JOIN rb_ruangan d ON a.kode_ruangan=d.kode_ruangan
                                                     WHERE kodejdwl='$r[kodejdwl]'");
 
-                // var_dump($r);
-                echo "<tr><td>$no</td>
+              // var_dump($r);
+              echo "<tr><td>$no</td>
                         <td>$r[namamatapelajaran]</td>
                         <td>$r[nama_kelas]</td>
                         <td>$r[nama_guru]</td>
@@ -94,21 +94,21 @@
                         <td><a class='btn btn-success btn-xs' title='Lihat Data' href='index.php?view=home&act=detailtujuan&kodejdwl=$r[kodejdwl]'><span class='glyphicon glyphicon-list'></span> Tujuan Pembelajaran</a></td>
                     </tr>";
 
-                    if($jadwal_hari){
-                      while ($j = mysql_fetch_array($jadwal_hari)) {
-                        echo "<tr><td>#</td>
+              if ($jadwal_hari) {
+                while ($j = mysql_fetch_array($jadwal_hari)) {
+                  echo "<tr><td>#</td>
                             <td>$j[hari]</td>
                             <td>Mulai : $j[jam_mulai]</td>
                             <td>Selesai : $j[jam_selesai]</td>
                             <td>Ruangan : $j[nama_ruangan]</td>
                             <td></td>";
-                        echo "</tr>";
-                      }
-                    }
-
-                $no++;
+                  echo "</tr>";
+                }
               }
-              ?>
+
+              $no++;
+            }
+            ?>
           </table>
         </div>
       </div><!-- /.box-body -->
@@ -231,41 +231,48 @@
 
 
   if (isset($_POST['submit'])) {
-    $jml = mysql_fetch_array(mysql_query("SELECT count(*) as jmlp FROM `rb_pertanyaan_penilaian` where status='refleksi'"));
-    $guru = mysql_fetch_array(mysql_query("SELECT * FROM rb_journal_list jl JOIN rb_guru gt ON jl.users=gt.nip JOIN rb_forum_topic fd ON jl.materi=fd.judul_topic WHERE jl.kodejdwl='$_GET[kodejdwl]'"));
+    $jml = mysql_fetch_array(mysql_query("SELECT count(*) as jmlp FROM `rb_pertanyaan_penilaian` where status='refleksi'")) or die(mysql_error());
+    $guru = mysql_fetch_array(mysql_query("SELECT * FROM rb_journal_list jl JOIN rb_guru gt ON jl.users=gt.nip JOIN rb_forum_topic fd ON jl.materi=fd.judul_topic WHERE jl.kodejdwl='$_GET[kodejdwl]'")) or die(mysql_error());
     $n = $jml['jmlp'];
+
+    // var_dump($jml); // Cek semua data post dulu
+
     for ($i = 0; $i <= $n; $i++) {
       if (isset($_POST['jawab' . $i])) {
         $jawab = $_POST['jawab' . $i];
         $pertanyaan = $_POST['id' . $i];
         $kelas = $_POST['kelas' . $i];
 
-        $id_rating_result = mysql_fetch_array(mysql_query("SELECT id FROM rb_rating WHERE kesan='$jawab'"));
-        if ($id_rating_result) {
-            $id_rating = $id_rating_result['id'];
-        } else {
-            echo "<script>alert('Rating tidak ditemukan untuk kesan: $jawab');</script>";
-            continue;
-        }        
+        // var_dump($jawab, $pertanyaan, $kelas); // Cek tiap data yg mau dimasukkan
 
-        // Cek apakah sudah ada jawaban untuk nisn ini
-        $cek_jawaban = mysql_fetch_array(mysql_query("SELECT count(*) as total FROM rb_pertanyaan_penilaian_jawab WHERE nisn='$_SESSION[id]' AND id_pertanyaan_penilaian='$pertanyaan' AND status='refleksi' AND kode_kelas='$kelas' AND id_journal='$_GET[id_journal]'"));
-        // var_dump($cek_jawaban['total'] > 0);
-        // exit;
+        $id_rating_result = mysql_fetch_array(mysql_query("SELECT id FROM rb_rating WHERE kesan='$jawab'")) or die(mysql_error());
+        if ($id_rating_result) {
+          $id_rating = $id_rating_result['id'];
+        } else {
+          echo "<script>alert('Rating tidak ditemukan untuk kesan: $jawab');</script>";
+          continue;
+        }
+
+        $cek_jawaban = mysql_fetch_array(mysql_query("SELECT count(*) as total FROM rb_pertanyaan_penilaian_jawab WHERE nisn='$_SESSION[id]' AND id_pertanyaan_penilaian='$pertanyaan' AND status='refleksi' AND kode_kelas='$kelas' AND id_journal='$_GET[id_journal]'")) or die(mysql_error());
+
         if ($cek_jawaban['total'] > 0) {
-            echo "<script>alert('Anda sudah memberikan jawaban untuk pertanyaan ini.');</script>";
-            continue; // Lewati input jika sudah ada
-          }
-          
-        $coba = mysql_query("INSERT INTO rb_pertanyaan_penilaian_jawab VALUES('','$pertanyaan','$_SESSION[id]','$guru[users]','','$jawab','$id_rating','$_GET[kodejdwl]','refleksi','$kelas','" . date('Y-m-d H:i:s') . "','$_GET[id_journal]')");
-        // var_dump($coba);
-        // exit;
+          echo "<script>alert('Anda sudah memberikan jawaban untuk pertanyaan ini.');</script>";
+          continue; // Lewati input jika sudah ada
+        }
+
+        $insert_query = "INSERT INTO rb_pertanyaan_penilaian_jawab VALUES(NULL,'$pertanyaan', '$_SESSION[id]', '$guru[users]', '', '$jawab', '$id_rating', '$_GET[kodejdwl]', 'refleksi', '$kelas', '" . date('Y-m-d H:i:s') . "', '$_GET[id_journal]')";
+        // var_dump($insert_query); // Cek query insert
+
+        $coba = mysql_query($insert_query) or die(mysql_error());
+
+        if (!$coba) {
+          echo "<script>alert('Gagal input data untuk pertanyaan $pertanyaan');</script>";
+        }
       }
     }
-    // echo"INSERT INTO rb_pertanyaan_penilaian_jawab VALUES('','$pertanyaan','$_SESSION[id]','$guru[users]','','$jawab','$_GET[kodejdwl]','refleksi','$kelas','" . date('Y-m-d H:i:s') . "','$_GET[id_journal]')";
-    echo "<script>window.alert('Sukses Simpan Jawaban Penilaian refleksi...');
-           history.back();</script>";
+    echo "<script>window.alert('Sukses Simpan Jawaban Penilaian refleksi...'); history.back();</script>";
   }
+
   echo " <div class='col-12'>  
               <div class='box'>
               <form action='' method='POST'>
@@ -286,27 +293,30 @@
   $tampil = mysql_query("SELECT * FROM rb_pertanyaan_penilaian where status='refleksi' ORDER BY id_pertanyaan_penilaian DESC");
   $no = 1;
   while ($r = mysql_fetch_array($tampil)) {
-    $jwb = mysql_fetch_array(mysql_query("SELECT * FROM rb_pertanyaan_penilaian_jawab where nisn='$_SESSION[id]' AND id_pertanyaan_penilaian='$r[id_pertanyaan_penilaian]' AND status='refleksi' AND kode_kelas='$t[kode_kelas]' AND id_journal='$_GET[id_journal]'"));
+    $jwb = mysql_fetch_array(mysql_query("SELECT * FROM rb_pertanyaan_penilaian_jawab WHERE nisn='$_SESSION[id]' AND id_pertanyaan_penilaian='$r[id_pertanyaan_penilaian]' AND status='refleksi' AND kode_kelas='$t[kode_kelas]' AND id_journal='$_GET[id_journal]'"));
+
     echo "<tr><td>$no</td>
-                              <td>$r[pertanyaan]</td>
-                          </tr>
+      <td>$r[pertanyaan]</td>
+    </tr> 
 
-                          <tr><td></td>
-                                  <input type='hidden' value='$t[kode_kelas]' name='kelas" . $no . "'>
-                                  <input type='hidden' value='$r[id_pertanyaan_penilaian]' name='id" . $no . "'>
-                                  <td>
-                                <select class='form-control' name='jawab" . $no . "' style='background: none; width: 300px;'> <!-- Ganti width sesuai kebutuhan -->
-                                  <option value='' disabled>- Pilih Rating -</option>";
+    <tr><td></td>
+      <input type='hidden' value='$t[kode_kelas]' name='kelas" . $no . "'>
+      <input type='hidden' value='$r[id_pertanyaan_penilaian]' name='id" . $no . "'>
+      <td>
+        <select class='form-control' name='jawab" . $no . "' style='background: none; width: 300px;'>
+          <option value='' disabled " . (empty($jwb['jawaban']) ? 'selected' : '') . ">- Pilih Rating -</option>";
 
-    // Ambil nilai bintang dari rb_rating
     $rating_query = mysql_query("SELECT * FROM rb_rating");
     while ($rating = mysql_fetch_array($rating_query)) {
-      $stars = str_repeat('⭐', $rating['bintang']); // Mengulangi bintang sesuai nilai
-      echo "<option value='{$rating['kesan']}' style='background: url(star-icon.png) no-repeat left center; padding-left: 20px;'>$stars - {$rating['kesan']}</option>";
+      $stars = str_repeat('⭐', $rating['bintang']);
+      $selected = ($jwb['jawaban'] == $rating['kesan']) ? 'selected' : '';
+      echo "<option value='{$rating['kesan']}' $selected style='background: url(star-icon.png) no-repeat left center; padding-left: 20px;'>$stars - {$rating['kesan']}</option>";
     }
+
     echo "    </select>
-                              </td>
-                          </tr>";
+      </td>
+    </tr>";
+
     $no++;
   }
 

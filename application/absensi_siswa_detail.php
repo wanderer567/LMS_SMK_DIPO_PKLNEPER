@@ -97,8 +97,8 @@ if ($_GET['act'] == '') {
 
 
   // Ambil data hari libur dari API
-  $url = "https://api-harilibur.vercel.app/api?month=$filterBulan&year=$filterTahun";
-  $response = file_get_contents($url);
+  // $url = "https://api-harilibur.vercel.app/api?month=$filterBulan&year=$filterTahun";
+  // $response = file_get_contents($url);
 
   // Generate header tanggal sesuai bulan
   for ($i = 1; $i <= $jumlahHari; $i++) {

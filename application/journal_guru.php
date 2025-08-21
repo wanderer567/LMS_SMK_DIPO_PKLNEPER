@@ -1,4 +1,5 @@
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-select/1.13.18/css/bootstrap-select.min.css">
+<link rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-select/1.13.18/css/bootstrap-select.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-select/1.13.18/js/bootstrap-select.min.js"></script>
 <?php
 // Ketika halaman Agenda Mengajar diakses, aktifkan flag di session
@@ -120,7 +121,7 @@ $tampilInput = mysql_query("SELECT jl.*, g.nama_guru
   </div>
 
 
-<?php
+  <?php
 } elseif ($_GET['act'] == 'lihat') {
   $d = mysql_fetch_array(mysql_query("SELECT a.kode_kelas, b.nama_kelas, c.namamatapelajaran, c.kode_pelajaran, d.nama_guru 
   FROM `rb_jadwal_pelajaran` a 
@@ -184,11 +185,11 @@ $tampilInput = mysql_query("SELECT jl.*, g.nama_guru
           $id_parent_journal
       )";
 
-      
+
       mysql_query("INSERT INTO rb_forum_topic VALUES ('','$_GET[id]','$_POST[f]','$_POST[f]','" . date('Y-m-d H:i:s') . "')");
-      
+
       // var_dump($query);
-      
+
       if (mysql_query($query)) {
         echo "Data berhasil disimpan ke database.<br>";
       } else {
@@ -264,7 +265,7 @@ $tampilInput = mysql_query("SELECT jl.*, g.nama_guru
     echo "<input type='hidden' class='form-control' value='$_SESSION[id]' name='nip_users'>";
   }
 
-  
+
   echo " <tr><th scope='row'>Tanggal</th>  <td><input type='text' style='border-radius:0px; padding-left:12px' class='datepicker form-control' value='" . date('d-m-Y') . "' name='d' data-date-format='dd-mm-yyyy'></td></tr>
                       <tr><th scope='row'>Dari Jam Ke-</th>  <td><input type='number' class='form-control' value='$jam' name='e'></td></tr>
                       <tr><th scope='row'>Sampai Jam Ke-</th>  <td><input type='number' class='form-control' value='$sampai_jam_ke' name='ee'></td></tr>
@@ -276,12 +277,12 @@ $tampilInput = mysql_query("SELECT jl.*, g.nama_guru
                               <button type='button' id='clear_search' class='btn btn-danger btn-sm ml-2' style='display: none;'>Hapus</button>
                               <select id='result_tujuan' class='form-control' style='display: none;'>
                                   <option value=''>Pilih Tujuan Pembelajaran111..</option>";
-                                  while ($row = mysql_fetch_array($tampilInput)) {
-                                    if($row['id_parent_journal'] == null){
-                                      echo "<option value='{$row['id_journal']}'>{$row['tujuan_pembelajaran']}</option>";
-                                    }
-                                  }
-                                  echo "
+  while ($row = mysql_fetch_array($tampilInput)) {
+    if ($row['id_parent_journal'] == null) {
+      echo "<option value='{$row['id_journal']}'>{$row['tujuan_pembelajaran']}</option>";
+    }
+  }
+  echo "
                               </select>
                           </td>
                       </tr>
@@ -293,7 +294,7 @@ $tampilInput = mysql_query("SELECT jl.*, g.nama_guru
                               <a class='btn btn-primary' href='javascript:;'>
                                 <span class='glyphicon glyphicon-search'></span> Cari File Materi atau Tugas yang akan dikirim..."; ?>
   <input type='file' class='files' name='file' required onchange='$("#upload-file-info").html($(this).val());'>
-<?php
+  <?php
   include('library.php');
 
   // Mendapatkan waktu saat ini dalam format yang sesuai
@@ -369,15 +370,15 @@ $tampilInput = mysql_query("SELECT jl.*, g.nama_guru
     echo "<tr><td colspan='9' style='text-align:center;'>Tidak ada data</td></tr>";
   } else {
 
-while ($r = mysql_fetch_array($tampil)) {
-  // $tahun_akademik = mysql_fetch_array("SELECT * FROM rb_absensi_siswa WHERE kodejdwl = '$_GET[id]' AND tanggal = '$r[tanggal]'");
-  // var_dump($tahun_akademik);
+    while ($r = mysql_fetch_array($tampil)) {
+      // $tahun_akademik = mysql_fetch_array("SELECT * FROM rb_absensi_siswa WHERE kodejdwl = '$_GET[id]' AND tanggal = '$r[tanggal]'");
+      // var_dump($tahun_akademik);
 
-  // echo "SELECT * FROM rb_absensi_siswa WHERE kodejdwl = '$_GET[id]' AND tanggal = '$r[tanggal]'";
-  // var_dump($r);
-    // Periksa apakah data ini adalah data utama
-    $Pertemuan = 1;
-    if ($r['id_parent_journal'] == NULL || $r['id_parent_journal'] == '') {
+      // echo "SELECT * FROM rb_absensi_siswa WHERE kodejdwl = '$_GET[id]' AND tanggal = '$r[tanggal]'";
+      // var_dump($r);
+      // Periksa apakah data ini adalah data utama
+      $Pertemuan = 1;
+      if ($r['id_parent_journal'] == NULL || $r['id_parent_journal'] == '') {
         echo "<tr>
             <td>{$no}</td>
             <td>{$r['hari']}</td>
@@ -388,15 +389,15 @@ while ($r = mysql_fetch_array($tampil)) {
             <td>{$r['tujuan_pembelajaran']}</td>
             <td>{$Pertemuan}</td>
             <td>{$r['materi']}</td>";
-   
-            // echo " DELETE FROM rb_absensi_siswa WHERE kodejdwl='$_GET[id]' AND tanggal='$r[tanggal]' AND id_tahun_akademik='$r[id_tahun_akademik]'";
+
+        // echo " DELETE FROM rb_absensi_siswa WHERE kodejdwl='$_GET[id]' AND tanggal='$r[tanggal]' AND id_tahun_akademik='$r[id_tahun_akademik]'";
 
 
         if ($_SESSION['level'] != 'kepala') {
-            // $buttonDisabled = ($r['tanggal'] > $today) ? 'disabled' : '';
-            // $absenLink = ($r['tanggal'] > $today) ? '#' : "index.php?view=absensiswa&act=tampilabsen&id=$d[kode_kelas]&kd=$d[kode_pelajaran]&idjr=$_GET[id]&tgl={$r['tanggal']}&jam={$r['jam_ke']}&id_journal={$r['id_journal']}";
-            $absenLink = "index.php?view=absensiswa&act=tampilabsen&id=$d[kode_kelas]&kd=$d[kode_pelajaran]&idjr=$_GET[id]&tgl={$r['tanggal']}&jam={$r['jam_ke']}&id_journal={$r['id_journal']}&tahun={$_GET['tahun']}";
-            echo "<td style='width: 200px; !important'><center>
+          // $buttonDisabled = ($r['tanggal'] > $today) ? 'disabled' : '';
+          // $absenLink = ($r['tanggal'] > $today) ? '#' : "index.php?view=absensiswa&act=tampilabsen&id=$d[kode_kelas]&kd=$d[kode_pelajaran]&idjr=$_GET[id]&tgl={$r['tanggal']}&jam={$r['jam_ke']}&id_journal={$r['id_journal']}";
+          $absenLink = "index.php?view=absensiswa&act=tampilabsen&id=$d[kode_kelas]&kd=$d[kode_pelajaran]&idjr=$_GET[id]&tgl={$r['tanggal']}&jam={$r['jam_ke']}&id_journal={$r['id_journal']}&tahun={$_GET['tahun']}";
+          echo "<td style='width: 200px; !important'><center>
                     <a class='btn btn-success btn-xs' title='Absen' href='$absenLink' ><span class='glyphicon glyphicon-edit'>Absen</span></a>
                     <a class='btn btn-success btn-xs' title='Edit Data' href='index.php?view=journalguru&act=edit&id={$r['id_journal']}&jdwl=$_GET[id]'><span class='glyphicon glyphicon-edit'>Edit</span></a>
                     <a class='btn btn-danger btn-xs' title='Delete Data' href='index.php?view=journalguru&act=lihat&hapus={$r['id_journal']}&jdwl={$_GET['id']}&tgl={$r['tanggal']}' onclick='return confirm(\"Apakah Anda yakin ingin menghapus data ini?\");'>
@@ -410,7 +411,7 @@ while ($r = mysql_fetch_array($tampil)) {
         $tampilSub = mysql_query("SELECT jl.*, g.nama_guru FROM rb_journal_list jl LEFT JOIN rb_guru g ON jl.users = g.nip WHERE id_parent_journal = '{$r['id_journal']}'");
         $subPertemuan = 2; // Mulai dari pertemuan ke-2 untuk sub-data
         while ($sub = mysql_fetch_array($tampilSub)) {
-            echo "<tr style='background-color: #f9f9f9;'>
+          echo "<tr style='background-color: #f9f9f9;'>
                 <td></td>
                 <td >{$sub['hari']}</td>
                 <td >" . tgl_indo($sub['tanggal']) . "</td>
@@ -420,33 +421,33 @@ while ($r = mysql_fetch_array($tampil)) {
                 <td> {$sub['tujuan_pembelajaran']} </td>
                 <td> {$subPertemuan} </td>
                 <td>{$sub['materi']}</td>";
-            $subPertemuan++; // Increment untuk sub-data
+          $subPertemuan++; // Increment untuk sub-data
 
-            if ($_SESSION['level'] != 'kepala') {
-              // $buttonDisabledSub = ($sub['tanggal'] > $today) ? 'disabled' : '';
-              // $absenLinkSub = ($sub['tanggal'] > $today) ? '#' : "index.php?view=absensiswa&act=tampilabsen&id=$d[kode_kelas]&kd=$d[kode_pelajaran]&idjr=$_GET[id]&tgl={$sub['tanggal']}&jam={$sub['jam_ke']}&id_journal={$sub['id_journal']}";
+          if ($_SESSION['level'] != 'kepala') {
+            // $buttonDisabledSub = ($sub['tanggal'] > $today) ? 'disabled' : '';
+            // $absenLinkSub = ($sub['tanggal'] > $today) ? '#' : "index.php?view=absensiswa&act=tampilabsen&id=$d[kode_kelas]&kd=$d[kode_pelajaran]&idjr=$_GET[id]&tgl={$sub['tanggal']}&jam={$sub['jam_ke']}&id_journal={$sub['id_journal']}";
 
-                echo "<td style='width: 200px; !important'><center>
+            echo "<td style='width: 200px; !important'><center>
                         <a class='btn btn-success btn-xs' title='Absen' href='index.php?view=absensiswa&act=tampilabsen&id=$d[kode_kelas]&kd=$d[kode_pelajaran]&idjr=$_GET[id]&tgl={$sub['tanggal']}&jam={$sub['jam_ke']}&id_journal={$sub['id_journal']}&tahun={$_GET['tahun']}'><span class='glyphicon glyphicon-edit'>Absen</span></a>
                         <a class='btn btn-success btn-xs' title='Edit Data' href='index.php?view=journalguru&act=edit&id={$sub['id_journal']}&jdwl=$_GET[id]'><span class='glyphicon glyphicon-edit'>Edit</span></a>
                         <a class='btn btn-danger btn-xs' title='Delete Data' href='index.php?view=journalguru&act=lihat&hapus={$sub['id_journal']}&jdwl={$_GET['id']}' onclick='return confirm(\"Apakah Anda yakin ingin menghapus data ini?\");'>
                         <span class='glyphicon glyphicon-remove'>Hapus</span>
                     </a>
                     </center></td>";
-            }
-            echo "</tr>";
+          }
+          echo "</tr>";
         }
         $no++; // Nomor bertambah hanya untuk data utama
+      }
     }
-}
 
   }
 
   if (isset($_GET['hapus'])) {
     // $tahun_akademik = mysql_fetch_array("SELECT * FROM rb_absensi_siswa WHERE kodejdwl = '$_GET[jdwl]' AND tanggal = '$_GET[tgl]'");
     // echo "SELECT * FROM rb_absensi_siswa WHERE kodejdwl = '$_GET[jdwl]' AND tanggal = '$_GET[tgl]'";
-    
-    
+
+
     // var_dump($tahun_akademik);
     // echo "DELETE FROM rb_absensi_siswa WHERE kodejdwl='$_GET[jdwl]' AND tanggal='$_GET[tgl]'";
     // exit;
@@ -464,7 +465,7 @@ while ($r = mysql_fetch_array($tampil)) {
       unlink($file_path); // Menghapus file berdasarkan nama
     }
 
- 
+
     // Hapus data dari database
     mysql_query("DELETE FROM rb_journal_list WHERE id_journal='$_GET[hapus]'");
     mysql_query("DELETE FROM rb_forum_topic WHERE judul_topic='$data[materi]'");
@@ -481,20 +482,37 @@ while ($r = mysql_fetch_array($tampil)) {
                 </div>
             </div>";
 } elseif ($_GET[act] == 'tambah') {
-  if (isset($_POST[tambah])) {
+  if (isset($_POST['tambah'])) {
+    // echo "<pre>";
     // var_dump($_POST);
-    // exit;
+    // echo "</pre>";
+    // exit; // berhenti setelah var_dump
 
-    echo "<pre>";
-    var_dump($_POST);
-    echo "</pre>";
-    exit; // biar setelah var_dump berhenti, tidak lanjut ke query
+    $d = tgl_simpan($_POST['d']);
 
-    $d = tgl_simpan($_POST[d]);
-    mysql_query("INSERT INTO rb_journal_list VALUES(NULL, '$_POST[jdwl]','$_POST[c]','$d','$_POST[e]','$_POST[f]','$_POST[g]','" . date('Y-m-d H:i:s') . "','$_POST[nip_users]')");
-    mysql_query("INSERT INTO rb_forum_topic VALUES (NULL, '$_GET[id]','$_POST[f]','$_POST[f]','" . date('Y-m-d H:i:s') . "')");
+    mysql_query("INSERT INTO rb_journal_list VALUES(
+        NULL,
+        '$_POST[jdwl]',
+        '$_POST[c]',
+        '$d',
+        '$_POST[e]',
+        '$_POST[f]',
+        '$_POST[g]',
+        '" . date('Y-m-d H:i:s') . "',
+        '$_POST[nip_users]'
+    )") or die("Error di rb_journal_list: " . mysql_error());
+
+    mysql_query("INSERT INTO rb_forum_topic VALUES(
+        NULL,
+        '$_GET[id]',
+        '$_POST[f]',
+        '$_POST[f]',
+        '" . date('Y-m-d H:i:s') . "'
+    )") or die("Error di rb_forum_topic: " . mysql_error());
+
     echo "<script>document.location='index.php?view=journalguru&act=lihat&id=$_POST[jdwl]';</script>";
   }
+
 
   $e = mysql_fetch_array(mysql_query("SELECT * FROM rb_jadwal_pelajaran where kodejdwl='$_GET[jdwl]'"));
   $jam = mysql_num_rows(mysql_query("SELECT * FROM rb_journal_list where kodejdwl='$_GET[jdwl]'")) + 1;
@@ -577,7 +595,7 @@ while ($r = mysql_fetch_array($tampil)) {
                   </div>
               </form>
             </div>";
-            
+
 } elseif ($_GET[act] == 'edit') {
   // if (isset($_POST[update])) {
   //   $d = tgl_simpan($_POST[d]);
@@ -723,7 +741,7 @@ while ($r = mysql_fetch_array($tampil)) {
                     <tr><th scope='row'>Tanggal</th>  <td><input hidden type='text' style='border-radius:0px; padding-left:12px' class='datepicker form-control' value='" . tgl_view($e['tanggal']) . "' name='d' data-date-format='dd-mm-yyyy'></td></tr>
                     <tr><th scope='row'>Dari Jam Ke-</th>  <td><input type='number' class='form-control' value='$e[jam_ke]' name='e'></td></tr>
                     <tr><th scope='row'>Sampai Jam Ke-</th>  <td><input type='number' class='form-control' value='$e[sampai_jam_ke]' name='ee'></td></tr>";
-                    echo "
+  echo "
                       <tr>
                           <th scope='row'>Tujuan Pembelajaran</th>
                           <td>
@@ -738,30 +756,30 @@ while ($r = mysql_fetch_array($tampil)) {
 
                               <select id='result_tujuan_edit' class='form-control' style='display: none;'>
                                   <option value=''>Pilih Tujuan Pembelajaran222..</option>";
-                                  
-                                  // Koneksi ke database dan query pencarian jika ada
-                                  $search_terms = isset($_GET['search_term']) ? $_GET['search_term'] : '';
-                                  $id_jdwls = isset($_GET['jdwl']) ? $_GET['jdwl'] : '';  // Mendapatkan kodejdwl dari query string
 
-                                  // Query untuk mencari tujuan pembelajaran berdasarkan search term
-                                  $tampilInputs = mysql_query("SELECT jl.*, g.nama_guru 
+  // Koneksi ke database dan query pencarian jika ada
+  $search_terms = isset($_GET['search_term']) ? $_GET['search_term'] : '';
+  $id_jdwls = isset($_GET['jdwl']) ? $_GET['jdwl'] : '';  // Mendapatkan kodejdwl dari query string
+
+  // Query untuk mencari tujuan pembelajaran berdasarkan search term
+  $tampilInputs = mysql_query("SELECT jl.*, g.nama_guru 
                                                         FROM rb_journal_list jl 
                                                         LEFT JOIN rb_guru g ON jl.users = g.nip 
                                                         WHERE jl.kodejdwl='$id_jdwls' 
                                                         AND jl.tujuan_pembelajaran LIKE '%$search_terms%' 
                                                         ORDER BY jl.id_journal DESC");
 
-                                  // var_dump('coba aja');
-                                  if (mysql_num_rows($tampilInputs) > 0) {
-                                      while ($rows = mysql_fetch_array($tampilInputs)) {
-                                        if($rows['id_parent_journal'] == null){
-                                          echo "<option value='{$rows['id_journal']}'>{$rows['tujuan_pembelajaran']}</option>";
-                                        }
-                                      }
-                                  } else {
-                                      echo "<option value=''>Data tidak ditemukan</option>";
-                                  }
-                    echo "</select>
+  // var_dump('coba aja');
+  if (mysql_num_rows($tampilInputs) > 0) {
+    while ($rows = mysql_fetch_array($tampilInputs)) {
+      if ($rows['id_parent_journal'] == null) {
+        echo "<option value='{$rows['id_journal']}'>{$rows['tujuan_pembelajaran']}</option>";
+      }
+    }
+  } else {
+    echo "<option value=''>Data tidak ditemukan</option>";
+  }
+  echo "</select>
                           </td>
                       </tr>
                     <tr><th scope='row'>Materi</th>  <td><textarea style='height:80px' class='form-control' name='f'>$e[materi]</textarea></td></tr>
@@ -841,121 +859,121 @@ $(document).ready(function(){
 ?>
 
 <script>
-    // Ketika mengetik pada input pencarian
-    document.getElementById('search_tujuan').addEventListener('input', function() {
-        var searchValue = this.value.toLowerCase();
-        var selectElement = document.getElementById('result_tujuan');
-        var options = selectElement.getElementsByTagName('option');
-        
-        // Menampilkan select jika input tidak kosong
-        if (searchValue !== '') {
-            selectElement.style.display = 'block';
-        } else {
-            selectElement.style.display = 'none';
-        }
-        
-        // Menyembunyikan opsi yang tidak sesuai dengan pencarian
-        var anyMatch = false;
-        for (var i = 0; i < options.length; i++) {
-            var optionText = options[i].textContent || options[i].innerText;
-            if (optionText.toLowerCase().indexOf(searchValue) > -1) {
-                options[i].style.display = 'block';
-                anyMatch = true;
-            } else {
-                options[i].style.display = 'none';
-            }
-        }
+  // Ketika mengetik pada input pencarian
+  document.getElementById('search_tujuan').addEventListener('input', function () {
+    var searchValue = this.value.toLowerCase();
+    var selectElement = document.getElementById('result_tujuan');
+    var options = selectElement.getElementsByTagName('option');
 
-        // Jika tidak ada opsi yang cocok, sembunyikan dropdown
-        if (!anyMatch) {
-            selectElement.style.display = 'none';
-        }
-    });
+    // Menampilkan select jika input tidak kosong
+    if (searchValue !== '') {
+      selectElement.style.display = 'block';
+    } else {
+      selectElement.style.display = 'none';
+    }
 
-    // Ketika memilih opsi, set value input dan id_parent_journal
-    document.getElementById('result_tujuan').addEventListener('change', function() {
-        var selectedOption = this.options[this.selectedIndex];
-        document.getElementById('search_tujuan').value = selectedOption.text;  // Set tujuan_pembelajaran ke input text
-        document.getElementById('id_parent_journal').value = selectedOption.value;  // Set id_journal ke input hidden
-        document.getElementById('result_tujuan').style.display = 'none';  // Sembunyikan dropdown setelah memilih
-        
-        // Set input menjadi readonly dan tombol hapus muncul
-        document.getElementById('search_tujuan').setAttribute('readonly', true);
-        document.getElementById('clear_search').style.display = 'inline-block';  // Tampilkan tombol hapus
-    });
+    // Menyembunyikan opsi yang tidak sesuai dengan pencarian
+    var anyMatch = false;
+    for (var i = 0; i < options.length; i++) {
+      var optionText = options[i].textContent || options[i].innerText;
+      if (optionText.toLowerCase().indexOf(searchValue) > -1) {
+        options[i].style.display = 'block';
+        anyMatch = true;
+      } else {
+        options[i].style.display = 'none';
+      }
+    }
 
-    // Ketika tombol hapus diklik, kosongkan input dan sembunyikan tombol hapus
-    document.getElementById('clear_search').addEventListener('click', function() {
-        document.getElementById('search_tujuan').value = '';  // Kosongkan input text
-        document.getElementById('id_parent_journal').value = '';  // Kosongkan input hidden
-        document.getElementById('result_tujuan').style.display = 'none';  // Sembunyikan dropdown
+    // Jika tidak ada opsi yang cocok, sembunyikan dropdown
+    if (!anyMatch) {
+      selectElement.style.display = 'none';
+    }
+  });
 
-        // Reset dropdown ke opsi awal
-        var selectElement = document.getElementById('result_tujuan');
-        selectElement.selectedIndex = 0;  // Pilih opsi kosong kembali (opsi pertama)
+  // Ketika memilih opsi, set value input dan id_parent_journal
+  document.getElementById('result_tujuan').addEventListener('change', function () {
+    var selectedOption = this.options[this.selectedIndex];
+    document.getElementById('search_tujuan').value = selectedOption.text;  // Set tujuan_pembelajaran ke input text
+    document.getElementById('id_parent_journal').value = selectedOption.value;  // Set id_journal ke input hidden
+    document.getElementById('result_tujuan').style.display = 'none';  // Sembunyikan dropdown setelah memilih
 
-        this.style.display = 'none';  // Sembunyikan tombol hapus
-        document.getElementById('search_tujuan').removeAttribute('readonly');  // Hilangkan readonly agar input bisa diedit kembali
-    });
+    // Set input menjadi readonly dan tombol hapus muncul
+    document.getElementById('search_tujuan').setAttribute('readonly', true);
+    document.getElementById('clear_search').style.display = 'inline-block';  // Tampilkan tombol hapus
+  });
+
+  // Ketika tombol hapus diklik, kosongkan input dan sembunyikan tombol hapus
+  document.getElementById('clear_search').addEventListener('click', function () {
+    document.getElementById('search_tujuan').value = '';  // Kosongkan input text
+    document.getElementById('id_parent_journal').value = '';  // Kosongkan input hidden
+    document.getElementById('result_tujuan').style.display = 'none';  // Sembunyikan dropdown
+
+    // Reset dropdown ke opsi awal
+    var selectElement = document.getElementById('result_tujuan');
+    selectElement.selectedIndex = 0;  // Pilih opsi kosong kembali (opsi pertama)
+
+    this.style.display = 'none';  // Sembunyikan tombol hapus
+    document.getElementById('search_tujuan').removeAttribute('readonly');  // Hilangkan readonly agar input bisa diedit kembali
+  });
 </script>
 
 <script>
   // edit
-  document.getElementById('search_tujuan_edit').addEventListener('input', function() {
-        var searchValue = this.value.toLowerCase();
-        var selectElement = document.getElementById('result_tujuan_edit');
-        var options = selectElement.getElementsByTagName('option');
-        
-        // Menampilkan select jika input tidak kosong
-        if (searchValue !== '') {
-            selectElement.style.display = 'block';
-        } else {
-            selectElement.style.display = 'none';
-        }
-        
-        // Menyembunyikan opsi yang tidak sesuai dengan pencarian
-        var anyMatch = false;
-        for (var i = 0; i < options.length; i++) {
-            var optionText = options[i].textContent || options[i].innerText;
-            if (optionText.toLowerCase().indexOf(searchValue) > -1) {
-                options[i].style.display = 'block';
-                anyMatch = true;
-            } else {
-                options[i].style.display = 'none';
-            }
-        }
+  document.getElementById('search_tujuan_edit').addEventListener('input', function () {
+    var searchValue = this.value.toLowerCase();
+    var selectElement = document.getElementById('result_tujuan_edit');
+    var options = selectElement.getElementsByTagName('option');
 
-        // Jika tidak ada opsi yang cocok, sembunyikan dropdown
-        if (!anyMatch) {
-            selectElement.style.display = 'none';
-        }
-    });
+    // Menampilkan select jika input tidak kosong
+    if (searchValue !== '') {
+      selectElement.style.display = 'block';
+    } else {
+      selectElement.style.display = 'none';
+    }
 
-    // Ketika memilih opsi, set value input dan id_parent_journal
-    document.getElementById('result_tujuan_edit').addEventListener('change', function() {
-        var selectedOption = this.options[this.selectedIndex];
-        document.getElementById('search_tujuan_edit').value = selectedOption.text;  // Set tujuan_pembelajaran ke input text
-        document.getElementById('id_parent_journal_edit').value = selectedOption.value;  // Set id_journal ke input hidden
-        document.getElementById('result_tujuan_edit').style.display = 'none';  // Sembunyikan dropdown setelah memilih
-        
-        // Set input menjadi readonly dan tombol hapus muncul
-        document.getElementById('search_tujuan_edit').setAttribute('readonly', true);
-        document.getElementById('clear_search_edit').style.display = 'inline-block';  // Tampilkan tombol hapus
-    });
+    // Menyembunyikan opsi yang tidak sesuai dengan pencarian
+    var anyMatch = false;
+    for (var i = 0; i < options.length; i++) {
+      var optionText = options[i].textContent || options[i].innerText;
+      if (optionText.toLowerCase().indexOf(searchValue) > -1) {
+        options[i].style.display = 'block';
+        anyMatch = true;
+      } else {
+        options[i].style.display = 'none';
+      }
+    }
 
-    // Ketika tombol hapus diklik, kosongkan input dan sembunyikan tombol hapus
-    document.getElementById('clear_search_edit').addEventListener('click', function() {
-        document.getElementById('search_tujuan_edit').value = '';  // Kosongkan input text
-        document.getElementById('id_parent_journal_edit').value = '';  // Kosongkan input hidden
-        document.getElementById('result_tujuan_edit').style.display = 'none';  // Sembunyikan dropdown
+    // Jika tidak ada opsi yang cocok, sembunyikan dropdown
+    if (!anyMatch) {
+      selectElement.style.display = 'none';
+    }
+  });
 
-        // Reset dropdown ke opsi awal
-        var selectElement = document.getElementById('result_tujuan_edit');
-        selectElement.selectedIndex = 0;  // Pilih opsi kosong kembali (opsi pertama)
+  // Ketika memilih opsi, set value input dan id_parent_journal
+  document.getElementById('result_tujuan_edit').addEventListener('change', function () {
+    var selectedOption = this.options[this.selectedIndex];
+    document.getElementById('search_tujuan_edit').value = selectedOption.text;  // Set tujuan_pembelajaran ke input text
+    document.getElementById('id_parent_journal_edit').value = selectedOption.value;  // Set id_journal ke input hidden
+    document.getElementById('result_tujuan_edit').style.display = 'none';  // Sembunyikan dropdown setelah memilih
 
-        this.style.display = 'none';  // Sembunyikan tombol hapus
-        document.getElementById('search_tujuan_edit').removeAttribute('readonly');  // Hilangkan readonly agar input bisa diedit kembali
-    });
+    // Set input menjadi readonly dan tombol hapus muncul
+    document.getElementById('search_tujuan_edit').setAttribute('readonly', true);
+    document.getElementById('clear_search_edit').style.display = 'inline-block';  // Tampilkan tombol hapus
+  });
+
+  // Ketika tombol hapus diklik, kosongkan input dan sembunyikan tombol hapus
+  document.getElementById('clear_search_edit').addEventListener('click', function () {
+    document.getElementById('search_tujuan_edit').value = '';  // Kosongkan input text
+    document.getElementById('id_parent_journal_edit').value = '';  // Kosongkan input hidden
+    document.getElementById('result_tujuan_edit').style.display = 'none';  // Sembunyikan dropdown
+
+    // Reset dropdown ke opsi awal
+    var selectElement = document.getElementById('result_tujuan_edit');
+    selectElement.selectedIndex = 0;  // Pilih opsi kosong kembali (opsi pertama)
+
+    this.style.display = 'none';  // Sembunyikan tombol hapus
+    document.getElementById('search_tujuan_edit').removeAttribute('readonly');  // Hilangkan readonly agar input bisa diedit kembali
+  });
 </script>
 
 <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>

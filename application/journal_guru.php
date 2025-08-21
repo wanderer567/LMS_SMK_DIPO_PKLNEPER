@@ -169,7 +169,7 @@ $tampilInput = mysql_query("SELECT jl.*, g.nama_guru
       $id_parent_journal = empty($_POST['id_parent_journal']) ? "NULL" : "'$_POST[id_parent_journal]'";
 
       $query = "INSERT INTO rb_journal_list VALUES(
-          '',
+          NULL,
           '$_GET[id]',
           '$_POST[c]', 
           '$d',

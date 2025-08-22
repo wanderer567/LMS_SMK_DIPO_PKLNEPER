@@ -726,7 +726,7 @@
         $insertAbsensiSiswa = mysql_query("
             INSERT INTO rb_absensi_siswa 
                 VALUES (
-                    '', 
+                    NULL, 
                     '$kodejdwl', 
                     '$nisn[$i]', 
                     '$a[$i]', 

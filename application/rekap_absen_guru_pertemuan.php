@@ -126,32 +126,25 @@ $tanggal_dipilih = isset($_GET['tanggal']) ? $_GET['tanggal'] : date('j');  // D
               $bulan_dipilih = isset($_GET['bulan']) ? $_GET['bulan'] : date('n');
 
 
-              $tampil = mysql_query("SELECT jl.*, 
-           a.kode_kelas, 
-           b.nama_kelas, 
-           c.namamatapelajaran, 
-           c.kode_pelajaran, 
-           d.nama_guru,
-           COALESCE(
-               (
-                   SELECT ag.kode_kehadiran 
-                   FROM rb_absensi_guru ag 
-                   WHERE ag.nip = IFNULL(jl.pengganti, jl.users) 
-                     AND ag.tanggal = jl.tanggal 
-                     AND ag.jam_ke = jl.jam_ke
-                   LIMIT 1
-               ), '-') AS kode_kehadiran
-    FROM rb_journal_list jl 
-    JOIN rb_jadwal_pelajaran a ON jl.kodejdwl = a.kodejdwl
-    JOIN rb_kelas b ON a.kode_kelas = b.kode_kelas 
-    JOIN rb_mata_pelajaran c ON a.kode_pelajaran = c.kode_pelajaran 
-    JOIN rb_guru d ON IFNULL(jl.pengganti, jl.users) = d.nip
-    WHERE (jl.tanggal = '$tanggal_dipilih' 
-        OR jl.tanggal = CURDATE()) 
-      AND MONTH(jl.tanggal) = '$bulan_dipilih'
-    ORDER BY jl.waktu_input DESC
-");
-
+              $tampil = mysql_query("SELECT jl.*, a.kode_kelas, b.nama_kelas, c.namamatapelajaran, c.kode_pelajaran, d.nama_guru,
+                     COALESCE((
+                         SELECT ag.kode_kehadiran 
+                         FROM rb_absensi_guru ag 
+                         WHERE ag.nip = IFNULL(jl.pengganti, jl.users) 
+                           AND ag.tanggal = jl.tanggal 
+                           AND ag.jam_ke = jl.jam_ke 
+                         LIMIT 1
+                     ), '-') AS kode_kehadiran
+              FROM rb_journal_list jl 
+              JOIN rb_jadwal_pelajaran a ON jl.kodejdwl = a.kodejdwl
+              JOIN rb_kelas b ON a.kode_kelas = b.kode_kelas 
+              JOIN rb_mata_pelajaran c ON a.kode_pelajaran = c.kode_pelajaran 
+              JOIN rb_guru d ON IFNULL(jl.pengganti, jl.users) = d.nip
+              WHERE DAY(jl.tanggal) = '$tanggal_dipilih' 
+                AND MONTH(jl.tanggal) = '$bulan_dipilih'
+              ORDER BY jl.waktu_input DESC
+          ");
+          
 
                 // var_dump($tampil);
 

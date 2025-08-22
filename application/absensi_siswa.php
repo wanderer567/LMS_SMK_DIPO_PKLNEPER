@@ -723,36 +723,38 @@
         }
       
 
-        $insertAbsensiSiswa = mysql_query("
-        INSERT INTO rb_absensi_siswa 
-            VALUES (
-                NULL, 
-                '$kodejdwl', 
-                '$nisn[$i]', 
-                '$a[$i]', 
-                '$nilai_sikapInsert', 
-                '$nilai_pengetahuanInsert', 
-                '$nilai_keterampilanInsert', 
-                '$nilaiJadi', 
-                '$tgl', 
-                '$tahun_akademik ', 
-                '$tgl " . date('H:i:s') . "'
-            )
-    ") or die("MySQL Error: " . mysql_error());
+    //     $insertAbsensiSiswa = mysql_query("
+    //     INSERT INTO rb_absensi_siswa 
+    //         VALUES (
+    //             NULL, 
+    //             '$kodejdwl', 
+    //             '$nisn[$i]', 
+    //             '$a[$i]', 
+    //             '$nilai_sikapInsert', 
+    //             '$nilai_pengetahuanInsert', 
+    //             '$nilai_keterampilanInsert', 
+    //             '$nilaiJadi', 
+    //             '$tgl', 
+    //             '$tahun_akademik ', 
+    //             '$tgl " . date('H:i:s') . "'
+    //         )
+    // ") or die("MySQL Error: " . mysql_error());
     
-        // echo " INSERT INTO rb_absensi_siswa 
-        //         VALUES (
-        //             '', 
-        //             '$kodejdwl', 
-        //             '$nisn[$i]', 
-        //             '$a[$i]', 
-        //             '$nilai_sikapInsert', 
-        //             '$nilai_pengetahuanInsert', 
-        //             '$nilai_keterampilanInsert', 
-        //             '$nilaiJadi', 
-        //             '$tgl', 
-        //             '$tgl " . date('H:i:s') . "'
-        //         )";
+        echo " INSERT INTO rb_absensi_siswa 
+        VALUES (
+          NULL, 
+          '$kodejdwl', 
+          '$nisn[$i]', 
+          '$a[$i]', 
+          '$nilai_sikapInsert', 
+          '$nilai_pengetahuanInsert', 
+          '$nilai_keterampilanInsert', 
+          '$nilaiJadi', 
+          '$tgl', 
+          '$tahun_akademik ', 
+          '$tgl " . date('H:i:s') . "'
+      )";
+      exit;
 
         
         echo "<pre>";

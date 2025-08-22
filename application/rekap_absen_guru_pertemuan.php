@@ -34,7 +34,7 @@ $tanggal_dipilih = isset($_GET['tanggal']) ? $_GET['tanggal'] : date('j');  // D
 
 <form style='margin-right:5px; margin-top:0px' class='pull-right' action='' method='GET'>
     <!-- Tambahkan hidden input untuk menyimpan parameter view -->
-    <input type="hidden" name="view" value="aktivitaspembelajaran">
+    <input type="hidden" name="view" value="rekap_absen_pertemuan">
     
     <!-- Dropdown untuk memilih Tahun Akademik -->
     <select name='tahun' style='padding:4px' onchange='this.form.submit()'>

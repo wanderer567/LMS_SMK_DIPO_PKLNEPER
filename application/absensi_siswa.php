@@ -644,7 +644,7 @@
 
 
         if ($updateAbsensiSiswa && !$guruInserted) {
-          $insertAbsensiGuru = mysql_query("INSERT INTO rb_absensi_guru VALUES('', '$kodejdwl', '$nip', '$kdhadir','$jam_ke', '$tgl', NOW())");
+          $insertAbsensiGuru = mysql_query("INSERT INTO rb_absensi_guru VALUES(NULL, '$kodejdwl', '$nip', '$kdhadir','$jam_ke', '$tgl', NOW())");
           $guruInserted = true;
         }
       } else {
@@ -757,7 +757,7 @@
       // var_dump('insertAbsensiSiswa : ', $insertAbsensiSiswa);
       // exit;
         if ($insertAbsensiSiswa && !$guruInserted) {
-          $insertAbsensiGuru = mysql_query("INSERT INTO rb_absensi_guru VALUES('', '$kodejdwl', '$nip', '$kdhadir','$jam_ke', '$tgl', NOW())");
+          $insertAbsensiGuru = mysql_query("INSERT INTO rb_absensi_guru VALUES(NULL, '$kodejdwl', '$nip', '$kdhadir','$jam_ke', '$tgl', NOW())");
           $guruInserted = true;
         }
       }
@@ -769,9 +769,9 @@
         $isi_pesan = "Diberitahukan kepada Yth Bpk/Ibk, Bahwa anak anda $cs[nama], $cs[nama_kelas] absensi Hari ini Tanggal $tgl : $statush";
 
         if ($cs['no_telpon_ayah'] != '') {
-          mysql_query("INSERT INTO rb_sms VALUES('', '$cs[no_telpon_ayah]', '$isi_pesan')");
+          mysql_query("INSERT INTO rb_sms VALUES(NULL, '$cs[no_telpon_ayah]', '$isi_pesan')");
         } elseif ($cs['no_telpon_ibu'] != '') {
-          mysql_query("INSERT INTO rb_sms VALUES('', '$cs[no_telpon_ibu]', '$isi_pesan')");
+          mysql_query("INSERT INTO rb_sms VALUES(NULL, '$cs[no_telpon_ibu]', '$isi_pesan')");
         }
       }
     }

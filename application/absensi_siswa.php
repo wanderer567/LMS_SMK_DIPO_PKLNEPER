@@ -723,44 +723,44 @@
         }
       
 
-    //     $insertAbsensiSiswa = mysql_query("
-    //     INSERT INTO rb_absensi_siswa 
-    //         VALUES (
-    //             NULL, 
-    //             '$kodejdwl', 
-    //             '$nisn[$i]', 
-    //             '$a[$i]', 
-    //             '$nilai_sikapInsert', 
-    //             '$nilai_pengetahuanInsert', 
-    //             '$nilai_keterampilanInsert', 
-    //             '$nilaiJadi', 
-    //             '$tgl', 
-    //             '$tahun_akademik ', 
-    //             '$tgl " . date('H:i:s') . "'
-    //         )
-    // ") or die("MySQL Error: " . mysql_error());
+        $insertAbsensiSiswa = mysql_query("
+        INSERT INTO rb_absensi_siswa 
+            VALUES (
+                NULL, 
+                '$kodejdwl', 
+                '$nisn[$i]', 
+                '$a[$i]', 
+                '$nilai_sikapInsert', 
+                '$nilai_pengetahuanInsert', 
+                '$nilai_keterampilanInsert', 
+                '$nilaiJadi', 
+                '$tgl', 
+                '$tahun_akademik ', 
+                '$tgl " . date('H:i:s') . "'
+            )
+    ") or die("MySQL Error: " . mysql_error());
     
-        echo " INSERT INTO rb_absensi_siswa 
-        VALUES (
-          NULL, 
-          '$kodejdwl', 
-          '$nisn[$i]', 
-          '$a[$i]', 
-          '$nilai_sikapInsert', 
-          '$nilai_pengetahuanInsert', 
-          '$nilai_keterampilanInsert', 
-          '$nilaiJadi', 
-          '$tgl', 
-          '$tahun_akademik ', 
-          '$tgl " . date('H:i:s') . "'
-      )";
-      exit;
+      //   echo " INSERT INTO rb_absensi_siswa 
+      //   VALUES (
+      //     NULL, 
+      //     '$kodejdwl', 
+      //     '$nisn[$i]', 
+      //     '$a[$i]', 
+      //     '$nilai_sikapInsert', 
+      //     '$nilai_pengetahuanInsert', 
+      //     '$nilai_keterampilanInsert', 
+      //     '$nilaiJadi', 
+      //     '$tgl', 
+      //     '$tahun_akademik ', 
+      //     '$tgl " . date('H:i:s') . "'
+      // )";
+      // exit;
 
         
-        echo "<pre>";
-        print_r($insertAbsensiSiswa);
-        echo "</pre>";
-        exit;
+        // echo "<pre>";
+        // print_r($insertAbsensiSiswa);
+        // echo "</pre>";
+        // exit;
       
         if ($insertAbsensiSiswa && !$guruInserted) {
           $insertAbsensiGuru = mysql_query("INSERT INTO rb_absensi_guru VALUES(NULL, '$kodejdwl', '$nip', '$kdhadir','$jam_ke', '$tgl', NOW())");

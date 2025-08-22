@@ -754,8 +754,8 @@
         //         )";
 
         
-      // var_dump('insertAbsensiSiswa : ', $insertAbsensiSiswa);
-      // exit;
+      var_dump('insertAbsensiSiswa : ', $insertAbsensiSiswa);
+      exit;
         if ($insertAbsensiSiswa && !$guruInserted) {
           $insertAbsensiGuru = mysql_query("INSERT INTO rb_absensi_guru VALUES(NULL, '$kodejdwl', '$nip', '$kdhadir','$jam_ke', '$tgl', NOW())");
           $guruInserted = true;

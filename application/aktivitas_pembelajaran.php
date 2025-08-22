@@ -113,7 +113,6 @@ $tanggal_dipilih = isset($_GET['tanggal']) ? $_GET['tanggal'] : date('j');  // D
               <th>Kelas</th>
               <th>Nama Mapel</th>
               <th>Kehadiran</th>
-              <th>Action</th>
             </tr>
           </thead>
           <tbody>
@@ -195,12 +194,7 @@ $tanggal_dipilih = isset($_GET['tanggal']) ? $_GET['tanggal'] : date('j');  // D
                             echo"
                         </td>
 
-                        <td>
-                            <center>
-                              <a class='btn btn-warning btn-xs' href='index.php?view=journalguru&act=lihat&id=$r[kodejdwl]'>Detail Tujuan Pembelajaran Guru</a>
-                              <a class='btn btn-primary btn-xs' href='index.php?view=absensiswa&act=tampilabsen&id=$r[kode_kelas]&kd=$r[kode_pelajaran]&idjr=$r[kodejdwl]&tgl=$r[tanggal]&jam=$r[jam_ke]'>Absensi</a>
-                            </center>
-                        </td>
+                       
                       </tr>";
                 $no++;
                 

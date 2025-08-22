@@ -724,21 +724,22 @@
       
 
         $insertAbsensiSiswa = mysql_query("
-            INSERT INTO rb_absensi_siswa 
-                VALUES (
-                    NULL, 
-                    '$kodejdwl', 
-                    '$nisn[$i]', 
-                    '$a[$i]', 
-                    '$nilai_sikapInsert', 
-                    '$nilai_pengetahuanInsert', 
-                    '$nilai_keterampilanInsert', 
-                    '$nilaiJadi', 
-                    '$tgl', 
-                    '$tahun_akademik ', 
-                    '$tgl " . date('H:i:s') . "'
-                )
-        ");
+        INSERT INTO rb_absensi_siswa 
+            VALUES (
+                NULL, 
+                '$kodejdwl', 
+                '$nisn[$i]', 
+                '$a[$i]', 
+                '$nilai_sikapInsert', 
+                '$nilai_pengetahuanInsert', 
+                '$nilai_keterampilanInsert', 
+                '$nilaiJadi', 
+                '$tgl', 
+                '$tahun_akademik ', 
+                '$tgl " . date('H:i:s') . "'
+            )
+    ") or die("MySQL Error: " . mysql_error());
+    
         // echo " INSERT INTO rb_absensi_siswa 
         //         VALUES (
         //             '', 

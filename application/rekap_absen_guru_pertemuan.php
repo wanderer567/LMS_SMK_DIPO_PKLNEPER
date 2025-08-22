@@ -29,7 +29,7 @@ $tanggal_dipilih = isset($_GET['tanggal']) ? $_GET['tanggal'] : date('j');  // D
 
 <!-- Menampilkan form dan h3 -->
 <h3 class="box-title">
-    Jadwal Mengajar anda pada - <?php echo $nama_tahun_dipilih; ?>
+    Rekap Absen Guru Per Pertemuan - <?php echo $nama_tahun_dipilih; ?>
 </h3>
 
 <form style='margin-right:5px; margin-top:0px' class='pull-right' action='' method='GET'>
@@ -162,7 +162,7 @@ $tanggal_dipilih = isset($_GET['tanggal']) ? $_GET['tanggal'] : date('j');  // D
                         <td>$r[hari]</td>
                         <td>" . tgl_indo($r['tanggal']) . "</td>
                         <td>$r[jam_ke]</td>
-                        <td>$r[kode_kelas]</td>
+                        <td>$r[nama_kelas]</td>
                         <td>$r[namamatapelajaran]</td>";
 
                         $pemberitahuan = mysql_query("SELECT * FROM rb_pemberitahuan_guru 

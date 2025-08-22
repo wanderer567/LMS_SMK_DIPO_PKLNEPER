@@ -457,7 +457,7 @@ if (mysql_num_rows($cek_wali) > 0) {
             include "application/aktivitas_pembelajaran.php";
             echo "</div>";
           } elseif ($_GET[view] == 'rekap_absen_pertemuan') {
-            cek_session_guru();
+            cek_session_adminkhusus();
             echo "<div class='row'>";
             include "application/rekap_absen_guru_pertemuan.php";
             echo "</div>";

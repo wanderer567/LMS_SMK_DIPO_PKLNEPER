@@ -110,6 +110,7 @@ $tanggal_dipilih = isset($_GET['tanggal']) ? $_GET['tanggal'] : date('j');  // D
               <th>Hari</th>
               <th>Tanggal</th>
               <th style='width:60px'>Jam ke</th>
+              <th style='width:60px'>Sampai Jam ke</th>
               <th>Kelas</th>
               <th>Nama Mapel</th>
               <th>Kehadiran</th>
@@ -161,6 +162,7 @@ $tanggal_dipilih = isset($_GET['tanggal']) ? $_GET['tanggal'] : date('j');  // D
                         <td>$r[hari]</td>
                         <td>" . tgl_indo($r['tanggal']) . "</td>
                         <td>$r[jam_ke]</td>
+                           <td>$r[sampai_jam_ke]</td>
                         <td>$r[nama_kelas]</td>
                         <td>$r[namamatapelajaran]</td>";
 
@@ -260,6 +262,7 @@ $tanggal_dipilih = isset($_GET['tanggal']) ? $_GET['tanggal'] : date('j');  // D
                         <td>$r[hari]</td>
                         <td>" . tgl_indo($r['tanggal']) . "</td>
                         <td>$r[jam_ke]</td>
+                        <td>$r[sampai_jam_ke]</td>
                         <td>$r[kode_kelas]</td>
                         <td>$r[namamatapelajaran]</td>";
 

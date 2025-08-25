@@ -24,7 +24,7 @@
             </thead>
             <tbody>
               <?php
-              $tampil = mysql_query("SELECT * FROM rb_tahun_akademik WHERE aktif = 'Ya' ORDER BY id_tahun_akademik DESC;
+              $tampil = mysql_query("SELECT * FROM rb_tahun_akademik ORDER BY id_tahun_akademik DESC;
 ");
               $no = 1;
               while ($r = mysql_fetch_array($tampil)) {

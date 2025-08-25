@@ -126,13 +126,11 @@ echo "<div class='col-md-12'>
                                 </tr>
                               <tbody>";
 $no = 1;
-$tampil = mysql_query("SELECT * FROM rb_siswa ORDER BY id_siswa")
+$tampil = mysql_query("SELECT * FROM rb_siswa WHERE kode_kelas='$_GET[id]' ORDER BY id_siswa")
           or die(mysql_error());
 
 while ($r = mysql_fetch_array($tampil)) {
-    echo "<pre>";
-    print_r($r);
-    echo "</pre>";
+echo "SELECT * FROM rb_siswa WHERE kode_kelas='$_GET[id]' ORDER BY id_siswa";
 
   // echo "<pre>";
   // print_r($r);

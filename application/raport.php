@@ -61,6 +61,7 @@ if ($_GET[act] == '') {
                 <th>Mulai</th>
                 <th>Selesai</th> -->
                 <!-- <th>Ruang</th> -->
+                <th>Aksi</th>
               </tr>
             </thead>
             <tbody>

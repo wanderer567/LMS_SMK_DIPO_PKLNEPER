@@ -128,8 +128,8 @@ echo "<div class='col-md-12'>
 $no = 1;
 $tampil = mysql_query("SELECT * FROM rb_siswa where kode_kelas='$_GET[id]' ORDER BY id_siswa");
 while ($r = mysql_fetch_array($tampil)) {
-  var_dump($r);
-  exit;
+  // var_dump($r);
+  // exit;
 
   $bobotHarian = mysql_fetch_array(mysql_query("SELECT * FROM rb_bobot_raport WHERE id=1"));
   $bobotSTS = mysql_fetch_array(mysql_query("SELECT * FROM rb_bobot_raport WHERE id=2"));

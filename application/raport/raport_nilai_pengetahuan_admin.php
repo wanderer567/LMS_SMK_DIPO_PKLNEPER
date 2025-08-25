@@ -131,6 +131,9 @@ while ($r = mysql_fetch_array($tampil)) {
   echo "<pre>";
   print_r($r);
   echo "</pre>";
+  echo "<hr>"; // pembatas antar siswa
+
+
 
   $bobotHarian = mysql_fetch_array(mysql_query("SELECT * FROM rb_bobot_raport WHERE id=1"));
   $bobotSTS = mysql_fetch_array(mysql_query("SELECT * FROM rb_bobot_raport WHERE id=2"));

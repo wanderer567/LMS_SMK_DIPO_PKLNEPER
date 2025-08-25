@@ -126,10 +126,20 @@ echo "<div class='col-md-12'>
                                 </tr>
                               <tbody>";
 $no = 1;
-$tampil = mysql_query("SELECT * FROM rb_siswa  ORDER BY id_siswa")
+$tampil = mysql_query("SELECT * FROM rb_siswa ORDER BY id_siswa")
           or die(mysql_error());
 
 while ($r = mysql_fetch_array($tampil)) {
+    echo "<pre>";
+    print_r($r);
+    echo "</pre>";
+
+  // echo "<pre>";
+  // print_r($r);
+  // echo "</pre>";
+  // echo "<hr>"; // pembatas antar siswa
+
+
 
   $bobotHarian = mysql_fetch_array(mysql_query("SELECT * FROM rb_bobot_raport WHERE id=1"));
   $bobotSTS = mysql_fetch_array(mysql_query("SELECT * FROM rb_bobot_raport WHERE id=2"));

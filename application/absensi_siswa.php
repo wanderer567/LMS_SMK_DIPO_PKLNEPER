@@ -646,6 +646,8 @@
         if ($updateAbsensiSiswa && !$guruInserted) {
           $insertAbsensiGuru = mysql_query("INSERT INTO rb_absensi_guru VALUES(NULL, '$kodejdwl', '$nip', '$kdhadir','$jam_ke', '$tgl', NOW())");
           $guruInserted = true;
+          $updatePemberitahuan = mysql_query("UPDATE rb_pemberitahuan_guru SET is_read = 1 WHERE id_journal = '$_GET[id_journal]'");
+
         }
       } else {
         // Insert data jika belum ada di tabel
@@ -765,6 +767,8 @@
         if ($insertAbsensiSiswa && !$guruInserted) {
           $insertAbsensiGuru = mysql_query("INSERT INTO rb_absensi_guru VALUES(NULL, '$kodejdwl', '$nip', '$kdhadir','$jam_ke', '$tgl', NOW())");
           $guruInserted = true;
+          $updatePemberitahuan = mysql_query("UPDATE rb_pemberitahuan_guru SET is_read = 1 WHERE id_journal = '$_GET[id_journal]'");
+
         }
       }
 
@@ -961,13 +965,13 @@
 
 ?>
 <?php
-if (isset($_GET['id_pemberitahuan'])) {
-  $id_pemberitahuan = $_GET['id_pemberitahuan'];
-  // Menjalankan query update
-  $update = mysql_query("UPDATE rb_pemberitahuan_guru SET is_read = 1 WHERE id_pemberitahuan_guru = '$id_pemberitahuan'");
-} else {
-  echo "";
-}
+// if (isset($_GET['id_pemberitahuan'])) {
+//   $id_pemberitahuan = $_GET['id_pemberitahuan'];
+//   // Menjalankan query update
+//   $update = mysql_query("UPDATE rb_pemberitahuan_guru SET is_read = 1 WHERE id_pemberitahuan_guru = '$id_pemberitahuan'");
+// } else {
+//   echo "";
+// }
 ?>
 
 <style>

@@ -129,23 +129,60 @@ $no = 1;
 $tampil = mysql_query("SELECT * FROM rb_siswa where kode_kelas='$_GET[id]' ORDER BY id_siswa");
 while ($r = mysql_fetch_array($tampil)) {
 
-  $bobotHarian = mysql_fetch_array(mysql_query("SELECT * FROM rb_bobot_raport WHERE id=1"));
-  $bobotSTS = mysql_fetch_array(mysql_query("SELECT * FROM rb_bobot_raport WHERE id=2"));
-  $bobotSAS = mysql_fetch_array(mysql_query("SELECT * FROM rb_bobot_raport WHERE id=3"));
+  // Ambil bobot raport
+$bobotHarian = mysql_fetch_array(
+  mysql_query("SELECT * FROM rb_bobot_raport WHERE id=1") 
+  or die("Error bobotHarian: " . mysql_error())
+);
+
+$bobotSTS = mysql_fetch_array(
+  mysql_query("SELECT * FROM rb_bobot_raport WHERE id=2") 
+  or die("Error bobotSTS: " . mysql_error())
+);
+
+$bobotSAS = mysql_fetch_array(
+  mysql_query("SELECT * FROM rb_bobot_raport WHERE id=3") 
+  or die("Error bobotSAS: " . mysql_error())
+);
 
 
+// Ambil nilai siswa
+$nilaiUH = mysql_fetch_array(
+  mysql_query("SELECT * FROM rb_nilai_srl 
+               WHERE kodejdwl='{$_GET['jdwl']}' 
+                 AND nisn='{$r['nisn']}'")
+  or die("Error nilaiUH: " . mysql_error())
+);
 
-  // $bobotRaport = mysql_fetch_array(mysql_query("SELECT * FROM rb_bobot_raport"));
+$nilaiSTS = mysql_fetch_array(
+  mysql_query("SELECT * FROM rb_nilai_uts 
+               WHERE kodejdwl='{$_GET['jdwl']}' 
+                 AND nisn='{$r['nisn']}'")
+  or die("Error nilaiSTS: " . mysql_error())
+);
 
-  $nilaiUH = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_srl WHERE kodejdwl='$_GET[jdwl]' AND nisn='$r[nisn]'"));
-  $nilaiSTS = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_uts WHERE kodejdwl='$_GET[jdwl]' AND nisn='$r[nisn]'"));
-  $nilaiSAS = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_sas WHERE kodejdwl='$_GET[jdwl]' AND nisn='$r[nisn]'"));
+$nilaiSAS = mysql_fetch_array(
+  mysql_query("SELECT * FROM rb_nilai_sas 
+               WHERE kodejdwl='{$_GET['jdwl']}' 
+                 AND nisn='{$r['nisn']}'")
+  or die("Error nilaiSAS: " . mysql_error())
+);
 
-  // $hasilNilaiUH = round(($bobotHarian / 100) *  $nilaiUH);
+
+// Hitung nilai akhir
+$nilaiAkhir = 
+  bcdiv($bobotHarian['bobot'], 100, 2) * $nilaiUH['nilai'] +
+  bcdiv($bobotSTS['bobot'], 100, 2) * $nilaiSTS['angka_pengetahuan'] +
+  bcdiv($bobotSAS['bobot'], 100, 2) * $nilaiSAS['nilai'];
 
 
-  $nilaiAkhir = bcdiv($bobotHarian['bobot'], 100, 2) * $nilaiUH['nilai'] + bcdiv($bobotSTS['bobot'], 100, 2) * $nilaiSTS['angka_pengetahuan'] + bcdiv($bobotSAS['bobot'], 100, 2) * $nilaiSAS['nilai'];
-  $nilaiResult = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_pengetahuan where kodejdwl='$_GET[jdwl]' and nisn='$r[nisn]'"));
+// Ambil nilai pengetahuan
+$nilaiResult = mysql_fetch_array(
+  mysql_query("SELECT * FROM rb_nilai_pengetahuan 
+               WHERE kodejdwl='{$_GET['jdwl']}' 
+                 AND nisn='{$r['nisn']}'")
+  or die("Error nilaiResult: " . mysql_error())
+);
 
 
   // $coba = bcdiv($bobotHarian['bobot'], 100,2);

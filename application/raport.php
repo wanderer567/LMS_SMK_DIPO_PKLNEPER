@@ -60,7 +60,7 @@ if ($_GET[act] == '') {
                 <th>Hari</th>
                 <th>Mulai</th>
                 <th>Selesai</th> -->
-                <th>Ruang</th>
+                <!-- <th>Ruang</th> -->
                 <?php
                 if (isset($_GET['tahun']) and isset($_GET['kelas'])) {
                   if ($_SESSION['level'] != 'kepala') {

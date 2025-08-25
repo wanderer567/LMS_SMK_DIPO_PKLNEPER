@@ -34,13 +34,13 @@
           <thead>
             <tr>
               <th style='width:20px'>No</th>
-              <th>Jadwal Pelajaran</th>
+              <th>Nama Mata Pelajaran</th>
               <th>Kelas</th>
               <th>Guru</th>
-              <th>Hari</th>
+              <!-- <th>Hari</th>
               <th>Mulai</th>
               <th>Selesai</th>
-              <th>Ruangan</th>
+              <th>Ruangan</th> -->
               <th>Semester</th>
               <?php
               if (isset($_GET['tahun'])) {
@@ -76,11 +76,7 @@
                                   <td>$r[namamatapelajaran]</td>
                                   <td>$r[nama_kelas]</td>
                                   <td>$r[nama_guru]</td>
-                                  <td>$r[hari]</td>
-                                  <td>$r[jam_mulai]</td>
-                                  <td>$r[jam_selesai]</td>
-                                  <td>$r[nama_ruangan]</td>
-                                  <td>$r[id_tahun_akademik]</td>";
+                                  <td>$r[keterangan]</td>";
               if (isset($_GET['tahun'])) {
                 echo "<td style='width:255px !important'><center>
                                         <a class='btn btn-warning btn-xs' title='Lihat Nilai Sikap Siswa' href='index.php?view=raport&act=listsiswasikap&jdwl=$r[kodejdwl]&kd=$r[kode_pelajaran]&id=$r[kode_kelas]&tahun=$_GET[tahun]'><span class='glyphicon glyphicon-th-list'></span> Sikap</a>

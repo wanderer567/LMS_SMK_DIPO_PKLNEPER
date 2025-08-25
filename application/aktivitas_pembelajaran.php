@@ -175,37 +175,31 @@
 
                 echo "<td>";
 
-                if (!empty($r['kode_kehadiran'])) {
-                  // Jika sudah ada kode kehadiran
-                  echo $r['kode_kehadiran'];
-                } else {
-                  $jumlahPemberitahuan = mysql_num_rows($pemberitahuan);
+                $jumlahPemberitahuan = mysql_num_rows($pemberitahuan);
 
-                  if ($jumlahPemberitahuan > 0) {
-                    $pe = mysql_fetch_array($pemberitahuan);
+                if ($jumlahPemberitahuan > 0) {
+                  $pe = mysql_fetch_array($pemberitahuan);
 
-                    if ($pe['is_read'] == 1) {
-                      echo "Sudah Mengabsen";
-                    } else {
-                      echo "Sudah Kirim Pemberitahuan";
-                    }
+                  if (!empty($pe['is_read']) && $pe['is_read'] == 1) {
+                    echo "Sudah Mengabsen";
                   } else {
-                    // Belum ada pemberitahuan → tampilkan tombol
-                    echo "
-        <form method='POST' action='' onsubmit='return submitFormWithAlert()'>
-            <input type='hidden' name='users' value='{$r['users']}'>
-            <input type='hidden' name='kodejdwl' value='{$r['kodejdwl']}'>
-            <input type='hidden' name='jam_ke' value='{$r['jam_ke']}'>
-            <button class='btn btn-primary btn-xs' type='submit' name='peringatkan'>
-                Peringatkan
-            </button>
-        </form>";
+                    echo "Sudah Kirim Pemberitahuan";
                   }
+                } else {
+                  // Belum ada pemberitahuan → tampilkan tombol
+                  echo "
+    <form method='POST' action='' onsubmit='return submitFormWithAlert()'>
+        <input type='hidden' name='users' value='{$r['users']}'>
+        <input type='hidden' name='kodejdwl' value='{$r['kodejdwl']}'>
+        <input type='hidden' name='jam_ke' value='{$r['jam_ke']}'>
+        <button class='btn btn-primary btn-xs' type='submit' name='peringatkan'>
+            Peringatkan
+        </button>
+    </form>";
                 }
 
                 echo "</td></tr>";
                 $no++;
-
 
 
                 if (

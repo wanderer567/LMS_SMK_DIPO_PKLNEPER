@@ -166,7 +166,7 @@
                     mysql_query($queryInsert);
                   }
                   if ($_GET['absen'] == 'true') {
-                    echo "<script>document.location='index.php?view=absensiswa&act=tampilabsen&id=" . $_GET['id'] . "&kd=" . $_GET['kd'] . "&idjr=" . $_GET['idjr'] . "&tgl=" . $_GET['tgl'] . "&jam=" . $_GET['jam'] . "';</script>";
+                    echo "<script>document.location='index.php?view=absensiswa&act=tampilabsen&id=" . $_GET['id'] . "&kd=" . $_GET['kd'] . "&idjr=" . $_GET['idjr'] . "&tgl=" . $_GET['tgl'] . "&jam=" . $_GET['jam'] . "&tahun=" . $tahun_akademik . "&id_journal=" . $_GET['id_journal'] .  "';</script>";
                   }
 
                   echo round($rataRata, 2); // Tampilkan nilai rata-rata

@@ -691,29 +691,32 @@
 
     // $id = $_SESSION['id'];
     $query = mysql_query("SELECT * FROM rb_pemberitahuan_guru WHERE is_read=0 AND nip_guru = '$nip'");
-
+    
     if (!$query) {
       echo "<script>alert('Gagal mengambil data pemberitahuan');</script>";
     }
-
+    
     echo "<table id='example1' class='table table-bordered table-striped'>
         <tr>
             <th>No</th>
             <th>Pesan</th>
             <th>Waktu Dikirim</th>
             <th>Action</th>
-        </tr>";
+            </tr>";
 
     $no = 1;
     if (mysql_num_rows($query) > 0) {
       while ($p = mysql_fetch_array($query)) {
+        // $journal = mysql_query("SELECT * FROM rb_journal_list WHERE id_journal = $p[id_journal] AND users = '$nip'");
+
+        $tahun_akademik = mysql_fetch_array(mysql_query("SELECT * FROM rb_tahun_akademik ORDER BY id_tahun_akademik DESC LIMIT 1"));
         echo "<tr>
                 <td>$no</td>
                 <td>$p[pesan]</td>
                 <td>$p[waktu_dikirim]</td>
                 <td>
                     <a class='btn btn-warning btn-xs' name='absen' 
-                    href='index.php?view=absensiswa&act=tampilabsen&id=$p[kode_kelas]&kd=$p[kode_mapel]&idjr=$p[id_tujuan_pembelajaran]&tgl=$p[tanggal_absen]&jam=$p[jam_ke]&id_pemberitahuan=$p[id_pemberitahuan_guru]'>Absen</a>
+                    href='index.php?view=absensiswa&act=tampilabsen&id=$p[kode_kelas]&kd=$p[kode_mapel]&idjr=$p[id_tujuan_pembelajaran]&tgl=$p[tanggal_absen]&jam=$p[jam_ke]&id_journal=$p[id_journal]&tahun=$p[id_tahun_akademik]&id_pemberitahuan=$p[id_pemberitahuan_guru]'>Absen</a>
                 </td>
               </tr>";
         $no++;

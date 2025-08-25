@@ -170,11 +170,12 @@
                                 AND kode_mapel='$r[kode_pelajaran]' 
                                 AND id_tujuan_pembelajaran='$r[kodejdwl]' 
                                 AND tanggal_absen='$r[tanggal]' 
+                                AND id_journal='$r[id_journal]' 
                                 AND jam_ke='$r[jam_ke]'");
 
                 echo "<td>";
 
-                if (isset($r['kode_kehadiran'])) {
+                if (!empty($r['kode_kehadiran'])) {
                   // Jika sudah ada kode kehadiran
                   echo $r['kode_kehadiran'];
                 } else {
@@ -182,6 +183,7 @@
 
                   if ($jumlahPemberitahuan > 0) {
                     $pe = mysql_fetch_array($pemberitahuan);
+
                     if ($pe['is_read'] == 1) {
                       echo "Sudah Mengabsen";
                     } else {
@@ -203,6 +205,7 @@
 
                 echo "</td></tr>";
                 $no++;
+
 
 
                 if (

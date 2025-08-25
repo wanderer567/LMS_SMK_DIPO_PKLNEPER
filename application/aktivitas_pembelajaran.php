@@ -206,7 +206,7 @@ $tanggal_dipilih = isset($_GET['tanggal']) ? $_GET['tanggal'] : date('j');  // D
                    $pesan = 'Segera Absen Muridnya';
                    $tanggal = date('Y-m-d H:i:s');
                
-                   $insertResult = mysql_query("INSERT INTO rb_pemberitahuan_guru VALUES (null, '$nip', '$pesan', 0, '$r[kode_kelas]', '$r[kode_pelajaran]', '$r[kodejdwl]', '$r[tanggal]', '$r[jam_ke]', '$tanggal')");
+                   $insertResult = mysql_query("INSERT INTO rb_pemberitahuan_guru VALUES (null, '$nip', '$pesan', 0, '$r[kode_kelas]', '$r[kode_pelajaran]', '$r[kodejdwl]', '$r[id_journal]', '$r[tanggal]', '$r[jam_ke]', '$tanggal')");
 
                    echo "<script>document.location='index.php?view=aktivitaspembelajaran';</script>";
                 }

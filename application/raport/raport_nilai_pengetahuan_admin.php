@@ -127,45 +127,42 @@ echo "<div class='col-md-12'>
                               <tbody>";
 $no = 1;
 $tampil = mysql_query("SELECT * FROM rb_siswa WHERE kode_kelas='$_GET[id]' ORDER BY id_siswa")
-  or die(mysql_error());
+          or die(mysql_error());
 
 
 
 while ($r = mysql_fetch_array($tampil)) {
-  
+  // echo $r['nama'] . "<br>";
+
   // echo "<pre>";
   // print_r($r);
   // echo "</pre>";
   // echo "<hr>"; // pembatas antar siswa
+
+
+
+  $bobotHarian = mysql_fetch_array(mysql_query("SELECT * FROM rb_bobot_raport WHERE id=1"));
+  $bobotSTS = mysql_fetch_array(mysql_query("SELECT * FROM rb_bobot_raport WHERE id=2"));
+  $bobotSAS = mysql_fetch_array(mysql_query("SELECT * FROM rb_bobot_raport WHERE id=3"));
+
+
+
+  // $bobotRaport = mysql_fetch_array(mysql_query("SELECT * FROM rb_bobot_raport"));
+
+  $nilaiUH = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_srl WHERE kodejdwl='$_GET[jdwl]' AND nisn='$r[nisn]'"));
+  $nilaiSTS = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_uts WHERE kodejdwl='$_GET[jdwl]' AND nisn='$r[nisn]'"));
+  $nilaiSAS = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_sas WHERE kodejdwl='$_GET[jdwl]' AND nisn='$r[nisn]'"));
+  var_dump($nilaiSAS);
+  exit;
+
+  // $hasilNilaiUH = round(($bobotHarian / 100) *  $nilaiUH);
+
+
+  $nilaiAkhir = bcdiv($bobotHarian['bobot'], 100, 2) * $nilaiUH['nilai'] + bcdiv($bobotSTS['bobot'], 100, 2) * $nilaiSTS['angka_pengetahuan'] + bcdiv($bobotSAS['bobot'], 100, 2) * $nilaiSAS['nilai'];
+  $nilaiResult = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_pengetahuan where kodejdwl='$_GET[jdwl]' and nisn='$r[nisn]'"));
+
+
   
-  
-  $bobotHarian = mysql_fetch_array(mysql_query("SELECT * FROM rb_bobot_raport WHERE id=1")
-    or die("Error bobotHarian: " . mysql_error()));
-  $bobotSTS = mysql_fetch_array(mysql_query("SELECT * FROM rb_bobot_raport WHERE id=2")
-    or die("Error bobotSTS: " . mysql_error()));
-  $bobotSAS = mysql_fetch_array(mysql_query("SELECT * FROM rb_bobot_raport WHERE id=3")
-    or die("Error bobotSAS: " . mysql_error()));
-
-  $nilaiUH = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_srl WHERE kodejdwl='$_GET[jdwl]' AND nisn='$r[nisn]'")
-    or die("Error nilaiUH: " . mysql_error()));
-  $nilaiSTS = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_uts WHERE kodejdwl='$_GET[jdwl]' AND nisn='$r[nisn]'")
-    or die("Error nilaiSTS: " . mysql_error()));
-  $nilaiSAS = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_sas WHERE kodejdwl='$_GET[jdwl]' AND nisn='$r[nisn]'")
-    or die("Error nilaiSAS: " . mysql_error()));
-
-
-    // $nilaiAkhir = bcdiv($bobotHarian['bobot'], 100, 2) * $nilaiUH['nilai'] + bcdiv($bobotSTS['bobot'], 100, 2) * $nilaiSTS['angka_pengetahuan'] + bcdiv($bobotSAS['bobot'], 100, 2) * $nilaiSAS['nilai'];
-    
-    
-    $nilaiResult = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_pengetahuan WHERE kodejdwl='$_GET[jdwl]' and nisn='$r[nisn]'")
-    or die("Error nilaiResult: " . mysql_error()));
-    
-    
-    echo $r['nama'] . "<br>";
-    echo $nilaiAkhir . "<br>";
-    echo $nilaiUH['nilai'] . "<br>";
-    echo $nilaiSTS . "<br>";
-
   if (isset($_GET['edit_pengetahuan'])) {
     $e = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_pengetahuan where id_nilai_pengetahuan='$_GET[edit_pengetahuan]'"));
     $name = 'Update';
@@ -224,65 +221,66 @@ echo "</tbody>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 
 <script>
-  function exportTableToExcel(tableID = 'nilaiRaport', filename = 'nilai_rapor.xlsx') {
+function exportTableToExcel(tableID = 'nilaiRaport', filename = 'nilai_rapor.xlsx') {
     const table = document.getElementById(tableID);
     const data = [];
 
     // Header 2 baris
     data.push([
-      "No", "Nama Lengkap", "Penilaian", "", "", "Nilai Rapor", "Nilai Tertinggi", "Deskripsi", "Nilai Terendah", "Deskripsi Terendah"
+        "No", "Nama Lengkap", "Penilaian", "", "", "Nilai Rapor", "Nilai Tertinggi", "Deskripsi", "Nilai Terendah", "Deskripsi Terendah"
     ]);
     data.push([
-      "", "", "UH", "STS", "SAS", "", "", "", "", ""
+        "", "", "UH", "STS", "SAS", "", "", "", "", ""
     ]);
 
     // Ambil data dari tbody
     const rows = table.querySelectorAll('tbody tr');
     let nomor = 1;
     rows.forEach((row) => {
-      const cells = row.querySelectorAll('td');
-      if (cells.length === 0) return; // Skip baris kosong
+        const cells = row.querySelectorAll('td');
+        if (cells.length === 0) return; // Skip baris kosong
 
-      const rowData = [nomor++]; // No
-      rowData.push(cells[1]?.innerText.trim()); // Nama Lengkap
+        const rowData = [nomor++]; // No
+        rowData.push(cells[1]?.innerText.trim()); // Nama Lengkap
 
-      // Penilaian: UH, STS, SAS
-      rowData.push(
-        cells[2]?.querySelector('input')?.value || "",
-        cells[3]?.querySelector('input')?.value || "",
-        cells[4]?.querySelector('input')?.value || ""
-      );
+        // Penilaian: UH, STS, SAS
+        rowData.push(
+            cells[2]?.querySelector('input')?.value || "",
+            cells[3]?.querySelector('input')?.value || "",
+            cells[4]?.querySelector('input')?.value || ""
+        );
 
-      // Nilai Rapor, Tertinggi, Deskripsi, Terendah, Deskripsi Terendah
-      rowData.push(
-        cells[5]?.querySelector('input')?.value || "",
-        cells[6]?.querySelector('input')?.value || "",
-        cells[7]?.querySelector('input')?.value || "",
-        cells[8]?.querySelector('input')?.value || "",
-        cells[9]?.querySelector('input')?.value || ""
-      );
+        // Nilai Rapor, Tertinggi, Deskripsi, Terendah, Deskripsi Terendah
+        rowData.push(
+            cells[5]?.querySelector('input')?.value || "",
+            cells[6]?.querySelector('input')?.value || "",
+            cells[7]?.querySelector('input')?.value || "",
+            cells[8]?.querySelector('input')?.value || "",
+            cells[9]?.querySelector('input')?.value || ""
+        );
 
-      data.push(rowData);
+        data.push(rowData);
     });
 
     // Buat worksheet dan merge header
     const ws = XLSX.utils.aoa_to_sheet(data);
     ws['!merges'] = [
-      { s: { r: 0, c: 2 }, e: { r: 0, c: 4 } }, // Merge "Penilaian"
-      { s: { r: 0, c: 0 }, e: { r: 1, c: 0 } }, // Merge "No"
-      { s: { r: 0, c: 1 }, e: { r: 1, c: 1 } }, // Merge "Nama Lengkap"
-      { s: { r: 0, c: 5 }, e: { r: 1, c: 5 } }, // Merge "Nilai Rapor"
-      { s: { r: 0, c: 6 }, e: { r: 1, c: 6 } }, // Merge "Nilai Tertinggi"
-      { s: { r: 0, c: 7 }, e: { r: 1, c: 7 } }, // Merge "Deskripsi"
-      { s: { r: 0, c: 8 }, e: { r: 1, c: 8 } }, // Merge "Nilai Terendah"
-      { s: { r: 0, c: 9 }, e: { r: 1, c: 9 } }, // Merge "Deskripsi Terendah"
+        { s: { r:0, c:2 }, e: { r:0, c:4 } }, // Merge "Penilaian"
+        { s: { r:0, c:0 }, e: { r:1, c:0 } }, // Merge "No"
+        { s: { r:0, c:1 }, e: { r:1, c:1 } }, // Merge "Nama Lengkap"
+        { s: { r:0, c:5 }, e: { r:1, c:5 } }, // Merge "Nilai Rapor"
+        { s: { r:0, c:6 }, e: { r:1, c:6 } }, // Merge "Nilai Tertinggi"
+        { s: { r:0, c:7 }, e: { r:1, c:7 } }, // Merge "Deskripsi"
+        { s: { r:0, c:8 }, e: { r:1, c:8 } }, // Merge "Nilai Terendah"
+        { s: { r:0, c:9 }, e: { r:1, c:9 } }, // Merge "Deskripsi Terendah"
     ];
 
     const wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, "Nilai Siswa");
 
     XLSX.writeFile(wb, filename);
-  }
+}
 
 
 </script>
+

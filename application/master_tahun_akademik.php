@@ -24,7 +24,8 @@
             </thead>
             <tbody>
               <?php
-              $tampil = mysql_query("SELECT * FROM rb_tahun_akademik ORDER BY id_tahun_akademik DESC");
+              $tampil = mysql_query("SELECT * FROM rb_tahun_akademik WHERE aktif = 'Ya' ORDER BY id_tahun_akademik DESC;
+");
               $no = 1;
               while ($r = mysql_fetch_array($tampil)) {
                 echo "<tr><td>$no</td>
@@ -84,8 +85,8 @@
     echo "<input type='radio' name='d' value='Ya' checked> Ya
                                                                              <input type='radio' name='d' value='Tidak'> Tidak";
   } else {
-    echo "<input type='radio' name='d' value='Ya'>
-                                                                             <input type='radio' name='d' value='Tidak' checked> Tidak";
+    echo "<input type='radio' name='d' value='Ya'> Ya
+    <input type='radio' name='d' value='Tidak' checked> Tidak";
   }
   echo "</td></tr>
                     </tbody>

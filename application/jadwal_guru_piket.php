@@ -10,7 +10,8 @@
            
         <?php
         // Ambil tahun akademik yang terbaru
-        $tahun = mysql_query("SELECT * FROM rb_tahun_akademik ORDER BY id_tahun_akademik DESC");
+        $tahun = mysql_query("SELECT * FROM rb_tahun_akademik WHERE aktif = 'Ya' ORDER BY id_tahun_akademik DESC;
+");
         $tahun_terbaru = mysql_fetch_array($tahun); // Ambil tahun terbaru
         mysql_data_seek($tahun, 0); // Kembali ke awal data query untuk loop
       

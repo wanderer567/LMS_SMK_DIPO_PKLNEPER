@@ -1,80 +1,79 @@
-
 <div class="col-xs-12">
   <div class="box">
     <div class="box-header">
+
+      <?php
+      // Ambil tahun akademik yang terbaru
+      $tahun = mysql_query("SELECT * FROM rb_tahun_akademik ORDER BY id_tahun_akademik DESC");
+      $tahun_terbaru = mysql_fetch_array($tahun); // Ambil tahun terbaru
+      mysql_data_seek($tahun, 0); // Kembali ke awal data query untuk loop
       
-    <?php
-// Ambil tahun akademik yang terbaru
-$tahun = mysql_query("SELECT * FROM rb_tahun_akademik ORDER BY id_tahun_akademik DESC");
-$tahun_terbaru = mysql_fetch_array($tahun); // Ambil tahun terbaru
-mysql_data_seek($tahun, 0); // Kembali ke awal data query untuk loop
+      // Jika pengguna belum memilih tahun, gunakan tahun terbaru
+      $tahun_dipilih = isset($_GET['tahun']) ? $_GET['tahun'] : $tahun_terbaru['id_tahun_akademik'];
 
-// Jika pengguna belum memilih tahun, gunakan tahun terbaru
-$tahun_dipilih = isset($_GET['tahun']) ? $_GET['tahun'] : $tahun_terbaru['id_tahun_akademik'];
+      // Ambil nama tahun akademik yang dipilih
+      $nama_tahun_dipilih = '';
+      while ($k = mysql_fetch_array($tahun)) {
+        if ($tahun_dipilih == $k['id_tahun_akademik']) {
+          $nama_tahun_dipilih = $k['nama_tahun'];
+        }
+      }
+      mysql_data_seek($tahun, 0); // Kembali ke awal untuk loop dropdown
+      
+      // Mendapatkan bulan dan tanggal yang dipilih atau default ke bulan dan tanggal hari ini
+      $bulan_dipilih = isset($_GET['bulan']) ? $_GET['bulan'] : date('n');  // Default ke bulan sekarang
+      $tanggal_dipilih = isset($_GET['tanggal']) ? $_GET['tanggal'] : date('j');  // Default ke tanggal hari ini
+      
+      ?>
 
-// Ambil nama tahun akademik yang dipilih
-$nama_tahun_dipilih = '';
-while ($k = mysql_fetch_array($tahun)) {
-    if ($tahun_dipilih == $k['id_tahun_akademik']) {
-        $nama_tahun_dipilih = $k['nama_tahun'];
-    }
-}
-mysql_data_seek($tahun, 0); // Kembali ke awal untuk loop dropdown
+      <!-- Menampilkan form dan h3 -->
+      <h3 class="box-title">
+        Jadwal Mengajar anda pada - <?php echo $nama_tahun_dipilih; ?>
+      </h3>
 
-// Mendapatkan bulan dan tanggal yang dipilih atau default ke bulan dan tanggal hari ini
-$bulan_dipilih = isset($_GET['bulan']) ? $_GET['bulan'] : date('n');  // Default ke bulan sekarang
-$tanggal_dipilih = isset($_GET['tanggal']) ? $_GET['tanggal'] : date('j');  // Default ke tanggal hari ini
+      <form style='margin-right:5px; margin-top:0px' class='pull-right' action='' method='GET'>
+        <!-- Tambahkan hidden input untuk menyimpan parameter view -->
+        <input type="hidden" name="view" value="aktivitaspembelajaran">
 
-?>
-
-<!-- Menampilkan form dan h3 -->
-<h3 class="box-title">
-    Jadwal Mengajar anda pada - <?php echo $nama_tahun_dipilih; ?>
-</h3>
-
-<form style='margin-right:5px; margin-top:0px' class='pull-right' action='' method='GET'>
-    <!-- Tambahkan hidden input untuk menyimpan parameter view -->
-    <input type="hidden" name="view" value="aktivitaspembelajaran">
-    
-    <!-- Dropdown untuk memilih Tahun Akademik -->
-    <select name='tahun' style='padding:4px' onchange='this.form.submit()'>
-        <option value=''>- Pilih Tahun Akademik -</option>
-        <?php
-        while ($k = mysql_fetch_array($tahun)) {
+        <!-- Dropdown untuk memilih Tahun Akademik -->
+        <select name='tahun' style='padding:4px' onchange='this.form.submit()'>
+          <option value=''>- Pilih Tahun Akademik -</option>
+          <?php
+          while ($k = mysql_fetch_array($tahun)) {
             $selected = ($tahun_dipilih == $k['id_tahun_akademik']) ? 'selected' : '';
             echo "<option value='{$k['id_tahun_akademik']}' $selected>{$k['nama_tahun']}</option>";
-        }
-        ?>
-    </select>
-    
-    <!-- Dropdown untuk memilih Bulan -->
-    <select name='bulan' style='padding:4px' onchange='this.form.submit()'>
-        <option value=''>- Pilih Bulan -</option>
-        <option value='1' <?php echo ($bulan_dipilih == 1) ? 'selected' : ''; ?>>Januari</option>
-        <option value='2' <?php echo ($bulan_dipilih == 2) ? 'selected' : ''; ?>>Februari</option>
-        <option value='3' <?php echo ($bulan_dipilih == 3) ? 'selected' : ''; ?>>Maret</option>
-        <option value='4' <?php echo ($bulan_dipilih == 4) ? 'selected' : ''; ?>>April</option>
-        <option value='5' <?php echo ($bulan_dipilih == 5) ? 'selected' : ''; ?>>Mei</option>
-        <option value='6' <?php echo ($bulan_dipilih == 6) ? 'selected' : ''; ?>>Juni</option>
-        <option value='7' <?php echo ($bulan_dipilih == 7) ? 'selected' : ''; ?>>Juli</option>
-        <option value='8' <?php echo ($bulan_dipilih == 8) ? 'selected' : ''; ?>>Agustus</option>
-        <option value='9' <?php echo ($bulan_dipilih == 9) ? 'selected' : ''; ?>>September</option>
-        <option value='10' <?php echo ($bulan_dipilih == 10) ? 'selected' : ''; ?>>Oktober</option>
-        <option value='11' <?php echo ($bulan_dipilih == 11) ? 'selected' : ''; ?>>November</option>
-        <option value='12' <?php echo ($bulan_dipilih == 12) ? 'selected' : ''; ?>>Desember</option>
-    </select>
-    
-    <!-- Dropdown untuk memilih Tanggal -->
-    <select name='tanggal' style='padding:4px' onchange='this.form.submit()'>
-        <option value=''>- Pilih Tanggal -</option>
-        <?php
-        for ($i = 1; $i <= 31; $i++) {
+          }
+          ?>
+        </select>
+
+        <!-- Dropdown untuk memilih Bulan -->
+        <select name='bulan' style='padding:4px' onchange='this.form.submit()'>
+          <option value=''>- Pilih Bulan -</option>
+          <option value='1' <?php echo ($bulan_dipilih == 1) ? 'selected' : ''; ?>>Januari</option>
+          <option value='2' <?php echo ($bulan_dipilih == 2) ? 'selected' : ''; ?>>Februari</option>
+          <option value='3' <?php echo ($bulan_dipilih == 3) ? 'selected' : ''; ?>>Maret</option>
+          <option value='4' <?php echo ($bulan_dipilih == 4) ? 'selected' : ''; ?>>April</option>
+          <option value='5' <?php echo ($bulan_dipilih == 5) ? 'selected' : ''; ?>>Mei</option>
+          <option value='6' <?php echo ($bulan_dipilih == 6) ? 'selected' : ''; ?>>Juni</option>
+          <option value='7' <?php echo ($bulan_dipilih == 7) ? 'selected' : ''; ?>>Juli</option>
+          <option value='8' <?php echo ($bulan_dipilih == 8) ? 'selected' : ''; ?>>Agustus</option>
+          <option value='9' <?php echo ($bulan_dipilih == 9) ? 'selected' : ''; ?>>September</option>
+          <option value='10' <?php echo ($bulan_dipilih == 10) ? 'selected' : ''; ?>>Oktober</option>
+          <option value='11' <?php echo ($bulan_dipilih == 11) ? 'selected' : ''; ?>>November</option>
+          <option value='12' <?php echo ($bulan_dipilih == 12) ? 'selected' : ''; ?>>Desember</option>
+        </select>
+
+        <!-- Dropdown untuk memilih Tanggal -->
+        <select name='tanggal' style='padding:4px' onchange='this.form.submit()'>
+          <option value=''>- Pilih Tanggal -</option>
+          <?php
+          for ($i = 1; $i <= 31; $i++) {
             $selected = ($tanggal_dipilih == $i) ? 'selected' : '';
             echo "<option value='$i' $selected>$i</option>";
-        }
-        ?>
-    </select>
-</form>
+          }
+          ?>
+        </select>
+      </form>
 
 
 
@@ -100,7 +99,7 @@ $tanggal_dipilih = isset($_GET['tanggal']) ? $_GET['tanggal'] : date('j');  // D
         
           </tbody>
         </table> -->
-        
+
         <table id="example1" class="table table-bordered table-striped">
           <thead>
             <tr>
@@ -142,8 +141,8 @@ $tanggal_dipilih = isset($_GET['tanggal']) ? $_GET['tanggal'] : date('j');  // D
                 ORDER BY jl.waktu_input DESC;
                 ");
 
-                // var_dump($tampil);
-
+              // var_dump($tampil);
+            
 
               // $kehadiran = mysqli_query("SELECT * FROM rb_absensi_guru")
             
@@ -152,72 +151,82 @@ $tanggal_dipilih = isset($_GET['tanggal']) ? $_GET['tanggal'] : date('j');  // D
               while ($r = mysql_fetch_array($tampil)) {
                 echo "<tr>
                         <td>$no</td>";
-                        if (!empty($r['pengganti'])) { // Memeriksa apakah kolom pengganti tidak kosong
-                          echo "<td>{$r['pengganti']}</td>";
-                        } else {
-                          echo "<td>{$r['users']}</td>";
-                        }
-                        echo"<td>$r[nama_guru]</td>
+                if (!empty($r['pengganti'])) { // Memeriksa apakah kolom pengganti tidak kosong
+                  echo "<td>{$r['pengganti']}</td>";
+                } else {
+                  echo "<td>{$r['users']}</td>";
+                }
+                echo "<td>$r[nama_guru]</td>
                         <td>$r[hari]</td>
                         <td>" . tgl_indo($r['tanggal']) . "</td>
                         <td>$r[jam_ke]</td>
                         <td>$r[nama_kelas]</td>
                         <td>$r[namamatapelajaran]</td>";
 
-                        $pemberitahuan = mysql_query("SELECT * FROM rb_pemberitahuan_guru 
-                                                      WHERE nip_guru='" . (!empty($r['pengganti']) ? $r['pengganti'] : $r['users']) . "' 
-                                                      AND is_read=0 
-                                                      AND kode_kelas='$r[kode_kelas]' 
-                                                      AND kode_mapel='$r[kode_pelajaran]' 
-                                                      AND id_tujuan_pembelajaran='$r[kodejdwl]' 
-                                                      AND tanggal_absen='$r[tanggal]' 
-                                                      AND jam_ke='$r[jam_ke]'");
 
-                        $pe = mysql_fetch_array($pemberitahuan);
-                        echo"
-                        <td>"; 
-                            if (isset($r['kode_kehadiran'])) {
-                                echo "$r[kode_kehadiran]";
-                            } else {
-                              if(mysql_num_rows($pemberitahuan) > 0){
-                                echo "Sudah Kirim Pemberitahuan";
-                              } else {
-                                echo "
-                                <form method='POST' id='pemberitahuan' action='' onsubmit='return submitFormWithAlert()'>
-                                    <input type='hidden' name='users' value='$r[users]'>
-                                    <input type='hidden' name='kodejdwl' value='$r[kodejdwl]'>
-                                    <input type='hidden' name='jam_ke' value='$r[jam_ke]'>
-                                    <button class='btn btn-primary btn-xs' type='submit' onsubmit='return submitFormWithAlert()' name='peringatkan'>Peringatkan</button>
-                                </form>";
-                              }
-                            }
-                            echo"
-                        </td>
+                $pemberitahuan = mysql_query("SELECT * FROM rb_pemberitahuan_guru 
+                              WHERE nip_guru='" . (!empty($r['pengganti']) ? $r['pengganti'] : $r['users']) . "' 
+                                AND kode_kelas='$r[kode_kelas]' 
+                                AND kode_mapel='$r[kode_pelajaran]' 
+                                AND id_tujuan_pembelajaran='$r[kodejdwl]' 
+                                AND tanggal_absen='$r[tanggal]' 
+                                AND jam_ke='$r[jam_ke]'");
 
-                       
-                      </tr>";
-                $no++;
-                
-                if (isset($_POST['peringatkan']) && $_POST['users'] == $r['users'] &&
-                    $_POST['kodejdwl'] == $r['kodejdwl'] && $_POST['jam_ke'] == $r['jam_ke']) {
-                   // Mendapatkan NIP pengguna
-                   $nip = mysql_real_escape_string($_POST['users']); // Menyantisisasi input
-                   
-                   $pesan = 'Segera Absen Muridnya';
-                   $tanggal = date('Y-m-d H:i:s');
-               
-                   $insertResult = mysql_query("INSERT INTO rb_pemberitahuan_guru VALUES (null, '$nip', '$pesan', 0, '$r[kode_kelas]', '$r[kode_pelajaran]', '$r[kodejdwl]', '$r[id_journal]', '$r[tanggal]', '$r[jam_ke]', '$tanggal')");
+                echo "<td>";
 
-                   echo "<script>document.location='index.php?view=aktivitaspembelajaran';</script>";
+                if (isset($r['kode_kehadiran'])) {
+                  // Jika sudah ada kode kehadiran
+                  echo $r['kode_kehadiran'];
+                } else {
+                  $jumlahPemberitahuan = mysql_num_rows($pemberitahuan);
+
+                  if ($jumlahPemberitahuan > 0) {
+                    $pe = mysql_fetch_array($pemberitahuan);
+                    if ($pe['is_read'] == 1) {
+                      echo "Sudah Mengabsen";
+                    } else {
+                      echo "Sudah Kirim Pemberitahuan";
+                    }
+                  } else {
+                    // Belum ada pemberitahuan → tampilkan tombol
+                    echo "
+        <form method='POST' action='' onsubmit='return submitFormWithAlert()'>
+            <input type='hidden' name='users' value='{$r['users']}'>
+            <input type='hidden' name='kodejdwl' value='{$r['kodejdwl']}'>
+            <input type='hidden' name='jam_ke' value='{$r['jam_ke']}'>
+            <button class='btn btn-primary btn-xs' type='submit' name='peringatkan'>
+                Peringatkan
+            </button>
+        </form>";
+                  }
                 }
-                
+
+                echo "</td></tr>";
+                $no++;
+
+
+                if (
+                  isset($_POST['peringatkan']) && $_POST['users'] == $r['users'] &&
+                  $_POST['kodejdwl'] == $r['kodejdwl'] && $_POST['jam_ke'] == $r['jam_ke']
+                ) {
+                  // Mendapatkan NIP pengguna
+                  $nip = mysql_real_escape_string($_POST['users']); // Menyantisisasi input
+            
+                  $pesan = 'Segera Absen Muridnya';
+                  $tanggal = date('Y-m-d H:i:s');
+
+                  $insertResult = mysql_query("INSERT INTO rb_pemberitahuan_guru VALUES (null, '$nip', '$pesan', 0, '$r[kode_kelas]', '$r[kode_pelajaran]', '$r[kodejdwl]', '$r[id_journal]', '$r[tanggal]', '$r[jam_ke]', '$tanggal')");
+
+                  echo "<script>document.location='index.php?view=aktivitaspembelajaran';</script>";
+                }
+
                 // if (isset($_POST['peringatkan']) && $_POST['users'] == $r['users']) {
                 //    // Mendapatkan NIP pengguna
                 //    $nip = mysql_real_escape_string($_POST['users']); // Menyantisisasi input
-                   
+            
                 //    $pesan = 'tes aja';
                 //    $tanggal = date('Y-m-d H:i:s');
-               
+            
                 //    $insertResult = mysql_query("INSERT INTO rb_pemberitahuan_guru VALUES (null, '$nip', '$pesan', 0, '$r[kode_kelas]', '$r[kode_pelajaran]', '$r[kodejdwl]', '$r[tanggal]', '$r[jam_ke]', '$tanggal')");
                 //    if ($insertResult) {
                 //      echo "<script>alert('Pemberitahuan berhasil dikirim.');</script>";
@@ -225,7 +234,7 @@ $tanggal_dipilih = isset($_GET['tanggal']) ? $_GET['tanggal'] : date('j');  // D
                 //      echo "<script>alert('Gagal mengirim pemberitahuan: " . mysql_error() . "');</script>";
                 //    }
                 // }
-
+            
               }
 
             } else {
@@ -261,37 +270,37 @@ $tanggal_dipilih = isset($_GET['tanggal']) ? $_GET['tanggal'] : date('j');  // D
                         <td>$r[kode_kelas]</td>
                         <td>$r[namamatapelajaran]</td>";
 
-                        // $pemberitahuan = mysql_query("SELECT * FROM rb_pemberitahuan_guru 
-                        //                               WHERE nip_guru='$r[users]' 
-                        //                               AND is_read=1 
-                        //                               AND kode_kelas='$r[kode_kelas]' 
-                        //                               AND kode_mapel='$r[kode_pelajaran]' 
-                        //                               AND id_tujuan_pembelajaran='$r[kodejdwl]' 
-                        //                               AND tanggal_absen='$r[tanggal]' 
-                        //                               AND jam_ke='$r[jam_ke]'");
-
-                        $pemberitahuan = mysql_query("SELECT * FROM rb_absensi_guru 
+                // $pemberitahuan = mysql_query("SELECT * FROM rb_pemberitahuan_guru 
+                //                               WHERE nip_guru='$r[users]' 
+                //                               AND is_read=1 
+                //                               AND kode_kelas='$r[kode_kelas]' 
+                //                               AND kode_mapel='$r[kode_pelajaran]' 
+                //                               AND id_tujuan_pembelajaran='$r[kodejdwl]' 
+                //                               AND tanggal_absen='$r[tanggal]' 
+                //                               AND jam_ke='$r[jam_ke]'");
+            
+                $pemberitahuan = mysql_query("SELECT * FROM rb_absensi_guru 
                                                       WHERE nip='$r[users]' 
                                                       AND kodejdwl='$r[kodejdwl]' 
                                                       AND jam_ke='$r[jam_ke]' 
                                                       AND tanggal='$r[tanggal]'");
 
-                        $coba = "SELECT * FROM rb_absensi_guru 
+                $coba = "SELECT * FROM rb_absensi_guru 
                                                       WHERE nip='$r[users]' 
                                                       AND kodejdwl='$r[kodejdwl]' 
                                                       AND jam_ke='$r[jam_ke]' 
                                                       AND tanggal='$r[tanggal]'";
-                        
 
-                        $pe = mysql_fetch_array($pemberitahuan);
-                        echo"
-                        <td>"; 
-                            if (mysql_num_rows($pemberitahuan) > 0) {
-                                echo "$pe[kode_kehadiran]";
-                            } else {
-                                echo "Anda Belom Mengisi kehadiran";
-                            }
-                            echo"
+
+                $pe = mysql_fetch_array($pemberitahuan);
+                echo "
+                        <td>";
+                if (mysql_num_rows($pemberitahuan) > 0) {
+                  echo "$pe[kode_kehadiran]";
+                } else {
+                  echo "Anda Belom Mengisi kehadiran";
+                }
+                echo "
                         </td>
 
                         <td>
@@ -320,7 +329,7 @@ $tanggal_dipilih = isset($_GET['tanggal']) ? $_GET['tanggal'] : date('j');  // D
             // }
             ?>
           </tbody>
-          
+
         </table>
 
       </div><!-- /.table-responsive -->
@@ -329,15 +338,15 @@ $tanggal_dipilih = isset($_GET['tanggal']) ? $_GET['tanggal'] : date('j');  // D
 </div>
 
 <script>
-function submitFormWithAlert() {
+  function submitFormWithAlert() {
     // Pesan konfirmasi
     const confirmSubmit = confirm("Apakah Anda yakin ingin mengirimkan peringatan?");
     if (confirmSubmit) {
-        // Jika konfirmasi "OK", form akan disubmit
-        document.getElementById('pemberitahuan').submit();
-        return true;
+      // Jika konfirmasi "OK", form akan disubmit
+      document.getElementById('pemberitahuan').submit();
+      return true;
     }
     // Jika konfirmasi "Cancel", form tidak akan disubmit
     return false;
-}
+  }
 </script>

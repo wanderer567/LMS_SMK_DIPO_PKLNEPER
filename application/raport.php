@@ -54,12 +54,12 @@ if ($_GET[act] == '') {
             <thead>
               <tr>
                 <th style='width:20px'>No</th>
-                <th>Jadwal Pelajaran</th>
+                <th>Nama Mata Pelajaran</th>
                 <th>Kelas</th>
-                <th>Guru</th>
+                <!-- <th>Guru</th>
                 <th>Hari</th>
                 <th>Mulai</th>
-                <th>Selesai</th>
+                <th>Selesai</th> -->
                 <th>Ruang</th>
                 <?php
                 if (isset($_GET['tahun']) and isset($_GET['kelas'])) {
@@ -88,10 +88,8 @@ if ($_GET[act] == '') {
                                     <td>$r[namamatapelajaran]</td>
                                     <td>$r[nama_kelas]</td>
                                     <td>$r[nama_guru]</td>
-                                    <td>$r[hari]</td>
-                                    <td>$r[jam_mulai]</td>
-                                    <td>$r[jam_selesai]</td>
-                                    <td>$r[nama_ruangan]</td>";
+                                    
+                                    ";
                 if (isset($_GET['tahun']) and isset($_GET['kelas'])) {
                   // if ($_SESSION['level'] != 'kepala') {
     echo "<td style='width:280px !important'><center>";

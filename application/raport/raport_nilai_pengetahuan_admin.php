@@ -129,12 +129,10 @@ $no = 1;
 $tampil = mysql_query("SELECT * FROM rb_siswa WHERE kode_kelas='$_GET[id]' ORDER BY id_siswa")
           or die(mysql_error());
 
-while ($r = mysql_fetch_array($tampil)) {
-    echo $r['nama'] . "<br>";
-}
+
 
 while ($r = mysql_fetch_array($tampil)) {
-
+  echo $r['nama'] . "<br>";
 
   // echo "<pre>";
   // print_r($r);

@@ -215,6 +215,7 @@
                     $nama_tahun_dipilih = $k['nama_tahun'];
                 }
             }
+            
             mysql_data_seek($tahun, 0); // reset lagi untuk dropdown
             ?>
 

@@ -1,7 +1,6 @@
 <?php
 // Fetch the latest academic year
-$tahunQuery = mysql_query("SELECT * FROM rb_tahun_akademik WHERE aktif = 'Ya' ORDER BY id_tahun_akademik DESC;
- LIMIT 1");
+$tahunQuery = mysql_query("SELECT * FROM rb_tahun_akademik ORDER BY id_tahun_akademik DESC LIMIT 1");
 $latestTahunRow = mysql_fetch_array($tahunQuery);
 $latestTahunId = $latestTahunRow['id_tahun_akademik'];
 

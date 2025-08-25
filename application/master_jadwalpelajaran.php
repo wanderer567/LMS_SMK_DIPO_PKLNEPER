@@ -223,7 +223,7 @@
 
       foreach ($hari as $key => $value) {
         $query2 = mysql_query("INSERT INTO rb_jadwal_hari_pelajaran VALUES(
-                  '',
+                  NULL,
                   '$kodejdwl',
                   '{$jam_mulai[$key]}', 
                   '{$jam_selesai[$key]}',
@@ -389,7 +389,7 @@ echo "<script>window.location='index.php?view=jadwalpelajaran&act=edit&id=" . $_
 
     foreach ($hari as $key => $value) {
       $query2 = mysql_query("INSERT INTO rb_jadwal_hari_pelajaran VALUES(
-            '',
+            NULL,
             '$_GET[id]',
             '{$jam_mulai[$key]}',
             '{$jam_selesai[$key]}',

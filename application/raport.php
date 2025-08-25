@@ -56,11 +56,11 @@ if ($_GET[act] == '') {
                 <th style='width:20px'>No</th>
                 <th>Nama Mata Pelajaran</th>
                 <th>Kelas</th>
-                <!-- <th>Guru</th>
-                <th>Hari</th>
+                <th>Guru</th>
+                <!-- <th>Hari</th> 
                 <th>Mulai</th>
-                <th>Selesai</th> -->
-                <!-- <th>Ruang</th> -->
+                <th>Selesai</th> 
+                 <th>Ruang</th> -->
                 <th>Aksi</th>
               </tr>
             </thead>

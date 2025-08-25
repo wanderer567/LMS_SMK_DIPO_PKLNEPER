@@ -141,89 +141,79 @@ while ($r = mysql_fetch_array($tampil)) {
 
 
 
-  $bobotHarian = mysql_fetch_array(mysql_query("SELECT * FROM rb_bobot_raport WHERE id=1"));
-  $bobotSTS = mysql_fetch_array(mysql_query("SELECT * FROM rb_bobot_raport WHERE id=2"));
-  $bobotSAS = mysql_fetch_array(mysql_query("SELECT * FROM rb_bobot_raport WHERE id=3"));
+  // $bobotHarian = mysql_fetch_array(mysql_query("SELECT * FROM rb_bobot_raport WHERE id=1"));
+  // $bobotSTS = mysql_fetch_array(mysql_query("SELECT * FROM rb_bobot_raport WHERE id=2"));
+  // $bobotSAS = mysql_fetch_array(mysql_query("SELECT * FROM rb_bobot_raport WHERE id=3"));
 
 
 
-  // $bobotRaport = mysql_fetch_array(mysql_query("SELECT * FROM rb_bobot_raport"));
+  // // $bobotRaport = mysql_fetch_array(mysql_query("SELECT * FROM rb_bobot_raport"));
 
-  $nilaiUH = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_srl WHERE kodejdwl='$_GET[jdwl]' AND nisn='$r[nisn]'"));
-  $nilaiSTS = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_uts WHERE kodejdwl='$_GET[jdwl]' AND nisn='$r[nisn]'"));
-  $nilaiSAS = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_sas WHERE kodejdwl='$_GET[jdwl]' AND nisn='$r[nisn]'"));
+  // $nilaiUH = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_srl WHERE kodejdwl='$_GET[jdwl]' AND nisn='$r[nisn]'"));
+  // $nilaiSTS = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_uts WHERE kodejdwl='$_GET[jdwl]' AND nisn='$r[nisn]'"));
+  // $nilaiSAS = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_sas WHERE kodejdwl='$_GET[jdwl]' AND nisn='$r[nisn]'"));
 
-  // $hasilNilaiUH = round(($bobotHarian / 100) *  $nilaiUH);
+  // // $hasilNilaiUH = round(($bobotHarian / 100) *  $nilaiUH);
 
 
-  $nilaiAkhir = bcdiv($bobotHarian['bobot'], 100, 2) * $nilaiUH['nilai'] + bcdiv($bobotSTS['bobot'], 100, 2) * $nilaiSTS['angka_pengetahuan'] + bcdiv($bobotSAS['bobot'], 100, 2) * $nilaiSAS['nilai'];
-  $nilaiResult = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_pengetahuan where kodejdwl='$_GET[jdwl]' and nisn='$r[nisn]'"));
+  // $nilaiAkhir = bcdiv($bobotHarian['bobot'], 100, 2) * $nilaiUH['nilai'] + bcdiv($bobotSTS['bobot'], 100, 2) * $nilaiSTS['angka_pengetahuan'] + bcdiv($bobotSAS['bobot'], 100, 2) * $nilaiSAS['nilai'];
+  // $nilaiResult = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_pengetahuan where kodejdwl='$_GET[jdwl]' and nisn='$r[nisn]'"));
 
 
   
-  if (isset($_GET['edit_pengetahuan'])) {
-    $e = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_pengetahuan where id_nilai_pengetahuan='$_GET[edit_pengetahuan]'"));
-    $name = 'Update';
-  } else {
-    $name = 'Simpan';
-  }
+  // if (isset($_GET['edit_pengetahuan'])) {
+  //   $e = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_pengetahuan where id_nilai_pengetahuan='$_GET[edit_pengetahuan]'"));
+  //   $name = 'Update';
+  // } else {
+  //   $name = 'Simpan';
+  // }
 
-  echo "<form action='index.php?view=raport&act=listsiswaadmin&jdwl=$_GET[jdwl]&kd=$_GET[kd]&id=$_GET[id]&tahun=$_GET[tahun]' method='POST'>
-                                      <tr>
-                                        <td>$no</td>
-                                        <td style='font-size:12px' id='$r[nisn]'>$r[nama]</td>
-                                        <input type='hidden' name='nisn" . $no . "' value='" . $r['nisn'] . "'>
-                                        <input type='hidden' name='id" . $no . "' value='$nilaiResult[id_nilai_pengetahuan]'>
-                                        <input type='hidden' name='status' value='$name'>
+  // echo "<form action='index.php?view=raport&act=listsiswaadmin&jdwl=$_GET[jdwl]&kd=$_GET[kd]&id=$_GET[id]&tahun=$_GET[tahun]' method='POST'>
+  //                                     <tr>
+  //                                       <td>$no</td>
+  //                                       <td style='font-size:12px' id='$r[nisn]'>$r[nama]</td>
+  //                                       <input type='hidden' name='nisn" . $no . "' value='" . $r['nisn'] . "'>
+  //                                       <input type='hidden' name='id" . $no . "' value='$nilaiResult[id_nilai_pengetahuan]'>
+  //                                       <input type='hidden' name='status' value='$name'>
 
-                                        <td align=center><input type='number' value='$nilaiUH[nilai]' style='width:35px; text-align:center; padding:0px' disabled>
-                                        <input type='hidden' name='nilai_uh" . $no . "' value='$nilaiUH[nilai] ' style='width:35px; text-align:center; padding:0px'></td>
+  //                                       <td align=center><input type='number' value='$nilaiUH[nilai]' style='width:35px; text-align:center; padding:0px' disabled>
+  //                                       <input type='hidden' name='nilai_uh" . $no . "' value='$nilaiUH[nilai] ' style='width:35px; text-align:center; padding:0px'></td>
 
-                                        <td align=center><input type='number' value='$nilaiSTS[angka_pengetahuan]' style='width:35px; text-align:center; padding:0px' disabled>
-                                        <input type='hidden' name='sts" . $no . "' value='$nilaiSTS[angka_pengetahuan]' style='width:35px; text-align:center; padding:0px'></td>
+  //                                       <td align=center><input type='number' value='$nilaiSTS[angka_pengetahuan]' style='width:35px; text-align:center; padding:0px' disabled>
+  //                                       <input type='hidden' name='sts" . $no . "' value='$nilaiSTS[angka_pengetahuan]' style='width:35px; text-align:center; padding:0px'></td>
                                         
-                                        <td align=center><input type='number' value='$nilaiSAS[nilai]' style='width:35px; text-align:center; padding:0px' disabled>
-                                        <input type='hidden' name='sas" . $no . "' value='$nilaiSAS[nilai]' style='width:35px; text-align:center; padding:0px'></td>
+  //                                       <td align=center><input type='number' value='$nilaiSAS[nilai]' style='width:35px; text-align:center; padding:0px' disabled>
+  //                                       <input type='hidden' name='sas" . $no . "' value='$nilaiSAS[nilai]' style='width:35px; text-align:center; padding:0px'></td>
 
-                                        <td align=center><input type='number' value='$nilaiAkhir' style='width:35px; border:1px solid #e3e3e3; text-align:center;' disabled>
-                                        <input type='hidden' name='nilai_akhir" . $no . "' value='$nilaiAkhir' style='width:35px; border:1px solid #e3e3e3;'></td>
+  //                                       <td align=center><input type='number' value='$nilaiAkhir' style='width:35px; border:1px solid #e3e3e3; text-align:center;' disabled>
+  //                                       <input type='hidden' name='nilai_akhir" . $no . "' value='$nilaiAkhir' style='width:35px; border:1px solid #e3e3e3;'></td>
 
-                                        <td align=center><input type='number' value='$nilaiUH[nilai_tertinggi]' style='width:35px; text-align:center; background:#e3e3e3; border:1px solid #e3e3e3;' disabled>
-                                        <input type='hidden' name='nilai_tertinggi" . $no . "' value='$nilaiUH[nilai_tertinggi]' style='width:35px; background:#e3e3e3; border:1px solid #e3e3e3;'></td>
-                                        <td align=center><input type='text'   name='deskripsi_tertinggi" . $no . "' value='$nilaiSAS[deskripsi]' style='width:100%; padding:0px'></td>
+  //                                       <td align=center><input type='number' value='$nilaiUH[nilai_tertinggi]' style='width:35px; text-align:center; background:#e3e3e3; border:1px solid #e3e3e3;' disabled>
+  //                                       <input type='hidden' name='nilai_tertinggi" . $no . "' value='$nilaiUH[nilai_tertinggi]' style='width:35px; background:#e3e3e3; border:1px solid #e3e3e3;'></td>
+  //                                       <td align=center><input type='text'   name='deskripsi_tertinggi" . $no . "' value='$nilaiSAS[deskripsi]' style='width:100%; padding:0px'></td>
 
-                                        <td align=center><input type='number' value='$nilaiUH[nilai_terendah]' style='width:35px; background:#e3e3e3; text-align:center; border:1px solid #e3e3e3;' disabled>
-                                        <input type='hidden' name='nilai_terendah" . $no . "' value='$nilaiUH[nilai_terendah]' style='width:35px; background:#e3e3e3; border:1px solid #e3e3e3;'></td>
-                                        <td align=center><input type='text' name='deskripsi_terendah" . $no . "' value='$nilaiSAS[deskripsi_terendah]' style='width:100%; padding:0px'></td>
-                                      </tr>
+  //                                       <td align=center><input type='number' value='$nilaiUH[nilai_terendah]' style='width:35px; background:#e3e3e3; text-align:center; border:1px solid #e3e3e3;' disabled>
+  //                                       <input type='hidden' name='nilai_terendah" . $no . "' value='$nilaiUH[nilai_terendah]' style='width:35px; background:#e3e3e3; border:1px solid #e3e3e3;'></td>
+  //                                       <td align=center><input type='text' name='deskripsi_terendah" . $no . "' value='$nilaiSAS[deskripsi_terendah]' style='width:100%; padding:0px'></td>
+  //                                     </tr>
 
-                                      ";
+  //                                     ";
 
 
   $no++;
 }
 
-echo "</tbody>
-                            </table>
-                                        <td align=center><input type='submit' value='Simpan' name='simpan-pengetahuan' class='btn btn-xs btn-primary' style='width:65px'></td>
+// echo "</tbody>
+//                             </table>
+//                                         <td align=center><input type='submit' value='Simpan' name='simpan-pengetahuan' class='btn btn-xs btn-primary' style='width:65px'></td>
 
-                            </form>
+//                             </form>
                        
-                        </div>
-        </div>
-      </div>";
+//                         </div>
+//         </div>
+//       </div>";
 ?>
 
-<!-- echo "<tr>
-                                              <td></td><td></td>
-                                              <td align=center colspan='6'>Nilai Max/Min</td>
-                                              <td align=center>".number_format($maxn[rata_rata])."</td>
-                                            </tr>
-                                            <tr>
-                                              <td></td><td></td>
-                                              <td align=center colspan='6'>Raport</td>
-                                              <td align=center>".number_format($rapn[raport])."</td>
-                                            </tr>"; -->
 
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>

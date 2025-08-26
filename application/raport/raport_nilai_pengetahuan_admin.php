@@ -163,12 +163,8 @@ while ($r = mysql_fetch_array($tampil)) {
     $nilaiResult = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_pengetahuan WHERE kodejdwl='$_GET[jdwl]' and nisn='$r[nisn]'")
     or die("Error nilaiResult: " . mysql_error()));
     
-    
-    echo $r['nama'] . "<br>";
-    echo $nilaiAkhir . "<br>";
-    echo $nilaiUH['nilai'] . "<br>";
-    echo $nilaiSTS . "<br>";
-
+    var_dump($nilaiSAS['nilai']);
+    exit;
 
   
   if (isset($_GET['edit_pengetahuan'])) {

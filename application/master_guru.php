@@ -676,12 +676,27 @@
     $absen = mysql_fetch_assoc($rekap_absen);
     var_dump($absen);
 
-    echo "<div class='modal-header'>
-                      <button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>&times;</span></button>
-                     <p><strong>NIP:</strong> $nip |   <strong>S :</strong> {$absen['jumlah_sakit']} |    <strong>I :</strong> {$absen['jumlah_izin']} |   <strong>A :</strong> {$absen['jumlah_alpa']}</p>
-                        <h4 class='modal-title' id='myModalLabel'>Pemberitahuan</h4>
-                      </div>
-                      <div class='modal-body'>";
+    // Validasi data
+    $nip = !empty($nip) ? $nip : '-';
+    $sakit = !empty($absen['jumlah_sakit']) ? $absen['jumlah_sakit'] : 0;
+    $izin = !empty($absen['jumlah_izin']) ? $absen['jumlah_izin'] : 0;
+    $alpa = !empty($absen['jumlah_alpa']) ? $absen['jumlah_alpa'] : 0;
+
+    echo "
+<div class='modal-header'>
+  <button type='button' class='close' data-dismiss='modal' aria-label='Close'>
+    <span aria-hidden='true'>&times;</span>
+  </button>
+  <p>
+    <strong>NIP:</strong> {$nip} |   
+    <strong>S :</strong> {$sakit} |    
+    <strong>I :</strong> {$izin} |   
+    <strong>A :</strong> {$alpa}
+  </p>
+  <h4 class='modal-title' id='myModalLabel'>Pemberitahuan</h4>
+</div>
+<div class='modal-body'>";
+
     // Tampilkan pesan alert untuk semua guru (diletakkan di luar kondisi)
     echo "<div style='background-color: black; padding: 10px;'>
                             <h1 style='color: red; margin: 0;'>Absen Guru dihitung ketika guru mengabsen siswanya</h1>
@@ -692,11 +707,11 @@
 
     // $id = $_SESSION['id'];
     $query = mysql_query("SELECT * FROM rb_pemberitahuan_guru WHERE is_read=0 AND nip_guru = '$nip'");
-    
+
     if (!$query) {
       echo "<script>alert('Gagal mengambil data pemberitahuan');</script>";
     }
-    
+
     echo "<table id='example1' class='table table-bordered table-striped'>
         <tr>
             <th>No</th>

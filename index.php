@@ -493,6 +493,12 @@ if (mysql_num_rows($cek_wali) > 0) {
             echo "<div class='row'>";
             include "application/refleksi_guru.php";
             echo "</div>";
+          } elseif ($_GET[view] == 'industrimitra') {
+            $_SESSION['is_kurikulum'];
+            // cek_session_guru();
+            echo "<div class='row'>";
+            include "application/industri_mitra.php";
+            echo "</div>";
           } elseif ($_GET[view] == 'rekapabsensiswa') {
             // if($_SESSION['is_kesiswaan'] == true){
             // cek_session_guru();

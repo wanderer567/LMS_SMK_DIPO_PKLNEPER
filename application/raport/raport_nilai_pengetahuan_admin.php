@@ -134,11 +134,11 @@ echo "<div class='col-md-12'>
                               
                                         while ($r = mysql_fetch_array($tampil)) {
                                           // Debug identitas siswa
-                                          echo "<pre>";
-                                          echo "Looping siswa ke-$no\n";
-                                          echo "Nama: " . $r['nama'] . "\n";
-                                          echo "NISN dari rb_siswa: [" . trim($r['nisn']) . "] panjang: " . strlen(trim($r['nisn'])) . "\n";
-                                          echo "</pre>";
+                                          // echo "<pre>";
+                                          // echo "Looping siswa ke-$no\n";
+                                          // echo "Nama: " . $r['nama'] . "\n";
+                                          // echo "NISN dari rb_siswa: [" . trim($r['nisn']) . "] panjang: " . strlen(trim($r['nisn'])) . "\n";
+                                          // echo "</pre>";
                                       
                                           // --- Ambil bobot ---
                                           $bobotHarian = mysql_fetch_array(mysql_query("SELECT * FROM rb_bobot_raport WHERE id=1")
@@ -182,11 +182,11 @@ echo "<div class='col-md-12'>
                                           $nilaiSAS = mysql_fetch_array($resSAS);
                                       
                                           // --- Debug hasil semua nilai ---
-                                          echo "<pre>";
-                                          echo "Hasil UH: "; var_dump($nilaiUH);
-                                          echo "Hasil STS: "; var_dump($nilaiSTS);
-                                          echo "Hasil SAS: "; var_dump($nilaiSAS);
-                                          echo "</pre>";
+                                          // echo "<pre>";
+                                          // echo "Hasil UH: "; var_dump($nilaiUH);
+                                          // echo "Hasil STS: "; var_dump($nilaiSTS);
+                                          // echo "Hasil SAS: "; var_dump($nilaiSAS);
+                                          // echo "</pre>";
                                       
                                           // --- Hitung nilai akhir ---
                                           if ($nilaiUH && $nilaiSTS && $nilaiSAS) {

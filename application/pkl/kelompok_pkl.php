@@ -28,16 +28,18 @@
                     </thead>
                     <tbody>
                         <?php
-                        $tampil = mysql_query("SELECT k.*, 
-                                            j.nama_jurusan, 
-                                            g.nama_guru,
-                                            c.nama_kelas 
-                                    FROM rb_kelompok_pkl k
-                                    LEFT JOIN rb_jurusan j ON k.id_jurusan=j.kode_jurusan
-                                    LEFT JOIN industri_mitra im ON k.tempat_pkl=im.id_industri_mitra
-                                    LEFT JOIN rb_guru g ON k.nip_guru_pembimbing=g.nip
-                                    LEFT JOIN rb_kelas c ON k.kode_kelas=c.kode_kelas
-                                    ORDER BY k.id_kelompok_pkl DESC");
+                      $tampil = mysql_query("SELECT k.*, 
+                      j.nama_jurusan, 
+                      g.nama_guru,
+                      c.nama_kelas,
+                      im.nama_perusahaan
+               FROM rb_kelompok_pkl k
+               LEFT JOIN rb_jurusan j ON k.id_jurusan = j.kode_jurusan
+               LEFT JOIN industri_mitra im ON k.tempat_pkl = im.id_industri_mitra
+               LEFT JOIN rb_guru g ON k.nip_guru_pembimbing = g.nip
+               LEFT JOIN rb_kelas c ON k.kode_kelas = c.kode_kelas
+               ORDER BY k.id_kelompok_pkl DESC");
+
                         $no = 1;
                         while ($r = mysql_fetch_array($tampil)) {
                             echo "<tr>

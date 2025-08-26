@@ -91,8 +91,8 @@
                     <tr><th>Kerjasama Mulai</th><td><input type='date' class='form-control' name='i'></td></tr>
                     <tr><th>Kerjasama Selesai</th><td><input type='date' class='form-control' name='j'></td></tr>
                     <tr><th>Status</th><td>
-                        <input type='radio' name='k' value='Aktif' checked> Aktif
-                        <input type='radio' name='k' value='Nonaktif'> Nonaktif
+                        <input type='radio' name='k' value='1' checked> Aktif
+                        <input type='radio' name='k' value='0'> Nonaktif
                     </td></tr>
                   </tbody>
                   </table>

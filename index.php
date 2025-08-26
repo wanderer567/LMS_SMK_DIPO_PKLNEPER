@@ -244,6 +244,12 @@ if (mysql_num_rows($cek_wali) > 0) {
               include "application/home_admin_row2.php";
               echo "</div>";
             }
+          } elseif ($_GET[view] == 'master_kelompok_pkl') {
+            $_SESSION['is_kurikulum'];
+            // cek_session_admin();
+            echo "<div class='row'>";
+            include "application/pkl/kelompok_pkl.php";
+            echo "</div>";
           } elseif ($_GET[view] == 'psbmenu') {
             cek_session_admin();
             echo "<div class='row'>";

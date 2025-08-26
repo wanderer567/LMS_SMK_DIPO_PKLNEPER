@@ -129,132 +129,107 @@ echo "<div class='col-md-12'>
                               $no = 1;
                               
                               // ambil data siswa
-                              $tampil = mysql_query("SELECT * FROM rb_siswa WHERE kode_kelas='" . $_GET['id'] . "' ORDER BY id_siswa")
-                                        or die("Error tampil siswa: " . mysql_error());
-                              
-                                        while ($r = mysql_fetch_array($tampil)) {
-                                          // Debug identitas siswa
-                                          echo "<pre>";
-                                          echo "Looping siswa ke-$no\n";
-                                          echo "Nama: " . $r['nama'] . "\n";
-                                          echo "NISN dari rb_siswa: [" . trim($r['nisn']) . "] panjang: " . strlen(trim($r['nisn'])) . "\n";
-                                          echo "</pre>";
-                                      
-                                          // --- Ambil bobot ---
-                                          $bobotHarian = mysql_fetch_array(mysql_query("SELECT * FROM rb_bobot_raport WHERE id=1")
-                                            or die("Error bobotHarian: " . mysql_error()));
-                                          $bobotSTS = mysql_fetch_array(mysql_query("SELECT * FROM rb_bobot_raport WHERE id=2")
-                                            or die("Error bobotSTS: " . mysql_error()));
-                                          $bobotSAS = mysql_fetch_array(mysql_query("SELECT * FROM rb_bobot_raport WHERE id=3")
-                                            or die("Error bobotSAS: " . mysql_error()));
-                                      
-                                          // --- Nilai UH ---
-                                          $sqlUH = "SELECT * FROM rb_nilai_srl 
-                                                    WHERE kodejdwl='" . $_GET['jdwl'] . "' 
-                                                      AND nisn='" . trim($r['nisn']) . "'";
-                                          $resUH = mysql_query($sqlUH) or die("Error nilaiUH: " . mysql_error());
-                                      
-                                          if (mysql_num_rows($resUH) == 0) {
-                                              echo "<pre>⚠️ Tidak ada data di rb_nilai_srl untuk query berikut:\n$sqlUH\n</pre>";
-                                          }
-                                          $nilaiUH = mysql_fetch_array($resUH);
-                                      
-                                          // --- Nilai STS ---
-                                          $sqlSTS = "SELECT * FROM rb_nilai_uts 
-                                                     WHERE kodejdwl='" . $_GET['jdwl'] . "' 
-                                                       AND nisn='" . trim($r['nisn']) . "'";
-                                          $resSTS = mysql_query($sqlSTS) or die("Error nilaiSTS: " . mysql_error());
-                                      
-                                          if (mysql_num_rows($resSTS) == 0) {
-                                              echo "<pre>⚠️ Tidak ada data di rb_nilai_uts untuk query berikut:\n$sqlSTS\n</pre>";
-                                          }
-                                          $nilaiSTS = mysql_fetch_array($resSTS);
-                                      
-                                          // --- Nilai SAS ---
-                                          $sqlSAS = "SELECT * FROM rb_nilai_sas 
-                                                     WHERE kodejdwl='" . $_GET['jdwl'] . "' 
-                                                       AND nisn='" . trim($r['nisn']) . "'";
-                                          $resSAS = mysql_query($sqlSAS) or die("Error nilaiSAS: " . mysql_error());
-                                      
-                                          if (mysql_num_rows($resSAS) == 0) {
-                                              echo "<pre>⚠️ Tidak ada data di rb_nilai_sas untuk query berikut:\n$sqlSAS\n</pre>";
-                                          }
-                                          $nilaiSAS = mysql_fetch_array($resSAS);
-                                      
-                                          // --- Debug hasil semua nilai ---
-                                          echo "<pre>";
-                                          echo "Hasil UH: "; var_dump($nilaiUH);
-                                          echo "Hasil STS: "; var_dump($nilaiSTS);
-                                          echo "Hasil SAS: "; var_dump($nilaiSAS);
-                                          echo "</pre>";
-                                      
-                                          // --- Hitung nilai akhir ---
-                                          if ($nilaiUH && $nilaiSTS && $nilaiSAS) {
-                                              $nilaiAkhir = 
-                                                  bcdiv($bobotHarian['bobot'], 100, 2) * $nilaiUH['nilai'] +
-                                                  bcdiv($bobotSTS['bobot'], 100, 2) * $nilaiSTS['angka_pengetahuan'] +
-                                                  bcdiv($bobotSAS['bobot'], 100, 2) * $nilaiSAS['nilai'];
-                                          } else {
-                                              $nilaiAkhir = 0;
-                                          }
-                                      
-                                          // --- Ambil nilai rapor sebelumnya ---
-                                          $nilaiResult = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_pengetahuan 
-                                                                      WHERE kodejdwl='" . $_GET['jdwl'] . "' 
-                                                                        AND nisn='" . trim($r['nisn']) . "'")
-                                            or die("Error nilaiResult: " . mysql_error()));
-                                      
-                                          // --- Tentukan tombol ---
-                                          if (isset($_GET['edit_pengetahuan'])) {
-                                              $e = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_pengetahuan WHERE id_nilai_pengetahuan='" . $_GET['edit_pengetahuan'] . "'"));
-                                              $name = 'Update';
-                                          } else {
-                                              $name = 'Simpan';
-                                          }
-                                      
-                              
-                                // cetak form
-                                echo "<form action='index.php?view=raport&act=listsiswaadmin&jdwl=".$_GET['jdwl']."&kd=".$_GET['kd']."&id=".$_GET['id']."&tahun=".$_GET['tahun']."' method='POST'>
-                                        <tr>
-                                          <td>$no</td>
-                                          <td style='font-size:12px' id='".$r['nisn']."'>".$r['nama']."</td>
-                                          <input type='hidden' name='nisn".$no."' value='".$r['nisn']."'>
-                                          <input type='hidden' name='id".$no."' value='".$nilaiResult['id_nilai_pengetahuan']."'>
-                                          <input type='hidden' name='status' value='$name'>
-                              
-                                          <td align=center><input type='number' value='".$nilaiUH['nilai']."' style='width:35px; text-align:center; padding:0px' disabled>
-                                          <input type='hidden' name='nilai_uh".$no."' value='".$nilaiUH['nilai']."' style='width:35px; text-align:center; padding:0px'></td>
-                              
-                                          <td align=center><input type='number' value='".$nilaiSTS['angka_pengetahuan']."' style='width:35px; text-align:center; padding:0px' disabled>
-                                          <input type='hidden' name='sts".$no."' value='".$nilaiSTS['angka_pengetahuan']."' style='width:35px; text-align:center; padding:0px'></td>
-                                          
-                                          <td align=center><input type='number' value='".$nilaiSAS['nilai']."' style='width:35px; text-align:center; padding:0px' disabled>
-                                          <input type='hidden' name='sas".$no."' value='".$nilaiSAS['nilai']."' style='width:35px; text-align:center; padding:0px'></td>
-                              
-                                          <td align=center><input type='number' value='".$nilaiAkhir."' style='width:35px; border:1px solid #e3e3e3; text-align:center;' disabled>
-                                          <input type='hidden' name='nilai_akhir".$no."' value='".$nilaiAkhir."' style='width:35px; border:1px solid #e3e3e3;'></td>
-                              
-                                          <td align=center><input type='number' value='".$nilaiUH['nilai_tertinggi']."' style='width:35px; text-align:center; background:#e3e3e3; border:1px solid #e3e3e3;' disabled>
-                                          <input type='hidden' name='nilai_tertinggi".$no."' value='".$nilaiUH['nilai_tertinggi']."' style='width:35px; background:#e3e3e3; border:1px solid #e3e3e3;'></td>
-                                          <td align=center><input type='text' name='deskripsi_tertinggi".$no."' value='".$nilaiSAS['deskripsi']."' style='width:100%; padding:0px'></td>
-                              
-                                          <td align=center><input type='number' value='".$nilaiUH['nilai_terendah']."' style='width:35px; background:#e3e3e3; text-align:center; border:1px solid #e3e3e3;' disabled>
-                                          <input type='hidden' name='nilai_terendah".$no."' value='".$nilaiUH['nilai_terendah']."' style='width:35px; background:#e3e3e3; border:1px solid #e3e3e3;'></td>
-                                          <td align=center><input type='text' name='deskripsi_terendah".$no."' value='".$nilaiSAS['deskripsi_terendah']."' style='width:100%; padding:0px'></td>
-                                        </tr>
-                                      ";
-                              
-                                $no++;
-                              }
-                              
-                              echo "</tbody>
-                                    </table>
-                                    <td align=center><input type='submit' value='Simpan' name='simpan-pengetahuan' class='btn btn-xs btn-primary' style='width:65px'></td>
-                                    </form>
-                                    </div>
-                                    </div>
-                                    </div>";
-                              ?>
+$no = 1;
+
+// --- Ambil data siswa ---
+$tampil = mysql_query("SELECT * FROM rb_siswa WHERE kode_kelas='" . $_GET['id'] . "' ORDER BY id_siswa")
+          or die("Error tampil siswa: " . mysql_error());
+
+// --- Ambil bobot sekali saja ---
+$bobotHarian = mysql_fetch_array(mysql_query("SELECT * FROM rb_bobot_raport WHERE id=1"));
+$bobotSTS    = mysql_fetch_array(mysql_query("SELECT * FROM rb_bobot_raport WHERE id=2"));
+$bobotSAS    = mysql_fetch_array(mysql_query("SELECT * FROM rb_bobot_raport WHERE id=3"));
+
+// --- Buka form sekali saja ---
+echo "<form action='index.php?view=raport&act=listsiswaadmin&jdwl=".$_GET['jdwl']."&kd=".$_GET['kd']."&id=".$_GET['id']."&tahun=".$_GET['tahun']."' method='POST'>
+        <tbody>";
+
+while ($r = mysql_fetch_array($tampil)) {
+    $nisn = trim($r['nisn']);
+
+    // --- Nilai UH ---
+    $nilaiUH = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_srl 
+                                              WHERE kodejdwl='" . $_GET['jdwl'] . "' 
+                                                AND nisn='" . $nisn . "'"));
+
+    // --- Nilai STS ---
+    $nilaiSTS = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_uts 
+                                               WHERE kodejdwl='" . $_GET['jdwl'] . "' 
+                                                 AND nisn='" . $nisn . "'"));
+
+    // --- Nilai SAS ---
+    $nilaiSAS = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_sas 
+                                               WHERE kodejdwl='" . $_GET['jdwl'] . "' 
+                                                 AND nisn='" . $nisn . "'"));
+
+    // --- Hitung nilai akhir ---
+    $nilaiAkhir = 0;
+    if (!empty($nilaiUH['nilai'])) {
+        $nilaiAkhir += ($bobotHarian['bobot'] / 100) * $nilaiUH['nilai'];
+    }
+    if (!empty($nilaiSTS['angka_pengetahuan'])) {
+        $nilaiAkhir += ($bobotSTS['bobot'] / 100) * $nilaiSTS['angka_pengetahuan'];
+    }
+    if (!empty($nilaiSAS['nilai'])) {
+        $nilaiAkhir += ($bobotSAS['bobot'] / 100) * $nilaiSAS['nilai'];
+    }
+
+    // --- Ambil nilai rapor sebelumnya ---
+    $nilaiResult = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_pengetahuan 
+                                                  WHERE kodejdwl='" . $_GET['jdwl'] . "' 
+                                                    AND nisn='" . $nisn . "'"));
+
+    // --- Tentukan tombol ---
+    if (isset($_GET['edit_pengetahuan'])) {
+        $e = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_pengetahuan WHERE id_nilai_pengetahuan='" . $_GET['edit_pengetahuan'] . "'"));
+        $name = 'Update';
+    } else {
+        $name = 'Simpan';
+    }
+
+    // --- Cetak baris siswa ---
+    echo "<tr>
+            <td>$no</td>
+            <td style='font-size:12px' id='".$r['nisn']."'>".$r['nama']."</td>
+            <input type='hidden' name='nisn".$no."' value='".$r['nisn']."'>
+            <input type='hidden' name='id".$no."' value='".$nilaiResult['id_nilai_pengetahuan']."'>
+            <input type='hidden' name='status' value='$name'>
+
+            <td align=center><input type='number' value='".(!empty($nilaiUH['nilai']) ? $nilaiUH['nilai'] : '')."' style='width:35px; text-align:center; padding:0px' disabled>
+            <input type='hidden' name='nilai_uh".$no."' value='".(!empty($nilaiUH['nilai']) ? $nilaiUH['nilai'] : '')."'></td>
+
+            <td align=center><input type='number' value='".(!empty($nilaiSTS['angka_pengetahuan']) ? $nilaiSTS['angka_pengetahuan'] : '')."' style='width:35px; text-align:center; padding:0px' disabled>
+            <input type='hidden' name='sts".$no."' value='".(!empty($nilaiSTS['angka_pengetahuan']) ? $nilaiSTS['angka_pengetahuan'] : '')."'></td>
+            
+            <td align=center><input type='number' value='".(!empty($nilaiSAS['nilai']) ? $nilaiSAS['nilai'] : '')."' style='width:35px; text-align:center; padding:0px' disabled>
+            <input type='hidden' name='sas".$no."' value='".(!empty($nilaiSAS['nilai']) ? $nilaiSAS['nilai'] : '')."'></td>
+
+            <td align=center><input type='number' value='".round($nilaiAkhir,2)."' style='width:35px; border:1px solid #e3e3e3; text-align:center;' disabled>
+            <input type='hidden' name='nilai_akhir".$no."' value='".round($nilaiAkhir,2)."'></td>
+
+            <td align=center><input type='number' value='".(!empty($nilaiUH['nilai_tertinggi']) ? $nilaiUH['nilai_tertinggi'] : '')."' style='width:35px; text-align:center; background:#e3e3e3; border:1px solid #e3e3e3;' disabled>
+            <input type='hidden' name='nilai_tertinggi".$no."' value='".(!empty($nilaiUH['nilai_tertinggi']) ? $nilaiUH['nilai_tertinggi'] : '')."'></td>
+
+            <td align=center><input type='text' name='deskripsi_tertinggi".$no."' value='".(!empty($nilaiSAS['deskripsi']) ? $nilaiSAS['deskripsi'] : '')."' style='width:100%; padding:0px'></td>
+
+            <td align=center><input type='number' value='".(!empty($nilaiUH['nilai_terendah']) ? $nilaiUH['nilai_terendah'] : '')."' style='width:35px; background:#e3e3e3; text-align:center; border:1px solid #e3e3e3;' disabled>
+            <input type='hidden' name='nilai_terendah".$no."' value='".(!empty($nilaiUH['nilai_terendah']) ? $nilaiUH['nilai_terendah'] : '')."'></td>
+
+            <td align=center><input type='text' name='deskripsi_terendah".$no."' value='".(!empty($nilaiSAS['deskripsi_terendah']) ? $nilaiSAS['deskripsi_terendah'] : '')."' style='width:100%; padding:0px'></td>
+          </tr>";
+
+    $no++;
+}
+
+// --- Tutup form ---
+echo "  </tbody>
+        </table>
+        <td align=center><input type='submit' value='Simpan' name='simpan-pengetahuan' class='btn btn-xs btn-primary' style='width:65px'></td>
+      </form>
+    </div>
+  </div>
+</div>";
+?>
                               
 
 

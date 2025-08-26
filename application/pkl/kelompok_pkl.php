@@ -146,16 +146,16 @@
 
 <tr>
     <th>Mulai PKL</th>
-    <td><input type='date' class='form-control' name='mulai_pkl' value='" . $s[' mulai_pkl'] . "' required></td>
+    <td><input type='date' class='form-control' name='mulai_pkl' value='" . $s['mulai_pkl'] . "' required></td>
 </tr>
 <tr>
     <th>Selesai PKL</th>
-    <td><input type='date' class='form-control' name='selesai_pkl' value='" . $s[' selesai_pkl'] . "' required></td>
+    <td><input type='date' class='form-control' name='selesai_pkl' value='" . $s['selesai_pkl'] . "' required></td>
 </tr>
 
 <tr>
     <th>Nama Instruktur</th>
-    <td><input type='text' class='form-control' name='nama_instruktur_pkl' value='" . $s[' nama_instruktur_pkl'] . "'
+    <td><input type='text' class='form-control' name='nama_instruktur_pkl' value='" . $s['nama_instruktur_pkl'] . "'
             required></td>
 </tr>
 
@@ -167,7 +167,7 @@
     $guru = mysql_query("SELECT * FROM rb_guru");
     while ($g = mysql_fetch_array($guru)) {
         $selected = ($s['nip_guru_pembimbing'] == $g['nip']) ? 'selected' : '';
-        echo "<option value='" . $g[' nip'] . "' $selected>" . $g['nama_guru'] . " (" . $g['nip'] . ")</option>";
+        echo "<option value='" . $g['nip'] . "' $selected>" . $g['nama_guru'] . " (" . $g['nip'] . ")</option>";
     }
     echo " </select>
     </td>
@@ -280,7 +280,7 @@ VALUES
                                         <option value='' disabled selected>-- Pilih Guru Pembimbing --</option>";
     $guru = mysql_query("SELECT * FROM rb_guru");
     while ($g = mysql_fetch_array($guru)) {
-        echo "<option value='" . $g[' nip'] . "'>" . $g['nama_guru'] . " (" . $g['nip'] . ")
+        echo "<option value='" . $g['nip'] . "'>" . $g['nama_guru'] . " (" . $g['nip'] . ")
                                         </option>";
     }
     echo "

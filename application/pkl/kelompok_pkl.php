@@ -119,8 +119,8 @@
                           <select class='form-control' name='id_jurusan' required>";
                             $jurusan = mysql_query("SELECT * FROM rb_jurusan");
                             while($j = mysql_fetch_array($jurusan)){
-                                $selected = ($s['id_jurusan']==$j['id_jurusan']) ? 'selected' : '';
-                                echo "<option value='".$j['id_jurusan']."' $selected>".$j['nama_jurusan']."</option>";
+                                $selected = ($s['id_jurusan']==$j['kode_jurusan']) ? 'selected' : '';
+                                echo "<option value='".$j['kode_jurusan']."' $selected>".$j['nama_jurusan']."</option>";
                             }
                     echo "  </select>
                         </td>

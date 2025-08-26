@@ -32,7 +32,7 @@
                                           g.nama_guru,
                                           c.nama_kelas 
                                    FROM rb_kelompok_pkl k
-                                   LEFT JOIN rb_jurusan j ON k.id_jurusan=j.id_jurusan
+                                   LEFT JOIN rb_jurusan j ON k.id_jurusan=j.kode_jurusan
                                    LEFT JOIN rb_guru g ON k.nip_guru_pembimbing=g.nip
                                    LEFT JOIN rb_kelas c ON k.kode_kelas=c.kode_kelas
                                    ORDER BY k.id_kelompok_pkl DESC");

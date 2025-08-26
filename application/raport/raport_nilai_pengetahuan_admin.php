@@ -163,7 +163,7 @@ while ($r = mysql_fetch_array($tampil)) {
     $nilaiResult = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_pengetahuan WHERE kodejdwl='$_GET[jdwl]' and nisn='$r[nisn]'")
     or die("Error nilaiResult: " . mysql_error()));
     
-    var_dump($nilaiSAS['nilai']);
+    var_dump($nilaiSAS);
     exit;
 
   

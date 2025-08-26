@@ -132,70 +132,86 @@ echo "<div class='col-md-12'>
                               $tampil = mysql_query("SELECT * FROM rb_siswa WHERE kode_kelas='" . $_GET['id'] . "' ORDER BY id_siswa")
                                         or die("Error tampil siswa: " . mysql_error());
                               
-                              while ($r = mysql_fetch_array($tampil)) {
-                              
-                                // Debug NISN dari rb_siswa
-                                // echo "<pre>";
-                                // echo "Looping siswa ke-$no\n";
-                                // echo "Nama: " . $r['nama'] . "\n";
-                                // echo "NISN dari rb_siswa: [" . $r['nisn'] . "] panjang: " . strlen($r['nisn']) . "\n";
-                                // echo "</pre>";
-                              
-                                // ambil bobot
-                                $bobotHarian = mysql_fetch_array(mysql_query("SELECT * FROM rb_bobot_raport WHERE id=1")
-                                  or die("Error bobotHarian: " . mysql_error()));
-                                $bobotSTS = mysql_fetch_array(mysql_query("SELECT * FROM rb_bobot_raport WHERE id=2")
-                                  or die("Error bobotSTS: " . mysql_error()));
-                                $bobotSAS = mysql_fetch_array(mysql_query("SELECT * FROM rb_bobot_raport WHERE id=3")
-                                  or die("Error bobotSAS: " . mysql_error()));
-                              
-                                // ambil nilai UH, STS, SAS
-                                $nilaiUH = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_srl WHERE kodejdwl='" . $_GET['jdwl'] . "' AND nisn='" . trim($r['nisn']) . "'")
-                                  or die("Error nilaiUH: " . mysql_error()));
-                                $nilaiSTS = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_uts WHERE kodejdwl='" . $_GET['jdwl'] . "' AND nisn='" . trim($r['nisn']) . "'")
-                                  or die("Error nilaiSTS: " . mysql_error()));
-                              
-                                // Debug query SAS
-                                $sqlSAS = "SELECT * FROM rb_nilai_sas 
-                                           WHERE kodejdwl='" . $_GET['jdwl'] . "' 
-                                             AND nisn='" . trim($r['nisn']) . "'";
-                                $resSAS = mysql_query($sqlSAS) or die("Error nilaiSAS: " . mysql_error());
-                              
-                                if (mysql_num_rows($resSAS) == 0) {
-                                    echo "<pre>";
-                                    echo "⚠️ Tidak ada data di rb_nilai_sas untuk query berikut:\n$sqlSAS\n";
-                                    echo "</pre>";
-                                }
-                                $nilaiSAS = mysql_fetch_array($resSAS);
-                              
-                                // echo "<pre>";
-                                // echo "Hasil query SAS untuk NISN [" . $r['nisn'] . "]:\n";
-                                // var_dump($nilaiSAS);
-                                // echo "</pre>";
-                              
-                                // hitung nilai akhir jika datanya ada semua
-                                if ($nilaiUH && $nilaiSTS && $nilaiSAS) {
-                                    $nilaiAkhir = 
-                                        bcdiv($bobotHarian['bobot'], 100, 2) * $nilaiUH['nilai'] +
-                                        bcdiv($bobotSTS['bobot'], 100, 2) * $nilaiSTS['angka_pengetahuan'] +
-                                        bcdiv($bobotSAS['bobot'], 100, 2) * $nilaiSAS['nilai'];
-                                } else {
-                                    $nilaiAkhir = 0; // fallback
-                                }
-                              
-                                // ambil nilai rapor sebelumnya
-                                $nilaiResult = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_pengetahuan 
-                                                        WHERE kodejdwl='" . $_GET['jdwl'] . "' 
-                                                          AND nisn='" . trim($r['nisn']) . "'")
-                                  or die("Error nilaiResult: " . mysql_error()));
-                              
-                                // tombol update/simpan
-                                if (isset($_GET['edit_pengetahuan'])) {
-                                  $e = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_pengetahuan where id_nilai_pengetahuan='" . $_GET['edit_pengetahuan'] . "'"));
-                                  $name = 'Update';
-                                } else {
-                                  $name = 'Simpan';
-                                }
+                                        while ($r = mysql_fetch_array($tampil)) {
+                                          // Debug identitas siswa
+                                          echo "<pre>";
+                                          echo "Looping siswa ke-$no\n";
+                                          echo "Nama: " . $r['nama'] . "\n";
+                                          echo "NISN dari rb_siswa: [" . trim($r['nisn']) . "] panjang: " . strlen(trim($r['nisn'])) . "\n";
+                                          echo "</pre>";
+                                      
+                                          // --- Ambil bobot ---
+                                          $bobotHarian = mysql_fetch_array(mysql_query("SELECT * FROM rb_bobot_raport WHERE id=1")
+                                            or die("Error bobotHarian: " . mysql_error()));
+                                          $bobotSTS = mysql_fetch_array(mysql_query("SELECT * FROM rb_bobot_raport WHERE id=2")
+                                            or die("Error bobotSTS: " . mysql_error()));
+                                          $bobotSAS = mysql_fetch_array(mysql_query("SELECT * FROM rb_bobot_raport WHERE id=3")
+                                            or die("Error bobotSAS: " . mysql_error()));
+                                      
+                                          // --- Nilai UH ---
+                                          $sqlUH = "SELECT * FROM rb_nilai_srl 
+                                                    WHERE kodejdwl='" . $_GET['jdwl'] . "' 
+                                                      AND nisn='" . trim($r['nisn']) . "'";
+                                          $resUH = mysql_query($sqlUH) or die("Error nilaiUH: " . mysql_error());
+                                      
+                                          if (mysql_num_rows($resUH) == 0) {
+                                              echo "<pre>⚠️ Tidak ada data di rb_nilai_srl untuk query berikut:\n$sqlUH\n</pre>";
+                                          }
+                                          $nilaiUH = mysql_fetch_array($resUH);
+                                      
+                                          // --- Nilai STS ---
+                                          $sqlSTS = "SELECT * FROM rb_nilai_uts 
+                                                     WHERE kodejdwl='" . $_GET['jdwl'] . "' 
+                                                       AND nisn='" . trim($r['nisn']) . "'";
+                                          $resSTS = mysql_query($sqlSTS) or die("Error nilaiSTS: " . mysql_error());
+                                      
+                                          if (mysql_num_rows($resSTS) == 0) {
+                                              echo "<pre>⚠️ Tidak ada data di rb_nilai_uts untuk query berikut:\n$sqlSTS\n</pre>";
+                                          }
+                                          $nilaiSTS = mysql_fetch_array($resSTS);
+                                      
+                                          // --- Nilai SAS ---
+                                          $sqlSAS = "SELECT * FROM rb_nilai_sas 
+                                                     WHERE kodejdwl='" . $_GET['jdwl'] . "' 
+                                                       AND nisn='" . trim($r['nisn']) . "'";
+                                          $resSAS = mysql_query($sqlSAS) or die("Error nilaiSAS: " . mysql_error());
+                                      
+                                          if (mysql_num_rows($resSAS) == 0) {
+                                              echo "<pre>⚠️ Tidak ada data di rb_nilai_sas untuk query berikut:\n$sqlSAS\n</pre>";
+                                          }
+                                          $nilaiSAS = mysql_fetch_array($resSAS);
+                                      
+                                          // --- Debug hasil semua nilai ---
+                                          echo "<pre>";
+                                          echo "Hasil UH: "; var_dump($nilaiUH);
+                                          echo "Hasil STS: "; var_dump($nilaiSTS);
+                                          echo "Hasil SAS: "; var_dump($nilaiSAS);
+                                          echo "</pre>";
+                                      
+                                          // --- Hitung nilai akhir ---
+                                          if ($nilaiUH && $nilaiSTS && $nilaiSAS) {
+                                              $nilaiAkhir = 
+                                                  bcdiv($bobotHarian['bobot'], 100, 2) * $nilaiUH['nilai'] +
+                                                  bcdiv($bobotSTS['bobot'], 100, 2) * $nilaiSTS['angka_pengetahuan'] +
+                                                  bcdiv($bobotSAS['bobot'], 100, 2) * $nilaiSAS['nilai'];
+                                          } else {
+                                              $nilaiAkhir = 0;
+                                          }
+                                      
+                                          // --- Ambil nilai rapor sebelumnya ---
+                                          $nilaiResult = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_pengetahuan 
+                                                                      WHERE kodejdwl='" . $_GET['jdwl'] . "' 
+                                                                        AND nisn='" . trim($r['nisn']) . "'")
+                                            or die("Error nilaiResult: " . mysql_error()));
+                                      
+                                          // --- Tentukan tombol ---
+                                          if (isset($_GET['edit_pengetahuan'])) {
+                                              $e = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_pengetahuan WHERE id_nilai_pengetahuan='" . $_GET['edit_pengetahuan'] . "'"));
+                                              $name = 'Update';
+                                          } else {
+                                              $name = 'Simpan';
+                                          }
+                                      
                               
                                 // cetak form
                                 echo "<form action='index.php?view=raport&act=listsiswaadmin&jdwl=".$_GET['jdwl']."&kd=".$_GET['kd']."&id=".$_GET['id']."&tahun=".$_GET['tahun']."' method='POST'>

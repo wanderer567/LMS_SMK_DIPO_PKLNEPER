@@ -222,7 +222,7 @@ VALUES
     $kelas = mysql_query("SELECT * FROM rb_kelas WHERE LOWER(nama_kelas) LIKE
                                         'xii%'");
     while ($k = mysql_fetch_array($kelas)) {
-        echo "<option value='" . $k[' kode_kelas'] . "'>" . $k['nama_kelas'] . "</option>";
+        echo "<option value='" . $k['kode_kelas'] . "'>" . $k['nama_kelas'] . "</option>";
     }
     echo "
                                     </select>
@@ -236,7 +236,7 @@ VALUES
                                         <option value='' disabled selected>-- Pilih Jurusan --</option>";
     $jurusan = mysql_query("SELECT * FROM rb_jurusan");
     while ($j = mysql_fetch_array($jurusan)) {
-        echo "<option value='" . $j[' kode_jurusan'] . "'>" . $j['nama_jurusan'] . "</option>";
+        echo "<option value='" . $j['kode_jurusan'] . "'>" . $j['nama_jurusan'] . "</option>";
     }
     echo "
                                     </select>

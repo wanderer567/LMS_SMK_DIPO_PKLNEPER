@@ -153,18 +153,39 @@ while ($r = mysql_fetch_array($tampil)) {
     or die("Error nilaiUH: " . mysql_error()));
   $nilaiSTS = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_uts WHERE kodejdwl='$_GET[jdwl]' AND nisn='$r[nisn]'")
     or die("Error nilaiSTS: " . mysql_error()));
-  $nilaiSAS = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_sas WHERE kodejdwl='$_GET[jdwl]' AND nisn='$r[nisn]'")
-    or die("Error nilaiSAS: " . mysql_error()));
+
+ $nilaiSAS = mysql_fetch_array(
+    mysql_query("SELECT * FROM rb_nilai_sas 
+                 WHERE kodejdwl='$_GET[jdwl]' 
+                   AND nisn='$r[nisn]'")
+    or die("Error nilaiSAS: " . mysql_error())
+);
+
+// langsung var_dump hasilnya
+if (!$nilaiSAS) {
+    echo "<pre>";
+    echo "Query Error nilaiSAS:\n";
+    echo mysql_error() . "\n";
+    echo "Query yang dijalankan:\n";
+    var_dump("SELECT * FROM rb_nilai_sas WHERE kodejdwl='".$_GET['jdwl']."' AND nisn='".$r['nisn']."'");
+    echo "</pre>";
+} else {
+    echo "<pre>";
+    echo "HASIL nilaiSAS:\n";
+    var_dump($nilaiSAS);
+    echo "</pre>";
+}
+exit;
 
 
     // $nilaiAkhir = bcdiv($bobotHarian['bobot'], 100, 2) * $nilaiUH['nilai'] + bcdiv($bobotSTS['bobot'], 100, 2) * $nilaiSTS['angka_pengetahuan'] + bcdiv($bobotSAS['bobot'], 100, 2) * $nilaiSAS['nilai'];
     
+    var_dump($nilaiSAS);
+    exit;
     
     $nilaiResult = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_pengetahuan WHERE kodejdwl='$_GET[jdwl]' and nisn='$r[nisn]'")
     or die("Error nilaiResult: " . mysql_error()));
     
-    var_dump($nilaiSAS);
-    exit;
 
   
   if (isset($_GET['edit_pengetahuan'])) {

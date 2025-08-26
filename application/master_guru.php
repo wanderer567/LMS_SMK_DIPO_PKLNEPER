@@ -674,6 +674,7 @@
 
     // Ambil hasil query
     $absen = mysql_fetch_assoc($rekap_absen);
+    var_dump($absen);
 
     echo "<div class='modal-header'>
                       <button type='button' class='close' data-dismiss='modal' aria-label='Close'><span aria-hidden='true'>&times;</span></button>

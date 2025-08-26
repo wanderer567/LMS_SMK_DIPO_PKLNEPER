@@ -661,41 +661,59 @@
                   <div class='modal-dialog' role='document'>
                     <div class='modal-content'>";
 
-    // Ambil nilai NIP dari session
-    $nip = $_SESSION['id'];
+                    // Ambil nilai NIP dari session
+                    $nip = isset($_SESSION['id']) ? $_SESSION['id'] : '';
+                    
+                    if (empty($nip)) {
+                        die("NIP dari session kosong!");
+                    }
+                    
+                    $sql = "
+                        SELECT 
+                            SUM(CASE WHEN kode_kehadiran = 'sakit' THEN 1 ELSE 0 END) AS jumlah_sakit,
+                            SUM(CASE WHEN kode_kehadiran = 'izin' THEN 1 ELSE 0 END) AS jumlah_izin,
+                            SUM(CASE WHEN kode_kehadiran = 'alpa' THEN 1 ELSE 0 END) AS jumlah_alpa
+                        FROM rb_rekap_absen_guru
+                        WHERE nip = '$nip' AND status = 1
+                    ";
+                    
+                    // Debug query (sementara aja, nanti bisa hapus)
+                    echo "<!-- SQL: $sql -->";
+                    
+                    $rekap_absen = mysql_query($sql) or die("Query Error: " . mysql_error());
+                    
+                    // Pastikan ada hasil
+                    if ($rekap_absen && mysql_num_rows($rekap_absen) > 0) {
+                        $absen = mysql_fetch_assoc($rekap_absen);
+                    } else {
+                        $absen = [
+                            'jumlah_sakit' => 0,
+                            'jumlah_izin'  => 0,
+                            'jumlah_alpa'  => 0
+                        ];
+                    }
+                    
+                    // Validasi data (fallback ke 0 kalau NULL)
+                    $sakit = !empty($absen['jumlah_sakit']) ? $absen['jumlah_sakit'] : 0;
+                    $izin  = !empty($absen['jumlah_izin'])  ? $absen['jumlah_izin']  : 0;
+                    $alpa  = !empty($absen['jumlah_alpa'])  ? $absen['jumlah_alpa']  : 0;
+                    
+                    echo "
+                    <div class='modal-header'>
+                      <button type='button' class='close' data-dismiss='modal' aria-label='Close'>
+                        <span aria-hidden='true'>&times;</span>
+                      </button>
+                      <p>
+                        <strong>NIP:</strong> {$nip} |   
+                        <strong>S :</strong> {$sakit} |    
+                        <strong>I :</strong> {$izin} |   
+                        <strong>A :</strong> {$alpa}
+                      </p>
+                      <h4 class='modal-title' id='myModalLabel'>Pemberitahuan</h4>
+                    </div>
 
-    $rekap_absen = mysql_query("SELECT 
-    SUM(CASE WHEN kode_kehadiran = 'sakit' THEN 1 ELSE 0 END) AS jumlah_sakit,
-    SUM(CASE WHEN kode_kehadiran = 'izin' THEN 1 ELSE 0 END) AS jumlah_izin,
-    SUM(CASE WHEN kode_kehadiran = 'alpa' THEN 1 ELSE 0 END) AS jumlah_alpa
-FROM rb_rekap_absen_guru
-WHERE nip = '$nip' AND status = 1") or die("Query Error: " . mysql_error());
 
-    $absen = mysql_fetch_assoc($rekap_absen);
-
-    var_dump($absen,$nip);
-
-    // Validasi data
-    $nip = !empty($nip) ? $nip : '-';
-    $sakit = !empty($absen['jumlah_sakit']) ? $absen['jumlah_sakit'] : 0;
-    $izin = !empty($absen['jumlah_izin']) ? $absen['jumlah_izin'] : 0;
-    $alpa = !empty($absen['jumlah_alpa']) ? $absen['jumlah_alpa'] : 0;
-
-    echo "
-<div class='modal-header'>
-  <button type='button' class='close' data-dismiss='modal' aria-label='Close'>
-    <span aria-hidden='true'>&times;</span>
-  </button>
-  <p>
-    <strong>NIP:</strong> {$nip} |   
-    <strong>S :</strong> {$sakit} |    
-    <strong>I :</strong> {$izin} |   
-    <strong>A :</strong> {$alpa}
-  </p>
-  <h4 class='modal-title' id='myModalLabel'>Pemberitahuan</h4>
-</div>
 <div class='modal-body'>";
-
     // Tampilkan pesan alert untuk semua guru (diletakkan di luar kondisi)
     echo "<div style='background-color: black; padding: 10px;'>
                             <h1 style='color: red; margin: 0;'>Absen Guru dihitung ketika guru mengabsen siswanya</h1>

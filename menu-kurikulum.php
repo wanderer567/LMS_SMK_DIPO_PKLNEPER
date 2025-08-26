@@ -24,9 +24,10 @@
     <!-- <li><a href="index.php?view=jadwalguru"><i class="fa fa-clipboard"></i><span>Aktivitas Mengajar</span></a></li> -->
 
 
-    <li><a href="index.php?view=master_kelompok_pkl"><i class="fa fa-clipboard"></i> <span>Master Kelompok PKL</span></a></li>
     <li><a href="index.php?view=jadwalpelajaran"><i class="fa fa-clipboard"></i> <span>Data Jadwal Pelajaran</span></a></li>
     <li><a href="index.php?view=aktivitaspembelajaran"><i class="glyphicon glyphicon-align-justify"></i> <span>Aktivitas Pembelajaran</span></a></li>
+    <li><a href="index.php?view=master_kelompok_pkl"><i class="fa fa-clipboard"></i> <span>Master Kelompok PKL</span></a></li>
+    <li><a href="index.php?view=master_kelompok_pkl"><i class="fa fa-date"></i> <span>Master Mata Pelajaran PKL</span></a></li>
     <!-- <li style="display:none;"><a href="index.php?view=nilai"><i class="glyphicon glyphicon-align-justify"></i> <span>Master Nilai</span></a></li> -->
     <li><a href="index.php?view=rekapabsensiswa"><i class="fa fa-th-large"></i> <span>Rekap Absensi Siswa</span></a></li>
     <!-- <li><a href="index.php?view=bahantugas&act=listbahantugasguru"><i class="fa fa-file"></i><span>Bahan dan

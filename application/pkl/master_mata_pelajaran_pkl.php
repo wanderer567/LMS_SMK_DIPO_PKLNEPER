@@ -14,7 +14,6 @@
               <tr>
                 <th style='width:40px'>No</th>
                 <th>Nama Mata Pelajaran</th>
-                <th>Waktu Input</th>
                 <?php if($_SESSION['level']!='kepala'){ ?>
                 <th style='width:70px'>Action</th>
                 <?php } ?>
@@ -28,7 +27,7 @@
               echo "<tr>
                       <td>$no</td>
                       <td>".$r['nama_mapel']."</td>
-                      <td>".$r['waktu_input']."</td>";
+                    ";
                       if($_SESSION['level']!='kepala'){
                 echo "<td><center>
                         <a class='btn btn-success btn-xs' title='Edit Data' href='index.php?view=master_mapel_pkl&act=edit&id=".$r['id_mapel_pkl']."'><span class='glyphicon glyphicon-edit'></span></a>
@@ -91,8 +90,8 @@
 }elseif($_GET['act']=='tambah'){
 
     if (isset($_POST['tambah'])) {
-        mysql_query("INSERT INTO rb_mata_pelajaran_pkl (nama_mapel) 
-                     VALUES ('".$_POST['nama_mapel']."')") 
+        mysql_query("INSERT INTO rb_mata_pelajaran_pkl (nama_mapel,waktu_input) 
+                     VALUES ('".$_POST['nama_mapel']."', '".NOW()."')") 
         or die(mysql_error());
     
         echo "<script>document.location='index.php?view=master_mapel_pkl';</script>";

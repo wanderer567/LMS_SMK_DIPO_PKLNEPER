@@ -34,6 +34,7 @@
                                             c.nama_kelas 
                                     FROM rb_kelompok_pkl k
                                     LEFT JOIN rb_jurusan j ON k.id_jurusan=j.kode_jurusan
+                                    LEFT JOIN industri_mitra im ON k.tempat_pkl=im.id_industri_mitra
                                     LEFT JOIN rb_guru g ON k.nip_guru_pembimbing=g.nip
                                     LEFT JOIN rb_kelas c ON k.kode_kelas=c.kode_kelas
                                     ORDER BY k.id_kelompok_pkl DESC");
@@ -43,7 +44,7 @@
                         <td>$no</td>
                         <td>" . $r['nama_kelas'] . "</td>
                         <td>" . $r['nama_jurusan'] . "</td>
-                        <td>" . $r['tempat_pkl'] . "</td>
+                        <td>" . $r['nama_perusahaan'] . "</td>
                         <td>" . $r['mulai_pkl'] . "</td>
                         <td>" . $r['selesai_pkl'] . "</td>
                         <td>" . $r['nama_instruktur_pkl'] . "</td>

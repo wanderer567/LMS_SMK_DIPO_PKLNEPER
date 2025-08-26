@@ -61,7 +61,7 @@
     </div>
 
 <?php 
-}elseif($_GET['act']=='tambah'){
+}elseif(true){
     if (isset($_POST['tambah'])){
         mysql_query("INSERT INTO industri_mitra (nama_perusahaan,bidang_usaha,alamat,kontak_person,no_telp,email,website,deskripsi,kerjasama_mulai,kerjasama_selesai,status) 
                      VALUES ('$_POST[a]','$_POST[b]','$_POST[c]','$_POST[d]','$_POST[e]','$_POST[f]','$_POST[g]','$_POST[h]','$_POST[i]','$_POST[j]','$_POST[k]')");

@@ -673,7 +673,7 @@ WHERE nip = '$nip' AND status = 1") or die("Query Error: " . mysql_error());
 
     $absen = mysql_fetch_assoc($rekap_absen);
 
-    var_dump($absen);
+    var_dump($absen,$nip);
 
     // Validasi data
     $nip = !empty($nip) ? $nip : '-';

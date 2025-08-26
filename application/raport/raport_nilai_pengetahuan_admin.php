@@ -135,11 +135,11 @@ echo "<div class='col-md-12'>
                               while ($r = mysql_fetch_array($tampil)) {
                               
                                 // Debug NISN dari rb_siswa
-                                echo "<pre>";
-                                echo "Looping siswa ke-$no\n";
-                                echo "Nama: " . $r['nama'] . "\n";
-                                echo "NISN dari rb_siswa: [" . $r['nisn'] . "] panjang: " . strlen($r['nisn']) . "\n";
-                                echo "</pre>";
+                                // echo "<pre>";
+                                // echo "Looping siswa ke-$no\n";
+                                // echo "Nama: " . $r['nama'] . "\n";
+                                // echo "NISN dari rb_siswa: [" . $r['nisn'] . "] panjang: " . strlen($r['nisn']) . "\n";
+                                // echo "</pre>";
                               
                                 // ambil bobot
                                 $bobotHarian = mysql_fetch_array(mysql_query("SELECT * FROM rb_bobot_raport WHERE id=1")
@@ -168,10 +168,10 @@ echo "<div class='col-md-12'>
                                 }
                                 $nilaiSAS = mysql_fetch_array($resSAS);
                               
-                                echo "<pre>";
-                                echo "Hasil query SAS untuk NISN [" . $r['nisn'] . "]:\n";
-                                var_dump($nilaiSAS);
-                                echo "</pre>";
+                                // echo "<pre>";
+                                // echo "Hasil query SAS untuk NISN [" . $r['nisn'] . "]:\n";
+                                // var_dump($nilaiSAS);
+                                // echo "</pre>";
                               
                                 // hitung nilai akhir jika datanya ada semua
                                 if ($nilaiUH && $nilaiSTS && $nilaiSAS) {

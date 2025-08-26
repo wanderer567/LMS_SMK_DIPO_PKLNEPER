@@ -207,7 +207,7 @@
                           <option value='' disabled selected>-- Pilih Jurusan --</option>";
                             $jurusan = mysql_query("SELECT * FROM rb_jurusan");
                             while($j = mysql_fetch_array($jurusan)){
-                                echo "<option value='".$j['id_jurusan']."'>".$j['nama_jurusan']."</option>";
+                                echo "<option value='".$j['kode_jurusan']."'>".$j['nama_jurusan']."</option>";
                             }
     echo "              </select>
                       </td>

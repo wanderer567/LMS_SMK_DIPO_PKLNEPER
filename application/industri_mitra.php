@@ -4,7 +4,7 @@
         <div class="box-header">
           <h3 class="box-title">Data Industri Mitra</h3>
           <?php if($_SESSION['level']!='kepala'){ ?>
-          <a class='pull-right btn btn-primary btn-sm' href='index.php?view=industri_mitra&act=tambah'>Tambahkan Data</a>
+          <a class='pull-right btn btn-primary btn-sm' href='index.php?view=industrimitra&act=tambah'>Tambahkan Data</a>
           <?php } ?> 
         </div><!-- /.box-header -->
         <div class="box-body">
@@ -40,9 +40,9 @@
                       <td>$r[status]</td>";
                       if($_SESSION['level']!='kepala'){
                 echo "<td><center>
-                        <a class='btn btn-primary btn-xs' title='Detail Data' href='?view=industri_mitra&act=detail&id=$r[id_industri_mitra]'><span class='glyphicon glyphicon-search'></span></a>
-                        <a class='btn btn-success btn-xs' title='Edit Data' href='?view=industri_mitra&act=edit&id=$r[id_industri_mitra]'><span class='glyphicon glyphicon-edit'></span></a>
-                        <a class='btn btn-danger btn-xs' title='Delete Data' href='?view=industri_mitra&hapus=$r[id_industri_mitra]' onclick=\"return confirm('Yakin hapus data ini?')\"><span class='glyphicon glyphicon-remove'></span></a>
+                        <a class='btn btn-primary btn-xs' title='Detail Data' href='?view=industrimitra&act=detail&id=$r[id_industri_mitra]'><span class='glyphicon glyphicon-search'></span></a>
+                        <a class='btn btn-success btn-xs' title='Edit Data' href='?view=industrimitra&act=edit&id=$r[id_industri_mitra]'><span class='glyphicon glyphicon-edit'></span></a>
+                        <a class='btn btn-danger btn-xs' title='Delete Data' href='?view=industrimitra&hapus=$r[id_industri_mitra]' onclick=\"return confirm('Yakin hapus data ini?')\"><span class='glyphicon glyphicon-remove'></span></a>
                       </center></td>";
                       }
                     echo "</tr>";
@@ -50,7 +50,7 @@
               }
               if (isset($_GET['hapus'])){
                   mysql_query("DELETE FROM industri_mitra where id_industri_mitra='$_GET[hapus]'");
-                  echo "<script>document.location='index.php?view=industri_mitra';</script>";
+                  echo "<script>document.location='index.php?view=industrimitra';</script>";
               }
           ?>
             </tbody>
@@ -67,7 +67,7 @@
         mysql_query("INSERT INTO industri_mitra (nama_perusahaan,bidang_usaha,alamat,kontak_person,no_telp,email,website,deskripsi,kerjasama_mulai,kerjasama_selesai,status) 
              VALUES ('".$_POST['a']."','".$_POST['b']."','".$_POST['c']."','".$_POST['d']."','".$_POST['e']."','".$_POST['f']."','".$_POST['g']."','".$_POST['h']."','".$_POST['i']."','".$_POST['j']."','".$_POST['k']."')");
 
-        echo "<script>document.location='index.php?view=industri_mitra';</script>";
+        echo "<script>document.location='index.php?view=industrimitra';</script>";
     }
 
     echo "<div class='col-md-12'>
@@ -100,7 +100,7 @@
               </div>
               <div class='box-footer'>
                     <button type='submit' name='tambah' class='btn btn-info'>Tambahkan</button>
-                    <a href='index.php?view=industri_mitra'><button type='button' class='btn btn-default pull-right'>Cancel</button></a>
+                    <a href='index.php?view=industrimitra'><button type='button' class='btn btn-default pull-right'>Cancel</button></a>
               </div>
               </form>
             </div>";
@@ -119,7 +119,7 @@
                         kerjasama_selesai='$_POST[j]',
                         status='$_POST[k]'
                     where id_industri_mitra='$_POST[id]'");
-        echo "<script>document.location='index.php?view=industri_mitra';</script>";
+        echo "<script>document.location='index.php?view=industrimitra';</script>";
     }
     $edit = mysql_query("SELECT * FROM industri_mitra where id_industri_mitra='$_GET[id]'");
     $s = mysql_fetch_array($edit);
@@ -160,7 +160,7 @@
               </div>
               <div class='box-footer'>
                     <button type='submit' name='update' class='btn btn-info'>Update</button>
-                    <a href='index.php?view=industri_mitra'><button type='button' class='btn btn-default pull-right'>Cancel</button></a>
+                    <a href='index.php?view=industrimitra'><button type='button' class='btn btn-default pull-right'>Cancel</button></a>
               </div>
               </form>
             </div>";
@@ -193,7 +193,7 @@
                 </div>
               </div>
               <div class='box-footer'>
-                    <a href='index.php?view=industri_mitra'><button type='button' class='btn btn-default pull-right'>Kembali</button></a>
+                    <a href='index.php?view=industrimitra'><button type='button' class='btn btn-default pull-right'>Kembali</button></a>
               </div>
             </div>";
 }

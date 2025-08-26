@@ -131,15 +131,16 @@
   <th>Tempat PKL</th>
   <td>
     <select class='form-control' name='tempat_pkl' required>
-      <option value='' disabled selected>-- Pilih Perusahaan --</option>
-      <?php
-        $industri = mysql_query('SELECT * FROM industri_mitra ORDER BY nama_perusahaan ASC');
-        while($i = mysql_fetch_array($industri)){
-          // Cek jika edit data, otomatis pilih yang sesuai
-          $selected = ($i[id_industri_mitra] == $s[tempat_pkl]) ? 'selected' : '';
-          echo '<option value=''.$i[id_industri_mitra].'' $selected>'.$i[nama_perusahaan].'</option
-}
-</select>
+      <option value='' disabled selected>-- Pilih Perusahaan --</option>";
+
+    $industri = mysql_query('SELECT * FROM industri_mitra ORDER BY nama_perusahaan ASC');
+    while ($i = mysql_fetch_array($industri)) {
+        // Cek jika edit data, otomatis pilih yang sesuai
+        $selected = ($i[id_industri_mitra] == $s[tempat_pkl]) ? 'selected' : '';
+        echo "'<option value=''.$i[id_industri_mitra].'' $selected>'.$i[nama_perusahaan].'</option>";
+    }
+
+    echo "</select>
 </td>
 </tr>
 
@@ -246,15 +247,15 @@ VALUES
                                 <th>Tempat PKL</th>
                                 <td>
                                     <select class='form-control' name='tempat_pkl' required>
-                                    <option value='' disabled selected>-- Pilih Perusahaan --</option>
-                                    <?php
-                                        $industri = mysql_query('SELECT * FROM industri_mitra ORDER BY nama_perusahaan ASC');
-                                        while($i = mysql_fetch_array($industri)){
-                                        // Cek jika edit data, otomatis pilih yang sesuai
-                                        $selected = ($i[id_industri_mitra] == $s[tempat_pkl]) ? 'selected' : '';
-                                        echo '<option value=''.$i[id_industri_mitra].'' $selected>'.$i[nama_perusahaan].'</option
-                                }
-                                </select>
+                                    <option value='' disabled selected>-- Pilih Perusahaan --</option>";
+
+    $industri = mysql_query('SELECT * FROM industri_mitra ORDER BY nama_perusahaan ASC');
+    while ($i = mysql_fetch_array($industri)) {
+        // Cek jika edit data, otomatis pilih yang sesuai
+        $selected = ($i[id_industri_mitra] == $s[tempat_pkl]) ? 'selected' : '';
+        echo "'<option value=''.$i[id_industri_mitra].'' $selected>'.$i[nama_perusahaan].'</option>";
+    }
+    echo "</select>
                                 </td>
                                 </tr>
 

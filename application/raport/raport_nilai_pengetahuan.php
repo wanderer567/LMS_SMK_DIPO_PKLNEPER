@@ -125,8 +125,9 @@ echo "<div class='col-md-12'>
                                   <th style='border:1px solid #e3e3e3; width:55px'><center>SAS</center></th>
                                 </tr>
                               <tbody>";
+      
                               $no = 1;
-
+                              
                               // --- Ambil data siswa ---
                               $tampil = mysql_query("SELECT * FROM rb_siswa WHERE kode_kelas='" . $_GET['id'] . "' ORDER BY id_siswa")
                                         or die("Error tampil siswa: " . mysql_error());
@@ -226,6 +227,7 @@ echo "<div class='col-md-12'>
                                 </div>
                               </div>";
                               ?>
+                              
 
 <!-- echo "<tr>
                                               <td></td><td></td>

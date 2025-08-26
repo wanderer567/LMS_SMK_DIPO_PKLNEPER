@@ -137,7 +137,7 @@
     while ($i = mysql_fetch_array($industri)) {
         // Cek jika edit data, otomatis pilih yang sesuai
         $selected = ($i[id_industri_mitra] == $s[tempat_pkl]) ? 'selected' : '';
-        echo "'<option value='.$i[id_industri_mitra].' $selected>'.$i[nama_perusahaan].'</option>";
+        echo "'<option value='$i[id_industri_mitra]' $selected>$i[nama_perusahaan]</option>";
     }
 
     echo "</select>
@@ -253,7 +253,7 @@ VALUES
     while ($i = mysql_fetch_array($industri)) {
         // Cek jika edit data, otomatis pilih yang sesuai
         $selected = ($i[id_industri_mitra] == $s[tempat_pkl]) ? 'selected' : '';
-        echo "'<option value='.$i[id_industri_mitra].' $selected>'.$i[nama_perusahaan].'</option>";
+        echo "'<option value='$i[id_industri_mitra]' $selected>$i[nama_perusahaan]</option>";
     }
     echo "</select>
                                 </td>

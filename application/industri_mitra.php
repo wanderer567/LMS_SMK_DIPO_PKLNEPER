@@ -62,10 +62,10 @@
 
 <?php 
 }elseif($_GET['act']=='tambah'){
-    var_dump('masuk');
     if (isset($_POST['tambah'])){
         mysql_query("INSERT INTO industri_mitra (nama_perusahaan,bidang_usaha,alamat,kontak_person,no_telp,email,website,deskripsi,kerjasama_mulai,kerjasama_selesai,status) 
-             VALUES ('".$_POST['a']."','".$_POST['b']."','".$_POST['c']."','".$_POST['d']."','".$_POST['e']."','".$_POST['f']."','".$_POST['g']."','".$_POST['h']."','".$_POST['i']."','".$_POST['j']."','".$_POST['k']."')");
+             VALUES ('".$_POST['a']."','".$_POST['b']."','".$_POST['c']."','".$_POST['d']."','".$_POST['e']."','".$_POST['f']."','".$_POST['g']."','".$_POST['h']."','".$_POST['i']."','".$_POST['j']."','".$_POST['k']."')") 
+        or die(mysql_error());
 
         echo "<script>document.location='index.php?view=industrimitra';</script>";
     }
@@ -91,8 +91,8 @@
                     <tr><th>Kerjasama Mulai</th><td><input type='date' class='form-control' name='i'></td></tr>
                     <tr><th>Kerjasama Selesai</th><td><input type='date' class='form-control' name='j'></td></tr>
                     <tr><th>Status</th><td>
-                        <input type='radio' name='k' value='Aktif' checked> Aktif
-                        <input type='radio' name='k' value='Nonaktif'> Nonaktif
+                        <input type='radio' name='k' value='1' checked> Aktif
+                        <input type='radio' name='k' value='0'> Nonaktif
                     </td></tr>
                   </tbody>
                   </table>
@@ -118,7 +118,9 @@
                         kerjasama_mulai='$_POST[i]',
                         kerjasama_selesai='$_POST[j]',
                         status='$_POST[k]'
-                    where id_industri_mitra='$_POST[id]'");
+                    where id_industri_mitra='$_POST[id]'") 
+        or die(mysql_error());
+
         echo "<script>document.location='index.php?view=industrimitra';</script>";
     }
     $edit = mysql_query("SELECT * FROM industri_mitra where id_industri_mitra='$_GET[id]'");
@@ -166,7 +168,8 @@
             </div>";
 
 }elseif($_GET['act']=='detail'){
-    $edit = mysql_query("SELECT * FROM industri_mitra where id_industri_mitra='$_GET[id]'");
+    $edit = mysql_query("SELECT * FROM industri_mitra where id_industri_mitra='$_GET[id]'") 
+        or die(mysql_error());
     $s = mysql_fetch_array($edit);
     echo "<div class='col-md-12'>
               <div class='box box-info'>

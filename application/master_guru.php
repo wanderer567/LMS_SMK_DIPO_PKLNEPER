@@ -664,16 +664,15 @@
     // Ambil nilai NIP dari session
     $nip = $_SESSION['id'];
 
-    // Query untuk menghitung jumlah absensi berdasarkan kode_kehadiran
     $rekap_absen = mysql_query("SELECT 
-                            SUM(CASE WHEN kode_kehadiran = 'sakit' THEN 1 ELSE 0 END) AS jumlah_sakit,
-                            SUM(CASE WHEN kode_kehadiran = 'izin' THEN 1 ELSE 0 END) AS jumlah_izin,
-                            SUM(CASE WHEN kode_kehadiran = 'alpa' THEN 1 ELSE 0 END) AS jumlah_alpa
-                        FROM rb_rekap_absen_guru
-                        WHERE nip = '$nip' AND status = 1");
+    SUM(CASE WHEN kode_kehadiran = 'sakit' THEN 1 ELSE 0 END) AS jumlah_sakit,
+    SUM(CASE WHEN kode_kehadiran = 'izin' THEN 1 ELSE 0 END) AS jumlah_izin,
+    SUM(CASE WHEN kode_kehadiran = 'alpa' THEN 1 ELSE 0 END) AS jumlah_alpa
+FROM rb_rekap_absen_guru
+WHERE nip = '$nip' AND status = 1") or die("Query Error: " . mysql_error());
 
-    // Ambil hasil query
     $absen = mysql_fetch_assoc($rekap_absen);
+
     var_dump($absen);
 
     // Validasi data

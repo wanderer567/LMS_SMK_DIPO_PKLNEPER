@@ -37,7 +37,7 @@
                       <td>$r[no_telp]</td>
                       <td>$r[email]</td>
                       <td>".date('d-m-Y', strtotime($r['kerjasama_mulai']))." s/d ".date('d-m-Y', strtotime($r['kerjasama_selesai']))."</td>
-                      <td>$r[status]</td>";
+                      <td>".(($r['status'] == 1) ? 'Aktif' : 'Tidak Aktif')."</td>";
                       if($_SESSION['level']!='kepala'){
                 echo "<td><center>
                         <a class='btn btn-primary btn-xs' title='Detail Data' href='?view=industrimitra&act=detail&id=$r[id_industri_mitra]'><span class='glyphicon glyphicon-search'></span></a>

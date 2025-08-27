@@ -148,7 +148,7 @@
                     <tr><th>Kerjasama Mulai</th><td><input type='date' class='form-control' name='i' value='$s[kerjasama_mulai]' required></td></tr>
                     <tr><th>Kerjasama Selesai</th><td><input type='date' class='form-control' name='j' value='$s[kerjasama_selesai]' required></td></tr>
                     <tr><th>Status</th><td>";
-                        if ($s['status']=='Aktif'){
+                        if ($s['status']==1){
                             echo "<input type='radio' name='k' value='Aktif' checked> Aktif
                                   <input type='radio' name='k' value='Nonaktif'> Nonaktif";
                         }else{
@@ -190,7 +190,7 @@
                     <tr><th>Deskripsi</th><td>$s[deskripsi]</td></tr>
                     <tr><th>Kerjasama Mulai</th><td>".date('d-m-Y', strtotime($s['kerjasama_mulai']))."</td></tr>
                     <tr><th>Kerjasama Selesai</th><td>".date('d-m-Y', strtotime($s['kerjasama_selesai']))."</td></tr>
-                    <tr><th>Status</th><td>".(($r['status'] == 1) ? 'Aktif' : 'Tidak Aktif')."</td></tr>
+                    <tr><th>Status</th><td>".(($s['status'] == 1) ? 'Aktif' : 'Tidak Aktif')."</td></tr>
                   </tbody>
                   </table>
                 </div>

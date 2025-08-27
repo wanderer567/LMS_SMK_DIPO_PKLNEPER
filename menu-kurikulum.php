@@ -47,7 +47,7 @@
     <li><a href="index.php?view=rekap_absen_pertemuan"><i class="fa fa-list" aria-hidden="true"></i> <span>Rekap Absensi Guru</span></a></li>
     <!-- <li><a href="index.php?view=rekapguru"><i class="fa fa-list" aria-hidden="true"></i> <span>Rekap Absensi Guru</span></a></li> -->
     <li><a href="index.php?view=refleksiguru"><i class="fa fa-thumbs-up" aria-hidden="true"></i><span>Hasil Refleksi</span></a></li>
-    <li><a href="index.php?view=industrimitra"><i class="fa fa-thumbs-up" aria-hidden="true"></i><span>Hasil Refleksi</span></a></li>
+    <li><a href="index.php?view=industrimitra"><i class="fa fa-building" aria-hidden="true"></i><span>Industri Mitra</span></a></li>
     <li><a href="index.php?view=dokumentasiguru"><i class="fa fa-book"></i> <span>Documentation</span></a></li>
   </ul>
 </section>

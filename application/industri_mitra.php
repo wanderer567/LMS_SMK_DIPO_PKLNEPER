@@ -80,16 +80,16 @@
                 <div class='col-md-12'>
                   <table class='table table-condensed table-bordered'>
                   <tbody>
-                    <tr><th>Nama Perusahaan</th><td><input type='text' class='form-control' name='a'></td></tr>
-                    <tr><th>Bidang Usaha</th><td><input type='text' class='form-control' name='b'></td></tr>
-                    <tr><th>Alamat</th><td><textarea class='form-control' name='c'></textarea></td></tr>
-                    <tr><th>Kontak Person</th><td><input type='text' class='form-control' name='d'></td></tr>
-                    <tr><th>No Telp</th><td><input type='text' class='form-control' name='e'></td></tr>
+                    <tr><th>Nama Perusahaan</th><td><input type='text' class='form-control' name='a' required></td></tr>
+                    <tr><th>Bidang Usaha</th><td><input type='text' class='form-control' name='b' required></td></tr>
+                    <tr><th>Alamat</th><td><textarea class='form-control' name='c' required></textarea></td></tr>
+                    <tr><th>Kontak Person</th><td><input type='text' class='form-control' name='d' required></td></tr>
+                    <tr><th>No Telp</th><td><input type='text' class='form-control' name='e' required></td></tr>
                     <tr><th>Email</th><td><input type='email' class='form-control' name='f'></td></tr>
                     <tr><th>Website</th><td><input type='text' class='form-control' name='g'></td></tr>
                     <tr><th>Deskripsi</th><td><textarea class='form-control' name='h'></textarea></td></tr>
-                    <tr><th>Kerjasama Mulai</th><td><input type='date' class='form-control' name='i'></td></tr>
-                    <tr><th>Kerjasama Selesai</th><td><input type='date' class='form-control' name='j'></td></tr>
+                    <tr><th>Kerjasama Mulai</th><td><input type='date' class='form-control' name='i' required></td></tr>
+                    <tr><th>Kerjasama Selesai</th><td><input type='date' class='form-control' name='j' required></td></tr>
                     <tr><th>Status</th><td>
                         <input type='radio' name='k' value='1' checked> Aktif
                         <input type='radio' name='k' value='0'> Nonaktif

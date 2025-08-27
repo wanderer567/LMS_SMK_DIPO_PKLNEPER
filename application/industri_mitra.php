@@ -149,11 +149,11 @@
                     <tr><th>Kerjasama Selesai</th><td><input type='date' class='form-control' name='j' value='$s[kerjasama_selesai]' required></td></tr>
                     <tr><th>Status</th><td>";
                         if ($s['status']==1){
-                            echo "<input type='radio' name='k' value='Aktif' checked> Aktif
-                                  <input type='radio' name='k' value='Nonaktif'> Nonaktif";
+                            echo "<input type='radio' name='k' value='1' checked> Aktif
+                                  <input type='radio' name='k' value='0'> Nonaktif";
                         }else{
-                            echo "<input type='radio' name='k' value='Aktif'> Aktif
-                                  <input type='radio' name='k' value='Nonaktif' checked> Nonaktif";
+                            echo "<input type='radio' name='k' value='1'> Aktif
+                                  <input type='radio' name='k' value='0' checked> Nonaktif";
                         }
                     echo "</td></tr>
                   </tbody>

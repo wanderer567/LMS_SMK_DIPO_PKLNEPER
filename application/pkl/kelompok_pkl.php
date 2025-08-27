@@ -28,22 +28,25 @@
                     </thead>
                     <tbody>
                         <?php
-                        $tampil = mysql_query("SELECT k.*, 
-                                            j.nama_jurusan, 
-                                            g.nama_guru,
-                                            c.nama_kelas 
-                                    FROM rb_kelompok_pkl k
-                                    LEFT JOIN rb_jurusan j ON k.id_jurusan=j.kode_jurusan
-                                    LEFT JOIN rb_guru g ON k.nip_guru_pembimbing=g.nip
-                                    LEFT JOIN rb_kelas c ON k.kode_kelas=c.kode_kelas
-                                    ORDER BY k.id_kelompok_pkl DESC");
+                      $tampil = mysql_query("SELECT k.*, 
+                      j.nama_jurusan, 
+                      g.nama_guru,
+                      c.nama_kelas,
+                      im.nama_perusahaan
+               FROM rb_kelompok_pkl k
+               LEFT JOIN rb_jurusan j ON k.id_jurusan = j.kode_jurusan
+               LEFT JOIN industri_mitra im ON k.tempat_pkl = im.id_industri_mitra
+               LEFT JOIN rb_guru g ON k.nip_guru_pembimbing = g.nip
+               LEFT JOIN rb_kelas c ON k.kode_kelas = c.kode_kelas
+               ORDER BY k.id_kelompok_pkl DESC");
+
                         $no = 1;
                         while ($r = mysql_fetch_array($tampil)) {
                             echo "<tr>
                         <td>$no</td>
                         <td>" . $r['nama_kelas'] . "</td>
                         <td>" . $r['nama_jurusan'] . "</td>
-                        <td>" . $r['tempat_pkl'] . "</td>
+                        <td>" . $r['nama_perusahaan'] . "</td>
                         <td>" . $r['mulai_pkl'] . "</td>
                         <td>" . $r['selesai_pkl'] . "</td>
                         <td>" . $r['nama_instruktur_pkl'] . "</td>
@@ -146,16 +149,16 @@
 
 <tr>
     <th>Mulai PKL</th>
-    <td><input type='date' class='form-control' name='mulai_pkl' value='" . $s[' mulai_pkl'] . "' required></td>
+    <td><input type='date' class='form-control' name='mulai_pkl' value='" . $s['mulai_pkl'] . "' required></td>
 </tr>
 <tr>
     <th>Selesai PKL</th>
-    <td><input type='date' class='form-control' name='selesai_pkl' value='" . $s[' selesai_pkl'] . "' required></td>
+    <td><input type='date' class='form-control' name='selesai_pkl' value='" . $s['selesai_pkl'] . "' required></td>
 </tr>
 
 <tr>
     <th>Nama Instruktur</th>
-    <td><input type='text' class='form-control' name='nama_instruktur_pkl' value='" . $s[' nama_instruktur_pkl'] . "'
+    <td><input type='text' class='form-control' name='nama_instruktur_pkl' value='" . $s['nama_instruktur_pkl'] . "'
             required></td>
 </tr>
 
@@ -167,7 +170,7 @@
     $guru = mysql_query("SELECT * FROM rb_guru");
     while ($g = mysql_fetch_array($guru)) {
         $selected = ($s['nip_guru_pembimbing'] == $g['nip']) ? 'selected' : '';
-        echo "<option value='" . $g[' nip'] . "' $selected>" . $g['nama_guru'] . " (" . $g['nip'] . ")</option>";
+        echo "<option value='" . $g['nip'] . "' $selected>" . $g['nama_guru'] . " (" . $g['nip'] . ")</option>";
     }
     echo " </select>
     </td>
@@ -222,7 +225,7 @@ VALUES
     $kelas = mysql_query("SELECT * FROM rb_kelas WHERE LOWER(nama_kelas) LIKE
                                         'xii%'");
     while ($k = mysql_fetch_array($kelas)) {
-        echo "<option value='" . $k[' kode_kelas'] . "'>" . $k['nama_kelas'] . "</option>";
+        echo "<option value='" . $k['kode_kelas'] . "'>" . $k['nama_kelas'] . "</option>";
     }
     echo "
                                     </select>
@@ -236,7 +239,7 @@ VALUES
                                         <option value='' disabled selected>-- Pilih Jurusan --</option>";
     $jurusan = mysql_query("SELECT * FROM rb_jurusan");
     while ($j = mysql_fetch_array($jurusan)) {
-        echo "<option value='" . $j[' kode_jurusan'] . "'>" . $j['nama_jurusan'] . "</option>";
+        echo "<option value='" . $j['kode_jurusan'] . "'>" . $j['nama_jurusan'] . "</option>";
     }
     echo "
                                     </select>
@@ -280,7 +283,7 @@ VALUES
                                         <option value='' disabled selected>-- Pilih Guru Pembimbing --</option>";
     $guru = mysql_query("SELECT * FROM rb_guru");
     while ($g = mysql_fetch_array($guru)) {
-        echo "<option value='" . $g[' nip'] . "'>" . $g['nama_guru'] . " (" . $g['nip'] . ")
+        echo "<option value='" . $g['nip'] . "'>" . $g['nama_guru'] . " (" . $g['nip'] . ")
                                         </option>";
     }
     echo "

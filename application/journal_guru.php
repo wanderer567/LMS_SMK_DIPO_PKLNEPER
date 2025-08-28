@@ -443,6 +443,7 @@ while ($r = mysql_fetch_array($tampil)) {
   }
 
   if (isset($_GET['hapus'])) {
+    var_dump('sjhsj');
     // $tahun_akademik = mysql_fetch_array("SELECT * FROM rb_absensi_siswa WHERE kodejdwl = '$_GET[jdwl]' AND tanggal = '$_GET[tgl]'");
     // echo "SELECT * FROM rb_absensi_siswa WHERE kodejdwl = '$_GET[jdwl]' AND tanggal = '$_GET[tgl]'";
     
@@ -473,7 +474,7 @@ while ($r = mysql_fetch_array($tampil)) {
     // echo"DELETE FROM rb_forum_topic WHERE judul_topic='$data[materi]";
     // Redirect ke halaman sebelumnya
     echo "<script>document.location='index.php?view=journalguru&act=lihat&id=$_GET[id]&tahun=$_GET[tahun]&$_GET[kode_kelas]';</script>";
-    echo "<script>history.back();</script>";
+    // echo "<script>history.back();</script>";
   }
 
 

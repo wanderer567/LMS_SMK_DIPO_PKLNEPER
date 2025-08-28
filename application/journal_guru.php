@@ -468,10 +468,12 @@ while ($r = mysql_fetch_array($tampil)) {
     // Hapus data dari database
     mysql_query("DELETE FROM rb_journal_list WHERE id_journal='$_GET[hapus]'");
     mysql_query("DELETE FROM rb_forum_topic WHERE judul_topic='$data[materi]'");
+    mysql_query("DELETE FROM rb_pemberitahuan_guru WHERE id_journal='$_GET[hapus]'");
     mysql_query("DELETE FROM rb_absensi_siswa WHERE kodejdwl='$_GET[jdwl]' AND tanggal='$_GET[tgl]'");
     // echo"DELETE FROM rb_forum_topic WHERE judul_topic='$data[materi]";
     // Redirect ke halaman sebelumnya
     // echo "<script>document.location='index.php?view=journalguru&act=lihat&id=$_GET[jdwl]';</script>";
+    echo "<script>history.back();</script>";
   }
 
 

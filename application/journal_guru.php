@@ -443,7 +443,6 @@ while ($r = mysql_fetch_array($tampil)) {
   }
 
   if (isset($_GET['hapus'])) {
-    var_dump('sjhsj');
     // $tahun_akademik = mysql_fetch_array("SELECT * FROM rb_absensi_siswa WHERE kodejdwl = '$_GET[jdwl]' AND tanggal = '$_GET[tgl]'");
     // echo "SELECT * FROM rb_absensi_siswa WHERE kodejdwl = '$_GET[jdwl]' AND tanggal = '$_GET[tgl]'";
     

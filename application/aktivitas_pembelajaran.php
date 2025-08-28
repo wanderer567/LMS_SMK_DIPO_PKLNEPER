@@ -206,13 +206,28 @@
                   isset($_POST['peringatkan']) && $_POST['users'] == $r['users'] &&
                   $_POST['kodejdwl'] == $r['kodejdwl'] && $_POST['jam_ke'] == $r['jam_ke']
                 ) {
+
                   // Mendapatkan NIP pengguna
                   $nip = mysql_real_escape_string($_POST['users']); // Menyantisisasi input
             
                   $pesan = 'Segera Absen Muridnya';
                   $tanggal = date('Y-m-d H:i:s');
 
-                  $insertResult = mysql_query("INSERT INTO rb_pemberitahuan_guru VALUES (null, '$nip', '$pesan', 0, '$r[kode_kelas]', '$r[kode_pelajaran]', '$r[kodejdwl]', '$r[id_journal]', '$r[tanggal]', '$r[jam_ke]', '$tanggal')");
+                  $insertResult = mysql_query("INSERT INTO rb_pemberitahuan_guru VALUES (
+                              NULL, 
+                              '$nip', 
+                              '$pesan', 
+                              0, 
+                              '{$r['kode_kelas']}', 
+                              '{$r['kode_pelajaran']}', 
+                              '{$r['kodejdwl']}', 
+                              '{$r['id_journal']}', 
+                              '{$r['tanggal']}', 
+                              '{$r['jam_ke']}', 
+                              '$tanggal'
+                          )
+                      ") or die("MySQL Error: " . mysql_error());
+
 
                   echo "<script>document.location='index.php?view=aktivitaspembelajaran';</script>";
                 }

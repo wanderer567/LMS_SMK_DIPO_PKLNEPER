@@ -37,7 +37,7 @@
                       <td>$r[no_telp]</td>
                       <td>$r[email]</td>
                       <td>".date('d-m-Y', strtotime($r['kerjasama_mulai']))." s/d ".date('d-m-Y', strtotime($r['kerjasama_selesai']))."</td>
-                      <td>$r[status]</td>";
+                      <td>".(($r['status'] == 1) ? 'Aktif' : 'Tidak Aktif')."</td>";
                       if($_SESSION['level']!='kepala'){
                 echo "<td><center>
                         <a class='btn btn-primary btn-xs' title='Detail Data' href='?view=industrimitra&act=detail&id=$r[id_industri_mitra]'><span class='glyphicon glyphicon-search'></span></a>
@@ -137,23 +137,23 @@
                 <div class='col-md-12'>
                   <table class='table table-condensed table-bordered'>
                   <tbody>
-                    <tr><th>Nama Perusahaan</th><td><input type='text' class='form-control' name='a' value='$s[nama_perusahaan]'></td></tr>
-                    <tr><th>Bidang Usaha</th><td><input type='text' class='form-control' name='b' value='$s[bidang_usaha]'></td></tr>
-                    <tr><th>Alamat</th><td><textarea class='form-control' name='c'>$s[alamat]</textarea></td></tr>
-                    <tr><th>Kontak Person</th><td><input type='text' class='form-control' name='d' value='$s[kontak_person]'></td></tr>
-                    <tr><th>No Telp</th><td><input type='text' class='form-control' name='e' value='$s[no_telp]'></td></tr>
+                    <tr><th>Nama Perusahaan</th><td><input type='text' class='form-control' name='a' value='$s[nama_perusahaan]' required></td></tr>
+                    <tr><th>Bidang Usaha</th><td><input type='text' class='form-control' name='b' value='$s[bidang_usaha]' required></td></tr>
+                    <tr><th>Alamat</th><td><textarea class='form-control' name='c' required>$s[alamat]</textarea></td></tr>
+                    <tr><th>Kontak Person</th><td><input type='text' class='form-control' name='d' value='$s[kontak_person]' required></td></tr>
+                    <tr><th>No Telp</th><td><input type='text' class='form-control' name='e' value='$s[no_telp]' required></td></tr>
                     <tr><th>Email</th><td><input type='email' class='form-control' name='f' value='$s[email]'></td></tr>
                     <tr><th>Website</th><td><input type='text' class='form-control' name='g' value='$s[website]'></td></tr>
                     <tr><th>Deskripsi</th><td><textarea class='form-control' name='h'>$s[deskripsi]</textarea></td></tr>
-                    <tr><th>Kerjasama Mulai</th><td><input type='date' class='form-control' name='i' value='$s[kerjasama_mulai]'></td></tr>
-                    <tr><th>Kerjasama Selesai</th><td><input type='date' class='form-control' name='j' value='$s[kerjasama_selesai]'></td></tr>
+                    <tr><th>Kerjasama Mulai</th><td><input type='date' class='form-control' name='i' value='$s[kerjasama_mulai]' required></td></tr>
+                    <tr><th>Kerjasama Selesai</th><td><input type='date' class='form-control' name='j' value='$s[kerjasama_selesai]' required></td></tr>
                     <tr><th>Status</th><td>";
-                        if ($s['status']=='Aktif'){
-                            echo "<input type='radio' name='k' value='Aktif' checked> Aktif
-                                  <input type='radio' name='k' value='Nonaktif'> Nonaktif";
+                        if ($s['status']==1){
+                            echo "<input type='radio' name='k' value='1' checked> Aktif
+                                  <input type='radio' name='k' value='0'> Nonaktif";
                         }else{
-                            echo "<input type='radio' name='k' value='Aktif'> Aktif
-                                  <input type='radio' name='k' value='Nonaktif' checked> Nonaktif";
+                            echo "<input type='radio' name='k' value='1'> Aktif
+                                  <input type='radio' name='k' value='0' checked> Nonaktif";
                         }
                     echo "</td></tr>
                   </tbody>
@@ -190,7 +190,7 @@
                     <tr><th>Deskripsi</th><td>$s[deskripsi]</td></tr>
                     <tr><th>Kerjasama Mulai</th><td>".date('d-m-Y', strtotime($s['kerjasama_mulai']))."</td></tr>
                     <tr><th>Kerjasama Selesai</th><td>".date('d-m-Y', strtotime($s['kerjasama_selesai']))."</td></tr>
-                    <tr><th>Status</th><td>$s[status]</td></tr>
+                    <tr><th>Status</th><td>".(($s['status'] == 1) ? 'Aktif' : 'Tidak Aktif')."</td></tr>
                   </tbody>
                   </table>
                 </div>

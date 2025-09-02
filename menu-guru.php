@@ -15,7 +15,18 @@
     <li class="header" style="color:#fff; text-transform:uppercase; border-bottom:2px solid #00c0ef">MENU
       <?php echo $level; ?>
     </li>
-    
+
+    <?php
+
+    $query = mysql_query("SELECT * FROM rb_kelompok_pkl WHERE nip_guru_pembimbing='$_SESSION[id]'");
+
+    $isPembimbing = mysql_num_rows($query) > 0 ? true : false;
+
+
+    if ($isPembimbing) {
+      echo "<li><a href='https://pembimbing.demogmt.my.id/'><i class='fa fa-th-large'></i> <span>Halaman Pembimbing</span></a></li>";
+    }
+    ?>
     <?php
     // Dashboard menu
     $activeDashboard = ($_GET['view'] == '' || $_GET['view'] == 'index') ? 'active' : '';
@@ -29,7 +40,7 @@
       $tampil = mysql_fetch_array(mysql_query("SELECT * FROM rb_kelas ke JOIN rb_guru gu ON ke.nip=gu.nip WHERE ke.nip='$_SESSION[id]'"));
       $tahun = mysql_fetch_array(mysql_query("SELECT * FROM rb_tahun_akademik ORDER BY id_tahun_akademik DESC;
 "));
-      echo "<li class='treeview " . ($_GET['view'] == 'rekapabsensiswa' || $_GET['view'] == 'raportcetakuts'|| $_GET['view'] == 'extrakulikuler' || $_GET['view'] == 'prestasi' || $_GET['view'] == 'raport' || $_GET['view'] == 'raportcetak' ? 'active' : '') . "'>
+      echo "<li class='treeview " . ($_GET['view'] == 'rekapabsensiswa' || $_GET['view'] == 'raportcetakuts' || $_GET['view'] == 'extrakulikuler' || $_GET['view'] == 'prestasi' || $_GET['view'] == 'raport' || $_GET['view'] == 'raportcetak' ? 'active' : '') . "'>
       <a href='#'><i class='fa fa-user'></i> <span>Menu Wali Kelas</span><i class='fa fa-angle-left pull-right'></i></a>
       <ul class='treeview-menu'>
         <li><a href='index.php?view=rekapabsensiswa&tahun=$tahun[id_tahun_akademik]&kelas=$tampil[kode_kelas]'><i class='fa fa-th-large'></i> <span>Rekap Absensi
@@ -40,9 +51,9 @@
           <li><a href='index.php?view=raportcetak&tahun=$tahun[id_tahun_akademik]&id=$tampil[kode_kelas]'><i class='fa fa-circle-o'></i> Cetak Raport</a></li>
           </ul>
           </li>";
-          // <li><a href='index.php?view=raportuts&tahun=$tahun[id_tahun_akademik]&kelas=$tampil[kode_kelas]'><i class='fa fa-circle-o'></i> Data Nilai STS</a></li>
-          // <li><a href='index.php?view=raportcetakuts&tahun=$tahun[id_tahun_akademik]&id=$tampil[kode_kelas]'><i class='fa fa-circle-o'></i> Cetak Raport STS</a></li>
-          // <li><a href='index.php?view=raportsas&tahun=$tahun[id_tahun_akademik]&kelas=$tampil[kode_kelas]'><i class='fa fa-circle-o'></i> Data Nilai SAS</a></li>
+      // <li><a href='index.php?view=raportuts&tahun=$tahun[id_tahun_akademik]&kelas=$tampil[kode_kelas]'><i class='fa fa-circle-o'></i> Data Nilai STS</a></li>
+      // <li><a href='index.php?view=raportcetakuts&tahun=$tahun[id_tahun_akademik]&id=$tampil[kode_kelas]'><i class='fa fa-circle-o'></i> Cetak Raport STS</a></li>
+      // <li><a href='index.php?view=raportsas&tahun=$tahun[id_tahun_akademik]&kelas=$tampil[kode_kelas]'><i class='fa fa-circle-o'></i> Data Nilai SAS</a></li>
     }
 
     // Modul Mengajar
@@ -50,30 +61,30 @@
       <a href='#'><i class='fa fa-user'></i> <span>Modul Mengajar</span><i class='fa fa-angle-left pull-right'></i></a>
       <ul class='treeview-menu'>
         <li><a href='index.php?view=jadwalguru' class='" . ($_GET['view'] == 'jadwalguru' ? 'active' : '') . "'>Aktivitas Mengajar</a></li>";
-        if ($_GET['view'] == 'journalguru') {
-          $idjr = $_GET['id'];
-        } else {
-          $idjr = $_GET['jdwl'];
-        }
+    if ($_GET['view'] == 'journalguru') {
+      $idjr = $_GET['id'];
+    } else {
+      $idjr = $_GET['jdwl'];
+    }
 
-        $mapel = mysql_fetch_array(mysql_query("SELECT * FROM rb_jadwal_pelajaran WHERE kodejdwl=$idjr"));
-        if (
-          // isset($_GET['act']) && $_GET['act'] === 'lihat' &&
-          // isset($_GET['id']) &&
-          isset($_GET['tahun']) &&
-          isset($_GET['kode_kelas']) &&
-          ($_GET['view'] == 'journalguru' || $_GET['view'] == 'soal' || $_GET['view'] == 'raportuts' || $_GET['view'] == 'raportsas' || $_GET['view'] == 'raport')
-      ) {
-        // $idjr = $mapel['kodejdwl'];
-      
+    $mapel = mysql_fetch_array(mysql_query("SELECT * FROM rb_jadwal_pelajaran WHERE kodejdwl=$idjr"));
+    if (
+      // isset($_GET['act']) && $_GET['act'] === 'lihat' &&
+      // isset($_GET['id']) &&
+      isset($_GET['tahun']) &&
+      isset($_GET['kode_kelas']) &&
+      ($_GET['view'] == 'journalguru' || $_GET['view'] == 'soal' || $_GET['view'] == 'raportuts' || $_GET['view'] == 'raportsas' || $_GET['view'] == 'raport')
+    ) {
+      // $idjr = $mapel['kodejdwl'];
+    
       echo "
-      <li><a class=' ". ($_GET['view'] === 'raportuts' ? 'active' : '') ."' href='index.php?view=raportuts&act=listsiswa&jdwl={$idjr}&kd={$mapel[kode_pelajaran]}&kode_kelas={$mapel[kode_kelas]}&tahun={$_GET['tahun']}'>Nilai STS</a></li>
-      <li><a class= '". ($_GET['view'] === 'raportsas' ? 'active' : '') ."' href='index.php?view=raportsas&act=listsiswa&jdwl={$idjr}&kd={$mapel[kode_pelajaran]}&kode_kelas={$mapel[kode_kelas]}&tahun={$_GET['tahun']}'>Nilai SAS</a></li>
+      <li><a class=' " . ($_GET['view'] === 'raportuts' ? 'active' : '') . "' href='index.php?view=raportuts&act=listsiswa&jdwl={$idjr}&kd={$mapel[kode_pelajaran]}&kode_kelas={$mapel[kode_kelas]}&tahun={$_GET['tahun']}'>Nilai STS</a></li>
+      <li><a class= '" . ($_GET['view'] === 'raportsas' ? 'active' : '') . "' href='index.php?view=raportsas&act=listsiswa&jdwl={$idjr}&kd={$mapel[kode_pelajaran]}&kode_kelas={$mapel[kode_kelas]}&tahun={$_GET['tahun']}'>Nilai SAS</a></li>
       <li><a href='index.php?view=soal&act=listsoal&jdwl={$idjr}&kd={$mapel[kode_pelajaran]}&kode_kelas={$mapel[kode_kelas]}&tahun={$_GET['tahun']}'><span>Quiz/Ujian Online</span></a></li>
 
       ";
-    } 
-    echo"</ul>
+    }
+    echo "</ul>
     </li>";
     // <li><a href='index.php?view=raport&act=listsiswasikap&jdwl={$_GET['id']}&kd={$mapel[kode_pelajaran]}&id={$mapel[kode_kelas]}&tahun={$_GET['tahun']}'>Nilai Raport</a></li>
     

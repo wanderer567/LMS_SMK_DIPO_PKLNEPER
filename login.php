@@ -106,6 +106,7 @@ if (isset($_POST['login'])) {
     echo "<script>document.location='index.php';</script>";
   } elseif ($hitungguru >= 1) {
     $r = mysql_fetch_array($guru);
+    $_SESSION['password'] = $r['password'];
     $_SESSION['id'] = $r['nip'];
     $_SESSION['namalengkap'] = $r['nama_guru'];
     $_SESSION['level'] = 'guru';

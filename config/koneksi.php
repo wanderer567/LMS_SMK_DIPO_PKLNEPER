@@ -12,9 +12,9 @@ $database = "u610515881_db_diponegoro";
 
 
 $server2 = "127.0.0.1";
-$username2 = "diponegoro";
+$username2 = "diponegoro_db";
 $password2 = "diponegoro@123smk";
-$database2 = "db_diponegoro";
+$database2 = "diponegoro_db";
 
 $server3 = "127.0.0.1";
 $username3 = "diponegoro";

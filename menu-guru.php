@@ -24,7 +24,7 @@
 
 
     if ($isPembimbing) {
-      echo "<li><a href='https://pembimbing.demogmt.my.id/'><i class='fa fa-th-large'></i> <span>Halaman Pembimbing</span></a></li>";
+      echo "<li><a href='https://pembimbing.demogmt.my.id/'><i class='fa fa-user'></i> <span>Halaman Pembimbing</span></a></li>";
     }
     ?>
     <?php

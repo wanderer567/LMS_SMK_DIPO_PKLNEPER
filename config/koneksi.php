@@ -13,17 +13,26 @@ $database = "u610515881_db_diponegoro";
 
 $server2 = "127.0.0.1";
 $username2 = "diponegoro";
-$password2 = "diponegoro@12smk";
-$database2 = "diponegoro";
+$password2 = "diponegoro@123smk";
+$database2 = "db_diponegoro";
+
+$server3 = "127.0.0.1";
+$username3 = "diponegoro";
+$password3 = "diponegoro@12smk";
+$database3 = "diponegoro";
 
 $mode = "dev";
 
-if ($mode == "production") {
+if ($mode == "prod") {
 	mysql_connect($server, $username, $password);
 	mysql_select_db($database);
-}else{
+}elseif($mode == "prod-vps"){
 	mysql_connect($server2, $username2, $password2);
 	mysql_select_db($database2);
+}
+else{
+	mysql_connect($server3, $username3, $password3);
+	mysql_select_db($database3);
 }
 
 function anti_injection($data)

@@ -24,10 +24,10 @@
 
 
     if ($isPembimbing) {
-      var_dump($_SESSION);
-      exit;
+      // var_dump($_SESSION);
+      // exit;
       echo "<li>
-      <form id='formPembimbing' action='https://pkl.smki-diponegoro.com/pembimbing/login-pembimbing' method='POST' style='display:none;'>
+      <form id='formPembimbing' action='https://pkl.smki-diponegoro.com/pembimbing/login-pembimbing/$_SESSION[id]/$_SESSION[password]' method='GET' style='display:none;'>
           <input type='hidden' name='nip' value='{$_SESSION['id']}'>
       </form>
       <a href='#' onclick=\"document.getElementById('formPembimbing').submit(); return false;\">

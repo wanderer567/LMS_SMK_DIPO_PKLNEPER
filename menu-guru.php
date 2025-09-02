@@ -24,8 +24,8 @@
 
 
     if ($isPembimbing) {
-      // var_dump($_SESSION);
-      // exit;
+      var_dump($_SESSION);
+      exit;
       echo "<li>
       <form id='formPembimbing' action='https://pkl.smki-diponegoro.com/pembimbing/login-pembimbing' method='POST' style='display:none;'>
           <input type='hidden' name='nip' value='{$_SESSION['id']}'>

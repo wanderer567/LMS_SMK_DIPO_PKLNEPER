@@ -11,11 +11,13 @@ $password = "SMKI-Dipo@1";
 $database = "u610515881_db_diponegoro";
 
 
+// PRODUCTION VPS
 $server2 = "127.0.0.1";
 $username2 = "diponegoro_db";
 $password2 = "diponegoro@123smk";
 $database2 = "diponegoro_db";
 
+// DEVELOPMENT VPS
 $server3 = "127.0.0.1";
 $username3 = "diponegoro";
 $password3 = "diponegoro@12smk";

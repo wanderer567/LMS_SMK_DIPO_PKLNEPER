@@ -26,7 +26,7 @@
     if ($isPembimbing) {
 
       echo "<li>
-      <form id='formPembimbing' action='https://pkl.smki-diponegoro.com/api/login-pembimbing' method='POST' style='display:none;'>
+      <form id='formPembimbing' action='https://pkl.smki-diponegoro.com/pembimbing/login-pembimbing' method='POST' style='display:none;'>
           <input type='hidden' name='nip' value='{$_SESSION['id']}'>
       </form>
       <a href='#' onclick=\"document.getElementById('formPembimbing').submit(); return false;\">

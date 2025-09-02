@@ -24,7 +24,15 @@
 
 
     if ($isPembimbing) {
-      echo "<li><a href='https://pembimbing.demogmt.my.id/'><i class='fa fa-user'></i> <span>Halaman Pembimbing</span></a></li>";
+
+      echo "<li>
+        <form id='formPembimbing' action='https://pkl.smki-diponegoro/api/login-pembimbing' method='POST' style='display:none;'>
+            <input type='hidden' name='nip' value='<?= $_SESSION[id]; ?>'>
+        </form>
+        <a href='#' onclick='document.getElementById('formPembimbing').submit();'>
+            <i class='fa fa-user'></i> <span>Halaman Pembimbing</span>
+        </a>
+    </li>";
     }
     ?>
     <?php

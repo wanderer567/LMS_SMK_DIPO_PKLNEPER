@@ -189,9 +189,9 @@
 
 } elseif ($_GET['act'] == 'tambah') {
 
+    // (kode_kelas, id_jurusan, tempat_pkl, mulai_pkl, selesai_pkl, nama_instruktur_pkl, nip_guru_pembimbing)
     if (isset($_POST['tambah'])) {
-        mysql_query("INSERT INTO rb_kelompok_pkl
-(kode_kelas, id_jurusan, tempat_pkl, mulai_pkl, selesai_pkl, nama_instruktur_pkl, nip_guru_pembimbing)
+        mysql_query("INSERT INTO rb_kelompok_pkl 
 VALUES
 (NULL,
 '" . $_POST['kode_kelas'] . "',

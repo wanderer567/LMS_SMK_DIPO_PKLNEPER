@@ -90,8 +90,7 @@
 }elseif($_GET['act']=='tambah'){
 
     if (isset($_POST['tambah'])) {
-        mysql_query("INSERT INTO rb_mata_pelajaran_pkl (nama_mapel) 
-                     VALUES (NULL,'".$_POST['nama_mapel']."')") 
+        mysql_query("INSERT INTO rb_mata_pelajaran_pkl VALUES (NULL,'".$_POST['nama_mapel']."')") 
         or die(mysql_error());
     
         echo "<script>document.location='index.php?view=master_mapel_pkl';</script>";

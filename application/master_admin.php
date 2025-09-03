@@ -106,7 +106,7 @@
     if (isset($_POST[tambah])){
       $data = md5($_POST[b]);
       $passs=hash("sha512",$data);
-      mysql_query("INSERT INTO rb_users VALUES('','$_POST[a]','$passs','$_POST[c]','$_POST[d]','$_POST[e]','$_POST[f]','superuser','Y')");
+      mysql_query("INSERT INTO rb_users VALUES(NULL,'$_POST[a]','$passs','$_POST[c]','$_POST[d]','$_POST[e]','$_POST[f]','superuser','Y')");
       echo "<script>document.location='index.php?view=admin';</script>";
     }
 

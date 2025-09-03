@@ -119,7 +119,7 @@
 } elseif ($_GET[act] == 'tambah') {
   if (isset($_POST[tambah])) {
     // $tanggalInput = date('Y-m-d H:i:s'); // Format sesuai dengan format yang diinginkan di database
-    mysql_query("INSERT INTO rb_jadwal_guru_piket VALUES('','$_POST[nip]','$_POST[hari]','$tanggalInput')");
+    mysql_query("INSERT INTO rb_jadwal_guru_piket VALUES(NULL,'$_POST[nip]','$_POST[hari]','$tanggalInput')");
     echo "<script>document.location='index.php?view=jadwalgurupiket';</script>";
   }
 

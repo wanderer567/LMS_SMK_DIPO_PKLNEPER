@@ -163,7 +163,7 @@
 }elseif($_GET[act]=='tambah'){
     if (isset($_POST[tambah])){
         $d = tgl_simpan($_POST[d]);
-        mysql_query("INSERT INTO rb_journal_list VALUES('','$_POST[jdwl]','$_POST[c]','$d','$_POST[e]','$_POST[f]','$_POST[g]','".date('Y-m-d H:i:s')."','$_SESSION[id]')");
+        mysql_query("INSERT INTO rb_journal_list VALUES(NULL,'$_POST[jdwl]','$_POST[c]','$d','$_POST[e]','$_POST[f]','$_POST[g]','".date('Y-m-d H:i:s')."','$_SESSION[id]')");
         echo "<script>document.location='index.php?view=journalkbm&act=lihat&id=$_POST[jdwl]';</script>";
     }
 

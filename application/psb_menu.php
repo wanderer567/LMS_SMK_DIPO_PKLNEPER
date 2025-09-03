@@ -126,7 +126,7 @@
             </div>";
 } elseif ($_GET[act] == 'tambah') {
   if (isset($_POST[tambah])) {
-    mysql_query("INSERT INTO rb_menu VALUES('','$_POST[a]','$_POST[b]','$_POST[c]','$_POST[d]','$_POST[e]','$_POST[f]','psb')");
+    mysql_query("INSERT INTO rb_menu VALUES(NULL,'$_POST[a]','$_POST[b]','$_POST[c]','$_POST[d]','$_POST[e]','$_POST[f]','psb')");
     echo "<script>document.location='index.php?view=psbmenu';</script>";
   }
 

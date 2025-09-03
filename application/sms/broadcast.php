@@ -27,7 +27,7 @@
                     }else{
                         $target = $s[no_telpon_ibu];
                     }
-                      mysql_query("INSERT INTO rb_sms VALUES('','$target','$_POST[b]')");
+                      mysql_query("INSERT INTO rb_sms VALUES(NULL,'$target','$_POST[b]')");
                   }
 
                     if ($_POST[aa]=='2'){ $ket = 'Orang Tua (Ayah)'; }elseif($_POST[aa]=='3'){ $ket = 'Orang Tua (Ibu)'; }else{}

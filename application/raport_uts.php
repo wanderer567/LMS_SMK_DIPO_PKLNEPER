@@ -130,9 +130,9 @@ cek_session_guru();
               mysql_query("UPDATE rb_nilai_uts SET angka_pengetahuan='$a', deskripsi='$b' where kodejdwl='$_POST[jdwl]' AND nisn='$nisn'");
             }else{
               // var_dump($POST['simpan']);
-              // echo "INSERT INTO rb_nilai_uts VALUES('','$_POST[jdwl]','$nisn','$a','$b','','','".date('Y-m-d H:i:s')."')";
+              // echo "INSERT INTO rb_nilai_uts VALUES(NULL,'$_POST[jdwl]','$nisn','$a','$b','','','".date('Y-m-d H:i:s')."')";
               // exit;
-              mysql_query("INSERT INTO rb_nilai_uts VALUES('','$_POST[jdwl]','$nisn','$a','$b','','','".date('Y-m-d H:i:s')."')");
+              mysql_query("INSERT INTO rb_nilai_uts VALUES(NULL,'$_POST[jdwl]','$nisn','$a','$b','','','".date('Y-m-d H:i:s')."')");
             }
           }
         }

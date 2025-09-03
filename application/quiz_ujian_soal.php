@@ -329,7 +329,7 @@ elseif ($_GET[act] == 'semuasoal') {
                             
 
   if (isset($_POST[essai])) {
-    mysql_query("INSERT INTO rb_pertanyaan_essai VALUES('','$_GET[idsoal]','$_POST[a]')");
+    mysql_query("INSERT INTO rb_pertanyaan_essai VALUES(NULL,'$_GET[idsoal]','$_POST[a]')");
     echo "<script>
   history.back();
   </script>";
@@ -337,7 +337,7 @@ elseif ($_GET[act] == 'semuasoal') {
   }
 
   if (isset($_POST[objektif])) {
-    mysql_query("INSERT INTO rb_pertanyaan_objektif VALUES('','$_GET[idsoal]','$_POST[a]','$_POST[b]','$_POST[c]','$_POST[d]','$_POST[e]','$_POST[f]','$_POST[g]')");
+    mysql_query("INSERT INTO rb_pertanyaan_objektif VALUES(NULL,'$_GET[idsoal]','$_POST[a]','$_POST[b]','$_POST[c]','$_POST[d]','$_POST[e]','$_POST[f]','$_POST[g]')");
     echo "<script>
     history.back();
   </script>";
@@ -664,7 +664,7 @@ if ($to['total'] > 0 && $es['total'] == 0) {
       mysql_query("UPDATE rb_nilai_pertanyaan_essai SET nilai_essai='$_POST[a]' where id_quiz_ujian='$_GET[idsoal]' AND nisn='$_GET[noinduk]'");
       echo "<script>document.location='index.php?view=soal&act=semuajawabansiswa&jdwl=$_GET[jdwl]&idsoal=$_GET[idsoal]&kode_kelas=$_GET[kode_kelas]&kd=$_GET[kd]&noinduk=$_GET[noinduk]';</script>";
     } else {
-      mysql_query("INSERT INTO rb_nilai_pertanyaan_essai VALUES('','$_GET[idsoal]','$_GET[noinduk]','$_POST[a]')");
+      mysql_query("INSERT INTO rb_nilai_pertanyaan_essai VALUES(NULL,'$_GET[idsoal]','$_GET[noinduk]','$_POST[a]')");
       echo "<script>document.location='index.php?view=soal&act=semuajawabansiswa&jdwl=$_GET[jdwl]&idsoal=$_GET[idsoal]&kode_kelas=$_GET[kode_kelas]&kd=$_GET[kd]&noinduk=$_GET[noinduk]';</script>";
     }
   }
@@ -743,7 +743,7 @@ $data = mysql_query("SELECT * FROM rb_nilai_quiz WHERE nisn='$_GET[noinduk]' AND
 //     echo "kesini";
 //   }else{
 
-//     $nilai_akhir = mysql_query("INSERT INTO rb_nilai_quiz VALUES('','$_GET[idsoal]','$so[id_kategori_quiz_ujian]', '$_GET[noinduk]', '$akhir')");
+//     $nilai_akhir = mysql_query("INSERT INTO rb_nilai_quiz VALUES(NULL,'$_GET[idsoal]','$so[id_kategori_quiz_ujian]', '$_GET[noinduk]', '$akhir')");
 //     echo "<script>history.back()</script>";
 //   }
 
@@ -757,9 +757,9 @@ $data = mysql_query("SELECT * FROM rb_nilai_quiz WHERE nisn='$_GET[noinduk]' AND
     echo "<script>history.back()</script>";
   }else{
     // echo "cel";
-    // echo "INSERT INTO rb_nilai_quiz VALUES('','$_GET[idsoal]','$_GET[jdwl]', '$so[id_kategori_quiz_ujian]','$_GET[noinduk]', '$akhir')";
+    // echo "INSERT INTO rb_nilai_quiz VALUES(NULL,'$_GET[idsoal]','$_GET[jdwl]', '$so[id_kategori_quiz_ujian]','$_GET[noinduk]', '$akhir')";
     // exit;
-    $nilai_akhir = mysql_query("INSERT INTO rb_nilai_quiz VALUES('','$_GET[idsoal]','$_GET[jdwl]', '$so[id_kategori_quiz_ujian]','$_GET[noinduk]', '$akhir')");
+    $nilai_akhir = mysql_query("INSERT INTO rb_nilai_quiz VALUES(NULL,'$_GET[idsoal]','$_GET[jdwl]', '$so[id_kategori_quiz_ujian]','$_GET[noinduk]', '$akhir')");
     echo "<script>history.back()</script>";
   }
 } elseif(!$hasil && $nilaiessai != 0 && !$quiz){
@@ -769,7 +769,7 @@ $data = mysql_query("SELECT * FROM rb_nilai_quiz WHERE nisn='$_GET[noinduk]' AND
     echo "<script>history.back()</script>";
   }else{
   
-    $nilai_akhir = mysql_query("INSERT INTO rb_nilai_quiz VALUES('','$_GET[idsoal]','$_GET[jdwl]','$so[id_kategori_quiz_ujian]', '$_GET[noinduk]', '$akhir')");
+    $nilai_akhir = mysql_query("INSERT INTO rb_nilai_quiz VALUES(NULL,'$_GET[idsoal]','$_GET[jdwl]','$so[id_kategori_quiz_ujian]', '$_GET[noinduk]', '$akhir')");
 
     echo "<script>history.back()</script>";
   }
@@ -782,7 +782,7 @@ $data = mysql_query("SELECT * FROM rb_nilai_quiz WHERE nisn='$_GET[noinduk]' AND
     // echo "kesini";
   }else{
 
-    $nilai_akhir = mysql_query("INSERT INTO rb_nilai_quiz VALUES('','$_GET[idsoal]','$_GET[jdwl]','$so[id_kategori_quiz_ujian]', '$_GET[noinduk]', '$akhir')");
+    $nilai_akhir = mysql_query("INSERT INTO rb_nilai_quiz VALUES(NULL,'$_GET[idsoal]','$_GET[jdwl]','$so[id_kategori_quiz_ujian]', '$_GET[noinduk]', '$akhir')");
 
     echo "<script>history.back()</script>";
   }
@@ -1344,7 +1344,7 @@ echo "      </div>
       mysql_query("UPDATE rb_jawaban_essai SET jawaban_essai = '$_POST[a]' where nisn='$iden[nisn]' AND id_pertanyaan_essai='$_GET[idp]'");
     } else {
       $waktujawab = date("Y-m-d H:i:s");
-      mysql_query("INSERT INTO rb_jawaban_essai VALUES('','$iden[nisn]','$_GET[idp]','$_POST[a]','$waktujawab')");
+      mysql_query("INSERT INTO rb_jawaban_essai VALUES(NULL,'$iden[nisn]','$_GET[idp]','$_POST[a]','$waktujawab')");
     }
     echo "<script>document.location='index.php?view=soal&act=jawabsemuasoal&jdwl=$_GET[jdwl]&idsoal=$_GET[idsoal]&kode_kelas=$_GET[kode_kelas]&kd=$_GET[kd]';</script>";
   }

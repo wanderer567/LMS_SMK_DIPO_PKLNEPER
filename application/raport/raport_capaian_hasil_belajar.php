@@ -13,7 +13,7 @@ if ($_GET[act]==''){
             if ($cek >= '1'){
               mysql_query("UPDATE rb_nilai_sikap_semester SET spiritual_predikat='$a', spiritual_deskripsi='$b', sosial_predikat='$c', sosial_deskripsi='$d' where id_tahun_akademik='$_POST[tahun]' AND nisn='$nisn' AND kode_kelas='$_POST[kelas]'");
             }else{
-              mysql_query("INSERT INTO rb_nilai_sikap_semester VALUES('','$_POST[tahun]','$nisn','$_POST[kelas]','$a','$b','$c','$d','$_SESSION[id]','".date('Y-m-d H:i:s')."')");
+              mysql_query("INSERT INTO rb_nilai_sikap_semester VALUES(NULL,'$_POST[tahun]','$nisn','$_POST[kelas]','$a','$b','$c','$d','$_SESSION[id]','".date('Y-m-d H:i:s')."')");
             }
           } 
         }

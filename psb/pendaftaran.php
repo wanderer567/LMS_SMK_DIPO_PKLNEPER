@@ -58,7 +58,7 @@ if ($cek <= 0){
 			$tgllahir = anti_injection(tgl_simpan($_POST['tgllahir']));
 			$status = $d[status];
 			mysql_query("UPDATE rb_psb_aktivasi SET proses='1' where kode_pendaftaran='$kode'");
-			mysql_query("INSERT INTO rb_psb_pendaftaran VALUES('','$kode','$a','$b','$c','$d','$e','$tgllahir','$f','$g','$h','$i','$j','$k','$l','$m','$n','$o','$p',
+			mysql_query("INSERT INTO rb_psb_pendaftaran VALUES(NULL,'$kode','$a','$b','$c','$d','$e','$tgllahir','$f','$g','$h','$i','$j','$k','$l','$m','$n','$o','$p',
 															   '$q','$r','$s','$a1','$b1','$c1','$d1','$e1','$f1','$g1','$h1','$i1','$j1',
 															   '$a2','$b2','$c2','$d2','$e2','$f2','$g2','$h2','$i2','$j2','$aa','$bb','$cc','$status','".date('Y-m-d H:i:s')."')");
 
@@ -69,7 +69,7 @@ if ($cek <= 0){
 			       	$umur = $_POST['sb'.$i];
 			       	$pendidikan = $_POST['sc'.$i];
 			        if (trim($nama) != ''){
-			       		mysql_query("INSERT INTO rb_psb_pendaftaran_saudara VALUES('','$idd','$nama','$umur','$pendidikan')");
+			       		mysql_query("INSERT INTO rb_psb_pendaftaran_saudara VALUES(NULL,'$idd','$nama','$umur','$pendidikan')");
 			       	}
 			     }
 			   }

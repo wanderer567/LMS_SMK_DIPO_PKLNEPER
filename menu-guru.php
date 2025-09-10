@@ -27,10 +27,7 @@
       // var_dump($_SESSION);
       // exit;
       echo "<li>
-      <form id='formPembimbing' action='https://pkl.smki-diponegoro.com/pembimbing/login-pembimbing/$_SESSION[id]/$_SESSION[password]' method='GET' style='display:none;'>
-          <input type='hidden' name='nip' value='{$_SESSION['id']}'>
-      </form>
-      <a href='#' onclick=\"document.getElementById('formPembimbing').submit(); return false;\">
+      <a href='https://pkl.smki-diponegoro.com/pembimbing/login'>
           <i class='fa fa-user'></i> <span>Halaman Pembimbing</span>
       </a>
   </li>";

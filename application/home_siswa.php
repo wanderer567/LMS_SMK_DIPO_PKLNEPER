@@ -423,7 +423,7 @@
 
   if (isset($_POST[komentar])) {
     $waktu = date("Y-m-d H:i:s");
-    mysql_query("INSERT INTO rb_forum_komentar VALUES('','$_GET[idtopic]','$_SESSION[id]','$_POST[a]','$waktu')");
+    mysql_query("INSERT INTO rb_forum_komentar VALUES(NULL,'$_GET[idtopic]','$_SESSION[id]','$_POST[a]','$waktu')");
     $kodejdwl = $_GET['kodejdwl'];
     $tanggal = $_GET['tanggal'];
     $jam_ke = $_GET['jam_ke'];

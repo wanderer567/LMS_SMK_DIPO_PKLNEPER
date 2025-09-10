@@ -142,7 +142,7 @@ if ($_GET[act] == '') {
             die('Query Error: ' . mysql_error());
           }
         } else {
-          $sql = "INSERT INTO rb_nilai_sas VALUES('', '$_POST[jdwl]', '$nisn', '$a', '$b', '$deskripsi_terendah', '" . date('Y-m-d H:i:s') . "')";
+          $sql = "INSERT INTO rb_nilai_sas VALUES(NULL, '$_POST[jdwl]', '$nisn', '$a', '$b', '$deskripsi_terendah', '" . date('Y-m-d H:i:s') . "')";
           if (!mysql_query($sql)) {
             die('Query Error: ' . mysql_error());
           }
@@ -152,7 +152,7 @@ if ($_GET[act] == '') {
     // var_dump($_POST);
     // exit;
 
-    // echo "INSERT INTO rb_nilai_sas VALUES('','$_POST[jdwl]','$nisn','$a','$b','".date('Y-m-d H:i:s')."')";
+    // echo "INSERT INTO rb_nilai_sas VALUES(NULL,'$_POST[jdwl]','$nisn','$a','$b','".date('Y-m-d H:i:s')."')";
     echo "<script>document.location='index.php?view=raportsas&act=listsiswa&jdwl=$_GET[jdwl]&kd=$_GET[kd]&kode_kelas=$_GET[kode_kelas]&tahun=$_GET[tahun]';</script>";
   }
 

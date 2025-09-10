@@ -144,7 +144,7 @@
 
 }elseif($_GET[act]=='tambah'){
     if (isset($_POST[tambah])){
-        mysql_query("INSERT INTO rb_kompetensi_dasar VALUES('','$_POST[jdwl]','$_POST[e]','$_POST[f]','".date('Y-m-d H:i:s')."')");
+        mysql_query("INSERT INTO rb_kompetensi_dasar VALUES(NULL,'$_POST[jdwl]','$_POST[e]','$_POST[f]','".date('Y-m-d H:i:s')."')");
         echo "<script>document.location='index.php?view=kompetensiguru&act=lihat&id=$_POST[jdwl]';</script>";
     }
 

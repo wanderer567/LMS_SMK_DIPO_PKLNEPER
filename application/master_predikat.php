@@ -111,7 +111,7 @@
             </div>";
 }elseif($_GET[act]=='tambah'){
     if (isset($_POST[tambah])){
-        mysql_query("INSERT INTO rb_predikat VALUES('','$_POST[aa]','$_POST[a]','$_POST[b]','$_POST[c]','$_POST[d]')");
+        mysql_query("INSERT INTO rb_predikat VALUES(NULL,'$_POST[aa]','$_POST[a]','$_POST[b]','$_POST[c]','$_POST[d]')");
         echo "<script>document.location='index.php?view=predikat';</script>";
     }
 

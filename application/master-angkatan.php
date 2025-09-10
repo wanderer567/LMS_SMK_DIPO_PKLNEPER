@@ -80,7 +80,7 @@
             </div>";
 }elseif($_GET[act]=='tambah'){
     if (isset($_POST[tambah])){
-        mysql_query("INSERT INTO rb_angkatan VALUES('','$_POST[a]')");
+        mysql_query("INSERT INTO rb_angkatan VALUES(NULL,'$_POST[a]')");
         echo "<script>document.location='index.php?view=angkatan';</script>";
     }
 

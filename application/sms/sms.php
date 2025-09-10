@@ -7,7 +7,7 @@
                 </div>
               <div class='box-body'>";
               		if (isset($_POST[kirim])){
-						$hasil = mysql_query("INSERT INTO rb_sms VALUES('','$_POST[a]','$_POST[b]')");
+						$hasil = mysql_query("INSERT INTO rb_sms VALUES(NULL,'$_POST[a]','$_POST[b]')");
 						if ($hasil){
 							echo "<div class='alert alert-success alert-dismissible fade in' role='alert'> 
 									<button type='button' class='close' data-dismiss='alert' aria-label='Close'>

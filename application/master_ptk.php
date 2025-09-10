@@ -82,7 +82,7 @@
             </div>";
 }elseif($_GET[act]=='tambah'){
     if (isset($_POST[tambah])){
-        mysql_query("INSERT INTO rb_jenis_ptk VALUES('','$_POST[a]','$_POST[b]')");
+        mysql_query("INSERT INTO rb_jenis_ptk VALUES(NULL,'$_POST[a]','$_POST[b]')");
         echo "<script>document.location='index.php?view=ptk';</script>";
     }
 

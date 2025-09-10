@@ -72,7 +72,7 @@
                 } else {
                   $kode = "SMP-" . date('YmdHis');
                 }
-                mysql_query("INSERT INTO rb_psb_aktivasi VALUES('','$kode','$_POST[nama]','$_POST[status]','0','" . date('Y-m-d H:i:s') . "')");
+                mysql_query("INSERT INTO rb_psb_aktivasi VALUES(NULL,'$kode','$_POST[nama]','$_POST[status]','0','" . date('Y-m-d H:i:s') . "')");
                 echo "<script>document.location='index.php?view=psbaktivasi';</script>";
               }
 

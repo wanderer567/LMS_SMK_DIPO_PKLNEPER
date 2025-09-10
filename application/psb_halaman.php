@@ -87,7 +87,7 @@
 }elseif($_GET[act]=='tambah'){
     if (isset($_POST[tambah])){
         $judul = seo_title($_POST[a]);
-        mysql_query("INSERT INTO rb_halaman VALUES('','$_POST[a]','$judul','$_POST[b]','$_SESSION[id]','journal')");
+        mysql_query("INSERT INTO rb_halaman VALUES(NULL,'$_POST[a]','$judul','$_POST[b]','$_SESSION[id]','journal')");
         echo "<script>document.location='index.php?view=psbhalaman';</script>";
     }
 

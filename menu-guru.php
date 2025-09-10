@@ -28,7 +28,7 @@
       // exit;
       echo "<li>
       <a href='https://pkl.smki-diponegoro.com/pembimbing/login'>
-          <i class='fa fa-user'></i> <span>Halaman Pembimbing</span>
+          <i class='fa fa-user'></i> <span>Halaman Pembimbing111</span>
       </a>
   </li>";
   

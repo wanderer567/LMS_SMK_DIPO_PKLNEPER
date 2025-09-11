@@ -182,7 +182,7 @@
                     <tr><th scope='row'>Kode Pos</th>               <td><input type='text' class='form-control' name='ap' required></td></tr>
                     <tr><th scope='row'>NUPTK</th>                  <td><input type='text' class='form-control' name='aq'></td></tr>
                     <tr><th scope='row'>Bidang Studi</th>           <td><input type='text' class='form-control' name='ar'></td></tr>
-                    <tr><th scope='row'>Jenis PTK</th>              <td><select class='form-control' name='as' id='id_jenis_ptk'> 
+                    <tr><th scope='row'>Jenis PTK</th>              <td><select class='form-control' name='as' id='id_jenis_ptk' required> 
                                                                           <option value='0' selected>- Pilih Jenis PTK -</option>";
   $ptk = mysql_query("SELECT * FROM rb_jenis_ptk");
   while ($a = mysql_fetch_array($ptk)) {
@@ -190,7 +190,7 @@
   }
   echo "</select></td></tr>
                     <tr><th scope='row'>Tugas Tambahan</th>         <td><input type='text' class='form-control' name='at'></td></tr>
-                    <tr><th scope='row'>Status Pegawai</th>         <td><select class='form-control' name='au'> 
+                    <tr><th scope='row'>Status Pegawai</th>         <td><select class='form-control' name='au' required> 
                                                                           <option value='0' selected>- Pilih Status Kepegawaian -</option>";
   $status_kepegawaian = mysql_query("SELECT * FROM rb_status_kepegawaian");
   while ($a = mysql_fetch_array($status_kepegawaian)) {
@@ -463,7 +463,7 @@
                     <tr><th scope='row'>Kode Pos</th>               <td><input type='text' class='form-control' value='$s[kode_pos]' name='ap' required></td></tr>
                     <tr><th scope='row'>NUPTK</th>                  <td><input type='text' class='form-control' value='$s[nuptk]' name='aq'></td></tr>
                     <tr><th scope='row'>Bidang Studi</th>           <td><input type='text' class='form-control' value='$s[pengawas_bidang_studi]' name='ar'></td></tr>
-                    <tr><th scope='row'>Jenis PTK</th>              <td><select class='form-control' name='as'> 
+                    <tr><th scope='row'>Jenis PTK</th>              <td><select class='form-control' name='as' required> 
                                                                           <option value='0' selected>- Pilih Jenis PTK -</option>";
   $ptk = mysql_query("SELECT * FROM rb_jenis_ptk");
   while ($a = mysql_fetch_array($ptk)) {
@@ -475,7 +475,7 @@
   }
   echo "</select></td></tr>
                     <tr><th scope='row'>Tugas Tambahan</th>         <td><input type='text' class='form-control' value='$s[tugas_tambahan]' name='at'></td></tr>
-                    <tr><th scope='row'>Status Pegawai</th>         <td><select class='form-control' name='au'> 
+                    <tr><th scope='row'>Status Pegawai</th>         <td><select class='form-control' name='au' required> 
                                                                           <option value='0' selected>- Pilih Status Kepegawaian -</option>";
   $status_kepegawaian = mysql_query("SELECT * FROM rb_status_kepegawaian");
   while ($a = mysql_fetch_array($status_kepegawaian)) {

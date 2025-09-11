@@ -52,7 +52,7 @@
                             <center>
                               <a class='btn btn-info btn-xs' title='Lihat Detail' href='?view=guru&act=detailguru&id=$r[nip]'><span class='glyphicon glyphicon-search'></span></a>
                               <a class='btn btn-success btn-xs' title='Edit Data' href='?view=guru&act=editguru&id=$r[nip]'><span class='glyphicon glyphicon-edit'></span></a>
-                              <a class='btn btn-danger btn-xs' title='Delete Data' href='?view=guru&hapus=".$r['nip']."' onclick='return confirm(\'Yakin ingin menghapus data ini?\')'><span class='glyphicon glyphicon-remove'></span></a>
+                              <a class='btn btn-danger btn-xs btn-delete' title='Delete Data' href='?view=guru&hapus=".$r['nip']."'><span class='glyphicon glyphicon-remove'></span></a>
                             </center>
                           </td>";
                     } else {
@@ -926,4 +926,21 @@ WHERE nip = '$nip' AND status = 1") or die("Query Error: " . mysql_error());
       });
     });
   });
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const deleteButtons = document.querySelectorAll(".btn-delete");
+  
+  deleteButtons.forEach(function(button) {
+    button.addEventListener("click", function(e) {
+      e.preventDefault(); // stop link langsung jalan
+      const url = this.getAttribute("data-url");
+      
+      if (confirm("Yakin ingin menghapus data ini?")) {
+        window.location.href = url;
+      }
+    });
+  });
+});
 </script>

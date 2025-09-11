@@ -256,6 +256,12 @@ if (mysql_num_rows($cek_wali) > 0) {
             echo "<div class='row'>";
             include "application/pkl/master_mata_pelajaran_pkl.php";
             echo "</div>";
+          } elseif ($_GET[view] == 'hari_libur_nasional') {
+            $_SESSION['is_kurikulum'];
+            // cek_session_admin();
+            echo "<div class='row'>";
+            include "application/pkl/hari_libur_nasional.php";
+            echo "</div>";
           } elseif ($_GET[view] == 'psbmenu') {
             cek_session_admin();
             echo "<div class='row'>";

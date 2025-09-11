@@ -102,10 +102,11 @@ if (isset($_POST['login'])) {
     $_SESSION['namalengkap'] = $r['nama_lengkap'];
     $_SESSION['level'] = $r['level'];
     include "config/user_agent.php";
-    mysql_query("INSERT INTO rb_users_aktivitas VALUES('', '" . $r['id_user'] . "', '$ip', '$user_browser $version', '$user_os', '" . $r['level'] . "', '" . date('H:i:s') . "', '" . date('Y-m-d') . "')");
+    mysql_query("INSERT INTO rb_users_aktivitas VALUES(NULL, '" . $r['id_user'] . "', '$ip', '$user_browser $version', '$user_os', '" . $r['level'] . "', '" . date('H:i:s') . "', '" . date('Y-m-d') . "')");
     echo "<script>document.location='index.php';</script>";
   } elseif ($hitungguru >= 1) {
     $r = mysql_fetch_array($guru);
+    $_SESSION['password'] = $r['password'];
     $_SESSION['id'] = $r['nip'];
     $_SESSION['namalengkap'] = $r['nama_guru'];
     $_SESSION['level'] = 'guru';
@@ -116,7 +117,7 @@ if (isset($_POST['login'])) {
     }
 
     include "config/user_agent.php";
-    mysql_query("INSERT INTO rb_users_aktivitas VALUES('', '" . $r['nip'] . "', '$ip', '$user_browser $version', '$user_os', 'guru', '" . date('H:i:s') . "', '" . date('Y-m-d') . "')");
+    mysql_query("INSERT INTO rb_users_aktivitas VALUES(NULL, '" . $r['nip'] . "', '$ip', '$user_browser $version', '$user_os', 'guru', '" . date('H:i:s') . "', '" . date('Y-m-d') . "')");
     echo "<script>document.location='index.php';</script>";
   } elseif ($hitungsiswa >= 1) {
     $r = mysql_fetch_array($siswa);
@@ -126,7 +127,7 @@ if (isset($_POST['login'])) {
     $_SESSION['angkatan'] = $r['angkatan'];
     $_SESSION['level'] = 'siswa';
     include "config/user_agent.php";
-    mysql_query("INSERT INTO rb_users_aktivitas VALUES('', '" . $r['nisn'] . "', '$ip', '$user_browser $version', '$user_os', 'siswa', '" . date('H:i:s') . "', '" . date('Y-m-d') . "')");
+    mysql_query("INSERT INTO rb_users_aktivitas VALUES(NULL, '" . $r['nisn'] . "', '$ip', '$user_browser $version', '$user_os', 'siswa', '" . date('H:i:s') . "', '" . date('Y-m-d') . "')");
     echo "<script>document.location='index.php';</script>";
   } else {
     echo "<script>alert('Login gagal, silakan coba lagi.');</script>"; 

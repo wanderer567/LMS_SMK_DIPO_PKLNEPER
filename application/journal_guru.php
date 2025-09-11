@@ -196,7 +196,7 @@ $tampilInput = mysql_query("SELECT jl.*, g.nama_guru
       }
     }
 
-    // mysql_query("INSERT INTO rb_journal_list VALUES('','$_GET[id]','$_POST[c]','$d','$_POST[e]','$_POST[f]','$_POST[g]','" . date('Y-m-d H:i:s') . "','$_POST[nip_users]')");
+    // mysql_query("INSERT INTO rb_journal_list VALUES(NULL,'$_GET[id]','$_POST[c]','$d','$_POST[e]','$_POST[f]','$_POST[g]','" . date('Y-m-d H:i:s') . "','$_POST[nip_users]')");
     $tahun = $_GET['tahun'];
     echo "<script>document.location='index.php?view=journalguru&act=lihat&id=$_GET[id]&tahun=$tahun';</script>";
   }
@@ -399,7 +399,7 @@ while ($r = mysql_fetch_array($tampil)) {
             echo "<td style='width: 200px; !important'><center>
                     <a class='btn btn-success btn-xs' title='Absen' href='$absenLink' ><span class='glyphicon glyphicon-edit'>Absen</span></a>
                     <a class='btn btn-success btn-xs' title='Edit Data' href='index.php?view=journalguru&act=edit&id={$r['id_journal']}&jdwl=$_GET[id]'><span class='glyphicon glyphicon-edit'>Edit</span></a>
-                    <a class='btn btn-danger btn-xs' title='Delete Data' href='index.php?view=journalguru&act=lihat&hapus={$r['id_journal']}&jdwl={$_GET['id']}&tgl={$r['tanggal']}' onclick='return confirm(\"Apakah Anda yakin ingin menghapus data ini?\");'>
+                    <a class='btn btn-danger btn-xs' title='Delete Data' href='index.php?view=journalguru&act=lihat&hapus={$r['id_journal']}&id={$_GET['id']}&tahun={$_GET['tahun']}&tgl={$r['tanggal']}' onclick='return confirm(\"Apakah Anda yakin ingin menghapus data ini?\");'>
                     <span class='glyphicon glyphicon-remove'>Hapus</span>
                 </a>
                 </center></td>";
@@ -429,7 +429,7 @@ while ($r = mysql_fetch_array($tampil)) {
                 echo "<td style='width: 200px; !important'><center>
                         <a class='btn btn-success btn-xs' title='Absen' href='index.php?view=absensiswa&act=tampilabsen&id=$d[kode_kelas]&kd=$d[kode_pelajaran]&idjr=$_GET[id]&tgl={$sub['tanggal']}&jam={$sub['jam_ke']}&id_journal={$sub['id_journal']}&tahun={$_GET['tahun']}'><span class='glyphicon glyphicon-edit'>Absen</span></a>
                         <a class='btn btn-success btn-xs' title='Edit Data' href='index.php?view=journalguru&act=edit&id={$sub['id_journal']}&jdwl=$_GET[id]'><span class='glyphicon glyphicon-edit'>Edit</span></a>
-                        <a class='btn btn-danger btn-xs' title='Delete Data' href='index.php?view=journalguru&act=lihat&hapus={$sub['id_journal']}&jdwl={$_GET['id']}' onclick='return confirm(\"Apakah Anda yakin ingin menghapus data ini?\");'>
+                        <a class='btn btn-danger btn-xs' title='Delete Data' href='index.php?view=journalguru&act=lihat&hapus={$sub['id_journal']}&id={$_GET['id']}' onclick='return confirm(\"Apakah Anda yakin ingin menghapus data ini?\");'>
                         <span class='glyphicon glyphicon-remove'>Hapus</span>
                     </a>
                     </center></td>";
@@ -468,10 +468,12 @@ while ($r = mysql_fetch_array($tampil)) {
     // Hapus data dari database
     mysql_query("DELETE FROM rb_journal_list WHERE id_journal='$_GET[hapus]'");
     mysql_query("DELETE FROM rb_forum_topic WHERE judul_topic='$data[materi]'");
+    mysql_query("DELETE FROM rb_pemberitahuan_guru WHERE id_journal='$_GET[hapus]'");
     mysql_query("DELETE FROM rb_absensi_siswa WHERE kodejdwl='$_GET[jdwl]' AND tanggal='$_GET[tgl]'");
     // echo"DELETE FROM rb_forum_topic WHERE judul_topic='$data[materi]";
     // Redirect ke halaman sebelumnya
-    // echo "<script>document.location='index.php?view=journalguru&act=lihat&id=$_GET[jdwl]';</script>";
+    echo "<script>document.location='index.php?view=journalguru&act=lihat&id=$_GET[id]&tahun=$_GET[tahun]&$_GET[kode_kelas]';</script>";
+    // echo "<script>history.back();</script>";
   }
 
 
@@ -483,7 +485,7 @@ while ($r = mysql_fetch_array($tampil)) {
 } elseif ($_GET[act] == 'tambah') {
   if (isset($_POST[tambah])) {
     $d = tgl_simpan($_POST[d]);
-    mysql_query("INSERT INTO rb_journal_list VALUES('','$_POST[jdwl]','$_POST[c]','$d','$_POST[e]','$_POST[f]','$_POST[g]','" . date('Y-m-d H:i:s') . "','$_POST[nip_users]')");
+    mysql_query("INSERT INTO rb_journal_list VALUES(NULL,'$_POST[jdwl]','$_POST[c]','$d','$_POST[e]','$_POST[f]','$_POST[g]','" . date('Y-m-d H:i:s') . "','$_POST[nip_users]')");
     mysql_query("INSERT INTO rb_forum_topic VALUES ('','$_GET[id]','$_POST[f]','$_POST[f]','" . date('Y-m-d H:i:s') . "')");
     echo "<script>document.location='index.php?view=journalguru&act=lihat&id=$_POST[jdwl]';</script>";
   }

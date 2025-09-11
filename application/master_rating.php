@@ -84,7 +84,7 @@
             </div>";
 }elseif($_GET[act]=='tambah'){
     if (isset($_POST[tambah])){
-        mysql_query("INSERT INTO rb_rating VALUES('','$_POST[a]','$_POST[b]')");
+        mysql_query("INSERT INTO rb_rating VALUES(NULL,'$_POST[a]','$_POST[b]')");
         echo "<script>document.location='index.php?view=datarating';</script>";
     }
 

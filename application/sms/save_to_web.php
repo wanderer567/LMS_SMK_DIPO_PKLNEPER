@@ -24,8 +24,8 @@ if ($code == '19891989'){
 		$ar = mysql_num_rows($qr);
 		$r = mysql_fetch_array($qr);
 		if ($ar >= 1){
-			mysql_query("INSERT INTO rb_sms VALUES('','$notelp','$r[isi_pesan]')");
-			mysql_query("INSERT INTO rb_sms_outbox VALUES('','$notelp','$r[isi_pesan]','".date('Y-m-d H:i:s')."')");
+			mysql_query("INSERT INTO rb_sms VALUES(NULL,'$notelp','$r[isi_pesan]')");
+			mysql_query("INSERT INTO rb_sms_outbox VALUES(NULL,'$notelp','$r[isi_pesan]','".date('Y-m-d H:i:s')."')");
 		}
 	}
 }

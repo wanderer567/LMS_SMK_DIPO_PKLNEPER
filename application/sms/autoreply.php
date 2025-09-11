@@ -83,7 +83,7 @@
             </div>";
 }elseif($_GET[act]=='tambah'){
     if (isset($_POST[tambah])){
-        mysql_query("INSERT INTO rb_sms_autoreply VALUES('','$_POST[a]','$_POST[b]','".date('Y-m-d H:i:s')."')");
+        mysql_query("INSERT INTO rb_sms_autoreply VALUES(NULL,'$_POST[a]','$_POST[b]','".date('Y-m-d H:i:s')."')");
         echo "<script>document.location='index.php?view=autoreply';</script>";
     }
 

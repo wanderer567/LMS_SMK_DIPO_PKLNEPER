@@ -52,7 +52,7 @@
                             <center>
                               <a class='btn btn-info btn-xs' title='Lihat Detail' href='?view=guru&act=detailguru&id=$r[nip]'><span class='glyphicon glyphicon-search'></span></a>
                               <a class='btn btn-success btn-xs' title='Edit Data' href='?view=guru&act=editguru&id=$r[nip]'><span class='glyphicon glyphicon-edit'></span></a>
-                              <a class='btn btn-danger btn-xs btn-delete' title='Delete Data' href='?view=guru&hapus=".$r['nip']."'><span class='glyphicon glyphicon-remove'></span></a>
+                              <a class='btn btn-danger btn-xs btn-delete' title='Delete Data' data-url='?view=guru&hapus=".$r['nip']."'><span class='glyphicon glyphicon-remove'></span></a>
                             </center>
                           </td>";
                     } else {

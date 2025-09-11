@@ -152,9 +152,9 @@
                   <table class='table table-condensed table-bordered'>
                   <tbody>
                     <input type='hidden' name='id' value='$s[nip]'>
-                    <tr><th width='120px' scope='row'>Nip</th>      <td><input type='text' class='form-control' name='aa'></td></tr>
-                    <tr><th scope='row'>Password</th>               <td><input type='text' class='form-control' name='ab'></td></tr>
-                    <tr><th scope='row'>Nama Lengkap</th>           <td><input type='text' class='form-control' name='ac'></td></tr>
+                    <tr><th width='120px' scope='row'>Nip</th>      <td><input type='text' class='form-control' name='aa' required></td></tr>
+                    <tr><th scope='row'>Password</th>               <td><input type='text' class='form-control' name='ab' required></td></tr>
+                    <tr><th scope='row'>Nama Lengkap</th>           <td><input type='text' class='form-control' name='ac' required></td></tr>
                     <tr><th scope='row'>Tempat Lahir</th>           <td><input type='text' class='form-control' name='ad'></td></tr>
                     <tr><th scope='row'>Tanggal Lahir</th>          <td><input type='date' class='form-control' name='ae'></td></tr>
                     <tr><th scope='row'>Jenis Kelamin</th>          <td><select class='form-control' name='af'> 

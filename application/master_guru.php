@@ -229,7 +229,7 @@
                     <tr><th scope='row'>SK CPNS</th>                <td><input type='text' class='form-control' name='bb'></td></tr>
                     <tr><th scope='row'>Tanggal CPNS</th>           <td><input type='date' class='form-control' name='bc' required></td></tr>
                     <tr><th scope='row'>SK Pengangkat</th>          <td><input type='text' class='form-control' name='bd'></td></tr>
-                    <tr><th scope='row'>TMT Pengangkat</th>         <td><input type='text' class='form-control' name='be'></td></tr>
+                    <tr><th scope='row'>TMT Pengangkat</th>         <td><input type='date' class='form-control' name='be' required></td></tr>
                     <tr><th scope='row'>Lemb. Pengangkat</th>       <td><input type='text' class='form-control' name='bf'></td></tr>
                     <tr><th scope='row'>Golongan</th>               <td><select class='form-control' name='bg'> 
                                                                           <option value='0' selected>- Pilih Golongan -</option>";
@@ -527,7 +527,7 @@
                     <tr><th scope='row'>SK CPNS</th>                <td><input type='text' class='form-control' value='$s[sk_cpns]' name='bb'></td></tr>
                     <tr><th scope='row'>Tanggal CPNS</th>           <td><input type='date' class='form-control' value='$s[tanggal_cpns]' name='bc' required></td></tr>
                     <tr><th scope='row'>SK Pengangkat</th>          <td><input type='text' class='form-control' value='$s[sk_pengangkatan]' name='bd'></td></tr>
-                    <tr><th scope='row'>TMT Pengangkat</th>         <td><input type='text' class='form-control' value='$s[tmt_pengangkatan]' name='be'></td></tr>
+                    <tr><th scope='row'>TMT Pengangkat</th>         <td><input type='date' class='form-control' value='$s[tmt_pengangkatan]' name='be' required></td></tr>
                     <tr><th scope='row'>Lemb. Pengangkat</th>       <td><input type='text' class='form-control' value='$s[lembaga_pengangkatan]' name='bf'></td></tr>
                     <tr><th scope='row'>Golongan</th>               <td><select class='form-control' name='bg'> 
                                                                           <option value='0' selected>- Pilih Golongan -</option>";

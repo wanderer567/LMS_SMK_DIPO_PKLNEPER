@@ -82,7 +82,9 @@
 
   <?php
 } elseif ($_GET[act] == 'tambahguru') {
-  if (isset($_POST[tambah])) {
+  if (isset($_POST['tambah'])) {
+    var_dump('masuk');
+    exit;
     $id_waka = mysql_fetch_array(mysql_query("SELECT * FROM rb_jenis_ptk WHERE jenis_ptk LIKE '%kulum%' "));
     $id_kesiswaan = mysql_fetch_array(mysql_query("SELECT * FROM rb_jenis_ptk WHERE jenis_ptk LIKE '%siswaan%' "));
     $id_mutu = mysql_fetch_array(mysql_query("SELECT * FROM rb_jenis_ptk WHERE jenis_ptk LIKE '%mutu%' "));

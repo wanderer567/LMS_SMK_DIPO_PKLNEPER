@@ -1,7 +1,7 @@
 <?php if ($_GET[act] == '') {
   cek_session_admin();
 
-  ?>
+?>
 
   <div class="container-fluid">
 
@@ -80,7 +80,7 @@
   </div><!-- /.container-fluid -->
 
 
-  <?php
+<?php
 } elseif ($_GET[act] == 'tambahguru') {
   if (isset($_POST['tambah'])) {
     $id_waka = mysql_fetch_array(mysql_query("SELECT * FROM rb_jenis_ptk WHERE jenis_ptk LIKE '%kulum%' "));
@@ -88,6 +88,11 @@
     $id_mutu = mysql_fetch_array(mysql_query("SELECT * FROM rb_jenis_ptk WHERE jenis_ptk LIKE '%mutu%' "));
     $id_bk = mysql_fetch_array(mysql_query("SELECT * FROM rb_jenis_ptk WHERE jenis_ptk LIKE '%BK%' "));
     $id_mapel = mysql_fetch_array(mysql_query("SELECT * FROM rb_jenis_ptk WHERE jenis_ptk LIKE '%mapel%' "));
+
+    $rtrw = explode('/', $_POST['al']);
+    $rt = $rtrw[0];
+    $rw = $rtrw[1];
+
     // echo '<pre>';
     // var_dump($id_waka);
     // var_dump($id_mapel);
@@ -105,12 +110,10 @@
       '$_POST[ai]','$_POST[ah]','$_POST[aj]','$_POST[at]','$_POST[av]','$_POST[bb]','$_POST[bc]', 
       '$_POST[bd]','$_POST[be]','$_POST[bf]','$_POST[bg]','$_POST[bi]','$_POST[bh]','$_POST[bj]',
       '$_POST[aw]','$_POST[bk]','$_POST[bl]','$_POST[bm]','$_POST[bn]','$_POST[bo]','$_POST[bp]',
-      '$_POST[bq]','$_POST[br]','$_POST[bs]','$_POST[bt]','$_POST[bw]','$_POST[bu]',NULL)");
+      '$_POST[bq]','$_POST[br]','$_POST[bs]','$_POST[bt]','$_POST[bw]','$_POST[bu]',NULL)") or die(mysql_error());
     }
 
-    $rtrw = explode('/', $_POST['al']);
-    $rt = $rtrw[0];
-    $rw = $rtrw[1];
+    
     $dir_gambar = 'foto_pegawai/';
     $filename = basename($_FILES['ax']['name']);
     $filenamee = date("YmdHis") . '-' . basename($_FILES['ax']['name']);
@@ -123,7 +126,7 @@
                              '$_POST[ai]','$_POST[ah]','$_POST[aj]','$_POST[at]','$_POST[av]','$_POST[bb]','$_POST[bc]', 
                              '$_POST[bd]','$_POST[be]','$_POST[bf]','$_POST[bg]','$_POST[bi]','$_POST[bh]','$_POST[bj]',
                              '$_POST[aw]','$_POST[bk]','$_POST[bl]','$_POST[bm]','$_POST[bn]','$_POST[bo]','$_POST[bp]',
-                             '$_POST[bq]','$_POST[br]','$_POST[bs]','$_POST[bt]','$_POST[bw]','$_POST[bu]','$filenamee')");
+                             '$_POST[bq]','$_POST[br]','$_POST[bs]','$_POST[bt]','$_POST[bw]','$_POST[bu]','$filenamee')") or die(mysql_error());
       }
     } else {
       mysql_query("INSERT INTO rb_guru VALUES('$_POST[aa]','$_POST[ab]','$_POST[ac]','$_POST[af]','$_POST[ad]',
@@ -132,7 +135,7 @@
                              '$_POST[ai]','$_POST[ah]','$_POST[aj]','$_POST[at]','$_POST[av]','$_POST[bb]','$_POST[bc]', 
                              '$_POST[bd]','$_POST[be]','$_POST[bf]','$_POST[bg]','$_POST[bi]','$_POST[bh]','$_POST[bj]',
                              '$_POST[aw]','$_POST[bk]','$_POST[bl]','$_POST[bm]','$_POST[bn]','$_POST[bo]','$_POST[bp]',
-                             '$_POST[bq]','$_POST[br]','$_POST[bs]','$_POST[bt]','$_POST[bw]','$_POST[bu]',NULL)");
+                             '$_POST[bq]','$_POST[br]','$_POST[bs]','$_POST[bt]','$_POST[bw]','$_POST[bu]',NULL)") or die(mysql_error());
     }
 
     echo "<script>document.location='index.php?view=guru&act=detailguru&id=" . $_POST['aa'] . "';</script>";
@@ -565,7 +568,6 @@
     echo "<a href='index.php'><button type='button' class='btn btn-default pull-right'>Cancel</button></a>";
   } else {
     echo "<a href='index.php?view=guru'><button type='button' class='btn btn-default pull-right'>Cancel</button></a>";
-
   }
   echo "</div> 
               </div>
@@ -825,7 +827,7 @@ WHERE nip = '$nip' AND status = 1") or die("Query Error: " . mysql_error());
                                                             <a class='btn btn-primary' href='javascript:;'>
                                                               <span class='glyphicon glyphicon-search'></span> Kirim Surat dokter atau yang lain"; ?>
   <input type='file' class='files' name='c' onchange='$("#upload-file-info").html($(this).val());'>
-  <?php echo "</a> <span style='width:155px' class='label label-info' id='upload-file-info'></span>
+<?php echo "</a> <span style='width:155px' class='label label-info' id='upload-file-info'></span>
                                                           </div>
       </td></tr>
         
@@ -884,7 +886,7 @@ WHERE nip = '$nip' AND status = 1") or die("Query Error: " . mysql_error());
 }
 ?>
 <script>
-  $(document).ready(function () {
+  $(document).ready(function() {
     // Mengecek apakah ada pemberitahuan untuk ditampilkan
     $('#myModal').modal('show');
 
@@ -897,26 +899,28 @@ WHERE nip = '$nip' AND status = 1") or die("Query Error: " . mysql_error());
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
 <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
 <script>
-  document.getElementById('cancelButton').onclick = function () {
+  document.getElementById('cancelButton').onclick = function() {
     history.back();
   };
 </script>
 
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script>
-  $(document).ready(function () {
-    $("#id_jenis_ptk").change(function () {
+  $(document).ready(function() {
+    $("#id_jenis_ptk").change(function() {
       const selectedValue = $(this).val(); // Ambil value yang dipilih
 
       // Kirim data menggunakan AJAX
       $.ajax({
         url: "", // Kosongkan karena di file yang sama
         type: "POST",
-        data: { id_jenis_ptk: selectedValue },
-        success: function (response) {
+        data: {
+          id_jenis_ptk: selectedValue
+        },
+        success: function(response) {
           console.log("Respons dari PHP:", response); // Lihat hasilnya di console
         },
-        error: function (xhr, status, error) {
+        error: function(xhr, status, error) {
           console.error("Error:", error);
         },
       });

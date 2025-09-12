@@ -289,7 +289,7 @@
   // $filterTahun = isset($_GET['tahun']) ? (strlen($_GET['tahun']) == 2 ? '20' . $_GET['tahun'] : $_GET['tahun']) : date('Y');
   // $jumlahHari  = cal_days_in_month(CAL_GREGORIAN, $filterBulan, $filterTahun);
   ?>
-
+   <div class="box">
   <div class="box-body">
     <table id="example1" class="table table-bordered table-striped">
       <thead>
@@ -345,6 +345,7 @@
         }
         echo "</tbody>
                 </table>
+                </div>
                 </div>";
         ?>
 

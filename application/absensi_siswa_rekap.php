@@ -314,23 +314,29 @@
         </thead>
         <tbody>
           <?php
+          $idGuru = mysql_real_escape_string($_SESSION['id']);
+
           $tampil = mysql_query("
-       SELECT a.*, e.nama_kelas, b.namamatapelajaran, b.kode_pelajaran,
-              c.nama_guru, d.nama_ruangan
-       FROM rb_jadwal_pelajaran a 
-       JOIN rb_mata_pelajaran b ON a.kode_pelajaran=b.kode_pelajaran
-       JOIN rb_guru c ON a.nip=c.nip 
-       JOIN rb_ruangan d ON a.kode_ruangan=d.kode_ruangan
-       JOIN rb_kelas e ON a.kode_kelas=e.kode_kelas
-       WHERE a.nip='{$_SESSION['id']}'
-         AND a.id_tahun_akademik = (
-                          SELECT id_tahun_akademik 
-                          FROM rb_tahun_akademik 
-                          ORDER BY id_tahun_akademik DESC 
-                          LIMIT 1
-                      )
-       ORDER BY a.hari DESC
-   ");
+             SELECT a.*,
+                    e.nama_kelas,
+                    b.namamatapelajaran,
+                    b.kode_pelajaran,
+                    c.nama_guru,
+                    d.nama_ruangan
+             FROM rb_jadwal_pelajaran a
+             JOIN rb_mata_pelajaran b ON a.kode_pelajaran = b.kode_pelajaran
+             JOIN rb_guru c ON a.nip = c.nip
+             JOIN rb_ruangan d ON a.kode_ruangan = d.kode_ruangan
+             JOIN rb_kelas e ON a.kode_kelas = e.kode_kelas
+             WHERE a.nip = '$idGuru'
+               AND a.id_tahun_akademik = (
+                   SELECT id_tahun_akademik
+                   FROM rb_tahun_akademik
+                   ORDER BY id_tahun_akademik DESC
+                   LIMIT 1
+               )
+             ORDER BY a.hari DESC
+         ");
 
           // cek apakah query jalan
           if (!$tampil) {

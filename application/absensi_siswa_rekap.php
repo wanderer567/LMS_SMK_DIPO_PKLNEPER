@@ -295,11 +295,12 @@
       <thead>
         <tr>
           <th style='width:20px'>No</th>
-          <th>Kode Pelajaran</th>
+          <!-- <th>Kode Pelajaran</th> -->
           <th>Nama Pelajaran</th>
           <th>Kelas</th>
           <th>Guru</th>
           <th>Hari</th>
+          <th>Tanggal</th>
           <th>Mulai</th>
           <th>Selesai</th>
           <th>Ruangan</th>
@@ -321,19 +322,21 @@
                        where a.nip='$_SESSION[id]' AND a.id_tahun_akademik LIKE '" . date('Y') . "%' ORDER BY a.hari DESC");
         $no = 1;
         while ($r = mysql_fetch_array($tampil)) {
+          var_dump($r);
+          exit;
           echo "<tr><td>$no</td>
-                                  <td>$r[kode_pelajaran]</td>
                                   <td>$r[namamatapelajaran]</td>
                                   <td>$r[nama_kelas]</td>
                                   <td>$r[nama_guru]</td>
                                   <td>$r[hari]</td>
+                                  <td>$r[tanggal]</td>
                                   <td>$r[jam_mulai]</td>
                                   <td>$r[jam_selesai]</td>
                                   <td>$r[nama_ruangan]</td>
                                   <td>$r[id_tahun_akademik]</td>
                                   <td>$r[pertemuan]</td>
                                   <td style='width:80px !important'><center>
-                                            <a class='btn btn-success btn-xs' title='Lihat Journal' href='index.php?view=journalguru&act=lihat&id=$r[kodejdwl]'><span class='glyphicon glyphicon-search'></span> Lihat Journal</a>
+                                            <a class='btn btn-success btn-xs' title='Lihat Journal' href='index.php?view=rekapabsensiswa&act=lihat_absen&id=$r[kodejdwl]'><span class='glyphicon glyphicon-search'></span> Lihat Journal</a>
                                           </center></td>
                               </tr>";
           $no++;

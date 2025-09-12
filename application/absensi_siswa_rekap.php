@@ -323,7 +323,7 @@
        JOIN rb_ruangan d ON a.kode_ruangan=d.kode_ruangan
        JOIN rb_kelas e ON a.kode_kelas=e.kode_kelas
        WHERE a.nip='{$_SESSION['id']}'
-         AND AND a.id_tahun_akademik = (
+         AND a.id_tahun_akademik = (
                           SELECT id_tahun_akademik 
                           FROM rb_tahun_akademik 
                           ORDER BY id_tahun_akademik DESC 

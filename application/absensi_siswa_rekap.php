@@ -289,119 +289,113 @@
   // $filterTahun = isset($_GET['tahun']) ? (strlen($_GET['tahun']) == 2 ? '20' . $_GET['tahun'] : $_GET['tahun']) : date('Y');
   // $jumlahHari  = cal_days_in_month(CAL_GREGORIAN, $filterBulan, $filterTahun);
   ?>
-   <div class="box">
-  <div class="box-body">
-    <table id="example1" class="table table-bordered table-striped">
-      <thead>
-        <tr>
-          <th style='width:20px'>No</th>
-          <!-- <th>Kode Pelajaran</th> -->
-          <th>Nama Pelajaran</th>
-          <th>Kelas</th>
-          <th>Guru</th>
-          <th>Hari</th>
-          <th>Tanggal</th>
-          <th>Mulai</th>
-          <th>Selesai</th>
-          <th>Ruangan</th>
-          <th>Semester</th>
-          <th>Pertemuan</th>
-          <th></th>
-          <?php if ($_SESSION['level'] != 'kepala') { ?>
-            <th style="width:70px">Action</th>
-          <?php } ?>
-        </tr>
-      </thead>
-      <tbody>
-        <?php
-        $tampil = mysql_query("SELECT a.*, e.nama_kelas, b.namamatapelajaran, b.kode_pelajaran, c.nama_guru, d.nama_ruangan FROM rb_jadwal_pelajaran a 
-                 JOIN rb_mata_pelajaran b ON a.kode_pelajaran=b.kode_pelajaran
-                   JOIN rb_guru c ON a.nip=c.nip 
-                     JOIN rb_ruangan d ON a.kode_ruangan=d.kode_ruangan
-                     JOIN rb_kelas e ON a.kode_kelas=e.kode_kelas 
-                       where a.nip='$_SESSION[id]' AND a.id_tahun_akademik LIKE '" . date('Y') . "%' ORDER BY a.hari DESC");
-        $no = 1;
-        while ($r = mysql_fetch_array($tampil)) {
-          var_dump($r);
-          exit;
-          echo "<tr><td>$no</td>
-                                  <td>$r[namamatapelajaran]</td>
-                                  <td>$r[nama_kelas]</td>
-                                  <td>$r[nama_guru]</td>
-                                  <td>$r[hari]</td>
-                                  <td>$r[tanggal]</td>
-                                  <td>$r[jam_mulai]</td>
-                                  <td>$r[jam_selesai]</td>
-                                  <td>$r[nama_ruangan]</td>
-                                  <td>$r[id_tahun_akademik]</td>
-                                  <td>$r[pertemuan]</td>
-                                  <td style='width:80px !important'><center>
-                                            <a class='btn btn-success btn-xs' title='Lihat Journal' href='index.php?view=rekapabsensiswa&act=lihat_absen&id=$r[kodejdwl]'><span class='glyphicon glyphicon-search'></span> Lihat Journal</a>
-                                          </center></td>
-                              </tr>";
-          $no++;
-        }
+  <div class="box">
+    <div class="box-body">
+      <table id="example1" class="table table-bordered table-striped">
+        <thead>
+          <tr>
+            <th style='width:20px'>No</th>
+            <!-- <th>Kode Pelajaran</th> -->
+            <th>Nama Pelajaran</th>
+            <th>Kelas</th>
+            <th>Guru</th>
+            <th>Hari</th>
+            <th>Tanggal</th>
+            <th>Mulai</th>
+            <th>Selesai</th>
+            <th>Ruangan</th>
+            <th>Semester</th>
+            <th>Pertemuan</th>
+            <th></th>
+            <?php if ($_SESSION['level'] != 'kepala') { ?>
+              <th style="width:70px">Action</th>
+            <?php } ?>
+          </tr>
+        </thead>
+        <tbody>
+          <?php
+          $tampil = mysql_query("
+       SELECT a.*, e.nama_kelas, b.namamatapelajaran, b.kode_pelajaran,
+              c.nama_guru, d.nama_ruangan
+       FROM rb_jadwal_pelajaran a 
+       JOIN rb_mata_pelajaran b ON a.kode_pelajaran=b.kode_pelajaran
+       JOIN rb_guru c ON a.nip=c.nip 
+       JOIN rb_ruangan d ON a.kode_ruangan=d.kode_ruangan
+       JOIN rb_kelas e ON a.kode_kelas=e.kode_kelas
+       WHERE a.nip='{$_SESSION['id']}'
+         AND a.id_tahun_akademik LIKE '" . date('Y') . "%'
+       ORDER BY a.hari DESC
+   ");
 
-        if (isset($_GET['hapus'])) {
-          mysql_query("DELETE FROM hari_libur_nasional WHERE id='{$_GET['hapus']}'");
-          echo "<script>document.location='index.php?view=hari_libur_nasional';</script>";
-        }
-        echo "</tbody>
+          // cek apakah query jalan
+          if (!$tampil) {
+            die('Query Error : ' . mysql_error());
+          }
+
+          $r = mysql_fetch_array($tampil);
+          var_dump($r);   // 🟢 akan menampilkan array lengkap kolom
+          exit;
+
+          if (isset($_GET['hapus'])) {
+            mysql_query("DELETE FROM hari_libur_nasional WHERE id='{$_GET['hapus']}'");
+            echo "<script>document.location='index.php?view=hari_libur_nasional';</script>";
+          }
+          echo "</tbody>
                 </table>
                 </div>
                 </div>";
-        ?>
+          ?>
 
-        <?php
+          <?php
 } // end elseif
 ?>
 
 
-      <style>
-        @media print {
+        <style>
+          @media print {
 
-          .btn,
-          .box-header,
-          form {
-            display: none;
-          }
+            .btn,
+            .box-header,
+            form {
+              display: none;
+            }
 
-          @page {
-            size: A4 landscape;
-            /* Ensure A4 size in landscape mode */
-            margin: 0;
-            /* Remove default margin */
-            margin-top: 4px;
-            /* Remove default margin */
-          }
+            @page {
+              size: A4 landscape;
+              /* Ensure A4 size in landscape mode */
+              margin: 0;
+              /* Remove default margin */
+              margin-top: 4px;
+              /* Remove default margin */
+            }
 
-          /* Scale the content to fit on A4 landscape */
-          .print-page {
-            transform-origin: top center;
-            /* Scale from the top-center */
-            width: 100%;
-            margin: 0;
+            /* Scale the content to fit on A4 landscape */
+            .print-page {
+              transform-origin: top center;
+              /* Scale from the top-center */
+              width: 100%;
+              margin: 0;
+            }
+
+            .table-responsive {
+              width: 100%;
+              overflow-x: visible;
+            }
+
+            table {
+              width: 100%;
+              /* Ensure table takes up the full page width */
+            }
+
+            /* Optional: Remove margin and padding of the page for cleaner printing */
+            html,
+            body {
+              margin: 0;
+              padding: 0;
+            }
           }
 
           .table-responsive {
-            width: 100%;
-            overflow-x: visible;
+            overflow-x: auto;
           }
-
-          table {
-            width: 100%;
-            /* Ensure table takes up the full page width */
-          }
-
-          /* Optional: Remove margin and padding of the page for cleaner printing */
-          html,
-          body {
-            margin: 0;
-            padding: 0;
-          }
-        }
-
-        .table-responsive {
-          overflow-x: auto;
-        }
-      </style>
+        </style>

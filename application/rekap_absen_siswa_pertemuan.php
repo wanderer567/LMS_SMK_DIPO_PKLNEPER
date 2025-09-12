@@ -2,15 +2,16 @@
     <div class="box-body">
         <table id="example1" class="table table-bordered table-striped">
             <thead>
-                <tr>
-                    <th style='width:20px'>No</th>
-                    <th>Nama Pelajaran</th>
-                    <th>Kelas</th>
-                    <th>Guru</th>
-                    <th>Hari</th>
-                    <th>Mulai</th>
-                    <th>Selesai</th>
-                    <th>Semester</th>
+                    <tr>
+                        <th style='width:20px'>No</th>
+                        <th>Hari</th>
+                        <th style='width:90px'>Tanggal</th>
+                        <th style='width:90px'>Dari Jam Ke</th>
+                        <th style='width:70px'>Sampai Jam Ke</th>
+                        <th style='width:200px' align=center>Guru</th>
+                        <th style='width:220px'>Tujuan Pembelajaran</th>
+                        <th style='width:70px'>Pertemuan</th>
+                        <th style='width:220px'>Materi</th>
                     <th></th>
                     <?php if ($_SESSION['level'] != 'kepala') { ?>
                         <th style="width:70px">Action</th>
@@ -37,7 +38,6 @@
                 }
 
                 $no = 1;
-                $today = date('Y-m-d');
                 if (mysql_num_rows($tampil) == 0) {
                     // Cek jika tidak ada data
                     echo "<tr><td colspan='9' style='text-align:center;'>Tidak ada data</td></tr>";

@@ -12,7 +12,6 @@
                         <th style='width:220px'>Tujuan Pembelajaran</th>
                         <th style='width:70px'>Pertemuan</th>
                         <th style='width:220px'>Materi</th>
-                    <th></th>
                     <?php if ($_SESSION['level'] != 'kepala') { ?>
                         <th style="width:70px">Action</th>
                     <?php } ?>
@@ -72,8 +71,7 @@
                                 $absenLink = "index.php?view=absensiswa&act=tampilabsen&id=$d[kode_kelas]&kd=$d[kode_pelajaran]&idjr=$_GET[id]&tgl={$r['tanggal']}&jam={$r['jam_ke']}&id_journal={$r['id_journal']}&tahun={$_GET['tahun']}";
                                 echo "<td style='width: 200px; !important'><center>
                                 <a class='btn btn-success btn-xs' title='Absen' href='$absenLink' ><span class='glyphicon glyphicon-edit'>Absen</span></a>
-                                <a class='btn btn-success btn-xs' title='Edit Data' href='index.php?view=journalguru&act=edit&id={$r['id_journal']}&jdwl=$_GET[id]'><span class='glyphicon glyphicon-edit'>Edit</span></a>
-                                <a class='btn btn-danger btn-xs' title='Delete Data' href='index.php?view=journalguru&act=lihat&hapus={$r['id_journal']}&id={$_GET['id']}&tahun={$_GET['tahun']}&tgl={$r['tanggal']}' onclick='return confirm(\"Apakah Anda yakin ingin menghapus data ini?\");'>
+                                
                                 <span class='glyphicon glyphicon-remove'>Hapus</span>
                             </a>
                             </center></td>";
@@ -101,9 +99,7 @@
                                     // $absenLinkSub = ($sub['tanggal'] > $today) ? '#' : "index.php?view=absensiswa&act=tampilabsen&id=$d[kode_kelas]&kd=$d[kode_pelajaran]&idjr=$_GET[id]&tgl={$sub['tanggal']}&jam={$sub['jam_ke']}&id_journal={$sub['id_journal']}";
                 
                                     echo "<td style='width: 200px; !important'><center>
-                                    <a class='btn btn-success btn-xs' title='Absen' href='index.php?view=absensiswa&act=tampilabsen&id=$d[kode_kelas]&kd=$d[kode_pelajaran]&idjr=$_GET[id]&tgl={$sub['tanggal']}&jam={$sub['jam_ke']}&id_journal={$sub['id_journal']}&tahun={$_GET['tahun']}'><span class='glyphicon glyphicon-edit'>Absen</span></a>
-                                    <a class='btn btn-success btn-xs' title='Edit Data' href='index.php?view=journalguru&act=edit&id={$sub['id_journal']}&jdwl=$_GET[id]'><span class='glyphicon glyphicon-edit'>Edit</span></a>
-                                    <a class='btn btn-danger btn-xs' title='Delete Data' href='index.php?view=journalguru&act=lihat&hapus={$sub['id_journal']}&id={$_GET['id']}' onclick='return confirm(\"Apakah Anda yakin ingin menghapus data ini?\");'>
+                                    <a class='btn btn-success btn-xs' title='Lihat Absensi' href='index.php?view=absensiswa&act=tampilabsen&id=$d[kode_kelas]&kd=$d[kode_pelajaran]&idjr=$_GET[id]&tgl={$sub['tanggal']}&jam={$sub['jam_ke']}&id_journal={$sub['id_journal']}&tahun={$_GET['tahun']}'><span class='glyphicon glyphicon-edit'>Absen</span></a>
                                     <span class='glyphicon glyphicon-remove'>Hapus</span>
                                 </a>
                                 </center></td>";

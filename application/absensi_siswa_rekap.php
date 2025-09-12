@@ -128,6 +128,8 @@
   </div>
 <?php
 } elseif ($_GET['act'] == 'tampilabsen') {
+  var_dump('masukk');
+  exit;
   // Fetch class and subject information
   $d = mysql_fetch_array(mysql_query("SELECT * FROM rb_kelas WHERE kode_kelas='$_GET[id]'"));
   $m = mysql_fetch_array(mysql_query("SELECT * FROM rb_mata_pelajaran WHERE kode_pelajaran='$_GET[kd]'"));

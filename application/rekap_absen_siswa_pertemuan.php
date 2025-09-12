@@ -2,16 +2,16 @@
     <div class="box-body">
         <table id="example1" class="table table-bordered table-striped">
             <thead>
-                    <tr>
-                        <th style='width:20px'>No</th>
-                        <th>Hari</th>
-                        <th style='width:90px'>Tanggal</th>
-                        <th style='width:90px'>Dari Jam Ke</th>
-                        <th style='width:70px'>Sampai Jam Ke</th>
-                        <th style='width:200px' align=center>Guru</th>
-                        <th style='width:220px'>Tujuan Pembelajaran</th>
-                        <th style='width:70px'>Pertemuan</th>
-                        <th style='width:220px'>Materi</th>
+                <tr>
+                    <th style='width:20px'>No</th>
+                    <th>Hari</th>
+                    <th style='width:90px'>Tanggal</th>
+                    <th style='width:90px'>Dari Jam Ke</th>
+                    <th style='width:70px'>Sampai Jam Ke</th>
+                    <th style='width:200px' align=center>Guru</th>
+                    <th style='width:220px'>Tujuan Pembelajaran</th>
+                    <th style='width:70px'>Pertemuan</th>
+                    <th style='width:220px'>Materi</th>
                     <?php if ($_SESSION['level'] != 'kepala') { ?>
                         <th style="width:70px">Action</th>
                     <?php } ?>
@@ -67,8 +67,8 @@
 
                             if ($_SESSION['level'] != 'kepala') {
                                 // $buttonDisabled = ($r['tanggal'] > $today) ? 'disabled' : '';
-                                // $absenLink = ($r['tanggal'] > $today) ? '#' : "index.php?view=absensiswa&act=tampilabsen&id=$d[kode_kelas]&kd=$d[kode_pelajaran]&idjr=$_GET[id]&tgl={$r['tanggal']}&jam={$r['jam_ke']}&id_journal={$r['id_journal']}";
-                                $absenLink = "index.php?view=absensiswa&act=tampilabsen&id=$d[kode_kelas]&kd=$d[kode_pelajaran]&idjr=$_GET[id]&tgl={$r['tanggal']}&jam={$r['jam_ke']}&id_journal={$r['id_journal']}&tahun={$_GET['tahun']}";
+                                // $absenLink = ($r['tanggal'] > $today) ? '#' : "index.php?view=absensiswa&act=tampilabsen&id=$_GET[kode_kelas]&kd=$_GET[kode_pelajaran]&idjr=$_GET[id]&tgl={$r['tanggal']}&jam={$r['jam_ke']}&id_journal={$r['id_journal']}";
+                                $absenLink = "index.php?view=absensiswa&act=tampilabsen&id=$_GET[kode_kelas]&kd=$_GET[kode_pelajaran]&idjr=$_GET[id]&tgl={$r['tanggal']}&jam={$r['jam_ke']}&id_journal={$r['id_journal']}&tahun={$_GET['tahun']}";
                                 echo "<td style='width: 200px; !important'><center>
                                 <a class='btn btn-success btn-xs' title='Absen' href='$absenLink' ><span class='glyphicon glyphicon-edit'>Absen</span></a>
                                 
@@ -96,11 +96,10 @@
                 
                                 if ($_SESSION['level'] != 'kepala') {
                                     // $buttonDisabledSub = ($sub['tanggal'] > $today) ? 'disabled' : '';
-                                    // $absenLinkSub = ($sub['tanggal'] > $today) ? '#' : "index.php?view=absensiswa&act=tampilabsen&id=$d[kode_kelas]&kd=$d[kode_pelajaran]&idjr=$_GET[id]&tgl={$sub['tanggal']}&jam={$sub['jam_ke']}&id_journal={$sub['id_journal']}";
+                                    // $absenLinkSub = ($sub['tanggal'] > $today) ? '#' : "index.php?view=absensiswa&act=tampilabsen&id=$_GET[kode_kelas]&kd=$_GET[kode_pelajaran]&idjr=$_GET[id]&tgl={$sub['tanggal']}&jam={$sub['jam_ke']}&id_journal={$sub['id_journal']}";
                 
                                     echo "<td style='width: 200px; !important'><center>
-                                    <a class='btn btn-success btn-xs' title='Lihat Absensi' href='index.php?view=absensiswa&act=tampilabsen&id=$d[kode_kelas]&kd=$d[kode_pelajaran]&idjr=$_GET[id]&tgl={$sub['tanggal']}&jam={$sub['jam_ke']}&id_journal={$sub['id_journal']}&tahun={$_GET['tahun']}'><span class='glyphicon glyphicon-edit'>Absen</span></a>
-                                    <span class='glyphicon glyphicon-remove'>Hapus</span>
+                                    <a class='btn btn-success btn-xs' title='Lihat Absensi' href='index.php?view=absensiswa&act=tampilabsen&id=$_GET[kode_kelas]&kd=$_GET[kode_pelajaran]&idjr=$_GET[id]&tgl={$sub['tanggal']}&jam={$sub['jam_ke']}&id_journal={$sub['id_journal']}&tahun={$_GET['tahun']}'><span class='glyphicon glyphicon-edit'>Absen</span></a>
                                 </a>
                                 </center></td>";
                                 }

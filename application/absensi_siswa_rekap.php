@@ -17,78 +17,78 @@
     <div class="box">
       <div class="box-header">
         <h3 class="box-title"><?php if (isset($_GET[kelas]) and isset($_GET[tahun])) {
-                                echo "Rekap Absensi siswa";
-                              } else {
-                                echo "Rekap Absensi Siswa Pada Tahun " . date('Y');
-                              } ?></h3>
+          echo "Rekap Absensi siswa";
+        } else {
+          echo "Rekap Absensi Siswa Pada Tahun " . date('Y');
+        } ?></h3>
         <form style='margin-right:5px; margin-top:0px' class='pull-right' action='' method='GET'>
           <input type="hidden" name='view' value='rekapabsensiswa'>
 
           <!-- Dropdown Tahun Akademik -->
           <select name='tahun' style='padding:4px' onchange="this.form.submit()">
-              <?php 
-                  echo "<option value=''>- Pilih Tahun Akademik -</option>";
-                  
-                  // Query untuk mendapatkan semua tahun akademik
-                  $query_tahun_akademik = mysql_query("SELECT id_tahun_akademik, nama_tahun FROM rb_tahun_akademik ORDER BY id_tahun_akademik DESC");
-                  $tahun_akademik_terbaru = mysql_fetch_array(mysql_query("SELECT id_tahun_akademik FROM rb_tahun_akademik ORDER BY id_tahun_akademik DESC LIMIT 1"));
-                  
-                  while ($row = mysql_fetch_array($query_tahun_akademik)) {
-                      // Pilih tahun sesuai dengan $_GET['tahun'], atau default ke tahun terbaru
-                      if ($_GET['tahun'] == $row['id_tahun_akademik']) {
-                          echo "<option value='".$row['id_tahun_akademik']."' selected>".$row['nama_tahun']."</option>";
-                      } elseif (!isset($_GET['tahun']) && $row['id_tahun_akademik'] == $tahun_akademik_terbaru['id_tahun_akademik']) {
-                          echo "<option value='".$row['id_tahun_akademik']."' selected>".$row['nama_tahun']."</option>";
-                      } else {
-                          echo "<option value='".$row['id_tahun_akademik']."'>".$row['nama_tahun']."</option>";
-                      }
-                  }
-              ?>
+            <?php
+            echo "<option value=''>- Pilih Tahun Akademik -</option>";
+
+            // Query untuk mendapatkan semua tahun akademik
+            $query_tahun_akademik = mysql_query("SELECT id_tahun_akademik, nama_tahun FROM rb_tahun_akademik ORDER BY id_tahun_akademik DESC");
+            $tahun_akademik_terbaru = mysql_fetch_array(mysql_query("SELECT id_tahun_akademik FROM rb_tahun_akademik ORDER BY id_tahun_akademik DESC LIMIT 1"));
+
+            while ($row = mysql_fetch_array($query_tahun_akademik)) {
+              // Pilih tahun sesuai dengan $_GET['tahun'], atau default ke tahun terbaru
+              if ($_GET['tahun'] == $row['id_tahun_akademik']) {
+                echo "<option value='" . $row['id_tahun_akademik'] . "' selected>" . $row['nama_tahun'] . "</option>";
+              } elseif (!isset($_GET['tahun']) && $row['id_tahun_akademik'] == $tahun_akademik_terbaru['id_tahun_akademik']) {
+                echo "<option value='" . $row['id_tahun_akademik'] . "' selected>" . $row['nama_tahun'] . "</option>";
+              } else {
+                echo "<option value='" . $row['id_tahun_akademik'] . "'>" . $row['nama_tahun'] . "</option>";
+              }
+            }
+            ?>
           </select>
 
-    <!-- Dropdown Kelas -->
-    <select name='kelas' style='padding:4px' onchange="this.form.submit()">
-        <?php 
+          <!-- Dropdown Kelas -->
+          <select name='kelas' style='padding:4px' onchange="this.form.submit()">
+            <?php
             echo "<option value=''>- Pilih Kelas -</option>";
-            
+
             // Query untuk mendapatkan semua kelas
             $kelas = mysql_query("SELECT * FROM rb_kelas");
             while ($k = mysql_fetch_array($kelas)) {
-                // Pilih kelas sesuai dengan $_GET['kelas']
-                if ($_GET['kelas'] == $k['kode_kelas']) {
-                    echo "<option value='$k[kode_kelas]' selected>$k[kode_kelas] - $k[nama_kelas]</option>";
-                } else {
-                    echo "<option value='$k[kode_kelas]'>$k[kode_kelas] - $k[nama_kelas]</option>";
-                }
+              // Pilih kelas sesuai dengan $_GET['kelas']
+              if ($_GET['kelas'] == $k['kode_kelas']) {
+                echo "<option value='$k[kode_kelas]' selected>$k[kode_kelas] - $k[nama_kelas]</option>";
+              } else {
+                echo "<option value='$k[kode_kelas]'>$k[kode_kelas] - $k[nama_kelas]</option>";
+              }
             }
-        ?>
-    </select>
-</form>
+            ?>
+          </select>
+        </form>
 
       </div><!-- /.box-header -->
       <div class="box-body">
-      <div class="table-responsive">
-        <table id="example" class="table table-bordered table-striped">
-          <thead>
-            <tr>
-              <th style='width:20px'>No</th>
-              <th>Jadwal Pelajaran</th>
-              <th>Kelas</th>
-              <th>Guru</th>
-              <th>Hari</th>
-              <th>Mulai</th>
-              <th>Selesai</th>
-              <th>Ruangan</th>
-              <th>Semester</th>
-              <?php if ($_SESSION['level'] != 'kepala') { ?>
-                <th>Action</th>
-              <?php } ?>
-            </tr>
-          </thead>
-          <tbody>
-            <?php
-            if (isset($_GET['kelas']) && isset($_GET['tahun'])) {
-              $tampil = mysql_query("SELECT a.*, e.nama_kelas, b.namamatapelajaran, b.kode_pelajaran, b.kode_kurikulum, c.nama_guru, d.nama_ruangan FROM rb_jadwal_pelajaran a 
+        <div class="table-responsive">
+          <table id="example" class="table table-bordered table-striped">
+            <thead>
+              <tr>
+                <th style='width:20px'>No</th>
+                <th>Jadwal Pelajaran</th>
+                <th>Kelas</th>
+                <th>Guru</th>
+                <th>Hari</th>
+                <th>Mulai</th>
+                <th>Selesai</th>
+                <th>Ruangan</th>
+                <th>Semester</th>
+                <?php if ($_SESSION['level'] != 'kepala') { ?>
+                  <th>Action</th>
+                <?php } ?>
+              </tr>
+            </thead>
+            <tbody>
+              <?php
+              if (isset($_GET['kelas']) && isset($_GET['tahun'])) {
+                $tampil = mysql_query("SELECT a.*, e.nama_kelas, b.namamatapelajaran, b.kode_pelajaran, b.kode_kurikulum, c.nama_guru, d.nama_ruangan FROM rb_jadwal_pelajaran a 
                                               JOIN rb_mata_pelajaran b ON a.kode_pelajaran=b.kode_pelajaran
                                                 JOIN rb_guru c ON a.nip=c.nip 
                                                   JOIN rb_ruangan d ON a.kode_ruangan=d.kode_ruangan
@@ -96,10 +96,10 @@
                                                     WHERE a.kode_kelas='$_GET[kelas]' 
                                                       AND a.id_tahun_akademik='$_GET[tahun]' 
                                                         AND b.kode_kurikulum='$kurikulum[kode_kurikulum]' ORDER BY a.hari DESC");
-            }
-            $no = 1;
-            while ($r = mysql_fetch_array($tampil)) {
-              echo "<tr><td>$no</td>
+              }
+              $no = 1;
+              while ($r = mysql_fetch_array($tampil)) {
+                echo "<tr><td>$no</td>
                             <td>$r[namamatapelajaran]</td>
                             <td>$r[nama_kelas]</td>
                             <td>$r[nama_guru]</td>
@@ -109,15 +109,15 @@
                             <td>$r[nama_ruangan]</td>
                             <td>$r[id_tahun_akademik]</td>";
                 echo "<td style='width:70px !important'><center>
-                                <a class='btn btn-success btn-xs' title='Tampil List Absensi' href='index.php?view=rekapabsensiswa&act=tampilabsen&id=$r[kode_kelas]&kd=$r[kode_pelajaran]&jdwl=$r[kodejdwl]&bulan=" . date('m') ."&tahun=". date('y') ."'><span class='glyphicon glyphicon-th'></span> Tampilkan</a>
+                                <a class='btn btn-success btn-xs' title='Tampil List Absensi' href='index.php?view=rekapabsensiswa&act=tampilabsen&id=$r[kode_kelas]&kd=$r[kode_pelajaran]&jdwl=$r[kodejdwl]&bulan=" . date('m') . "&tahun=" . date('y') . "'><span class='glyphicon glyphicon-th'></span> Tampilkan</a>
                             </center></td>";
-              echo "</tr>";
-              $no++;
-            }
-            ?>
-          </tbody>
-        </table>
-      </div>
+                echo "</tr>";
+                $no++;
+              }
+              ?>
+            </tbody>
+          </table>
+        </div>
       </div><!-- /.box-body -->
       <?php
       if ($_GET[kelas] == '' and $_GET[tahun] == '') {
@@ -126,9 +126,9 @@
       ?>
     </div>
   </div>
-<?php
+  <?php
 } elseif ($_GET['act'] == 'tampilabsen') {
-  var_dump('masukk');
+  // var_dump('masukk');
   // exit;
   // Fetch class and subject information
   $d = mysql_fetch_array(mysql_query("SELECT * FROM rb_kelas WHERE kode_kelas='$_GET[id]'"));
@@ -203,7 +203,7 @@
 
   // Generate header tanggal sesuai bulan
   for ($i = 1; $i <= $jumlahHari; $i++) {
-      echo "<th>$i</th>";
+    echo "<th>$i</th>";
   }
 
   echo "        </tr>
@@ -218,45 +218,45 @@
             <td>$r[nisn]</td>
             <td>$r[nama]</td>
             <td>";
-                if ($r['jenis_kelamin'] == 'Laki-laki') {
-                    echo 'L';
-                } elseif ($r['jenis_kelamin'] == 'Perempuan') {
-                    echo 'P';
-                } else {
-                    echo '-';  // Jika jenis kelamin tidak terisi atau tidak sesuai
-                }
-                echo "</td>";
+    if ($r['jenis_kelamin'] == 'Laki-laki') {
+      echo 'L';
+    } elseif ($r['jenis_kelamin'] == 'Perempuan') {
+      echo 'P';
+    } else {
+      echo '-';  // Jika jenis kelamin tidak terisi atau tidak sesuai
+    }
+    echo "</td>";
 
-                $totalHadir = 0;
-                $totalSakit = 0;
-                $totalIzin = 0;
-                $totalAlpa = 0;          
+    $totalHadir = 0;
+    $totalSakit = 0;
+    $totalIzin = 0;
+    $totalAlpa = 0;
 
     // Isi data absensi per tanggal
     for ($i = 1; $i <= $jumlahHari; $i++) {
-        $tanggal = $filterTahun . '-' . $filterBulan . '-' . str_pad($i, 2, '0', STR_PAD_LEFT);
-        $absen = mysql_fetch_array(mysql_query("SELECT kode_kehadiran FROM rb_absensi_siswa WHERE nisn='$r[nisn]' AND tanggal='$tanggal' AND kodejdwl = '$_GET[jdwl]'"));
-        $status = $absen ? $absen['kode_kehadiran'] : '-';
-        
-        // Menentukan status berdasarkan kode_kehadiran
-        $statusText = '-';
-        if ($status == 'H') {
-            $statusText = 'H';
-            $totalHadir++;
-        } elseif ($status == 'I') {
-            $statusText = 'I';
-            $totalIzin++;
-        } elseif ($status == 'S') {
-            $statusText = 'S';
-            $totalSakit++;
-        } elseif ($status == 'A') {
-            $statusText = 'A';
-            $totalAlpa++;
-        }
+      $tanggal = $filterTahun . '-' . $filterBulan . '-' . str_pad($i, 2, '0', STR_PAD_LEFT);
+      $absen = mysql_fetch_array(mysql_query("SELECT kode_kehadiran FROM rb_absensi_siswa WHERE nisn='$r[nisn]' AND tanggal='$tanggal' AND kodejdwl = '$_GET[jdwl]'"));
+      $status = $absen ? $absen['kode_kehadiran'] : '-';
 
-        echo "<td align='center'>$statusText</td>";
+      // Menentukan status berdasarkan kode_kehadiran
+      $statusText = '-';
+      if ($status == 'H') {
+        $statusText = 'H';
+        $totalHadir++;
+      } elseif ($status == 'I') {
+        $statusText = 'I';
+        $totalIzin++;
+      } elseif ($status == 'S') {
+        $statusText = 'S';
+        $totalSakit++;
+      } elseif ($status == 'A') {
+        $statusText = 'A';
+        $totalAlpa++;
+      }
 
-       
+      echo "<td align='center'>$statusText</td>";
+
+
     }
 
     echo "<td align='center'>$totalHadir</td>";
@@ -266,54 +266,138 @@
 
     echo "</tr>";
     $no++;
-}
+  }
 
-echo "</tbody>
+  echo "</tbody>
                   </table>
               </div>
           </div>
       </div>
   </div>
 </div>";
-}
+
+?>
+<?php
+} elseif ($_GET['act'] == 'tampilabsen_pertemuan') {
+
+  // Fetch class and subject information
+  $d = mysql_fetch_array(mysql_query("SELECT * FROM rb_kelas WHERE kode_kelas='{$_GET['id']}'"));
+  $m = mysql_fetch_array(mysql_query("SELECT * FROM rb_mata_pelajaran WHERE kode_pelajaran='{$_GET['kd']}'"));
+
+  // Get the filter values for month and year, default to current month and year
+  // $filterBulan = isset($_GET['bulan']) ? $_GET['bulan'] : date('m');
+  // $filterTahun = isset($_GET['tahun']) ? (strlen($_GET['tahun']) == 2 ? '20' . $_GET['tahun'] : $_GET['tahun']) : date('Y');
+  // $jumlahHari  = cal_days_in_month(CAL_GREGORIAN, $filterBulan, $filterTahun);
+  ?>
+
+  <div class="box-body">
+    <table id="example1" class="table table-bordered table-striped">
+      <thead>
+        <tr>
+          <th style='width:20px'>No</th>
+          <th>Kode Pelajaran</th>
+          <th>Nama Pelajaran</th>
+          <th>Kelas</th>
+          <th>Guru</th>
+          <th>Hari</th>
+          <th>Mulai</th>
+          <th>Selesai</th>
+          <th>Ruangan</th>
+          <th>Semester</th>
+          <th>Pertemuan</th>
+          <th></th>
+          <?php if ($_SESSION['level'] != 'kepala') { ?>
+            <th style="width:70px">Action</th>
+          <?php } ?>
+        </tr>
+      </thead>
+      <tbody>
+        <?php
+        $tampil = mysql_query("SELECT a.*, e.nama_kelas, b.namamatapelajaran, b.kode_pelajaran, c.nama_guru, d.nama_ruangan FROM rb_jadwal_pelajaran a 
+                 JOIN rb_mata_pelajaran b ON a.kode_pelajaran=b.kode_pelajaran
+                   JOIN rb_guru c ON a.nip=c.nip 
+                     JOIN rb_ruangan d ON a.kode_ruangan=d.kode_ruangan
+                     JOIN rb_kelas e ON a.kode_kelas=e.kode_kelas 
+                       where a.nip='$_SESSION[id]' AND a.id_tahun_akademik LIKE '" . date('Y') . "%' ORDER BY a.hari DESC");
+        $no = 1;
+        while ($r = mysql_fetch_array($tampil)) {
+          echo "<tr><td>$no</td>
+                                  <td>$r[kode_pelajaran]</td>
+                                  <td>$r[namamatapelajaran]</td>
+                                  <td>$r[nama_kelas]</td>
+                                  <td>$r[nama_guru]</td>
+                                  <td>$r[hari]</td>
+                                  <td>$r[jam_mulai]</td>
+                                  <td>$r[jam_selesai]</td>
+                                  <td>$r[nama_ruangan]</td>
+                                  <td>$r[id_tahun_akademik]</td>
+                                  <td>$r[pertemuan]</td>
+                                  <td style='width:80px !important'><center>
+                                            <a class='btn btn-success btn-xs' title='Lihat Journal' href='index.php?view=journalguru&act=lihat&id=$r[kodejdwl]'><span class='glyphicon glyphicon-search'></span> Lihat Journal</a>
+                                          </center></td>
+                              </tr>";
+          $no++;
+        }
+
+        if (isset($_GET['hapus'])) {
+          mysql_query("DELETE FROM hari_libur_nasional WHERE id='{$_GET['hapus']}'");
+          echo "<script>document.location='index.php?view=hari_libur_nasional';</script>";
+        }
+        echo "</tbody>
+                </table>
+                </div>";
+        ?>
+
+        <?php
+} // end elseif
 ?>
 
-<style>
-  @media print {
-    .btn, .box-header, form {
-      display: none;
-    }
 
-    @page {
-      size: A4 landscape;  /* Ensure A4 size in landscape mode */
-      margin: 0;            /* Remove default margin */
-      margin-top: 4px;            /* Remove default margin */
-    }
+      <style>
+        @media print {
 
-    /* Scale the content to fit on A4 landscape */
-    .print-page {
-      transform-origin: top center;  /* Scale from the top-center */
-      width: 100%;
-      margin: 0;
-    }
+          .btn,
+          .box-header,
+          form {
+            display: none;
+          }
 
-    .table-responsive {
-      width: 100%;
-      overflow-x: visible;
-    }
+          @page {
+            size: A4 landscape;
+            /* Ensure A4 size in landscape mode */
+            margin: 0;
+            /* Remove default margin */
+            margin-top: 4px;
+            /* Remove default margin */
+          }
 
-    table {
-      width: 100%;  /* Ensure table takes up the full page width */
-    }
+          /* Scale the content to fit on A4 landscape */
+          .print-page {
+            transform-origin: top center;
+            /* Scale from the top-center */
+            width: 100%;
+            margin: 0;
+          }
 
-    /* Optional: Remove margin and padding of the page for cleaner printing */
-    html, body {
-      margin: 0;
-      padding: 0;
-    }
-  }
+          .table-responsive {
+            width: 100%;
+            overflow-x: visible;
+          }
 
-  .table-responsive {
-    overflow-x: auto;
-  }
-</style>
+          table {
+            width: 100%;
+            /* Ensure table takes up the full page width */
+          }
+
+          /* Optional: Remove margin and padding of the page for cleaner printing */
+          html,
+          body {
+            margin: 0;
+            padding: 0;
+          }
+        }
+
+        .table-responsive {
+          overflow-x: auto;
+        }
+      </style>

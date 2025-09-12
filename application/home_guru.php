@@ -136,7 +136,7 @@
                             <a class='btn btn-success btn-xs' href='index.php?view=journalguru&act=lihat&id=$r[kodejdwl]&tahun=$r[id_tahun_akademik]&kode_kelas=$r[kode_kelas]'>
                             Agenda Mengajar
                             </a>
-                            <a class='btn btn-primary btn-xs' href='index.php?view=rekap_absen_siswa_pertemuan&act=tampilabsen&id=$r[kodejdwl]&tahun=$r[id_tahun_akademik]&kode_kelas=$r[kode_kelas]'>
+                            <a class='btn btn-primary btn-xs' href='index.php?view=rekap_absen_siswa_pertemuan&act=tampilabsen&id=$r[kodejdwl]&tahun=$r[id_tahun_akademik]&kode_kelas=$r[kode_kelas]&kd=$r[kode_pelajaran]'>
                             Rekap Absen
                             </a>
 

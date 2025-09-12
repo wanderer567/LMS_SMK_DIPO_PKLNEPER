@@ -524,6 +524,13 @@ if (mysql_num_rows($cek_wali) > 0) {
             include "application/absensi_siswa_rekap.php";
             echo "</div>";
             // }
+          } elseif ($_GET[view] == 'rekap_absen_siswa_pertemuan') {
+            // if($_SESSION['is_kesiswaan'] == true){
+            // cek_session_guru();
+            echo "<div class='row'>";
+            include "application/rekap_absen_siswa_pertemuan.php";
+            echo "</div>";
+            // }
           } elseif ($_GET[view] == 'export_to_excel') {
             echo "<div class='row'>";
             include "application/export_to_excel.php";

@@ -973,26 +973,7 @@
                             </tr>
                         </tbody>
                     </table>
-                     <a class='btn btn-success btn-xs' title='Tugas dan Remedial' href='index.php?view=bahantugas&act=listbahantugas&jdwl=$j[kodejdwl]&kd=$_GET[kd]&id=$d[kode_kelas]&tgl=$_GET[tgl]&jam=$_GET[jam]&kategori=remedial'><span class='glyphicon glyphicon-th'></span>Tugas dan Remedial</a>
-                    
-                     <a class='btn btn-success btn-sm mb-2' title='Refleksi' href='index.php?view=forum&act=detailtopic&jdwl=$j[kodejdwl]&idtopic=$idtopic[id_forum_topic]&id_jawaban=$jawaban_refleksi[id_pertanyaan_penilaian]&id_journal=$_GET[id_journal]'>
-                    <div class='d-flex flex-column align-items-center'>
-                      <div class='glyphicon glyphicon-tasks' style='font-size:28px; margin-right:5px;'></div>
-                      <div class='' style='font-size:14px;'>Refleksi</div>
-                    </div>
-                 </a>
-                      <a class='btn btn-success btn-sm mb-2' title='Rekap SRL' href='index.php?view=rekapsrl&id=$_GET[id]&idjr=$_GET[idjr]'>
-                    <div class='d-flex flex-column align-items-center'>
-                      <div class='glyphicon glyphicon-tasks' style='font-size:28px; margin-right:5px;'></div>
-                      <div class='' style='font-size:14px;'>Rekap SRL</div>
-                    </div>
-                 </a>
-                 </a>
-                    <div class='d-flex flex-column align-items-center' style='display: none;'>
-                      <div class='glyphicon glyphicon-tasks' style='font-size:28px; margin-right:5px;'></div>
-                      <div class='' style='font-size:14px;'>Remadial</div>
-                    </div>
-                 </a>
+                     
                 </div>
             </div>
             <form method='POST' class='form-horizontal' action='' enctype='multipart/form-data'>

@@ -28,7 +28,7 @@
                       FROM rb_journal_list jl 
                       LEFT JOIN rb_guru g ON jl.users = g.nip 
                       WHERE jl.kodejdwl='$_GET[id]' 
-                      ORDER BY jl.tanggal DESC
+                     ORDER BY STR_TO_DATE(jl.tanggal, '%Y-%m-%d') DESC
             ";
                 $tampil = mysql_query($sql);
 

@@ -71,8 +71,6 @@
                                 $absenLink = "index.php?view=absensiswa&act=tampilabsen&id=$_GET[kode_kelas]&kd=$_GET[kode_pelajaran]&idjr=$_GET[id]&tgl={$r['tanggal']}&jam={$r['jam_ke']}&id_journal={$r['id_journal']}&tahun={$_GET['tahun']}";
                                 echo "<td style='width: 200px; !important'><center>
                                 <a class='btn btn-success btn-xs' title='Absen' href='$absenLink' ><span class='glyphicon glyphicon-edit'>Absen</span></a>
-                                
-                                <span class='glyphicon glyphicon-remove'>Hapus</span>
                             </a>
                             </center></td>";
                             }

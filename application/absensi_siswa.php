@@ -1127,48 +1127,48 @@
               <td>$r[nama]</td>
               <td>$r[jenis_kelamin]</td>";
 
-    // Nilai Pengetahuan
-    if ($pengetahuan_set) {
-      echo "<td hidden>5<input type='number' value='$a[nilai_pengetahuan]' name='nilai_pengetahuan[$no]' style='width:50px;'></td>";
-    } else {
-      if (strtotime(date('Y-m-d')) > strtotime($_GET['tgl'])) {
-          echo "<td><input type='number' value='$a[nilai_pengetahuan]' name='nilai_pengetahuan[$no]' style='width:50px;'></td>";
-      } else {
-          echo "<td><input type='number' value='$a[nilai_pengetahuan]' name='nilai_pengetahuan[$no]' style='width:50px;'></td>";
-      }
-    }
+    // // Nilai Pengetahuan
+    // if ($pengetahuan_set) {
+    //   echo "<td hidden>5<input type='number' value='$a[nilai_pengetahuan]' name='nilai_pengetahuan[$no]' style='width:50px;'></td>";
+    // } else {
+    //   if (strtotime(date('Y-m-d')) > strtotime($_GET['tgl'])) {
+    //       echo "<td><input type='number' value='$a[nilai_pengetahuan]' name='nilai_pengetahuan[$no]' style='width:50px;'></td>";
+    //   } else {
+    //       echo "<td><input type='number' value='$a[nilai_pengetahuan]' name='nilai_pengetahuan[$no]' style='width:50px;'></td>";
+    //   }
+    // }
 
-    // Nilai Keterampilan
-    if ($keterampilan_set) {
-      echo "<td hidden><input type='number' value='$a[nilai_keterampilan]' name='nilai_keterampilan[$no]' style='width:50px;'></td>";
-    } else {
-      if (strtotime(date('Y-m-d')) > strtotime($_GET['tgl'])) {
-          echo "<td><input type='number' value='$a[nilai_keterampilan]' name='nilai_keterampilan[$no]' style='width:50px;'></td>";
-      } else {
-          echo "<td><input type='number' value='$a[nilai_keterampilan]' name='nilai_keterampilan[$no]' style='width:50px;'></td>";
-      }
-    }
+    // // Nilai Keterampilan
+    // if ($keterampilan_set) {
+    //   echo "<td hidden><input type='number' value='$a[nilai_keterampilan]' name='nilai_keterampilan[$no]' style='width:50px;'></td>";
+    // } else {
+    //   if (strtotime(date('Y-m-d')) > strtotime($_GET['tgl'])) {
+    //       echo "<td><input type='number' value='$a[nilai_keterampilan]' name='nilai_keterampilan[$no]' style='width:50px;'></td>";
+    //   } else {
+    //       echo "<td><input type='number' value='$a[nilai_keterampilan]' name='nilai_keterampilan[$no]' style='width:50px;'></td>";
+    //   }
+    // }
 
-    // Nilai Sikap
-    if ($sikap_set) {
-      echo "<td hidden>5<input type='number' value='$a[nilai_sikap]' name='nilai_sikap[$no]' style='width:50px;'></td>";
-    } else {
-      if (strtotime(date('Y-m-d')) > strtotime($_GET['tgl'])) {
-          echo "<td><input type='number' value='$a[nilai_sikap]' name='nilai_sikap[$no]' style='width:50px;'></td>";
-        } else {
-          echo "<td><input type='number' value='$a[nilai_sikap]' name='nilai_sikap[$no]' style='width:50px;'></td>";
-        }
-      }
+    // // Nilai Sikap
+    // if ($sikap_set) {
+    //   echo "<td hidden>5<input type='number' value='$a[nilai_sikap]' name='nilai_sikap[$no]' style='width:50px;'></td>";
+    // } else {
+    //   if (strtotime(date('Y-m-d')) > strtotime($_GET['tgl'])) {
+    //       echo "<td><input type='number' value='$a[nilai_sikap]' name='nilai_sikap[$no]' style='width:50px;'></td>";
+    //     } else {
+    //       echo "<td><input type='number' value='$a[nilai_sikap]' name='nilai_sikap[$no]' style='width:50px;'></td>";
+    //     }
+    //   }
       
-      if(!$j['id_parent_journal']){
-        echo "<td>" . (isset($a['total']) && $a['total'] !== '' ? $a['total'] : 0) . "</td>";
-      }
+    //   if(!$j['id_parent_journal']){
+    //     echo "<td>" . (isset($a['total']) && $a['total'] !== '' ? $a['total'] : 0) . "</td>";
+    //   }
 
     // Kehadiran
     // echo "<td><select style='width:100px;' name='kehadiran[$no]' class='form-control' " . (strtotime(date('Y-m-d')) > strtotime($_GET['tgl']) ? "disabled" : "") . ">";
 
 
-    echo "<td><select style='width:100px;' name='kehadiran[$no]' id='$a[kode_kehadiran]' class='form-control'>";
+    echo "<td><select style='width:100px;' name='kehadiran[$no]' id='$a[kode_kehadiran]' class='form-control' disabled>";
 
     $kehadiran = mysql_query("SELECT * FROM rb_kehadiran");
     while ($k = mysql_fetch_array($kehadiran)) {
@@ -1189,12 +1189,12 @@
     </table>
     </div>
     </div>
-      <div class='box-footer'>
-              <button type='submit' name='simpann' class='btn btn-info pull-right' >Simpan Absensi</button>
-            </div>
+
         ";
   }
-
+//   <div class='box-footer'>
+//   <button type='submit' name='simpann' class='btn btn-info pull-right' >Simpan Absensi</button>
+// </div>
   echo "
     </form>
   </div>";

@@ -68,7 +68,7 @@
                             if ($_SESSION['level'] != 'kepala') {
                                 // $buttonDisabled = ($r['tanggal'] > $today) ? 'disabled' : '';
                                 // $absenLink = ($r['tanggal'] > $today) ? '#' : "index.php?view=absensiswa&act=tampilabsen&id=$_GET[kode_kelas]&kd=$_GET[kode_pelajaran]&idjr=$_GET[id]&tgl={$r['tanggal']}&jam={$r['jam_ke']}&id_journal={$r['id_journal']}";
-                                $absenLink = "index.php?view=absensiswa&act=tampilabsen&id=$_GET[kode_kelas]&kd=$_GET[kode_pelajaran]&idjr=$_GET[id]&tgl={$r['tanggal']}&jam={$r['jam_ke']}&id_journal={$r['id_journal']}&tahun={$_GET['tahun']}";
+                                $absenLink = "index.php?view=absensiswa&act=tampilabsen_pertemuan&id=$_GET[kode_kelas]&kd=$_GET[kode_pelajaran]&idjr=$_GET[id]&tgl={$r['tanggal']}&jam={$r['jam_ke']}&id_journal={$r['id_journal']}&tahun={$_GET['tahun']}";
                                 echo "<td style='width: 200px; !important'><center>
                                 <a class='btn btn-success btn-xs' title='Absen' href='$absenLink' ><span class='glyphicon glyphicon-edit'>Absen</span></a>
                             </a>

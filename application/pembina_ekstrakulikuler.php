@@ -29,7 +29,7 @@
                         $tampil = mysql_query("SELECT p.*, g.nama_guru, e.nama_ekstrakulikuler AS nama_eskul
                                                FROM rb_pembina_ekstrakulikuler p
                                                LEFT JOIN rb_guru g ON p.nip_pembina = g.nip
-                                               LEFT JOIN rb_ekstrakulikuler e ON p.nama_ekstrakulikuler = e.id_ekstrakulikuler
+                                               LEFT JOIN rb_ekstrakulikuler e ON p.id_ekstrakulikuler = e.id_ekstrakulikuler
                                                ORDER BY p.id_pembina_ekstrakulikuler DESC");
                         $no = 1;
                         while ($r = mysql_fetch_array($tampil)) {
@@ -93,7 +93,7 @@
                                     <td>
                                         <select class='form-control' name='nip_pembina' required>
                                             <option value='' disabled>-- Pilih Guru --</option>";
-        $guru = mysql_query("SELECT * FROM rb_guru ORDER BY nama_guru ASC");
+        $guru = mysql_query("SELECT * FROM rb_guru WHEREid_jenis_ptk IN (2,3) ORDER BY nama_guru ASC");
         while ($g = mysql_fetch_array($guru)) {
             $selected = ($s['nip_pembina'] == $g['nip']) ? 'selected' : '';
             echo "<option value='$g[nip]' $selected>$g[nip] - $g[nama_guru]</option>";
@@ -154,7 +154,7 @@
                                         <td>
                                             <select class='form-control' name='nip_pembina' required>
                                                 <option value='' disabled selected>-- Pilih Guru --</option>";
-        $guru = mysql_query("SELECT * FROM rb_guru ORDER BY nama_guru ASC");
+        $guru = mysql_query("SELECT * FROM rb_guru WHEREid_jenis_ptk IN (2,3) ORDER BY nama_guru ASC");
         while ($g = mysql_fetch_array($guru)) {
             echo "<option value='$g[nip]'>$g[nip] - $g[nama_guru]</option>";
         }

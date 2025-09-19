@@ -55,8 +55,6 @@
              <li><a href='index.php?view=extrakulikuler'><i class='fa fa-circle-o'></i> Data Ekstrakulikuler</a></li>
       </ul>
              ";
-
-
     }
     ?>
 

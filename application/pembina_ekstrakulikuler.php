@@ -13,6 +13,7 @@
                     <thead>
                         <tr>
                             <th style='width:40px'>No</th>
+                            <th>NIP Pembina</th>
                             <th>Nama Pembina</th>
                             <th>Nama Ekstrakulikuler</th>
                             <th>Dibuat Pada</th>
@@ -23,12 +24,16 @@
                     </thead>
                     <tbody>
                         <?php
-                        $tampil = mysql_query("SELECT * FROM rb_pembina_ekstrakulikuler ORDER BY id_pembina_ekstrakulikuler DESC");
+                        $tampil = mysql_query("SELECT p.*, g.nama_guru 
+                                               FROM rb_pembina_ekstrakulikuler p
+                                               LEFT JOIN rb_guru g ON p.nip_pembina = g.nip
+                                               ORDER BY p.id_pembina_ekstrakulikuler DESC");
                         $no = 1;
                         while ($r = mysql_fetch_array($tampil)) {
                             echo "<tr>
                                     <td>$no</td>
-                                    <td>$r[nama_pembina]</td>
+                                    <td>$r[nip_pembina]</td>
+                                    <td>$r[nama_guru]</td>
                                     <td>$r[nama_ekstrakulikuler]</td>
                                     <td>$r[created_at]</td>";
                             if ($_SESSION['level'] != 'kepala') {
@@ -42,7 +47,8 @@
                         }
 
                         if (isset($_GET['hapus'])) {
-                            mysql_query("DELETE FROM rb_pembina_ekstrakulikuler WHERE id_pembina_ekstrakulikuler='$_GET[hapus]'");
+                            mysql_query("DELETE FROM rb_pembina_ekstrakulikuler 
+                                         WHERE id_pembina_ekstrakulikuler='$_GET[hapus]'");
                             echo "<script>document.location='index.php?view=master_pembina_ekstrakulikuler';</script>";
                         }
                         ?>
@@ -57,13 +63,14 @@
 } elseif ($_GET['act'] == 'edit') {
     if (isset($_POST['update'])) {
         mysql_query("UPDATE rb_pembina_ekstrakulikuler SET 
-                        nama_pembina='$_POST[nama_pembina]',
+                        nip_pembina='$_POST[nip_pembina]',
                         nama_ekstrakulikuler='$_POST[nama_ekstrakulikuler]'
                      WHERE id_pembina_ekstrakulikuler='$_POST[id]'") or die(mysql_error());
         echo "<script>document.location='index.php?view=master_pembina_ekstrakulikuler';</script>";
     }
 
-    $edit = mysql_query("SELECT * FROM rb_pembina_ekstrakulikuler WHERE id_pembina_ekstrakulikuler='$_GET[id]'");
+    $edit = mysql_query("SELECT * FROM rb_pembina_ekstrakulikuler 
+                         WHERE id_pembina_ekstrakulikuler='$_GET[id]'");
     $s = mysql_fetch_array($edit);
 
     echo "<div class='col-md-12'>
@@ -79,8 +86,17 @@
                                 <input type='hidden' name='id' value='$s[id_pembina_ekstrakulikuler]'>
 
                                 <tr>
-                                    <th width='150px'>Nama Pembina</th>
-                                    <td><input type='text' class='form-control' name='nama_pembina' value='$s[nama_pembina]' required></td>
+                                    <th width='150px'>NIP Pembina</th>
+                                    <td>
+                                        <select class='form-control' name='nip_pembina' required>
+                                            <option value='' disabled>-- Pilih Guru --</option>";
+                                                $guru = mysql_query("SELECT * FROM rb_guru ORDER BY nama_guru ASC");
+                                                while ($g = mysql_fetch_array($guru)) {
+                                                    $selected = ($s['nip_pembina'] == $g['nip']) ? 'selected' : '';
+                                                    echo "<option value='$g[nip]' $selected>$g[nip] - $g[nama_guru]</option>";
+                                                }
+                                    echo "</select>
+                                    </td>
                                 </tr>
 
                                 <tr>
@@ -103,9 +119,9 @@
 } elseif ($_GET['act'] == 'tambah') {
     if (isset($_POST['tambah'])) {
         mysql_query("INSERT INTO rb_pembina_ekstrakulikuler 
-                        (nama_pembina, nama_ekstrakulikuler, created_at)
+                        (nip_pembina, nama_ekstrakulikuler, created_at)
                      VALUES
-                        ('$_POST[nama_pembina]',
+                        ('$_POST[nip_pembina]',
                          '$_POST[nama_ekstrakulikuler]',
                          NOW())") or die(mysql_error());
         echo "<script>document.location='index.php?view=master_pembina_ekstrakulikuler';</script>";
@@ -122,9 +138,18 @@
                             <table class='table table-condensed table-bordered'>
                                 <tbody>
                                     <tr>
-                                        <th width='150px'>Nama Pembina</th>
-                                        <td><input type='text' class='form-control' name='nama_pembina' required></td>
+                                        <th width='150px'>NIP Pembina</th>
+                                        <td>
+                                            <select class='form-control' name='nip_pembina' required>
+                                                <option value='' disabled selected>-- Pilih Guru --</option>";
+                                                $guru = mysql_query("SELECT * FROM rb_guru ORDER BY nama_guru ASC");
+                                                while ($g = mysql_fetch_array($guru)) {
+                                                    echo "<option value='$g[nip]'>$g[nip] - $g[nama_guru]</option>";
+                                                }
+                                    echo "</select>
+                                        </td>
                                     </tr>
+
                                     <tr>
                                         <th>Nama Ekstrakulikuler</th>
                                         <td><input type='text' class='form-control' name='nama_ekstrakulikuler' required></td>

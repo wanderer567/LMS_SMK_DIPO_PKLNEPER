@@ -44,11 +44,18 @@
 
 
     $isPembina = mysql_num_rows($query) > 0 ? true : false;
-// var_dump($isPembina);
+    // var_dump($isPembina);
 // exit;
-
+    
     if ($isPembina) {
-      echo " <li><a href='index.php?view=extrakulikuler'><i class='fa fa-circle-o'></i> Data Ekstrakulikuler</a></li>";
+
+      echo "<li class='treeview " . ($_GET['view'] == 'rekapabsensiswa' || $_GET['view'] == 'raportcetakuts' || $_GET['view'] == 'extrakulikuler' || $_GET['view'] == 'prestasi' || $_GET['view'] == 'raport' || $_GET['view'] == 'raportcetak' ? 'active' : '') . "'>
+      <a href='#'><i class='fa fa-user'></i> <span>Menu Pembina Ekskul</span><i class='fa fa-angle-left pull-right'></i></a>
+      <ul class='treeview-menu'>
+             <li><a href='index.php?view=extrakulikuler'><i class='fa fa-circle-o'></i> Data Ekstrakulikuler</a></li>
+      </ul>
+             ";
+
 
     }
     ?>

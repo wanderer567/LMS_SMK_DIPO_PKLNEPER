@@ -35,31 +35,49 @@
     }
     ?>
     <?php
+
+    $query = mysql_query("SELECT * FROM rb_kelompok_pkl WHERE nip_guru_pembimbing='$_SESSION[id]'");
+
+    $isPembimbing = mysql_num_rows($query) > 0 ? true : false;
+
+
+    if ($isPembimbing) {
+      // var_dump($_SESSION);
+      // exit;
+      echo "<li>
+      <a href='https://pkl.smki-diponegoro.com/pembimbing/login'>
+          <i class='fa fa-user'></i> <span>Halaman Pembimbing PKL</span>
+      </a>
+  </li>";
+
+    }
+    ?>
+
+    <?php
+
+    $query = mysql_query("SELECT * 
+    FROM rb_pembina_ekstrakulikuler pe 
+    JOIN rb_guru g ON pe.nip = g.nip 
+    WHERE pe.nip = '$_SESSION[id]'");
+
+    $isPembina = mysql_num_rows($query) > 0 ? true : false;
+
+
+    if ($isPembina) {
+      // var_dump($_SESSION);
+      // exit;
+      echo " <li><a href='index.php?view=extrakulikuler'><i class='fa fa-circle-o'></i> Data Ekstrakulikuler</a></li>";
+
+    }
+    ?>
+
+
+    <?php
     // Dashboard menu
     $activeDashboard = ($_GET['view'] == '' || $_GET['view'] == 'index') ? 'active' : '';
     if ($_SESSION['level'] == 'guru') {
       echo "<li class='$activeDashboard'><a href='index.php'><i class='fa fa-dashboard'></i> <span>Dashboard</span></a></li>";
     }
-
-    $cek_pembina = mysql_query("SELECT * 
-    FROM rb_pembina_ekstrakulikuler pe 
-    JOIN rb_guru g ON pe.nip = g.nip 
-    WHERE pe.nip = '$_SESSION[id]'");
-    if (mysql_num_rows($cek_pembina) > 0) {
-      // $tampil = mysql_fetch_array(mysql_query("SELECT * FROM rb_kelas ke JOIN rb_guru gu ON ke.nip=gu.nip WHERE ke.nip='$_SESSION[id]'"));
-      $tahun = mysql_fetch_array(mysql_query("SELECT * FROM rb_tahun_akademik ORDER BY id_tahun_akademik DESC;
-"));
-      echo "<li class='treeview " . ( $_GET['view'] == 'extrakulikuler' ? 'active' : '') . "'>
-      <a href='#'><i class='fa fa-user'></i> <span>Menu Pembina Ekskul</span><i class='fa fa-angle-left pull-right'></i></a>
-      <ul class='treeview-menu'>
-          <li><a href='index.php?view=extrakulikuler'><i class='fa fa-circle-o'></i> Data Ekstrakulikuler</a></li>
-          </ul>
-          </li>";
-      // <li><a href='index.php?view=raportuts&tahun=$tahun[id_tahun_akademik]&kelas=$tampil[kode_kelas]'><i class='fa fa-circle-o'></i> Data Nilai STS</a></li>
-      // <li><a href='index.php?view=raportcetakuts&tahun=$tahun[id_tahun_akademik]&id=$tampil[kode_kelas]'><i class='fa fa-circle-o'></i> Cetak Raport STS</a></li>
-      // <li><a href='index.php?view=raportsas&tahun=$tahun[id_tahun_akademik]&kelas=$tampil[kode_kelas]'><i class='fa fa-circle-o'></i> Data Nilai SAS</a></li>
-    }
-
     // Menu Wali Kelas
     $tampil = mysql_query("SELECT * FROM rb_kelas ke JOIN rb_guru gu ON ke.nip=gu.nip WHERE ke.nip='$_SESSION[id]'");
     if (mysql_num_rows($tampil) > 0) {

@@ -1,5 +1,3 @@
-
-
 <?php
 echo '<!DOCTYPE html>';
 session_start();
@@ -24,7 +22,7 @@ if (isset($_SESSION['id'])) {
     $nama = $iden['nama_lengkap'];
     $level = 'Kepala Sekolah';
     $foto = (trim($gu['foto']) == '') ? 'foto_siswa/no-image.jpg' : 'foto_pegawai/' . $gu['foto'];
-    
+
   } elseif ($_SESSION['level'] == 'guru') {
     $iden = mysql_fetch_array(mysql_query("SELECT * FROM rb_guru WHERE nip='$_SESSION[id]'"));
     $nama = $iden['nama_guru'];
@@ -36,42 +34,42 @@ if (isset($_SESSION['id'])) {
     // Cek apakah guru juga memiliki jabatan kurikulum
     $kurikulum = mysql_fetch_array(mysql_query("SELECT * FROM rb_guru WHERE nip='$_SESSION[id]' AND id_jenis_ptk=6"));
     if ($kurikulum) {
-        $_SESSION['is_kurikulum'] = true;
-        $level = 'Guru / Waka Kurikulum';
+      $_SESSION['is_kurikulum'] = true;
+      $level = 'Guru / Waka Kurikulum';
     }
 
     // Cek kesiswaan
     $kesiswaan = mysql_fetch_array(mysql_query("SELECT * FROM rb_guru WHERE nip='$_SESSION[id]' AND id_jenis_ptk=7"));
     if ($kesiswaan) {
-        $_SESSION['is_kesiswaan'] = true;
-        $level = 'Waka Kesiswaan';
+      $_SESSION['is_kesiswaan'] = true;
+      $level = 'Waka Kesiswaan';
     }
 
     // Cek penjamin mutu (pastikan $id_mutu tersedia sebelumnya)
     $penjamin_mutu = mysql_fetch_array(mysql_query("SELECT * FROM rb_guru WHERE nip='$_SESSION[id]' AND id_jenis_ptk=$id_mutu[id_jenis_ptk]"));
     if ($penjamin_mutu) {
-        $_SESSION['is_penjamin_mutu'] = true;
-        $level = 'Penjamin Mutu';
+      $_SESSION['is_penjamin_mutu'] = true;
+      $level = 'Penjamin Mutu';
     }
 
     // Cek guru BK
     $is_bk = mysql_fetch_array(mysql_query("SELECT * FROM rb_guru WHERE nip='$_SESSION[id]' AND id_jenis_ptk=3"));
     if ($is_bk) {
-        $_SESSION['is_bk'] = true;
-        $level = 'Guru BK';
+      $_SESSION['is_bk'] = true;
+      $level = 'Guru BK';
     }
 
     // ✅ Tambahan: Cek apakah guru adalah wali kelas
-   $cek_wali = mysql_query("SELECT * FROM rb_kelas WHERE nip='$_SESSION[id]'");
-if (mysql_num_rows($cek_wali) > 0) {
-    $data_wali = mysql_fetch_array($cek_wali);
-    $_SESSION['walikelas'] = true;
-    $_SESSION['kode_kelas_wali'] = $data_wali['kode_kelas']; // ✅ simpan kode kelas wali ke session
-    $level = 'Wali Kelas';
-} else {
-    unset($_SESSION['walikelas']);
-    unset($_SESSION['kode_kelas_wali']); // ✅ pastikan juga unset jika bukan wali
-}
+    $cek_wali = mysql_query("SELECT * FROM rb_kelas WHERE nip='$_SESSION[id]'");
+    if (mysql_num_rows($cek_wali) > 0) {
+      $data_wali = mysql_fetch_array($cek_wali);
+      $_SESSION['walikelas'] = true;
+      $_SESSION['kode_kelas_wali'] = $data_wali['kode_kelas']; // ✅ simpan kode kelas wali ke session
+      $level = 'Wali Kelas';
+    } else {
+      unset($_SESSION['walikelas']);
+      unset($_SESSION['kode_kelas_wali']); // ✅ pastikan juga unset jika bukan wali
+    }
 
 
 
@@ -660,6 +658,11 @@ if (mysql_num_rows($cek_wali) > 0) {
             echo "<div class='row'>";
             include "application/pembina_ekstrakulikuler.php";
             echo "</div>";
+          } elseif ($_GET[view] == 'master_ekstrakulikuler') {
+            cek_session_adminkhusus();
+            echo "<div class='row'>";
+            include "application/master_ekstrakulikuler.php";
+            echo "</div>";
           }
           ?>
         </section>
@@ -849,7 +852,8 @@ if (mysql_num_rows($cek_wali) > 0) {
               <div class="form-group">
                 <label for="inputEmail3" class="col-sm-2 control-label">Kunci</label>
                 <div class="col-sm-10">
-                  <input style='width:50%' type="text" name='g' class="form-control" placeholder="Kunci Jawaban harus menggunakan huruf kecil">
+                  <input style='width:50%' type="text" name='g' class="form-control"
+                    placeholder="Kunci Jawaban harus menggunakan huruf kecil">
                 </div>
               </div>
             </div>

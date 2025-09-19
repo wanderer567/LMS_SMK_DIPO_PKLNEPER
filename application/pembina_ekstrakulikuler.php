@@ -67,7 +67,7 @@
         if (isset($_POST['update'])) {
             mysql_query("UPDATE rb_pembina_ekstrakulikuler SET 
                         nip_pembina='$_POST[nip_pembina]',
-                        nama_ekstrakulikuler='$_POST[nama_ekstrakulikuler]'
+                        id_ekstrakulikuler='$_POST[id_ekstrakulikuler]'
                      WHERE id_pembina_ekstrakulikuler='$_POST[id]'") or die(mysql_error());
             echo "<script>document.location='index.php?view=master_pembina_ekstrakulikuler';</script>";
         }
@@ -105,11 +105,11 @@
                                 <tr>
                                     <th>Nama Ekstrakulikuler</th>
                                     <td>
-                                        <select class='form-control' name='nama_ekstrakulikuler' required>
+                                        <select class='form-control' name='id_ekstrakulikuler' required>
                                             <option value='' disabled>-- Pilih Ekstrakulikuler --</option>";
-        $eskul = mysql_query("SELECT * FROM rb_ekstrakulikuler ORDER BY nama_ekstrakulikuler ASC");
+        $eskul = mysql_query("SELECT * FROM rb_ekstrakulikuler ORDER BY id_ekstrakulikuler ASC");
         while ($e = mysql_fetch_array($eskul)) {
-            $selected = ($s['nama_ekstrakulikuler'] == $e['id_ekstrakulikuler']) ? 'selected' : '';
+            $selected = ($s['id_ekstrakulikuler'] == $e['id_ekstrakulikuler']) ? 'selected' : '';
             echo "<option value='$e[id_ekstrakulikuler]' $selected>$e[nama_ekstrakulikuler]</option>";
         }
         echo "</select>
@@ -131,10 +131,10 @@
     } elseif ($_GET['act'] == 'tambah') {
         if (isset($_POST['tambah'])) {
             mysql_query("INSERT INTO rb_pembina_ekstrakulikuler 
-                        (nip_pembina, nama_ekstrakulikuler, created_at)
+                        (nip_pembina, id_ekstrakulikuler, created_at)
                      VALUES
                         ('$_POST[nip_pembina]',
-                         '$_POST[nama_ekstrakulikuler]',
+                         '$_POST[id_ekstrakulikuler]',
                          NOW())") or die(mysql_error());
             echo "<script>document.location='index.php?view=master_pembina_ekstrakulikuler';</script>";
         }
@@ -165,9 +165,9 @@
                                     <tr>
                                         <th>Nama Ekstrakulikuler</th>
                                         <td>
-                                            <select class='form-control' name='nama_ekstrakulikuler' required>
+                                            <select class='form-control' name='id_ekstrakulikuler' required>
                                                 <option value='' disabled selected>-- Pilih Ekstrakulikuler --</option>";
-        $eskul = mysql_query("SELECT * FROM rb_ekstrakulikuler ORDER BY nama_ekstrakulikuler ASC");
+        $eskul = mysql_query("SELECT * FROM rb_ekstrakulikuler ORDER BY id_ekstrakulikuler ASC");
         while ($e = mysql_fetch_array($eskul)) {
             echo "<option value='$e[id_ekstrakulikuler]'>$e[nama_ekstrakulikuler]</option>";
         }

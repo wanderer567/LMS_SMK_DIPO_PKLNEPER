@@ -38,14 +38,14 @@
 
     $query = mysql_query("SELECT * 
     FROM rb_pembina_ekstrakulikuler pe 
-    JOIN rb_guru g ON pe.nip = g.nip 
+    JOIN rb_guru g ON pe.nip_pembina = g.nip 
     WHERE pe.nip = '$_SESSION[id]'");
 
 
 
     $isPembina = mysql_num_rows($query) > 0 ? true : false;
-var_dump($isPembina);
-exit;
+// var_dump($isPembina);
+// exit;
 
     if ($isPembina) {
       // var_dump($_SESSION);

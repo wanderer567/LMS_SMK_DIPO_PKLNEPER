@@ -37,9 +37,9 @@
     <?php
 
     $query = mysql_query("SELECT * 
-    FROM rb_pembina_ekstrakulikuler pe 
+    FROM rb_pembina_ekstrakulikuler pe
     JOIN rb_guru g ON pe.nip_pembina = g.nip 
-    WHERE pe.nip = '$_SESSION[id]'");
+    WHERE pe.nip_pembina = '$_SESSION[id]'");
 
 
 
@@ -48,8 +48,6 @@
 // exit;
 
     if ($isPembina) {
-      // var_dump($_SESSION);
-      // exit;
       echo " <li><a href='index.php?view=extrakulikuler'><i class='fa fa-circle-o'></i> Data Ekstrakulikuler</a></li>";
 
     }

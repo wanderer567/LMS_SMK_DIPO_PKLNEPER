@@ -53,6 +53,7 @@
       <a href='#'><i class='fa fa-user'></i> <span>Menu Pembina Ekskul</span><i class='fa fa-angle-left pull-right'></i></a>
       <ul class='treeview-menu'>
              <li><a href='index.php?view=extrakulikuler'><i class='fa fa-circle-o'></i> Data Ekstrakulikuler</a></li>
+             <li><a href='index.php?view=master_anggota_ekstrakulikuler'><i class='fa fa-circle-o'></i>Master Anggota Ekstrakulikuler</a></li>
       </ul>
              ";
     }

@@ -663,6 +663,11 @@ if (isset($_SESSION['id'])) {
             echo "<div class='row'>";
             include "application/master_ekstrakulikuler.php";
             echo "</div>";
+          } elseif ($_GET[view] == 'master_anggota_ekstrakulikuler') {
+            cek_session_guru();
+            echo "<div class='row'>";
+            include "application/anggota_ekskul.php";
+            echo "</div>";
           }
           ?>
         </section>

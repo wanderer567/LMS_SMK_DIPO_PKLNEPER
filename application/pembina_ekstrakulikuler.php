@@ -93,7 +93,7 @@
                                     <td>
                                         <select class='form-control' name='nip_pembina' required>
                                             <option value='' disabled>-- Pilih Guru --</option>";
-        $guru = mysql_query("SELECT * FROM rb_guru WHEREid_jenis_ptk IN (2,3) ORDER BY nama_guru ASC");
+        $guru = mysql_query("SELECT * FROM rb_guru WHERE id_jenis_ptk IN (2,3) ORDER BY nama_guru ASC");
         while ($g = mysql_fetch_array($guru)) {
             $selected = ($s['nip_pembina'] == $g['nip']) ? 'selected' : '';
             echo "<option value='$g[nip]' $selected>$g[nip] - $g[nama_guru]</option>";
@@ -154,7 +154,7 @@
                                         <td>
                                             <select class='form-control' name='nip_pembina' required>
                                                 <option value='' disabled selected>-- Pilih Guru --</option>";
-        $guru = mysql_query("SELECT * FROM rb_guru WHEREid_jenis_ptk IN (2,3) ORDER BY nama_guru ASC");
+        $guru = mysql_query("SELECT * FROM rb_guru WHERE id_jenis_ptk IN (2,3) ORDER BY nama_guru ASC");
         while ($g = mysql_fetch_array($guru)) {
             echo "<option value='$g[nip]'>$g[nip] - $g[nama_guru]</option>";
         }

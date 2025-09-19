@@ -36,32 +36,16 @@
     ?>
     <?php
 
-    $query = mysql_query("SELECT * FROM rb_kelompok_pkl WHERE nip_guru_pembimbing='$_SESSION[id]'");
-
-    $isPembimbing = mysql_num_rows($query) > 0 ? true : false;
-
-
-    if ($isPembimbing) {
-      // var_dump($_SESSION);
-      // exit;
-      echo "<li>
-      <a href='https://pkl.smki-diponegoro.com/pembimbing/login'>
-          <i class='fa fa-user'></i> <span>Halaman Pembimbing PKL</span>
-      </a>
-  </li>";
-
-    }
-    ?>
-
-    <?php
-
     $query = mysql_query("SELECT * 
     FROM rb_pembina_ekstrakulikuler pe 
     JOIN rb_guru g ON pe.nip = g.nip 
     WHERE pe.nip = '$_SESSION[id]'");
 
-    $isPembina = mysql_num_rows($query) > 0 ? true : false;
 
+
+    $isPembina = mysql_num_rows($query) > 0 ? true : false;
+var_dump($isPembina);
+exit;
 
     if ($isPembina) {
       // var_dump($_SESSION);

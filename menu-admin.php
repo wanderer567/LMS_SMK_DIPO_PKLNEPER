@@ -28,6 +28,7 @@
         <li><a href="index.php?view=ptk"><i class="fa fa-circle-o"></i> Data Jenis PTK</a></li>
         <li><a href="index.php?view=jurusan"><i class="fa fa-circle-o"></i> Data Jurusan</a></li>
         <li><a href="index.php?view=kelas"><i class="fa fa-circle-o"></i> Data Kelas</a></li>
+        <li><a href="index.php?view=master_pembina_ekstrakulikuler"><i class="fa fa-circle-o"></i> Data Pembina Ekskul</a></li>
         <li><a href="index.php?view=statuspegawai"><i class="fa fa-circle-o"></i> Data Status Kepegawaian</a></li>
       </ul>
     </li>

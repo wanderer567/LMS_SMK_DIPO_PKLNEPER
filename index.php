@@ -655,6 +655,11 @@ if (mysql_num_rows($cek_wali) > 0) {
             echo "<div class='row'>";
             include "application/sms/outbox_autoreply.php";
             echo "</div>";
+          } elseif ($_GET[view] == 'master_pembina_ekstrakulikuler') {
+            cek_session_adminkhusus();
+            echo "<div class='row'>";
+            include "application/pembina_ekstrakulikuler.php";
+            echo "</div>";
           }
           ?>
         </section>

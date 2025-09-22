@@ -94,6 +94,9 @@
                          WHERE id_anggota_ekstrakulikuler='$_GET[id]'");
     $s = mysql_fetch_array($edit);
 ?>
+<link href="https://cdn.jsdelivr.net/npm/tom-select/dist/css/tom-select.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/tom-select/dist/js/tom-select.complete.min.js"></script>
+
 <div class="col-md-12">
     <div class="box box-info">
         <div class="box-header with-border">
@@ -107,12 +110,12 @@
                         <tr>
                             <th width="150px">Siswa (Aktif)</th>
                             <td>
-                                <select class="form-control" name="nisn" required>
+                                <select id="select-siswa" class="form-control" name="nisn" required>
                                     <option value="">-- Pilih Siswa Aktif --</option>
                                     <?php
                                     $siswa = mysql_query("SELECT nisn, nama 
                                                           FROM rb_siswa 
-                                                          WHERE status='aktif'
+                                                          WHERE status_siswa='Aktif'
                                                           ORDER BY nama ASC");
                                     while ($g = mysql_fetch_array($siswa)) {
                                         $sel = ($s['nisn'] == $g['nisn']) ? 'selected' : '';
@@ -148,6 +151,17 @@
     </div>
 </div>
 
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    new TomSelect("#select-siswa", {
+        create: false,
+        sortField: {field: "text", direction: "asc"},
+        placeholder: "Cari siswa aktif...",
+        searchField: ["text"]
+    });
+});
+</script>
+
 <?php
 // ======================= TAMBAH DATA =======================
 } elseif ($_GET['act'] == 'tambah') {
@@ -168,6 +182,9 @@
         }
     }
 ?>
+<link href="https://cdn.jsdelivr.net/npm/tom-select/dist/css/tom-select.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/tom-select/dist/js/tom-select.complete.min.js"></script>
+
 <div class="col-md-12">
     <div class="box box-info">
         <div class="box-header with-border">
@@ -180,11 +197,12 @@
                         <tr>
                             <th width="150px">Siswa (Aktif)</th>
                             <td>
-                                <select class="form-control" name="nisn" required>
+                                <select id="select-siswa" class="form-control" name="nisn" required>
                                     <option value="">-- Pilih Siswa Aktif --</option>
                                     <?php
-                                    $siswa = mysql_query("SELECT *
+                                    $siswa = mysql_query("SELECT nisn, nama 
                                                           FROM rb_siswa 
+                                                          WHERE status_siswa='Aktif'
                                                           ORDER BY nama ASC");
                                     while ($g = mysql_fetch_array($siswa)) {
                                         echo "<option value='$g[nisn]'>$g[nisn] - $g[nama]</option>";
@@ -217,4 +235,15 @@
         </form>
     </div>
 </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    new TomSelect("#select-siswa", {
+        create: false,
+        sortField: {field: "text", direction: "asc"},
+        placeholder: "Cari siswa aktif...",
+        searchField: ["text"]
+    });
+});
+</script>
 <?php } ?>

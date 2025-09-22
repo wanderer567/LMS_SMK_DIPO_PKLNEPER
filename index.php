@@ -668,6 +668,11 @@ if (isset($_SESSION['id'])) {
             echo "<div class='row'>";
             include "application/anggota_ekskul.php";
             echo "</div>";
+          } elseif ($_GET[view] == 'raport_ekskul_pembina') {
+            cek_session_guru();
+            echo "<div class='row'>";
+            include "application/raport_ekskul_pembina.php";
+            echo "</div>";
           }
           ?>
         </section>

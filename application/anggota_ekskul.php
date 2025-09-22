@@ -196,7 +196,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     <tbody>
                         <tr>
                             <th width="150px">Siswa (Aktif)</th>
-                            <td>
+                            <!-- <td> -->
                                 <select id="select-siswa" class="form-control" name="nisn" required>
                                     <option value="">-- Pilih Siswa Aktif --</option>
                                     <?php
@@ -209,7 +209,7 @@ document.addEventListener('DOMContentLoaded', function () {
                                     }
                                     ?>
                                 </select>
-                            </td>
+                            <!-- </td> -->
                         </tr>
                         <tr>
                             <th>Ekstrakulikuler</th>

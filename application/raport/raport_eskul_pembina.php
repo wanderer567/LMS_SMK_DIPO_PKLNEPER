@@ -27,7 +27,9 @@ if ($_GET['act'] == '') {
                     <?php
                     $id_pembina = $_SESSION['id'];
 
-                    $tampil = mysql_query("
+                    $id_pembina = $_SESSION['id'];
+
+                    $sql = "
                         SELECT a.*, b.nama_ekstrakulikuler
                         FROM rb_siswa a
                         INNER JOIN rb_anggota_ekstrakulikuler e ON a.nisn = e.nisn
@@ -35,7 +37,12 @@ if ($_GET['act'] == '') {
                         INNER JOIN rb_ekstrakulikuler b ON e.id_ekstrakulikuler = b.id_ekstrakulikuler
                         WHERE f.nip_pembina = '$id_pembina'
                         ORDER BY a.nisn
-                    ");
+                    ";
+                    
+                    echo "<pre>DEBUG SQL: $sql</pre>"; // 🟢 LIHAT query yang dijalankan
+                    $tampil = mysql_query($sql) or die("<b>MYSQL ERROR:</b> ".mysql_error());
+                    
+
 
                     echo "<table id='example' class='table table-bordered table-striped'>
                     <thead>

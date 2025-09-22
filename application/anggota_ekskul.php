@@ -162,7 +162,8 @@
                                     <select class="form-control" name="id_ekstrakulikuler" required>
                                         <option value="">-- Pilih Ekstrakulikuler --</option>
                                         <?php
-                                        $eskul = mysql_query("SELECT * FROM rb_ekstrakulikuler WHERE nip_pembina=$_SESSION[id] ORDER BY nama_ekstrakulikuler ASC");
+                                        $eskul = mysql_query("SELECT * FROM rb_ekstrakulikuler a
+                                        INNER JOIN rb_pembina_ekstrakulikuler b ON a.id_ekstrakulikuler = b.id_ekstrakulikuler ORDER BY nama_ekstrakulikuler ASC");
                                         while ($e = mysql_fetch_array($eskul)) {
                                             $sel = ($s['id_ekstrakulikuler'] == $e['id_ekstrakulikuler']) ? 'selected' : '';
                                             echo "<option value='$e[id_ekstrakulikuler]' $sel>$e[nama_ekstrakulikuler]</option>";
@@ -278,7 +279,8 @@
                                     <select class="form-control" name="id_ekstrakulikuler" required>
                                         <option value="">-- Pilih Ekstrakulikuler --</option>
                                         <?php
-                                        $eskul = mysql_query("SELECT * FROM rb_ekstrakulikuler WHERE nip_pembina=$_SESSION[id] ORDER BY nama_ekstrakulikuler ASC");
+                                        $eskul = mysql_query("SELECT * FROM rb_ekstrakulikuler a
+                                        INNER JOIN rb_pembina_ekstrakulikuler b ON a.id_ekstrakulikuler = b.id_ekstrakulikuler ORDER BY nama_ekstrakulikuler ASC");
                                         while ($e = mysql_fetch_array($eskul)) {
                                             echo "<option value='$e[id_ekstrakulikuler]'>$e[nama_ekstrakulikuler]</option>";
                                         }

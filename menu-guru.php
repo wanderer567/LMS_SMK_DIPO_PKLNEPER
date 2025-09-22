@@ -54,6 +54,7 @@
       <ul class='treeview-menu'>
              <li><a href='index.php?view=extrakulikuler'><i class='fa fa-circle-o'></i> Data Ekstrakulikuler</a></li>
              <li><a href='index.php?view=master_anggota_ekstrakulikuler'><i class='fa fa-circle-o'></i>Master Anggota Ekstrakulikuler</a></li>
+             <li><a href='index.php?view=raport_ekskul_pembina'><i class='fa fa-circle-o'></i>Nilai Raport Ekstrakulikuler</a></li>
       </ul>
              ";
     }

@@ -113,17 +113,48 @@
                                     <select id="select-siswa" class="form-control" name="nisn" required>
                                         <option value="">-- Pilih Siswa Aktif --</option>
                                         <?php
-                                        $siswa = mysql_query("SELECT nisn, nama 
-                                                          FROM rb_siswa 
-                                                          WHERE status_siswa='Aktif'
-                                                          ORDER BY nama ASC");
-                                        while ($g = mysql_fetch_array($siswa)) {
-                                            $sel = ($s['nisn'] == $g['nisn']) ? 'selected' : '';
-                                            echo "<option value='$g[nisn]' $sel>$g[nisn] - $g[nama]</option>";
+                                        // Ambil semua kelas
+                                        $kelas_q = mysql_query("
+                                                SELECT k.kode_kelas, k.nama_kelas
+                                                FROM rb_kelas k
+                                                ORDER BY k.nama_kelas ASC
+                                            ");
+                                        while ($k = mysql_fetch_array($kelas_q)) {
+
+                                            // Buka group per kelas
+                                            echo "<optgroup label='Kelas $k[nama_kelas]'>";
+
+                                            // Ambil siswa aktif berdasarkan kode_kelas
+                                            $siswa = mysql_query("
+                                                SELECT s.nisn, s.nama
+                                                FROM rb_siswa s
+                                                WHERE s.status_siswa='Aktif'
+                                                AND s.kode_kelas='$k[kode_kelas]'
+                                                ORDER BY s.nama ASC
+                                            ");
+                                            while ($g = mysql_fetch_array($siswa)) {
+                                                // Tandai siswa yang sedang di-edit
+                                                $sel = ($s['nisn'] == $g['nisn']) ? 'selected' : '';
+                                                echo "<option value='$g[nisn]' $sel>$g[nisn] - $g[nama]</option>";
+                                            }
+
+                                            echo "</optgroup>";
                                         }
                                         ?>
                                     </select>
                                 </td>
+
+                                <!-- TomSelect untuk dropdown -->
+                                <script>
+                                    document.addEventListener("DOMContentLoaded", function () {
+                                        new TomSelect("#select-siswa", {
+                                            create: false,
+                                            sortField: { field: "text", direction: "asc" },
+                                            placeholder: "Pilih Siswa Aktif"
+                                        });
+                                    });
+                                </script>
+
                             </tr>
                             <tr>
                                 <th>Ekstrakulikuler</th>
@@ -202,10 +233,10 @@
                                         <?php
                                         // Ambil semua kelas
                                         $kelas_q = mysql_query("
-            SELECT k.kode_kelas, k.nama_kelas
-            FROM rb_kelas k
-            ORDER BY k.nama_kelas ASC
-        ");
+                                                SELECT k.kode_kelas, k.nama_kelas
+                                                FROM rb_kelas k
+                                                ORDER BY k.nama_kelas ASC
+                                            ");
                                         while ($k = mysql_fetch_array($kelas_q)) {
 
                                             // Buka group per kelas
@@ -213,12 +244,12 @@
 
                                             // Ambil siswa aktif berdasarkan kode_kelas
                                             $siswa = mysql_query("
-                SELECT s.nisn, s.nama
-                FROM rb_siswa s
-                WHERE s.status_siswa='Aktif'
-                  AND s.kode_kelas='$k[kode_kelas]'
-                ORDER BY s.nama ASC
-            ");
+                                                SELECT s.nisn, s.nama
+                                                FROM rb_siswa s
+                                                WHERE s.status_siswa='Aktif'
+                                                AND s.kode_kelas='$k[kode_kelas]'
+                                                ORDER BY s.nama ASC
+                                            ");
                                             while ($g = mysql_fetch_array($siswa)) {
                                                 echo "<option value='$g[nisn]'>$g[nisn] - $g[nama]</option>";
                                             }

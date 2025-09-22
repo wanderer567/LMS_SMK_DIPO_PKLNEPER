@@ -130,13 +130,26 @@
         // ================= TAMBAH =================
     } elseif ($_GET['act'] == 'tambah') {
         if (isset($_POST['tambah'])) {
-            mysql_query("INSERT INTO rb_pembina_ekstrakulikuler 
-                        (nip_pembina, id_ekstrakulikuler, created_at)
-                     VALUES
-                        ('$_POST[nip_pembina]',
-                         '$_POST[id_ekstrakulikuler]',
-                         NOW())") or die(mysql_error());
-            echo "<script>document.location='index.php?view=master_pembina_ekstrakulikuler';</script>";
+            $nip_pembina = mysql_real_escape_string($_POST['nip_pembina']);
+            $id_ekstrakulikuler = mysql_real_escape_string($_POST['id_ekstrakulikuler']);
+
+            // 🔎 Cek apakah nip_pembina sudah ada
+            $cek = mysql_query("SELECT 1 FROM rb_pembina_ekstrakulikuler 
+                                WHERE nip_pembina='$nip_pembina' LIMIT 1");
+            if (mysql_num_rows($cek) > 0) {
+                // Jika sudah ada, beri alert & hentikan
+                echo "<script>alert('NIP Pembina sudah terdaftar, gunakan NIP lain!'); 
+                      document.location='index.php?view=master_pembina_ekstrakulikuler';</script>";
+            } else {
+                // Jika belum ada, lakukan insert
+                mysql_query("INSERT INTO rb_pembina_ekstrakulikuler 
+                                (nip_pembina, id_ekstrakulikuler, created_at)
+                             VALUES
+                                ('$nip_pembina',
+                                 '$id_ekstrakulikuler',
+                                 NOW())") or die(mysql_error());
+                echo "<script>document.location='index.php?view=master_pembina_ekstrakulikuler';</script>";
+            }
         }
 
         echo "<div class='col-md-12'>

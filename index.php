@@ -671,7 +671,7 @@ if (isset($_SESSION['id'])) {
           } elseif ($_GET[view] == 'raport_ekskul_pembina') {
             cek_session_guru();
             echo "<div class='row'>";
-            include "application/raport_eskul_pembina.php";
+            include "application/raport/raport_eskul_pembina.php";
             echo "</div>";
           }
           ?>

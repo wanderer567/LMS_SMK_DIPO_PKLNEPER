@@ -39,7 +39,7 @@ if ($_GET['act'] == '') {
                         ORDER BY a.nisn
                     ";
                     
-                    echo "<pre>DEBUG SQL: $sql</pre>"; // 🟢 LIHAT query yang dijalankan
+                    // echo "<pre>DEBUG SQL: $sql</pre>"; // 🟢 LIHAT query yang dijalankan
                     $tampil = mysql_query($sql) or die("<b>MYSQL ERROR:</b> ".mysql_error());
                     
 

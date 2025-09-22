@@ -25,9 +25,8 @@ if ($_GET['act'] == '') {
             <div class="box-body">
                 <div class="table-responsive">
                     <?php
-                    $id_pembina = $_SESSION['id']; // ID pembina dari session
-                    
-                    // Ambil semua siswa anggota ekstrakulikuler yang dibimbing pembina ini
+                    $id_pembina = $_SESSION['id'];
+
                     $tampil = mysql_query("
                         SELECT a.*, b.nama_ekstrakulikuler
                         FROM rb_siswa a
@@ -53,12 +52,19 @@ if ($_GET['act'] == '') {
 
                     $no = 1;
                     while ($r = mysql_fetch_array($tampil)) {
+                        $e = array();
                         if (isset($_GET['edit']) && $_GET['edit'] == $r['nisn']) {
-                            $e = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_extrakulikuler WHERE nisn='$r[nisn]'"));
+                            $e_result = mysql_query("SELECT * FROM rb_nilai_extrakulikuler WHERE nisn='$r[nisn]'");
+                            if ($e_result)
+                                $e = mysql_fetch_array($e_result);
                             $name = 'Update';
                         } else {
                             $name = 'Simpan';
                         }
+
+                        $kegiatan = isset($e['kegiatan']) ? $e['kegiatan'] : '';
+                        $deskripsi = isset($e['deskripsi']) ? $e['deskripsi'] : '';
+                        $id_nilai = isset($e['id_nilai_extrakulikuler']) ? $e['id_nilai_extrakulikuler'] : '';
 
                         echo "<form action='index.php?view=extrakulikuler' method='POST'>
                         <tr>
@@ -66,15 +72,14 @@ if ($_GET['act'] == '') {
                           <td>$r[nisn]</td>
                           <td id='$r[nisn]'>$r[nama]</td>
                           <input type='hidden' name='nisn' value='$r[nisn]'>
-                          <input type='hidden' name='id' value='" . ($e['id_nilai_extrakulikuler'] ?? '') . "'>
+                          <input type='hidden' name='id' value='$id_nilai'>
                           <input type='hidden' name='status' value='$name'>
-                          <td><input type='text' name='a' class='form-control' placeholder='Tuliskan Kegiatan...' value='" . ($e['kegiatan'] ?? '') . "'></td>
-                          <td><input type='text' name='c' class='form-control' placeholder='Tuliskan Deskripsi...' value='" . ($e['deskripsi'] ?? '') . "'></td>
+                          <td><input type='text' name='a' class='form-control' placeholder='Tuliskan Kegiatan...' value='$kegiatan'></td>
+                          <td><input type='text' name='c' class='form-control' placeholder='Tuliskan Deskripsi...' value='$deskripsi'></td>
                           <td align='center'><input type='submit' name='simpan' class='btn btn-xs btn-primary' value='$name'></td>
                         </tr>
                         </form>";
 
-                        // Tampilkan semua nilai ekstrakulikuler yang sudah ada untuk siswa ini
                         $pe = mysql_query("SELECT * FROM rb_nilai_extrakulikuler WHERE nisn='$r[nisn]'");
                         while ($n = mysql_fetch_array($pe)) {
                             echo "<tr>

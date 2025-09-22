@@ -128,10 +128,15 @@
                                             $siswa = mysql_query("
                                                 SELECT s.nisn, s.nama
                                                 FROM rb_siswa s
-                                                WHERE s.status_siswa='Aktif'
-                                                AND s.kode_kelas='$k[kode_kelas]'
+                                                WHERE s.status_siswa = 'Aktif'
+                                                AND s.kode_kelas = '$k[kode_kelas]'
+                                                AND s.nisn NOT IN (
+                                                    SELECT a.nisn
+                                                    FROM rb_anggota_ekstrakulikuler a
+                                                )
                                                 ORDER BY s.nama ASC
                                             ");
+
                                             while ($g = mysql_fetch_array($siswa)) {
                                                 // Tandai siswa yang sedang di-edit
                                                 $sel = ($s['nisn'] == $g['nisn']) ? 'selected' : '';
@@ -254,12 +259,17 @@
 
                                             // Ambil siswa aktif berdasarkan kode_kelas
                                             $siswa = mysql_query("
-                                                SELECT s.nisn, s.nama
-                                                FROM rb_siswa s
-                                                WHERE s.status_siswa='Aktif'
-                                                AND s.kode_kelas='$k[kode_kelas]'
-                                                ORDER BY s.nama ASC
-                                            ");
+                                            SELECT s.nisn, s.nama
+                                            FROM rb_siswa s
+                                            WHERE s.status_siswa = 'Aktif'
+                                              AND s.kode_kelas = '$k[kode_kelas]'
+                                              AND s.nisn NOT IN (
+                                                  SELECT a.nisn
+                                                  FROM rb_anggota_ekstrakulikuler a
+                                              )
+                                            ORDER BY s.nama ASC
+                                        ");
+
                                             while ($g = mysql_fetch_array($siswa)) {
                                                 echo "<option value='$g[nisn]'>$g[nisn] - $g[nama]</option>";
                                             }

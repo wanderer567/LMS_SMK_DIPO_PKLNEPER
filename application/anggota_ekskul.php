@@ -162,8 +162,17 @@
                                     <select class="form-control" name="id_ekstrakulikuler" required>
                                         <option value="">-- Pilih Ekstrakulikuler --</option>
                                         <?php
-                                        $eskul = mysql_query("SELECT * FROM rb_pembina_ekstrakulikuler pe
-                                        LEFT JOIN rb_ekstrakulikuler eks ON pe.id_ekstrakulikuler = eks.id_ekstrakulikuler WHERE nip_pembina= $_SESSION[id] ORDER BY nama_ekstrakulikuler ASC");
+                                        $id_pembina = mysql_real_escape_string($_SESSION['id']);
+
+                                        $eskul = mysql_query("
+                                           SELECT *
+                                           FROM rb_pembina_ekstrakulikuler pe
+                                           LEFT JOIN rb_ekstrakulikuler eks
+                                               ON pe.id_ekstrakulikuler = eks.id_ekstrakulikuler
+                                           WHERE pe.nip_pembina = '$id_pembina'
+                                           ORDER BY eks.nama_ekstrakulikuler ASC
+                                       ") or die(mysql_error());
+
                                         while ($e = mysql_fetch_array($eskul)) {
                                             $sel = ($s['id_ekstrakulikuler'] == $e['id_ekstrakulikuler']) ? 'selected' : '';
                                             echo "<option value='$e[id_ekstrakulikuler]' $sel>$e[nama_ekstrakulikuler]</option>";
@@ -279,8 +288,17 @@
                                     <select class="form-control" name="id_ekstrakulikuler" required>
                                         <option value="">-- Pilih Ekstrakulikuler --</option>
                                         <?php
-                                        $eskul = mysql_query("SELECT * FROM rb_pembina_ekstrakulikuler pe
-                                        LEFT JOIN rb_ekstrakulikuler eks ON pe.id_ekstrakulikuler = eks.id_ekstrakulikuler WHERE nip_pembina= $_SESSION[id] ORDER BY nama_ekstrakulikuler ASC");
+                                        $id_pembina = mysql_real_escape_string($_SESSION['id']);
+
+                                        $eskul = mysql_query("
+                                            SELECT *
+                                            FROM rb_pembina_ekstrakulikuler pe
+                                            LEFT JOIN rb_ekstrakulikuler eks
+                                                ON pe.id_ekstrakulikuler = eks.id_ekstrakulikuler
+                                            WHERE pe.nip_pembina = '$id_pembina'
+                                            ORDER BY eks.nama_ekstrakulikuler ASC
+                                        ") or die(mysql_error());
+
                                         while ($e = mysql_fetch_array($eskul)) {
                                             echo "<option value='$e[id_ekstrakulikuler]'>$e[nama_ekstrakulikuler]</option>";
                                         }

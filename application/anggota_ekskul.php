@@ -183,7 +183,7 @@
                                 <select class="form-control" name="nisn" required>
                                     <option value="">-- Pilih Siswa Aktif --</option>
                                     <?php
-                                    $siswa = mysql_query("SELECT nisn, nama 
+                                    $siswa = mysql_query("SELECT *
                                                           FROM rb_siswa 
                                                           WHERE status='aktif'
                                                           ORDER BY nama ASC");

@@ -52,6 +52,8 @@ if ($_GET['act'] == '') {
 
                     $no = 1;
                     while ($r = mysql_fetch_array($tampil)) {
+                        var_dump($r);
+                        exit;
                         $e = array();
                         if (isset($_GET['edit']) && $_GET['edit'] == $r['nisn']) {
                             $e_result = mysql_query("SELECT * FROM rb_nilai_extrakulikuler WHERE nisn='$r[nisn]'");

@@ -33,7 +33,7 @@ if ($_GET['act'] == '') {
                         SELECT a.*, b.nama_ekstrakulikuler
                         FROM rb_siswa a
                         INNER JOIN rb_anggota_ekstrakulikuler e ON a.nisn = e.nisn
-                        INNER JOIN rb_pembina_ekskul f ON e.id_ekstrakulikuler = f.id_ekstrakulikuler
+                        INNER JOIN rb_pembina_ekstrakulikuler f ON e.id_ekstrakulikuler = f.id_ekstrakulikuler
                         INNER JOIN rb_ekstrakulikuler b ON e.id_ekstrakulikuler = b.id_ekstrakulikuler
                         WHERE f.nip_pembina = '$id_pembina'
                         ORDER BY a.nisn

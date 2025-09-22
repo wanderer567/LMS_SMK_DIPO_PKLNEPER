@@ -185,7 +185,6 @@
                                     <?php
                                     $siswa = mysql_query("SELECT *
                                                           FROM rb_siswa 
-                                                          WHERE status='aktif'
                                                           ORDER BY nama ASC");
                                     while ($g = mysql_fetch_array($siswa)) {
                                         echo "<option value='$g[nisn]'>$g[nisn] - $g[nama]</option>";

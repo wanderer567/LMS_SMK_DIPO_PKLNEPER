@@ -19,7 +19,7 @@ if ($_GET['act'] == '') {
             $result = mysql_query($query) or die("MySQL Error (Update): " . mysql_error());
         } else {
             $query = "INSERT INTO rb_nilai_extrakulikuler 
-                      VALUES(NULL, '$data[id_tahun_akademik]', '$_POST[nisn]', '$_POST[a]', '$_POST[c]', '$_SESSION[id]', '" . date('Y-m-d H:i:s') . "')";
+                      VALUES(NULL, '$data[id_tahun_akademik]', '$_POST[nisn]', '$_POST[kode_kelas]', '$_POST[a]', '$_POST[c]', '$_SESSION[id]', '" . date('Y-m-d H:i:s') . "')";
             echo "QUERY INSERT: " . $query . "<br>"; // Debugging: cek query
             $result = mysql_query($query) or die("MySQL Error (Insert): " . mysql_error());
         }
@@ -97,6 +97,7 @@ if ($_GET['act'] == '') {
                           <td>$r[nisn]</td>
                           <td id='$r[nisn]'>$r[nama]</td>
                           <input type='hidden' name='nisn' value='$r[nisn]'>
+                          <input type='hidden' name='kode_kelas' value='$r[kode_kelas]'>
                           <input type='hidden' name='id' value='$id_nilai'>
                           <input type='hidden' name='status' value='$name'>
                           <td><input type='text' name='a' class='form-control' placeholder='Tuliskan Kegiatan...' value='$kegiatan'></td>

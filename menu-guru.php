@@ -46,7 +46,7 @@
     $isPembina = mysql_num_rows($query) > 0 ? true : false;
     // var_dump($isPembina);
 // exit;
-    
+        
     if ($isPembina) {
 
       echo "<li class='treeview " . ( $_GET['view'] == 'extrakulikuler' ? 'active' : '') . "'>

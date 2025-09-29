@@ -9,12 +9,12 @@ if ($_GET['act'] == '') {
             mysql_query("INSERT INTO rb_nilai_extrakulikuler 
                          VALUES(NULL, '$_POST[nisn]', '$_POST[a]', '$_POST[c]', '$_SESSION[id]', '" . date('Y-m-d H:i:s') . "')");
         }
-        echo "<script>document.location='index.php?view=extrakulikuler#$_POST[nisn]';</script>";
+        echo "<script>document.location='index.php?view=raport_ekskul_pembina#$_POST[nisn]';</script>";
     }
 
     if (isset($_GET['delete'])) {
         mysql_query("DELETE FROM rb_nilai_extrakulikuler WHERE id_nilai_extrakulikuler='$_GET[delete]'");
-        echo "<script>document.location='index.php?view=extrakulikuler#$_GET[nisn]';</script>";
+        echo "<script>document.location='index.php?view=raport_ekskul_pembina#$_GET[nisn]';</script>";
     }
     ?>
     <div class="col-xs-12">
@@ -75,7 +75,7 @@ if ($_GET['act'] == '') {
                         $deskripsi = isset($e['deskripsi']) ? $e['deskripsi'] : '';
                         $id_nilai = isset($e['id_nilai_extrakulikuler']) ? $e['id_nilai_extrakulikuler'] : '';
 
-                        echo "<form action='index.php?view=extrakulikuler' method='POST'>
+                        echo "<form action='index.php?view=raport_ekskul_pembina' method='POST'>
                         <tr>
                           <td>$no</td>
                           <td>$r[nisn]</td>
@@ -98,8 +98,8 @@ if ($_GET['act'] == '') {
                                       <td>$n[kegiatan]</td>
                                       <td>$n[deskripsi]</td>
                                       <td align='center'>
-                                        <a href='index.php?view=extrakulikuler&edit=$r[nisn]#{$r[nisn]}' class='btn btn-xs btn-success'><span class='glyphicon glyphicon-edit'></span></a>
-                                        <a href='index.php?view=extrakulikuler&delete=$n[id_nilai_extrakulikuler]&nisn=$r[nisn]' class='btn btn-xs btn-danger' onclick=\"return confirm('Apa anda yakin untuk hapus Data ini?')\"><span class='glyphicon glyphicon-remove'></span></a>
+                                        <a href='index.php?view=raport_ekskul_pembina&edit=$r[nisn]#{$r[nisn]}' class='btn btn-xs btn-success'><span class='glyphicon glyphicon-edit'></span></a>
+                                        <a href='index.php?view=raport_ekskul_pembina&delete=$n[id_nilai_extrakulikuler]&nisn=$r[nisn]' class='btn btn-xs btn-danger' onclick=\"return confirm('Apa anda yakin untuk hapus Data ini?')\"><span class='glyphicon glyphicon-remove'></span></a>
                                       </td>
                                   </tr>";
                         }

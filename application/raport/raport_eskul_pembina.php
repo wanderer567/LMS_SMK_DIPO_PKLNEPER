@@ -2,15 +2,21 @@
 if ($_GET['act'] == '') {
     if (isset($_POST['simpan'])) {
         if ($_POST['status'] == 'Update') {
-            mysql_query("UPDATE rb_nilai_extrakulikuler 
-                         SET kegiatan='$_POST[a]', deskripsi='$_POST[c]' 
-                         WHERE id_nilai_extrakulikuler='$_POST[id]'");
+            $query = "UPDATE rb_nilai_extrakulikuler 
+                      SET kegiatan='$_POST[a]', deskripsi='$_POST[c]' 
+                      WHERE id_nilai_extrakulikuler='$_POST[id]'";
+            echo "QUERY UPDATE: " . $query . "<br>"; // Debugging: cek query
+            $result = mysql_query($query) or die("MySQL Error (Update): " . mysql_error());
         } else {
-            mysql_query("INSERT INTO rb_nilai_extrakulikuler 
-                         VALUES(NULL, '$_POST[nisn]', '$_POST[a]', '$_POST[c]', '$_SESSION[id]', '" . date('Y-m-d H:i:s') . "')");
+            $query = "INSERT INTO rb_nilai_extrakulikuler 
+                      VALUES(NULL, '$_POST[nisn]', '$_POST[a]', '$_POST[c]', '$_SESSION[id]', '" . date('Y-m-d H:i:s') . "')";
+            echo "QUERY INSERT: " . $query . "<br>"; // Debugging: cek query
+            $result = mysql_query($query) or die("MySQL Error (Insert): " . mysql_error());
         }
-        echo "<script>document.location='index.php?view=raport_ekskul_pembina#$_POST[nisn]';</script>";
+
+        echo "<script>document.location='index.php?view=raport_ekskul_pembina#{$_POST['nisn']}';</script>";
     }
+
 
     if (isset($_GET['delete'])) {
         mysql_query("DELETE FROM rb_nilai_extrakulikuler WHERE id_nilai_extrakulikuler='$_GET[delete]'");
@@ -38,10 +44,10 @@ if ($_GET['act'] == '') {
                         WHERE f.nip_pembina = '$id_pembina'
                         ORDER BY a.nisn
                     ";
-                    
+
                     // echo "<pre>DEBUG SQL: $sql</pre>"; // 🟢 LIHAT query yang dijalankan
-                    $tampil = mysql_query($sql) or die("<b>MYSQL ERROR:</b> ".mysql_error());
-                    
+                    $tampil = mysql_query($sql) or die("<b>MYSQL ERROR:</b> " . mysql_error());
+
 
 
                     echo "<table id='example' class='table table-bordered table-striped'>

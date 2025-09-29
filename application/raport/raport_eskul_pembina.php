@@ -1,6 +1,16 @@
 <?php
 if ($_GET['act'] == '') {
+
     if (isset($_POST['simpan'])) {
+        $query = "SELECT * FROM rb_tahun_akademik 
+          ORDER BY id_tahun_akademik DESC 
+          LIMIT 1";
+
+        $result = mysql_query($query) or die("MySQL Error: " . mysql_error());
+        $data = mysql_fetch_assoc($result);
+
+        echo "Tahun Akademik Terbaru: " . $data['id_tahun_akademik'];
+
         if ($_POST['status'] == 'Update') {
             $query = "UPDATE rb_nilai_extrakulikuler 
                       SET kegiatan='$_POST[a]', deskripsi='$_POST[c]' 
@@ -9,7 +19,7 @@ if ($_GET['act'] == '') {
             $result = mysql_query($query) or die("MySQL Error (Update): " . mysql_error());
         } else {
             $query = "INSERT INTO rb_nilai_extrakulikuler 
-                      VALUES(NULL, '$_POST[nisn]', '$_POST[a]', '$_POST[c]', '$_SESSION[id]', '" . date('Y-m-d H:i:s') . "')";
+                      VALUES(NULL, '$data[id_tahun_akademik]', '$_POST[nisn]', '$_POST[a]', '$_POST[c]', '$_SESSION[id]', '" . date('Y-m-d H:i:s') . "')";
             echo "QUERY INSERT: " . $query . "<br>"; // Debugging: cek query
             $result = mysql_query($query) or die("MySQL Error (Insert): " . mysql_error());
         }

@@ -9,18 +9,18 @@ if ($_GET['act'] == '') {
         $result = mysql_query($query) or die("MySQL Error: " . mysql_error());
         $data = mysql_fetch_assoc($result);
 
-        echo "Tahun Akademik Terbaru: " . $data['id_tahun_akademik'];
+        // echo "Tahun Akademik Terbaru: " . $data['id_tahun_akademik'];
 
         if ($_POST['status'] == 'Update') {
             $query = "UPDATE rb_nilai_extrakulikuler 
                       SET kegiatan='$_POST[a]', deskripsi='$_POST[c]' 
                       WHERE id_nilai_extrakulikuler='$_POST[id]'";
-            echo "QUERY UPDATE: " . $query . "<br>"; // Debugging: cek query
+            // echo "QUERY UPDATE: " . $query . "<br>"; // Debugging: cek query
             $result = mysql_query($query) or die("MySQL Error (Update): " . mysql_error());
         } else {
             $query = "INSERT INTO rb_nilai_extrakulikuler 
                       VALUES(NULL, '$data[id_tahun_akademik]', '$_POST[nisn]', '$_POST[kode_kelas]', '$_POST[a]', '$_POST[c]', '$_SESSION[id]', '" . date('Y-m-d H:i:s') . "')";
-            echo "QUERY INSERT: " . $query . "<br>"; // Debugging: cek query
+            // echo "QUERY INSERT: " . $query . "<br>"; // Debugging: cek query
             $result = mysql_query($query) or die("MySQL Error (Insert): " . mysql_error());
         }
 

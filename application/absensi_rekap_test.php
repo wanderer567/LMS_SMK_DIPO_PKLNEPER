@@ -144,6 +144,8 @@
           AND MONTH(tanggal)='" . mysql_real_escape_string($filterBulan) . "'
           AND YEAR(tanggal)='" . mysql_real_escape_string($filterTahun) . "'
     ") or die(mysql_error());
+
+    $absen = mysql_fetch_array(mysql_query("SELECT kode_kehadiran FROM rb_absensi_siswa WHERE nisn='$r[nisn]' AND tanggal='$tanggal' AND kodejdwl = '$_GET[jdwl]'"));
     
     // ambil semua baris
     $data = [];
@@ -153,7 +155,7 @@
     
     // debugging
     echo "<pre>";
-    var_dump($data);
+    var_dump($data, $absen);
     echo "</pre>";
     exit;
     

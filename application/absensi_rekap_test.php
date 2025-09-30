@@ -226,19 +226,15 @@
                                     </tr>
                                     <tr>";
 
-    $hari_mengajar = mysql_fetch_array(mysql_query("SELECT * FROM rb_journal_list WHERE kodejdwl=$_GET[jdwl]"));
-    $tanggal = $hari_mengajar['tanggal']; // "2025-09-25"
+    // Ambil semua jadwal
+    $query = mysql_query("SELECT * FROM rb_journal_list WHERE kodejdwl=$_GET[jdwl]");
 
-    // Ambil hanya angka tanggal
-    $hari = (int) date('d', strtotime($tanggal));
+    // Loop setiap baris
+    while ($hari_mengajar = mysql_fetch_array($query)) {
+        $tanggal = $hari_mengajar['tanggal']; // misal "2025-09-25"
+        $hari = date('d', strtotime($tanggal)); // ambil tanggal saja
 
-    // Buat array tanggal dari 1 sampai $hari
-    $tanggalList = range(1, $hari);
-    var_dump($tanggalList);
-    exit;
-
-    foreach ($tanggalList as $tgl) {
-        echo "<th>$tgl</th>";
+        echo "<th>$hari</th>";
     }
 
     echo "                          </tr>

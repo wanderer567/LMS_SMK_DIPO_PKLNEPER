@@ -26,14 +26,32 @@
                     </thead>
                     <tbody>
                         <?php
-                        $tampil = mysql_query("SELECT a.*, s.nama AS nama_siswa, e.nama_ekstrakulikuler
-                        FROM rb_anggota_ekstrakulikuler a
-                        LEFT JOIN rb_siswa s 
-                               ON a.nisn = s.nisn
-                        LEFT JOIN rb_ekstrakulikuler e 
-                               ON a.id_ekstrakulikuler = e.id_ekstrakulikuler
-                        WHERE s.status_siswa = 'Aktif'
-                        ORDER BY a.id_anggota_ekstrakulikuler DESC");
+                        $nip_pembina = mysql_real_escape_string($_SESSION['id']); // ambil nip dari session
+
+                        // cek apakah pembina punya ekskul
+                        $qPembina = mysql_query("SELECT id_ekstrakulikuler 
+                                                 FROM rb_pembina_ekstrakulikuler 
+                                                 WHERE nip_pembina = '$nip_pembina'") or die(mysql_error());
+                        
+                        if (mysql_num_rows($qPembina) > 0) {
+                            $rowPembina = mysql_fetch_assoc($qPembina);
+                            $idEkskul = $rowPembina['id_ekstrakulikuler'];
+                        
+                            // ambil anggota ekskul sesuai ekskul pembina
+                            $tampil = mysql_query("
+                                SELECT a.*, s.nama AS nama_siswa, e.nama_ekstrakulikuler
+                                FROM rb_anggota_ekstrakulikuler a
+                                LEFT JOIN rb_siswa s 
+                                       ON a.nisn = s.nisn
+                                LEFT JOIN rb_ekstrakulikuler e 
+                                       ON a.id_ekstrakulikuler = e.id_ekstrakulikuler
+                                WHERE s.status_siswa = 'Aktif'
+                                  AND a.id_ekstrakulikuler = '$idEkskul'
+                                ORDER BY a.id_anggota_ekstrakulikuler DESC
+                            ") or die(mysql_error());
+                        } else {
+                            echo "Pembina belum terdaftar pada ekskul manapun.";
+                        }
 
                         $no = 1;
                         while ($r = mysql_fetch_array($tampil)) {

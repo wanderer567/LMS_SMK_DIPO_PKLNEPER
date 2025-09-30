@@ -136,16 +136,27 @@
     $jumlahHari = cal_days_in_month(CAL_GREGORIAN, $filterBulan, $filterTahun);
 
     // --- Ambil semua absensi siswa di kelas ini sekaligus ---
+    
     $qAbsensi = mysql_query("
-    SELECT nisn, tanggal, kode_kehadiran 
-    FROM rb_absensi_siswa 
-    WHERE kodejdwl='{$_GET['jdwl']}'
-      AND MONTH(tanggal)='$filterBulan'
-      AND YEAR(tanggal)='$filterTahun'
-  ");
-
-  var_dump($qAbsensi);
-  exit;
+        SELECT nisn, tanggal, kode_kehadiran 
+        FROM rb_absensi_siswa 
+        WHERE kodejdwl='" . mysql_real_escape_string($_GET['jdwl']) . "'
+          AND MONTH(tanggal)='" . mysql_real_escape_string($filterBulan) . "'
+          AND YEAR(tanggal)='" . mysql_real_escape_string($filterTahun) . "'
+    ") or die(mysql_error());
+    
+    // ambil semua baris
+    $data = [];
+    while ($row = mysql_fetch_assoc($qAbsensi)) {
+        $data[] = $row;
+    }
+    
+    // debugging
+    echo "<pre>";
+    var_dump($data);
+    echo "</pre>";
+    exit;
+    
     $absensi = [];
     while ($row = mysql_fetch_assoc($qAbsensi)) {
         $absensi[$row['nisn']][$row['tanggal']] = $row['kode_kehadiran'];

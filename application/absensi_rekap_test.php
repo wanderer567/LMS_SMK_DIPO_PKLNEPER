@@ -226,13 +226,11 @@
                                     </tr>
                                     <tr>";
 
-    // Ambil semua jadwal
-    // Ambil semua tanggal jadwal mengajar untuk kelas/kode jdwl tertentu
-// Tentukan bulan & tahun yang ingin ditampilkan
-$filterBulan = date('m'); // misal bulan sekarang
-$filterTahun = date('Y'); // tahun sekarang
+   // Tentukan bulan & tahun filter
+$filterBulan = date('m'); // misal bulan ini
+$filterTahun = date('Y'); // misal tahun ini
 
-// Ambil semua tanggal jadwal mengajar untuk kodejdwl tertentu DI BULAN & TAHUN ini
+// Ambil semua tanggal jadwal mengajar DI BULAN & TAHUN ini
 $query = mysql_query("
     SELECT tanggal 
     FROM rb_journal_list 
@@ -248,19 +246,24 @@ while ($row = mysql_fetch_array($query)) {
     $jadwalTanggal[] = $row['tanggal'];
 }
 
-// Tampilkan header tabel
+// Tampilkan header tabel hanya jika ada tanggal
 echo "<tr>
         <th>No</th>
         <th>NISN</th>
         <th>Nama</th>
         <th>JK</th>";
-foreach ($jadwalTanggal as $tanggal) {
-    $tgl = date('d', strtotime($tanggal));
-    echo "<th>$tgl</th>";
-}
-echo "<th>Hadir</th><th>Sakit</th><th>Izin</th><th>Alpa</th></tr></thead><tbody>";
 
-// Loop siswa seperti sebelumnya
+if (!empty($jadwalTanggal)) {
+    foreach ($jadwalTanggal as $tanggal) {
+        $tgl = date('d', strtotime($tanggal));
+        echo "<th>$tgl</th>";
+    }
+    echo "<th>Hadir</th><th>Sakit</th><th>Izin</th><th>Alpa</th>";
+}
+
+echo "</tr></thead><tbody>";
+
+// Loop siswa
 $no = 1;
 $tampil = mysql_query("SELECT * 
                        FROM rb_siswa a 
@@ -276,26 +279,31 @@ while ($r = mysql_fetch_array($tampil)) {
 
     $totalHadir = $totalSakit = $totalIzin = $totalAlpa = 0;
 
-    foreach ($jadwalTanggal as $tanggal) {
-        $status = isset($absensiData[$r['nisn']][$tanggal]) ? $absensiData[$r['nisn']][$tanggal] : '-';
+    // Loop tanggal hanya jika ada jadwal
+    if (!empty($jadwalTanggal)) {
+        foreach ($jadwalTanggal as $tanggal) {
+            $status = isset($absensiData[$r['nisn']][$tanggal]) ? $absensiData[$r['nisn']][$tanggal] : '-';
 
-        if ($status == 'H') $totalHadir++;
-        elseif ($status == 'S') $totalSakit++;
-        elseif ($status == 'I') $totalIzin++;
-        elseif ($status == 'A') $totalAlpa++;
+            if ($status == 'H') $totalHadir++;
+            elseif ($status == 'S') $totalSakit++;
+            elseif ($status == 'I') $totalIzin++;
+            elseif ($status == 'A') $totalAlpa++;
 
-        echo "<td align='center'>$status</td>";
+            echo "<td align='center'>$status</td>";
+        }
+
+        echo "<td align='center'>$totalHadir</td>
+              <td align='center'>$totalSakit</td>
+              <td align='center'>$totalIzin</td>
+              <td align='center'>$totalAlpa</td>";
     }
 
-    echo "<td align='center'>$totalHadir</td>
-          <td align='center'>$totalSakit</td>
-          <td align='center'>$totalIzin</td>
-          <td align='center'>$totalAlpa</td>
-        </tr>";
+    echo "</tr>";
     $no++;
 }
 
 echo "</tbody></table>";
+
 
 
 

@@ -166,7 +166,7 @@
                 <div class='box-body'>
                     <div class='col-md-12'>
                         <form method='GET' action=''>
-                            <input type='hidden' name='view' value='rekapabsensiswa'>
+                            <input type='hidden' name='view' value='rekapabsensiswa_hari_mengajar'>
                             <input type='hidden' name='act' value='tampilabsen'>
                             <input type='hidden' name='id' value='{$_GET['id']}'>
                             <input type='hidden' name='kd' value='{$_GET['kd']}'>

@@ -234,6 +234,8 @@
 
     // Buat array tanggal dari 1 sampai $hari
     $tanggalList = range(1, $hari);
+    var_dump($tanggalList);
+    exit;
 
     foreach ($tanggalList as $tgl) {
         echo "<th>$tgl</th>";

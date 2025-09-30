@@ -100,6 +100,7 @@ if ($_GET['act'] == '') {
                           <input type='hidden' name='kode_kelas' value='$r[kode_kelas]'>
                           <input type='hidden' name='id' value='$id_nilai'>
                           <input type='hidden' name='status' value='$name'>
+                          <td><input type='hidden' name='a' class='form-control' placeholder='Tuliskan Kegiatan...' value='$r[nama_ekstrakulikuler]'></td>
                           <td><input type='text' name='a' class='form-control' placeholder='Tuliskan Kegiatan...' value='$r[nama_ekstrakulikuler]' disabled></td>
                           <td><input type='text' name='c' class='form-control' placeholder='Tuliskan Deskripsi...' value='$deskripsi'></td>
                           <td align='center'><input type='submit' name='simpan' class='btn btn-xs btn-primary' value='$name'></td>

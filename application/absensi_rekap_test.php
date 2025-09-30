@@ -227,7 +227,8 @@
                                     <tr>";
 
     $hari_mengajar = mysql_fetch_array(mysql_query("SELECT * FROM rb_journal_list WHERE kodejdwl=$_GET[jdwl]"));
-    var_dump($hari_mengajar['tanggal']);
+    $tanggal = $hari_mengajar['tanggal']; // "2025-09-25"
+    $hari = date('l', strtotime($tanggal)); 
     exit;
     for ($i = 1; $i <= $jumlahHari; $i++) {
         echo "<th>$i</th>";

@@ -519,7 +519,7 @@ if (isset($_SESSION['id'])) {
             // if($_SESSION['is_kesiswaan'] == true){
             // cek_session_guru();
             echo "<div class='row'>";
-            // include "application/absensi_siswa_rekap.php";
+            include "application/absensi_siswa_rekap.php";
             echo "</div>";
             // }
           } elseif ($_GET[view] == 'rekapabsensiswa_hari_mengajar') {

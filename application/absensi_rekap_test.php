@@ -226,20 +226,14 @@
                                     </tr>
                                     <tr>";
 
-                                    $tanggal = $hari_mengajar['tanggal']; // "2025-09-25"
-
-                                    // Ambil tahun & bulan
-                                    $tahun = date('Y', strtotime($tanggal));
-                                    $bulan = date('m', strtotime($tanggal));
-                                    
-                                    // Hitung jumlah hari dalam bulan tsb
-                                    $jumlahHari = cal_days_in_month(CAL_GREGORIAN, $bulan, $tahun);
-                                    
-                                    // Loop semua tanggal dalam bulan itu
-                                    for ($i = 1; $i <= $jumlahHari; $i++) {
-                                        echo "<th>$i</th>";
-                                    }
-                                    
+    $hari_mengajar = mysql_fetch_array(mysql_query("SELECT * FROM rb_journal_list WHERE kodejdwl=$_GET[jdwl]"));
+    $tanggal = $hari_mengajar['tanggal']; // "2025-09-25"
+    $hari = date('d', strtotime($tanggal));
+    // var_dump($hari);
+    // exit;
+    for ($i = 1; $i <= $hari; $i++) {
+        echo "<th>$i</th>";
+    }
     echo "                          </tr>
                                 </thead>
                                 <tbody>";

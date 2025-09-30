@@ -228,7 +228,19 @@
 
     // Ambil semua jadwal
     // Ambil semua tanggal jadwal mengajar untuk kelas/kode jdwl tertentu
-$query = mysql_query("SELECT tanggal FROM rb_journal_list WHERE kodejdwl=$_GET[jdwl] ORDER BY tanggal ASC");
+// Tentukan bulan & tahun yang ingin ditampilkan
+$filterBulan = date('m'); // misal bulan sekarang
+$filterTahun = date('Y'); // tahun sekarang
+
+// Ambil semua tanggal jadwal mengajar untuk kodejdwl tertentu DI BULAN & TAHUN ini
+$query = mysql_query("
+    SELECT tanggal 
+    FROM rb_journal_list 
+    WHERE kodejdwl=$_GET[jdwl] 
+      AND MONTH(tanggal) = $filterBulan 
+      AND YEAR(tanggal) = $filterTahun
+    ORDER BY tanggal ASC
+");
 
 // Buat array tanggal
 $jadwalTanggal = [];
@@ -236,27 +248,19 @@ while ($row = mysql_fetch_array($query)) {
     $jadwalTanggal[] = $row['tanggal'];
 }
 
-// Tampilkan header tabel tanggal
+// Tampilkan header tabel
 echo "<tr>
         <th>No</th>
         <th>NISN</th>
         <th>Nama</th>
         <th>JK</th>";
-
 foreach ($jadwalTanggal as $tanggal) {
-    $tgl = date('d', strtotime($tanggal)); // ambil tanggal saja
+    $tgl = date('d', strtotime($tanggal));
     echo "<th>$tgl</th>";
 }
+echo "<th>Hadir</th><th>Sakit</th><th>Izin</th><th>Alpa</th></tr></thead><tbody>";
 
-echo "<th>Hadir</th>
-      <th>Sakit</th>
-      <th>Izin</th>
-      <th>Alpa</th>
-    </tr>
-</thead>
-<tbody>";
-
-// --- Loop siswa
+// Loop siswa seperti sebelumnya
 $no = 1;
 $tampil = mysql_query("SELECT * 
                        FROM rb_siswa a 

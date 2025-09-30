@@ -226,17 +226,10 @@
                                     </tr>
                                     <tr>";
 
-    // Ambil semua jadwal
-    $query = mysql_query("SELECT * FROM rb_journal_list WHERE kodejdwl=$_GET[jdwl]");
-
-    // Loop setiap baris
-    while ($hari_mengajar = mysql_fetch_array($query)) {
-        $tanggal = $hari_mengajar['tanggal']; // misal "2025-09-25"
-        $hari = date('d', strtotime($tanggal)); // ambil tanggal saja
-
-        echo "<th>$hari</th>";
+    
+    for ($i = 1; $i <= $jumlahHari; $i++) {
+        echo "<th>$i</th>";
     }
-
     echo "                          </tr>
                                 </thead>
                                 <tbody>";

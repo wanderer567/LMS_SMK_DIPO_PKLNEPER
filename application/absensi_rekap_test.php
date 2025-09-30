@@ -226,17 +226,17 @@
                                     </tr>
                                     <tr>";
 
-   // Tentukan bulan & tahun filter
-$filterBulan = date('m'); // misal bulan ini
-$filterTahun = date('Y'); // misal tahun ini
+ // --- Tentukan bulan & tahun filter
+$filterBulan = isset($_GET['bulan']) ? $_GET['bulan'] : date('m');
+$filterTahun = isset($_GET['tahun']) ? (strlen($_GET['tahun']) == 2 ? '20' . $_GET['tahun'] : $_GET['tahun']) : date('Y');
 
-// Ambil semua tanggal jadwal mengajar DI BULAN & TAHUN ini
+// --- Ambil semua tanggal jadwal mengajar DI BULAN & TAHUN ini
 $query = mysql_query("
     SELECT tanggal 
     FROM rb_journal_list 
-    WHERE kodejdwl=$_GET[jdwl] 
-      AND MONTH(tanggal) = $filterBulan 
-      AND YEAR(tanggal) = $filterTahun
+    WHERE kodejdwl='" . mysql_real_escape_string($_GET['jdwl']) . "' 
+      AND MONTH(tanggal) = '" . mysql_real_escape_string($filterBulan) . "' 
+      AND YEAR(tanggal) = '" . mysql_real_escape_string($filterTahun) . "'
     ORDER BY tanggal ASC
 ");
 
@@ -246,24 +246,43 @@ while ($row = mysql_fetch_array($query)) {
     $jadwalTanggal[] = $row['tanggal'];
 }
 
-// Tampilkan header tabel hanya jika ada tanggal
-echo "<tr>
-        <th>No</th>
-        <th>NISN</th>
-        <th>Nama</th>
-        <th>JK</th>";
+// Hitung jumlah tanggal untuk colspan
+$jumlahTanggal = count($jadwalTanggal);
 
-if (!empty($jadwalTanggal)) {
+// --- Tampilkan HTML
+echo "<div class='table-responsive'>
+        <table class='table table-condensed table-bordered table-striped table-hover'>
+            <thead>
+                <tr>
+                    <th rowspan='2'>No</th>
+                    <th rowspan='2'>NISN</th>
+                    <th rowspan='2'>Nama Siswa</th>
+                    <th rowspan='2'>JK</th>";
+
+// Hanya tampilkan header tanggal jika ada jadwal
+if ($jumlahTanggal > 0) {
+    echo "<th colspan='$jumlahTanggal'>Tanggal</th>
+          <th rowspan='2'>H</th>
+          <th rowspan='2'>S</th>
+          <th rowspan='2'>I</th>
+          <th rowspan='2'>A</th>";
+}
+
+echo "</tr>";
+
+// --- Baris kedua header: tanggal per kolom
+if ($jumlahTanggal > 0) {
+    echo "<tr>";
     foreach ($jadwalTanggal as $tanggal) {
         $tgl = date('d', strtotime($tanggal));
         echo "<th>$tgl</th>";
     }
-    echo "<th>Hadir</th><th>Sakit</th><th>Izin</th><th>Alpa</th>";
+    echo "</tr>";
 }
 
-echo "</tr></thead><tbody>";
+echo "</thead><tbody>";
 
-// Loop siswa
+// --- Loop siswa
 $no = 1;
 $tampil = mysql_query("SELECT * 
                        FROM rb_siswa a 
@@ -279,8 +298,7 @@ while ($r = mysql_fetch_array($tampil)) {
 
     $totalHadir = $totalSakit = $totalIzin = $totalAlpa = 0;
 
-    // Loop tanggal hanya jika ada jadwal
-    if (!empty($jadwalTanggal)) {
+    if ($jumlahTanggal > 0) {
         foreach ($jadwalTanggal as $tanggal) {
             $status = isset($absensiData[$r['nisn']][$tanggal]) ? $absensiData[$r['nisn']][$tanggal] : '-';
 
@@ -302,7 +320,7 @@ while ($r = mysql_fetch_array($tampil)) {
     $no++;
 }
 
-echo "</tbody></table>";
+echo "</tbody></table></div>";
 
 
 

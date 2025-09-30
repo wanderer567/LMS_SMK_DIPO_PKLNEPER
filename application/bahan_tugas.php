@@ -882,6 +882,7 @@ $tampil = mysql_query("SELECT a.*, b.*
                                 JOIN rb_siswa b ON a.nisn = b.nisn 
                                 JOIN rb_elearning c ON a.id_elearning = c.id_elearning 
                                 WHERE a.id_elearning = '$id_tugas' 
+                                AND status_siswa='Aktif'
                                 AND c.kodejdwl = '$_GET[jdwl]' 
                                 AND DATE(a.waktu) = CURDATE() 
                                 ORDER BY a.id_elearning_jawab DESC");

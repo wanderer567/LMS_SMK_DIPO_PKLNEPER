@@ -52,7 +52,7 @@
                                 </tr>
                               <tbody>";
                               $no = 1;
-                              $tampil = mysql_query("SELECT * FROM rb_siswa where kode_kelas='$_GET[id]' ORDER BY id_siswa");
+                              $tampil = mysql_query("SELECT * FROM rb_siswa where kode_kelas='$_GET[id]' AND status_siswa='Aktif' ORDER BY id_siswa");
                               while($r=mysql_fetch_array($tampil)){
                                   if (isset($_GET[edit])){
                                       $e = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_keterampilan where id_nilai_keterampilan='$_GET[edit]'"));

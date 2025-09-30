@@ -125,7 +125,7 @@ if ($_GET[act] == '') {
 } elseif ($_GET[act] == 'listsiswa') {
   cek_session_guru();
   if (isset($_POST[simpan])) {
-    $jumls = mysql_num_rows(mysql_query("SELECT * FROM rb_siswa where kode_kelas='$_GET[kode_kelas]'"));
+    $jumls = mysql_num_rows(mysql_query("SELECT * FROM rb_siswa where kode_kelas='$_GET[kode_kelas]' AND status_siswa='Aktif' "));
     for ($ia = 1; $ia <= $jumls; $ia++) {
       $a = $_POST['a' . $ia];
       $b = $_POST['b' . $ia];
@@ -201,7 +201,7 @@ if ($_GET[act] == '') {
   $cekQuiz = mysql_fetch_array(mysql_query(
     "SELECT * FROM rb_quiz_ujian WHERE kodejdwl='$_GET[jdwl]' AND id_kategori_quiz_ujian=4"
   ));
-  $tampil = mysql_query("SELECT * FROM rb_siswa where kode_kelas='$_GET[kode_kelas]' ORDER BY id_siswa");
+  $tampil = mysql_query("SELECT * FROM rb_siswa where kode_kelas='$_GET[kode_kelas]' AND status_siswa='Aktif' ORDER BY id_siswa");
   while ($r = mysql_fetch_array($tampil)) {
     $n = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_sas where nisn='$r[nisn]' AND kodejdwl='$_GET[jdwl]'"));
     // $cekpredikat = mysql_num_rows(mysql_query("SELECT * FROM rb_predikat where kode_kelas='$_GET[kode_kelas]'"));

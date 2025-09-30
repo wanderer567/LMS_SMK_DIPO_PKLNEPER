@@ -36,7 +36,7 @@
                                                       ORDER BY a.kode_kelas DESC");
                               $no = 1;
                               while($r = mysql_fetch_array($tampil)){
-                                  $hitung = mysql_num_rows(mysql_query("SELECT * FROM rb_siswa WHERE kode_kelas='$r[kode_kelas]'"));
+                                  $hitung = mysql_num_rows(mysql_query("SELECT * FROM rb_siswa WHERE kode_kelas='$r[kode_kelas]' AND status_siswa='Aktif' "));
                                   echo "<tr>
                                           <td>$no</td>
                                           <td>$r[kode_kelas]</td>

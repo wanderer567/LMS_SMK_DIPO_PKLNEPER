@@ -52,6 +52,7 @@ if ($_GET['act'] == '') {
                         INNER JOIN rb_pembina_ekstrakulikuler f ON e.id_ekstrakulikuler = f.id_ekstrakulikuler
                         INNER JOIN rb_ekstrakulikuler b ON e.id_ekstrakulikuler = b.id_ekstrakulikuler
                         WHERE f.nip_pembina = '$id_pembina'
+                        AND status_siswa='Aktif'
                         ORDER BY a.nisn
                     ";
 

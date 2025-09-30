@@ -84,7 +84,11 @@ if (isset($_POST['login'])) {
   // Query untuk admin, guru, siswa, dan kurikulum
   $admin = mysql_query("SELECT * FROM rb_users WHERE username='" . anti_injection($_POST['a']) . "' AND password='$pass'") or die(mysql_error());
   $guru = mysql_query("SELECT * FROM rb_guru WHERE nip='" . anti_injection($_POST['a']) . "' AND password='$passlain'") or die(mysql_error());
-  $siswa = mysql_query("SELECT * FROM rb_siswa WHERE nisn='" . anti_injection($_POST['a']) . "' AND password='$passlain'") or die(mysql_error());
+  $siswa = mysql_query("SELECT * FROM rb_siswa 
+                      WHERE nisn='" . anti_injection($_POST['a']) . "' 
+                        AND password='$passlain' 
+                        AND status_siswa='Aktif'") or die(mysql_error());
+
   
   // Pengecekan jumlah hasil query
   $hitungadmin = mysql_num_rows($admin);

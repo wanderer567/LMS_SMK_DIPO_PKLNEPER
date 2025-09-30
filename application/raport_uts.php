@@ -119,7 +119,7 @@ cek_session_guru();
 }elseif($_GET[act]=='listsiswa'){
 cek_session_guru();
     if (isset($_POST['simpan'])){
-        $jumls = mysql_num_rows(mysql_query("SELECT * FROM rb_siswa where kode_kelas='$_GET[kode_kelas]'"));
+        $jumls = mysql_num_rows(mysql_query("SELECT * FROM rb_siswa where kode_kelas='$_GET[kode_kelas]' AND status_siswa='Aktif' "));
         for ($ia=1; $ia<=$jumls; $ia++){
           $a  = $_POST['a'.$ia];
           $b  = $_POST['b'.$ia];
@@ -179,7 +179,7 @@ cek_session_guru();
             
                 <tbody>";
                 $no = 1;
-                $tampil = mysql_query("SELECT * FROM rb_siswa where kode_kelas='$_GET[kode_kelas]' ORDER BY id_siswa");
+                $tampil = mysql_query("SELECT * FROM rb_siswa where kode_kelas='$_GET[kode_kelas]' AND status_siswa='Aktif' ORDER BY id_siswa");
                 $cekQuiz = mysql_fetch_array(mysql_query(
                   "SELECT * FROM rb_quiz_ujian WHERE kodejdwl='$_GET[jdwl]' AND id_kategori_quiz_ujian=3"
                 ));

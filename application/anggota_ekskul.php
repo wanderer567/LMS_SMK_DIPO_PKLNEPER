@@ -27,10 +27,14 @@
                     <tbody>
                         <?php
                         $tampil = mysql_query("SELECT a.*, s.nama AS nama_siswa, e.nama_ekstrakulikuler
-                                           FROM rb_anggota_ekstrakulikuler a
-                                           LEFT JOIN rb_siswa s ON a.nisn = s.nisn
-                                           LEFT JOIN rb_ekstrakulikuler e ON a.id_ekstrakulikuler = e.id_ekstrakulikuler
-                                           ORDER BY a.id_anggota_ekstrakulikuler DESC");
+                        FROM rb_anggota_ekstrakulikuler a
+                        LEFT JOIN rb_siswa s 
+                               ON a.nisn = s.nisn
+                        LEFT JOIN rb_ekstrakulikuler e 
+                               ON a.id_ekstrakulikuler = e.id_ekstrakulikuler
+                        WHERE s.status_siswa = 'Aktif'
+                        ORDER BY a.id_anggota_ekstrakulikuler DESC");
+
                         $no = 1;
                         while ($r = mysql_fetch_array($tampil)) {
                             echo "<tr>

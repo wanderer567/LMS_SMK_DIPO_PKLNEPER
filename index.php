@@ -107,7 +107,7 @@ if (isset($_SESSION['id'])) {
     $foto = (trim($iden['foto']) == '') ? 'foto_siswa/no-image.jpg' : 'foto_pegawai/' . $iden['foto'];
 
   } elseif ($_SESSION['level'] == 'siswa') {
-    $iden = mysql_fetch_array(mysql_query("SELECT * FROM rb_siswa where nisn='$_SESSION[id]'"));
+    $iden = mysql_fetch_array(mysql_query("SELECT * FROM rb_siswa where nisn='$_SESSION[id]' AND status_siswa='Aktif'"));
     $nama = $iden['nama'];
     $level = 'Siswa / Murid';
     $foto = (trim($iden['foto']) == '') ? 'foto_siswa/no-image.jpg' : 'foto_siswa/' . $iden['foto'];

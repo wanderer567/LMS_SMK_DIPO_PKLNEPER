@@ -72,7 +72,7 @@ if ($kelas) {
               <?php
               $tampil = mysql_query("SELECT * FROM rb_siswa a
                                               JOIN rb_jenis_kelamin b ON a.id_jenis_kelamin=b.id_jenis_kelamin 
-                                                where a.kode_kelas='$_GET[id]' ORDER BY a.id_siswa");
+                                                where a.kode_kelas='$_GET[id]' AND status_siswa='Aktif' ORDER BY a.id_siswa");
               $no = 1;
               while ($r = mysql_fetch_array($tampil)) {
                 echo "<tr><td width=40px>$no</td>

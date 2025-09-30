@@ -2,7 +2,13 @@
 if (isset($_POST['simpan-pengetahuan'])) {
   // Koneksi database harus sudah dibuat sebelumnya
 
-  $jumls = mysql_num_rows(mysql_query("SELECT * FROM rb_siswa where kode_kelas='" . mysql_real_escape_string($_GET['id']) . "'"));
+  $kelas_id = mysql_real_escape_string($_GET['id']);
+$jumls = mysql_num_rows(
+    mysql_query("SELECT * FROM rb_siswa 
+                 WHERE kode_kelas = '$kelas_id' 
+                   AND status_siswa = 'Aktif'")
+);
+
   $kode_jdwl = mysql_real_escape_string($_GET['jdwl']);
   $user_akses = mysql_real_escape_string($_SESSION['id']);
   $waktu = date('Y-m-d H:i:s');
@@ -128,7 +134,7 @@ echo "<div class='col-md-12'>
                               $no = 1;
 
                               // --- Ambil data siswa ---
-                              $tampil = mysql_query("SELECT * FROM rb_siswa WHERE kode_kelas='" . $_GET['id'] . "' ORDER BY id_siswa")
+                              $tampil = mysql_query("SELECT * FROM rb_siswa WHERE kode_kelas='" . $_GET['id'] . "' AND status_siswa='Aktif' ORDER BY id_siswa")
                                         or die("Error tampil siswa: " . mysql_error());
                               
                               // --- Ambil bobot sekali saja ---

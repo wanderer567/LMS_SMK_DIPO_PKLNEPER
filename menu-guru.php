@@ -52,7 +52,6 @@
       echo "<li class='treeview " . ( $_GET['view'] == 'extrakulikuler' ? 'active' : '') . "'>
       <a href='#'><i class='fa fa-user'></i> <span>Menu Pembina Ekskul</span><i class='fa fa-angle-left pull-right'></i></a>
       <ul class='treeview-menu'>
-             <li><a href='index.php?view=extrakulikuler'><i class='fa fa-circle-o'></i> Data Ekstrakulikuler</a></li>
              <li><a href='index.php?view=master_anggota_ekstrakulikuler'><i class='fa fa-circle-o'></i>Master Anggota Ekstrakulikuler</a></li>
              <li><a href='index.php?view=raport_ekskul_pembina'><i class='fa fa-circle-o'></i>Nilai Raport Ekstrakulikuler</a></li>
       </ul>

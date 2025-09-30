@@ -88,14 +88,19 @@
                         <tbody>
                             <?php
                             if (isset($_GET['kelas']) && isset($_GET['tahun'])) {
-                                $tampil = mysql_query("SELECT a.*, e.nama_kelas, b.namamatapelajaran, b.kode_pelajaran, b.kode_kurikulum, c.nama_guru, d.nama_ruangan FROM rb_jadwal_pelajaran a 
-                                              JOIN rb_mata_pelajaran b ON a.kode_pelajaran=b.kode_pelajaran
-                                                JOIN rb_guru c ON a.nip=c.nip 
-                                                  JOIN rb_ruangan d ON a.kode_ruangan=d.kode_ruangan
-                                                    JOIN rb_kelas e ON a.kode_kelas=e.kode_kelas 
-                                                    WHERE a.kode_kelas='$_GET[kelas]' 
-                                                      AND a.id_tahun_akademik='$_GET[tahun]' 
-                                                        AND b.kode_kurikulum='$kurikulum[kode_kurikulum]' ORDER BY a.hari DESC");
+                                $tampil = mysql_query("SELECT a.*, e.nama_kelas, b.namamatapelajaran, b.kode_pelajaran, b.kode_kurikulum, 
+                              c.nama_guru, d.nama_ruangan 
+                       FROM rb_jadwal_pelajaran a 
+                       JOIN rb_mata_pelajaran b ON a.kode_pelajaran=b.kode_pelajaran
+                       JOIN rb_guru c ON a.nip=c.nip 
+                       JOIN rb_ruangan d ON a.kode_ruangan=d.kode_ruangan
+                       JOIN rb_kelas e ON a.kode_kelas=e.kode_kelas 
+                       WHERE a.kode_kelas='" . mysql_real_escape_string($_GET['kelas']) . "' 
+                         AND a.id_tahun_akademik='" . mysql_real_escape_string($_GET['tahun']) . "' 
+                         AND b.kode_kurikulum='" . mysql_real_escape_string($kurikulum['kode_kurikulum']) . "' 
+                       ORDER BY a.hari DESC
+") or die("MySQL Error: " . mysql_error());
+
                             }
                             $no = 1;
                             while ($r = mysql_fetch_array($tampil)) {
@@ -128,16 +133,16 @@
     </div>
     <?php
 } elseif ($_GET['act'] == 'tampilabsen') {
-    
+
     // --- Fetch class and subject info
     $d = mysql_fetch_array(mysql_query("SELECT * FROM rb_kelas WHERE kode_kelas='" . mysql_real_escape_string($_GET['id']) . "'"));
     $m = mysql_fetch_array(mysql_query("SELECT * FROM rb_mata_pelajaran WHERE kode_pelajaran='" . mysql_real_escape_string($_GET['kd']) . "'"));
-    
+
     // --- Filter bulan & tahun
     $filterBulan = isset($_GET['bulan']) ? $_GET['bulan'] : date('m');
     $filterTahun = isset($_GET['tahun']) ? (strlen($_GET['tahun']) == 2 ? '20' . $_GET['tahun'] : $_GET['tahun']) : date('Y');
-    $jumlahHari  = cal_days_in_month(CAL_GREGORIAN, $filterBulan, $filterTahun);
-    
+    $jumlahHari = cal_days_in_month(CAL_GREGORIAN, $filterBulan, $filterTahun);
+
     // --- Ambil semua absensi di bulan & tahun ini (1x query)
     $qAbsensi = mysql_query("
         SELECT nisn, tanggal, kode_kehadiran 
@@ -146,12 +151,12 @@
           AND MONTH(tanggal)='" . mysql_real_escape_string($filterBulan) . "'
           AND YEAR(tanggal)='" . mysql_real_escape_string($filterTahun) . "'
     ");
-    
+
     $absensiData = [];
     while ($row = mysql_fetch_assoc($qAbsensi)) {
         $absensiData[$row['nisn']][$row['tanggal']] = $row['kode_kehadiran'];
     }
-    
+
     // --- Tampilkan HTML
     echo "<div class='col-md-12 print-page'>
             <div class='box box-info'>
@@ -170,10 +175,20 @@
                                 <label for='bulan'>Pilih Bulan:</label>
                                 <select name='bulan' class='form-control'>";
     $bulanList = [
-        '01'=>'Januari','02'=>'Februari','03'=>'Maret','04'=>'April','05'=>'Mei','06'=>'Juni',
-        '07'=>'Juli','08'=>'Agustus','09'=>'September','10'=>'Oktober','11'=>'November','12'=>'Desember'
+        '01' => 'Januari',
+        '02' => 'Februari',
+        '03' => 'Maret',
+        '04' => 'April',
+        '05' => 'Mei',
+        '06' => 'Juni',
+        '07' => 'Juli',
+        '08' => 'Agustus',
+        '09' => 'September',
+        '10' => 'Oktober',
+        '11' => 'November',
+        '12' => 'Desember'
     ];
-    foreach ($bulanList as $key=>$val) {
+    foreach ($bulanList as $key => $val) {
         $sel = ($filterBulan == $key) ? 'selected' : '';
         echo "<option value='$key' $sel>$val</option>";
     }
@@ -216,7 +231,7 @@
     echo "                          </tr>
                                 </thead>
                                 <tbody>";
-    
+
     // --- Loop siswa
     $no = 1;
     $tampil = mysql_query("SELECT * 
@@ -229,22 +244,26 @@
                 <td>$no</td>
                 <td>{$r['nisn']}</td>
                 <td>{$r['nama']}</td>
-                <td>" . ($r['jenis_kelamin']=='Laki-laki' ? 'L' : ($r['jenis_kelamin']=='Perempuan' ? 'P' : '-')) . "</td>";
-    
+                <td>" . ($r['jenis_kelamin'] == 'Laki-laki' ? 'L' : ($r['jenis_kelamin'] == 'Perempuan' ? 'P' : '-')) . "</td>";
+
         $totalHadir = $totalSakit = $totalIzin = $totalAlpa = 0;
-    
+
         for ($i = 1; $i <= $jumlahHari; $i++) {
             $tanggal = $filterTahun . '-' . $filterBulan . '-' . str_pad($i, 2, '0', STR_PAD_LEFT);
-            $status  = isset($absensiData[$r['nisn']][$tanggal]) ? $absensiData[$r['nisn']][$tanggal] : '-';
-    
-            if ($status == 'H') $totalHadir++;
-            elseif ($status == 'S') $totalSakit++;
-            elseif ($status == 'I') $totalIzin++;
-            elseif ($status == 'A') $totalAlpa++;
-    
+            $status = isset($absensiData[$r['nisn']][$tanggal]) ? $absensiData[$r['nisn']][$tanggal] : '-';
+
+            if ($status == 'H')
+                $totalHadir++;
+            elseif ($status == 'S')
+                $totalSakit++;
+            elseif ($status == 'I')
+                $totalIzin++;
+            elseif ($status == 'A')
+                $totalAlpa++;
+
             echo "<td align='center'>$status</td>";
         }
-    
+
         echo "<td align='center'>$totalHadir</td>
               <td align='center'>$totalSakit</td>
               <td align='center'>$totalIzin</td>
@@ -252,7 +271,7 @@
             </tr>";
         $no++;
     }
-    
+
     echo "              </tbody>
                             </table>
                         </div>
@@ -260,7 +279,7 @@
                 </div>
             </div>
         </div>
-    </div>";    
+    </div>";
 
 
 ?>

@@ -143,6 +143,9 @@
       AND MONTH(tanggal)='$filterBulan'
       AND YEAR(tanggal)='$filterTahun'
   ");
+
+  var_dump($qAbsensi);
+  exit;
     $absensi = [];
     while ($row = mysql_fetch_assoc($qAbsensi)) {
         $absensi[$row['nisn']][$row['tanggal']] = $row['kode_kehadiran'];

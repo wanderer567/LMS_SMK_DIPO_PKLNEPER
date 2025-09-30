@@ -128,162 +128,138 @@
     </div>
     <?php
 } elseif ($_GET['act'] == 'tampilabsen') {
-    $d = mysql_fetch_array(mysql_query("SELECT * FROM rb_kelas WHERE kode_kelas='$_GET[id]'"));
-    $m = mysql_fetch_array(mysql_query("SELECT * FROM rb_mata_pelajaran WHERE kode_pelajaran='$_GET[kd]'"));
 
-    $filterBulan = isset($_GET['bulan']) ? $_GET['bulan'] : date('m');
-    $filterTahun = isset($_GET['tahun']) ? (strlen($_GET['tahun']) == 2 ? '20' . $_GET['tahun'] : $_GET['tahun']) : date('Y');
-    $jumlahHari = cal_days_in_month(CAL_GREGORIAN, $filterBulan, $filterTahun);
+$d = mysql_fetch_array(mysql_query("SELECT * FROM rb_kelas WHERE kode_kelas='" . mysql_real_escape_string($_GET['id']) . "'"));
+$m = mysql_fetch_array(mysql_query("SELECT * FROM rb_mata_pelajaran WHERE kode_pelajaran='" . mysql_real_escape_string($_GET['kd']) . "'"));
 
-    // --- Ambil semua absensi siswa di kelas ini sekaligus ---
-    
-    $qAbsensi = mysql_query("
-        SELECT nisn, tanggal, kode_kehadiran 
-        FROM rb_absensi_siswa 
-        WHERE kodejdwl='" . mysql_real_escape_string($_GET['jdwl']) . "'
-          AND MONTH(tanggal)='" . mysql_real_escape_string($filterBulan) . "'
-          AND YEAR(tanggal)='" . mysql_real_escape_string($filterTahun) . "'
-    ") or die(mysql_error());
+$filterBulan = isset($_GET['bulan']) ? $_GET['bulan'] : date('m');
+$filterTahun = isset($_GET['tahun']) ? (strlen($_GET['tahun']) == 2 ? '20' . $_GET['tahun'] : $_GET['tahun']) : date('Y');
+$jumlahHari = cal_days_in_month(CAL_GREGORIAN, $filterBulan, $filterTahun);
 
-    $absen = mysql_fetch_array(mysql_query("SELECT kode_kehadiran FROM rb_absensi_siswa WHERE nisn='$r[nisn]' AND tanggal='$tanggal' AND kodejdwl = '$_GET[jdwl]'"));
-    
-    // ambil semua baris
-    $data = [];
-    while ($row = mysql_fetch_assoc($qAbsensi)) {
-        $data[] = $row;
-    }
-    
-    // debugging
-    echo "<pre>";
-    var_dump($data, $absen);
-    echo "</pre>";
-    exit;
-    
-    $absensi = [];
-    while ($row = mysql_fetch_assoc($qAbsensi)) {
-        $absensi[$row['nisn']][$row['tanggal']] = $row['kode_kehadiran'];
-    }
+// --- Ambil semua absensi siswa di kelas ini sekaligus ---
+$qAbsensi = mysql_query("
+    SELECT nisn, tanggal, kode_kehadiran 
+    FROM rb_absensi_siswa 
+    WHERE kodejdwl='" . mysql_real_escape_string($_GET['jdwl']) . "'
+      AND MONTH(tanggal)='" . mysql_real_escape_string($filterBulan) . "'
+      AND YEAR(tanggal)='" . mysql_real_escape_string($filterTahun) . "'
+") or die(mysql_error());
 
-    echo "<div class='col-md-12 print-page'>
-          <div class='box box-info'>
-            <div class='box-header with-border'>
-              <h3 class='box-title'>Rekap Absensi Kelas <strong>$d[nama_kelas]</strong> Tahun $filterTahun Bulan $filterBulan</h3>
-            </div>
-            <div class='box-body'>
-              <div class='col-md-12'>
-                <form method='GET' action=''>
-                  <input type='hidden' name='view' value='rekapabsensiswa'>
-                  <input type='hidden' name='act' value='tampilabsen'>
-                  <input type='hidden' name='id' value='$_GET[id]'>
-                  <input type='hidden' name='kd' value='$_GET[kd]'>
-                  <input type='hidden' name='jdwl' value='$_GET[jdwl]'>
-                  <div class='form-group col-md-4'>
-                    <label>Pilih Bulan:</label>
-                    <select name='bulan' class='form-control'>";
-    $bulanList = [
-        '01' => 'Januari',
-        '02' => 'Februari',
-        '03' => 'Maret',
-        '04' => 'April',
-        '05' => 'Mei',
-        '06' => 'Juni',
-        '07' => 'Juli',
-        '08' => 'Agustus',
-        '09' => 'September',
-        '10' => 'Oktober',
-        '11' => 'November',
-        '12' => 'Desember'
-    ];
-    foreach ($bulanList as $val => $nama) {
-        $sel = ($filterBulan == $val) ? 'selected' : '';
-        echo "<option value='$val' $sel>$nama</option>";
-    }
-    echo "        </select>
-                  </div>
-                  <div class='form-group col-md-4'>
-                    <label>Pilih Tahun:</label>
-                    <input type='number' name='tahun' value='$filterTahun' class='form-control'>
-                  </div>
-                  <div class='form-group col-md-4'>
-                    <button type='submit' class='btn btn-primary' style='margin-top:25px;'>Filter</button>
-                    <button type='button' class='btn btn-success' style='margin-top:25px;' onclick='window.print()'>Print</button>
-                  </div>
-                </form>
-              </div>
+// Simpan hasil ke array absensi[nisn][tanggal] = kode_kehadiran
+$absensi = [];
+while ($row = mysql_fetch_assoc($qAbsensi)) {
+    $absensi[$row['nisn']][$row['tanggal']] = $row['kode_kehadiran'];
+}
 
-              <div class='col-md-12'>
-                <h4>Data Absensi Siswa Periode: $filterBulan - $filterTahun</h4>
-              </div>
+echo "<div class='col-md-12 print-page'>
+  <div class='box box-info'>
+    <div class='box-header with-border'>
+      <h3 class='box-title'>Rekap Absensi Kelas <strong>$d[nama_kelas]</strong> Tahun $filterTahun Bulan $filterBulan</h3>
+    </div>
+    <div class='box-body'>
+      <div class='col-md-12'>
+        <form method='GET' action=''>
+          <input type='hidden' name='view' value='rekapabsensiswa'>
+          <input type='hidden' name='act' value='tampilabsen'>
+          <input type='hidden' name='id' value='$_GET[id]'>
+          <input type='hidden' name='kd' value='$_GET[kd]'>
+          <input type='hidden' name='jdwl' value='$_GET[jdwl]'>
+          <div class='form-group col-md-4'>
+            <label>Pilih Bulan:</label>
+            <select name='bulan' class='form-control'>";
+              $bulanList = [
+                  '01' => 'Januari','02' => 'Februari','03' => 'Maret','04' => 'April',
+                  '05' => 'Mei','06' => 'Juni','07' => 'Juli','08' => 'Agustus',
+                  '09' => 'September','10' => 'Oktober','11' => 'November','12' => 'Desember'
+              ];
+              foreach ($bulanList as $val => $nama) {
+                  $sel = ($filterBulan == $val) ? 'selected' : '';
+                  echo "<option value='$val' $sel>$nama</option>";
+              }
+echo "      </select>
+          </div>
+          <div class='form-group col-md-4'>
+            <label>Pilih Tahun:</label>
+            <input type='number' name='tahun' value='$filterTahun' class='form-control'>
+          </div>
+          <div class='form-group col-md-4'>
+            <button type='submit' class='btn btn-primary' style='margin-top:25px;'>Filter</button>
+            <button type='button' class='btn btn-success' style='margin-top:25px;' onclick='window.print()'>Print</button>
+          </div>
+        </form>
+      </div>
 
-              <div class='col-md-12'>
-                <div class='table-responsive'>
-                  <table class='table table-condensed table-bordered table-striped table-hover'>
-                    <thead>
-                      <tr>
-                        <th rowspan='2'>No</th>
-                        <th rowspan='2'>NISN</th>
-                        <th rowspan='2'>Nama Siswa</th>
-                        <th rowspan='2'>JK</th>
-                        <th colspan='$jumlahHari'>Tanggal</th>
-                        <th rowspan='2'>H</th>
-                        <th rowspan='2'>S</th>
-                        <th rowspan='2'>I</th>
-                        <th rowspan='2'>A</th>
-                      </tr>
-                      <tr>";
+      <div class='col-md-12'>
+        <h4>Data Absensi Siswa Periode: $filterBulan - $filterTahun</h4>
+      </div>
+
+      <div class='col-md-12'>
+        <div class='table-responsive'>
+          <table class='table table-condensed table-bordered table-striped table-hover'>
+            <thead>
+              <tr>
+                <th rowspan='2'>No</th>
+                <th rowspan='2'>NISN</th>
+                <th rowspan='2'>Nama Siswa</th>
+                <th rowspan='2'>JK</th>
+                <th colspan='$jumlahHari'>Tanggal</th>
+                <th rowspan='2'>H</th>
+                <th rowspan='2'>S</th>
+                <th rowspan='2'>I</th>
+                <th rowspan='2'>A</th>
+              </tr>
+              <tr>";
+                for ($i = 1; $i <= $jumlahHari; $i++) {
+                    echo "<th>$i</th>";
+                }
+echo "        </tr>
+            </thead>
+            <tbody>";
+
+$no = 1;
+$siswaQ = mysql_query("SELECT a.*, b.jenis_kelamin 
+                       FROM rb_siswa a 
+                       JOIN rb_jenis_kelamin b ON a.id_jenis_kelamin=b.id_jenis_kelamin 
+                       WHERE a.kode_kelas='" . mysql_real_escape_string($_GET['id']) . "' 
+                         AND status_siswa='Aktif'
+                       ORDER BY a.id_siswa");
+while ($r = mysql_fetch_array($siswaQ)) {
+    echo "<tr>
+        <td>$no</td>
+        <td>$r[nisn]</td>
+        <td>$r[nama]</td>
+        <td>" . ($r['jenis_kelamin'] == 'Laki-laki' ? 'L' : ($r['jenis_kelamin'] == 'Perempuan' ? 'P' : '-')) . "</td>";
+
+    $totalHadir = $totalSakit = $totalIzin = $totalAlpa = 0;
+
     for ($i = 1; $i <= $jumlahHari; $i++) {
-        echo "<th>$i</th>";
+        $tanggal = $filterTahun . '-' . $filterBulan . '-' . str_pad($i, 2, '0', STR_PAD_LEFT);
+        $status = isset($absensi[$r['nisn']][$tanggal]) ? $absensi[$r['nisn']][$tanggal] : '-';
+
+        if ($status == 'H') $totalHadir++;
+        elseif ($status == 'S') $totalSakit++;
+        elseif ($status == 'I') $totalIzin++;
+        elseif ($status == 'A') $totalAlpa++;
+
+        echo "<td align='center'>$status</td>";
     }
-    echo "            </tr>
-                    </thead>
-                    <tbody>";
 
-    $no = 1;
-    $siswaQ = mysql_query("SELECT a.*, b.jenis_kelamin 
-                         FROM rb_siswa a 
-                         JOIN rb_jenis_kelamin b ON a.id_jenis_kelamin=b.id_jenis_kelamin 
-                         WHERE a.kode_kelas='$_GET[id]' AND status_siswa='Aktif'
-                         ORDER BY a.id_siswa");
-    while ($r = mysql_fetch_array($siswaQ)) {
-        echo "<tr>
-            <td>$no</td>
-            <td>$r[nisn]</td>
-            <td>$r[nama]</td>
-            <td>" . ($r['jenis_kelamin'] == 'Laki-laki' ? 'L' : ($r['jenis_kelamin'] == 'Perempuan' ? 'P' : '-')) . "</td>";
-
-        $totalHadir = $totalSakit = $totalIzin = $totalAlpa = 0;
-
-        for ($i = 1; $i <= $jumlahHari; $i++) {
-            $tanggal = $filterTahun . '-' . $filterBulan . '-' . str_pad($i, 2, '0', STR_PAD_LEFT);
-            $status = isset($absensi[$r['nisn']][$tanggal]) ? $absensi[$r['nisn']][$tanggal] : '-';
-
-            if ($status == 'H')
-                $totalHadir++;
-            elseif ($status == 'S')
-                $totalSakit++;
-            elseif ($status == 'I')
-                $totalIzin++;
-            elseif ($status == 'A')
-                $totalAlpa++;
-
-            echo "<td align='center'>$status</td>";
-        }
-
-        echo "<td align='center'>$totalHadir</td>
+    echo "<td align='center'>$totalHadir</td>
           <td align='center'>$totalSakit</td>
           <td align='center'>$totalIzin</td>
           <td align='center'>$totalAlpa</td>
           </tr>";
-        $no++;
-    }
+    $no++;
+}
 
-    echo "      </tbody>
-                  </table>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>";
+echo "      </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>";
+
 
 ?>
 <?php

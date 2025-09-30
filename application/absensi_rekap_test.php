@@ -210,21 +210,7 @@
                     </div>
     
                     <div class='col-md-12'>
-                        <div class='table-responsive'>
-                            <table class='table table-condensed table-bordered table-striped table-hover'>
-                                <thead>
-                                    <tr>
-                                        <th rowspan='2'>No</th>
-                                        <th rowspan='2'>NISN</th>
-                                        <th rowspan='2'>Nama Siswa</th>
-                                        <th rowspan='2'>JK</th>
-                                        <th colspan='$jumlahHari'>Tanggal</th>
-                                        <th rowspan='2'>H</th>
-                                        <th rowspan='2'>S</th>
-                                        <th rowspan='2'>I</th>
-                                        <th rowspan='2'>A</th>
-                                    </tr>
-                                    <tr>";
+                        ";
 
  // --- Tentukan bulan & tahun filter
 $filterBulan = isset($_GET['bulan']) ? $_GET['bulan'] : date('m');

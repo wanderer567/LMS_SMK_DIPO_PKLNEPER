@@ -225,6 +225,10 @@
                                         <th rowspan='2'>A</th>
                                     </tr>
                                     <tr>";
+
+    $hari_mengajar = mysql_fetch_array(mysql_query("SELECT * FROM rb_journal_list WHERE kodejdwl=$_GET[jdwl]"));
+    var_dump($hari_mengajar);
+    exit;
     for ($i = 1; $i <= $jumlahHari; $i++) {
         echo "<th>$i</th>";
     }

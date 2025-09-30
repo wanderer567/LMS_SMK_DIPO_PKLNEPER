@@ -69,7 +69,7 @@ if ($_GET[act]==''){
                                               LEFT JOIN rb_jenis_kelamin c ON a.id_jenis_kelamin=c.id_jenis_kelamin 
                                                 LEFT JOIN rb_jurusan d ON b.kode_jurusan=d.kode_jurusan
                                                 
-                                                  where a.kode_kelas='$_GET[kelas]' ORDER BY a.id_siswa"  
+                                                  where a.kode_kelas='$_GET[kelas]' AND status_siswa='Aktif' ORDER BY a.id_siswa"  
                                                 );
                   }
                     $no = 1;

@@ -83,17 +83,17 @@
         <class="box-body">
             <div class="table-responsive">
                 <table id="example1" class="table table-bordered table-striped">
-                        <tr>
-                            <th style='width:20px'>No</th>
-                            <th>Jadwal Pelajaran</th>
-                            <th>Kelas</th>
-                            <th>Guru</th>
-                            <th>Semester</th>
-                            <th>KKTP</th>
-                            <th>Aksi</th>
-                        </tr>
-                        <?php
-                        $tampil = mysql_query("SELECT a.*, e.nama_kelas, b.namamatapelajaran, b.kode_pelajaran, c.nama_guru, t.nama_tahun 
+                    <tr>
+                        <th style='width:20px'>No</th>
+                        <th>Jadwal Pelajaran</th>
+                        <th>Kelas</th>
+                        <th>Guru</th>
+                        <th>Semester</th>
+                        <th>KKTP</th>
+                        <th>Aksi</th>
+                    </tr>
+                    <?php
+                    $tampil = mysql_query("SELECT a.*, e.nama_kelas, b.namamatapelajaran, b.kode_pelajaran, c.nama_guru, t.nama_tahun 
                 FROM rb_jadwal_pelajaran a 
                 JOIN rb_mata_pelajaran b ON a.kode_pelajaran=b.kode_pelajaran
                 JOIN rb_guru c ON a.nip=c.nip 
@@ -102,35 +102,35 @@
                 WHERE a.nip='$_SESSION[id]' AND a.id_tahun_akademik='$tahun_dipilih' 
                 ORDER BY a.hari DESC");
 
-                        $no = 1;
-                        while ($r = mysql_fetch_array($tampil)) {
-                        
+                    $no = 1;
+                    while ($r = mysql_fetch_array($tampil)) {
+
                         $jadwal_hari = mysql_query("SELECT * FROM rb_jadwal_hari_pelajaran a
                                                             JOIN rb_ruangan d ON a.kode_ruangan=d.kode_ruangan
                                                             WHERE kodejdwl='$r[kodejdwl]'");
 
-                                                            // var_dump($jadwal_hari);
-                                                            // exit;
-
-                            echo "<tr>
+                        // var_dump($jadwal_hari);
+                        // exit;
+                    
+                        echo "<tr>
                         <td>$no</td>
                         <td>$r[namamatapelajaran]</td>
                         <td>$r[nama_kelas]</td>
                         <td>$r[nama_guru]</td>
                         <td>$r[nama_tahun]</td>";
-                        if($r[kktp]){
+                        if ($r[kktp]) {
                             echo "<td><form method='POST' class='form-horizontal' action='' id='kktpForm'>
                             <input type='hidden' name='kodejdwl' value='$r[kodejdwl]'>
                             <input style='width:60px'  name='kktp' type='number' value='$r[kktp]' style='padding:4px' onchange='submitFormWithAlert(this)'/>   
                           </form></td>";
-                        }else{
+                        } else {
                             echo "<form method='POST' class='form-horizontal' action='' id='kktpForm'>
                             <input type='hidden' name='kodejdwl' value='$r[kodejdwl]'>
                             <input style='width:60px' name='kktp' type='number' style='padding:4px' onchange='submitFormWithAlert(this)'/>   
                           </form>";
                         }
-                     
-                        echo"
+
+                        echo "
                         
                         <td>
                             <a class='btn btn-success btn-xs' href='index.php?view=journalguru&act=lihat&id=$r[kodejdwl]&tahun=$r[id_tahun_akademik]&kode_kelas=$r[kode_kelas]'>
@@ -138,9 +138,16 @@
                             </a>
                             <a class='btn btn-primary btn-xs' href='index.php?view=rekap_absen_siswa_pertemuan&act=tampilabsen&id=$r[kodejdwl]&tahun=$r[id_tahun_akademik]&kode_kelas=$r[kode_kelas]&kd=$r[kode_pelajaran]'>
                             Rekap Absen
-                            </a>
+                            </a>";
+                           $bulanNow = date('m');
+                    $tahunNow = date('Y');
+                    echo "
+                    <a class='btn btn-primary btn-xs' href='index.php?view=rekap_absen_siswa_pertemuan&act=tampilabsen&id={$r['kode_kelas']}&jdwl={$r['kodejdwl']}&tahun={$r['id_tahun_akademik']}&kode_kelas={$r['kode_kelas']}&kd={$r['kode_pelajaran']}&bulan=$bulanNow&tahun=$tahunNow'>
+                            Rekap Sesuai Jam Mengajar
+                        </a>";
 
-                            <a class='btn btn-primary btn-xs' href='index.php?view=raport&act=siswa&jdwl=$r[kodejdwl]&kd=$r[kode_pelajaran]&id=$r[kode_kelas]&tahun=$r[id_tahun_akademik]'>
+
+                            echo"<a class='btn btn-primary btn-xs' href='index.php?view=raport&act=siswa&jdwl=$r[kodejdwl]&kd=$r[kode_pelajaran]&id=$r[kode_kelas]&tahun=$r[id_tahun_akademik]'>
                             Nilai Raport
                             </a>
 
@@ -148,7 +155,7 @@
                         
                         </tr>";
 
-                        if($jadwal_hari){
+                        if ($jadwal_hari) {
                             while ($j = mysql_fetch_array($jadwal_hari)) {
                                 echo "<tr><td>#</td>
                                     <td>$j[hari]</td>
@@ -160,32 +167,32 @@
                                 echo "</tr>";
                             }
                         }
-                    
-
-                            $no++;
 
 
+                        $no++;
 
 
-                        }
-                        ?>
+
+
+                    }
+                    ?>
                 </table>
             </div>
 
             <?php
-// Cek apakah form disubmit
-if (isset($_POST['kktp'])) {
-    $coba = mysql_query("UPDATE rb_jadwal_pelajaran SET kktp='{$_POST['kktp']}' WHERE kodejdwl='{$_POST['kodejdwl']}'");
+            // Cek apakah form disubmit
+            if (isset($_POST['kktp'])) {
+                $coba = mysql_query("UPDATE rb_jadwal_pelajaran SET kktp='{$_POST['kktp']}' WHERE kodejdwl='{$_POST['kodejdwl']}'");
 
-    // Redirect setelah query dijalankan
-    echo "<script>history.back();</script>";
-}
-?>
+                // Redirect setelah query dijalankan
+                echo "<script>history.back();</script>";
+            }
+            ?>
 
 
 
-        </div><!-- /.box-body -->
-    </div>
+    </div><!-- /.box-body -->
+</div>
 </div>
 
 <div class="col-12">
@@ -209,7 +216,7 @@ if (isset($_POST['kktp'])) {
                 }
             }
             mysql_data_seek($tahun, 0); // Kembali ke awal untuk loop dropdown
-            ?> 
+            ?>
 
             <!-- Menampilkan form dan h3 -->
             <h3 class="box-title">
@@ -298,4 +305,4 @@ if (isset($_POST['kktp'])) {
             }
         }
     }
-    </script>
+</script>

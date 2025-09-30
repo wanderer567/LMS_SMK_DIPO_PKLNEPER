@@ -210,58 +210,88 @@
                     </div>
     
                     <div class='col-md-12'>
-                        <div class='table-responsive'>
-                            <table class='table table-condensed table-bordered table-striped table-hover'>
-                                <thead>
-                                    <tr>
-                                        <th rowspan='2'>No</th>
-                                        <th rowspan='2'>NISN</th>
-                                        <th rowspan='2'>Nama Siswa</th>
-                                        <th rowspan='2'>JK</th>
-                                        <th colspan='$jumlahHari'>Tanggal</th>
-                                        <th rowspan='2'>H</th>
-                                        <th rowspan='2'>S</th>
-                                        <th rowspan='2'>I</th>
-                                        <th rowspan='2'>A</th>
-                                    </tr>
-                                    <tr>";
+                        ";
 
-    
-    for ($i = 1; $i <= $jumlahHari; $i++) {
-        echo "<th>$i</th>";
+ // --- Tentukan bulan & tahun filter
+$filterBulan = isset($_GET['bulan']) ? $_GET['bulan'] : date('m');
+$filterTahun = isset($_GET['tahun']) ? (strlen($_GET['tahun']) == 2 ? '20' . $_GET['tahun'] : $_GET['tahun']) : date('Y');
+
+// --- Ambil semua tanggal jadwal mengajar DI BULAN & TAHUN ini
+$query = mysql_query("
+    SELECT tanggal 
+    FROM rb_journal_list 
+    WHERE kodejdwl='" . mysql_real_escape_string($_GET['jdwl']) . "' 
+      AND MONTH(tanggal) = '" . mysql_real_escape_string($filterBulan) . "' 
+      AND YEAR(tanggal) = '" . mysql_real_escape_string($filterTahun) . "'
+    ORDER BY tanggal ASC
+");
+
+// Buat array tanggal
+$jadwalTanggal = [];
+while ($row = mysql_fetch_array($query)) {
+    $jadwalTanggal[] = $row['tanggal'];
+}
+
+// Hitung jumlah tanggal untuk colspan
+$jumlahTanggal = count($jadwalTanggal);
+
+// --- Tampilkan HTML
+echo "<div class='table-responsive'>
+        <table class='table table-condensed table-bordered table-striped table-hover'>
+            <thead>
+                <tr>
+                    <th rowspan='2'>No</th>
+                    <th rowspan='2'>NISN</th>
+                    <th rowspan='2'>Nama Siswa</th>
+                    <th rowspan='2'>JK</th>";
+
+// Hanya tampilkan header tanggal jika ada jadwal
+if ($jumlahTanggal > 0) {
+    echo "<th colspan='$jumlahTanggal'>Tanggal</th>
+          <th rowspan='2'>H</th>
+          <th rowspan='2'>S</th>
+          <th rowspan='2'>I</th>
+          <th rowspan='2'>A</th>";
+}
+
+echo "</tr>";
+
+// --- Baris kedua header: tanggal per kolom
+if ($jumlahTanggal > 0) {
+    echo "<tr>";
+    foreach ($jadwalTanggal as $tanggal) {
+        $tgl = date('d', strtotime($tanggal));
+        echo "<th>$tgl</th>";
     }
-    echo "                          </tr>
-                                </thead>
-                                <tbody>";
+    echo "</tr>";
+}
 
-    // --- Loop siswa
-    $no = 1;
-    $tampil = mysql_query("SELECT * 
-                           FROM rb_siswa a 
-                           JOIN rb_jenis_kelamin b ON a.id_jenis_kelamin=b.id_jenis_kelamin 
-                           WHERE a.kode_kelas='" . mysql_real_escape_string($_GET['id']) . "' 
-                           ORDER BY a.id_siswa");
-    while ($r = mysql_fetch_array($tampil)) {
-        echo "<tr>
-                <td>$no</td>
-                <td>{$r['nisn']}</td>
-                <td>{$r['nama']}</td>
-                <td>" . ($r['jenis_kelamin'] == 'Laki-laki' ? 'L' : ($r['jenis_kelamin'] == 'Perempuan' ? 'P' : '-')) . "</td>";
+echo "</thead><tbody>";
 
-        $totalHadir = $totalSakit = $totalIzin = $totalAlpa = 0;
+// --- Loop siswa
+$no = 1;
+$tampil = mysql_query("SELECT * 
+                       FROM rb_siswa a 
+                       JOIN rb_jenis_kelamin b ON a.id_jenis_kelamin=b.id_jenis_kelamin 
+                       WHERE a.kode_kelas='" . mysql_real_escape_string($_GET['id']) . "' 
+                       ORDER BY a.id_siswa");
+while ($r = mysql_fetch_array($tampil)) {
+    echo "<tr>
+            <td>$no</td>
+            <td>{$r['nisn']}</td>
+            <td>{$r['nama']}</td>
+            <td>" . ($r['jenis_kelamin'] == 'Laki-laki' ? 'L' : ($r['jenis_kelamin'] == 'Perempuan' ? 'P' : '-')) . "</td>";
 
-        for ($i = 1; $i <= $jumlahHari; $i++) {
-            $tanggal = $filterTahun . '-' . $filterBulan . '-' . str_pad($i, 2, '0', STR_PAD_LEFT);
+    $totalHadir = $totalSakit = $totalIzin = $totalAlpa = 0;
+
+    if ($jumlahTanggal > 0) {
+        foreach ($jadwalTanggal as $tanggal) {
             $status = isset($absensiData[$r['nisn']][$tanggal]) ? $absensiData[$r['nisn']][$tanggal] : '-';
 
-            if ($status == 'H')
-                $totalHadir++;
-            elseif ($status == 'S')
-                $totalSakit++;
-            elseif ($status == 'I')
-                $totalIzin++;
-            elseif ($status == 'A')
-                $totalAlpa++;
+            if ($status == 'H') $totalHadir++;
+            elseif ($status == 'S') $totalSakit++;
+            elseif ($status == 'I') $totalIzin++;
+            elseif ($status == 'A') $totalAlpa++;
 
             echo "<td align='center'>$status</td>";
         }
@@ -269,19 +299,16 @@
         echo "<td align='center'>$totalHadir</td>
               <td align='center'>$totalSakit</td>
               <td align='center'>$totalIzin</td>
-              <td align='center'>$totalAlpa</td>
-            </tr>";
-        $no++;
+              <td align='center'>$totalAlpa</td>";
     }
 
-    echo "              </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>";
+    echo "</tr>";
+    $no++;
+}
+
+echo "</tbody></table></div>";
+
+
 
 
 ?>

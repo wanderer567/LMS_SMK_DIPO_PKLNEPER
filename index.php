@@ -520,7 +520,14 @@ if (isset($_SESSION['id'])) {
             // cek_session_guru();
             echo "<div class='row'>";
             // include "application/absensi_siswa_rekap.php";
-            include "application/absensi_rekap_test.php";
+            echo "</div>";
+            // }
+          } elseif ($_GET[view] == 'rekapabsensiswa_hari_mengajar') {
+            // if($_SESSION['is_kesiswaan'] == true){
+            // cek_session_guru();
+            echo "<div class='row'>";
+            include "application/absensi_rekap_sesuai_tupel.php";
+
             echo "</div>";
             // }
           } elseif ($_GET[view] == 'rekap_absen_siswa_pertemuan') {

@@ -227,68 +227,72 @@
                                     <tr>";
 
     // Ambil semua jadwal
-    $query = mysql_query("SELECT * FROM rb_journal_list WHERE kodejdwl=$_GET[jdwl]");
+    // Ambil semua tanggal jadwal mengajar untuk kelas/kode jdwl tertentu
+$query = mysql_query("SELECT tanggal FROM rb_journal_list WHERE kodejdwl=$_GET[jdwl] ORDER BY tanggal ASC");
 
-    // Loop setiap baris
-    while ($hari_mengajar = mysql_fetch_array($query)) {
-        $tanggal = $hari_mengajar['tanggal']; // misal "2025-09-25"
-        $hari = date('d', strtotime($tanggal)); // ambil tanggal saja
+// Buat array tanggal
+$jadwalTanggal = [];
+while ($row = mysql_fetch_array($query)) {
+    $jadwalTanggal[] = $row['tanggal'];
+}
 
-        echo "<th>$hari</th>";
+// Tampilkan header tabel tanggal
+echo "<tr>
+        <th>No</th>
+        <th>NISN</th>
+        <th>Nama</th>
+        <th>JK</th>";
+
+foreach ($jadwalTanggal as $tanggal) {
+    $tgl = date('d', strtotime($tanggal)); // ambil tanggal saja
+    echo "<th>$tgl</th>";
+}
+
+echo "<th>Hadir</th>
+      <th>Sakit</th>
+      <th>Izin</th>
+      <th>Alpa</th>
+    </tr>
+</thead>
+<tbody>";
+
+// --- Loop siswa
+$no = 1;
+$tampil = mysql_query("SELECT * 
+                       FROM rb_siswa a 
+                       JOIN rb_jenis_kelamin b ON a.id_jenis_kelamin=b.id_jenis_kelamin 
+                       WHERE a.kode_kelas='" . mysql_real_escape_string($_GET['id']) . "' 
+                       ORDER BY a.id_siswa");
+while ($r = mysql_fetch_array($tampil)) {
+    echo "<tr>
+            <td>$no</td>
+            <td>{$r['nisn']}</td>
+            <td>{$r['nama']}</td>
+            <td>" . ($r['jenis_kelamin'] == 'Laki-laki' ? 'L' : ($r['jenis_kelamin'] == 'Perempuan' ? 'P' : '-')) . "</td>";
+
+    $totalHadir = $totalSakit = $totalIzin = $totalAlpa = 0;
+
+    foreach ($jadwalTanggal as $tanggal) {
+        $status = isset($absensiData[$r['nisn']][$tanggal]) ? $absensiData[$r['nisn']][$tanggal] : '-';
+
+        if ($status == 'H') $totalHadir++;
+        elseif ($status == 'S') $totalSakit++;
+        elseif ($status == 'I') $totalIzin++;
+        elseif ($status == 'A') $totalAlpa++;
+
+        echo "<td align='center'>$status</td>";
     }
 
-    echo "                          </tr>
-                                </thead>
-                                <tbody>";
+    echo "<td align='center'>$totalHadir</td>
+          <td align='center'>$totalSakit</td>
+          <td align='center'>$totalIzin</td>
+          <td align='center'>$totalAlpa</td>
+        </tr>";
+    $no++;
+}
 
-    // --- Loop siswa
-    $no = 1;
-    $tampil = mysql_query("SELECT * 
-                           FROM rb_siswa a 
-                           JOIN rb_jenis_kelamin b ON a.id_jenis_kelamin=b.id_jenis_kelamin 
-                           WHERE a.kode_kelas='" . mysql_real_escape_string($_GET['id']) . "' 
-                           ORDER BY a.id_siswa");
-    while ($r = mysql_fetch_array($tampil)) {
-        echo "<tr>
-                <td>$no</td>
-                <td>{$r['nisn']}</td>
-                <td>{$r['nama']}</td>
-                <td>" . ($r['jenis_kelamin'] == 'Laki-laki' ? 'L' : ($r['jenis_kelamin'] == 'Perempuan' ? 'P' : '-')) . "</td>";
+echo "</tbody></table>";
 
-        $totalHadir = $totalSakit = $totalIzin = $totalAlpa = 0;
-
-        for ($i = 1; $i <= $jumlahHari; $i++) {
-            $tanggal = $filterTahun . '-' . $filterBulan . '-' . str_pad($i, 2, '0', STR_PAD_LEFT);
-            $status = isset($absensiData[$r['nisn']][$tanggal]) ? $absensiData[$r['nisn']][$tanggal] : '-';
-
-            if ($status == 'H')
-                $totalHadir++;
-            elseif ($status == 'S')
-                $totalSakit++;
-            elseif ($status == 'I')
-                $totalIzin++;
-            elseif ($status == 'A')
-                $totalAlpa++;
-
-            echo "<td align='center'>$status</td>";
-        }
-
-        echo "<td align='center'>$totalHadir</td>
-              <td align='center'>$totalSakit</td>
-              <td align='center'>$totalIzin</td>
-              <td align='center'>$totalAlpa</td>
-            </tr>";
-        $no++;
-    }
-
-    echo "              </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>";
 
 
 ?>

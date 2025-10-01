@@ -50,31 +50,34 @@
                     <select name='kelas' style='padding:4px' onchange="this.form.submit()">
                         <?php
 
-$tampil = mysql_query("SELECT * FROM rb_kelas ke JOIN rb_guru gu ON ke.nip=gu.nip WHERE ke.nip='$_SESSION[id]'");
-if (mysql_num_rows($tampil) > 0) {
-  $tampil = mysql_fetch_array(mysql_query("SELECT * FROM rb_kelas ke JOIN rb_guru gu ON ke.nip=gu.nip WHERE ke.nip='$_SESSION[id]'"));
-  $tahun = mysql_fetch_array(mysql_query("SELECT * FROM rb_tahun_akademik ORDER BY id_tahun_akademik DESC;
-"));
-                        
-var_dump($tampil);
-exit;
-}
-                        echo "<option value=''>- Pilih Kelas - </option>";
+                        // Cek apakah guru punya wali kelas
+                        $tampil = mysql_query("SELECT * FROM rb_kelas ke 
+                       JOIN rb_guru gu ON ke.nip=gu.nip 
+                       WHERE ke.nip='$_SESSION[id]'");
 
-
-                        // Query untuk mendapatkan semua kelas
-                        $kelas = mysql_query("SELECT * FROM rb_kelas");
-                        while ($k = mysql_fetch_array($kelas)) {
-                            // Pilih kelas sesuai dengan $_GET['kelas']
-                            if ($_GET['kelas'] == $k['kode_kelas']) {
-                                echo "<option value='$k[kode_kelas]' selected>$k[kode_kelas] - $k[nama_kelas]</option>";
-                            } else {
-                                echo "<option value='$k[kode_kelas]'>$k[kode_kelas] - $k[nama_kelas]</option>";
+                        if (mysql_num_rows($tampil) > 0) {
+                            // Guru ini wali kelas → hanya tampilkan kelas yg dia waliin
+                            echo "<option value=''>- Pilih Kelas - </option>";
+                            while ($k = mysql_fetch_array($tampil)) {
+                                if ($_GET['kelas'] == $k['kode_kelas']) {
+                                    echo "<option value='$k[kode_kelas]' selected>$k[kode_kelas] - $k[nama_kelas]</option>";
+                                } else {
+                                    echo "<option value='$k[kode_kelas]'>$k[kode_kelas] - $k[nama_kelas]</option>";
+                                }
+                            }
+                        } else {
+                            // Bukan wali kelas → tampilkan semua kelas
+                            echo "<option value=''>- Pilih Kelas - </option>";
+                            $kelas = mysql_query("SELECT * FROM rb_kelas");
+                            while ($k = mysql_fetch_array($kelas)) {
+                                if ($_GET['kelas'] == $k['kode_kelas']) {
+                                    echo "<option value='$k[kode_kelas]' selected>$k[kode_kelas] - $k[nama_kelas]</option>";
+                                } else {
+                                    echo "<option value='$k[kode_kelas]'>$k[kode_kelas] - $k[nama_kelas]</option>";
+                                }
                             }
                         }
                         ?>
-                    </select>
-                </form>
 
             </div><!-- /.box-header -->
             <div class="box-body">
@@ -237,7 +240,7 @@ exit;
                                     </tr>
                                     <tr>";
 
-    
+
     for ($i = 1; $i <= $jumlahHari; $i++) {
         echo "<th>$i</th>";
     }
@@ -300,43 +303,43 @@ exit;
 <?php
 } elseif ($_GET['act'] == 'tampilabsen_pertemuan') {
 
-  // Fetch class and subject information
-  $d = mysql_fetch_array(mysql_query("SELECT * FROM rb_kelas WHERE kode_kelas='{$_GET['id']}'"));
-  $m = mysql_fetch_array(mysql_query("SELECT * FROM rb_mata_pelajaran WHERE kode_pelajaran='{$_GET['kd']}'"));
+    // Fetch class and subject information
+    $d = mysql_fetch_array(mysql_query("SELECT * FROM rb_kelas WHERE kode_kelas='{$_GET['id']}'"));
+    $m = mysql_fetch_array(mysql_query("SELECT * FROM rb_mata_pelajaran WHERE kode_pelajaran='{$_GET['kd']}'"));
 
-  // Get the filter values for month and year, default to current month and year
-  // $filterBulan = isset($_GET['bulan']) ? $_GET['bulan'] : date('m');
-  // $filterTahun = isset($_GET['tahun']) ? (strlen($_GET['tahun']) == 2 ? '20' . $_GET['tahun'] : $_GET['tahun']) : date('Y');
-  // $jumlahHari  = cal_days_in_month(CAL_GREGORIAN, $filterBulan, $filterTahun);
-  ?>
-  <div class="box">
-    <div class="box-body">
-      <table id="example1" class="table table-bordered table-striped">
-        <thead>
-          <tr>
-            <th style='width:20px'>No</th>
-            <!-- <th>Kode Pelajaran</th> -->
-            <th>Nama Pelajaran</th>
-            <th>Kelas</th>
-            <th>Guru</th>
-            <th>Hari</th>
-            <th>Tanggal</th>
-            <th>Mulai</th>
-            <th>Selesai</th>
-            <th>Ruangan</th>
-            <th>Semester</th>
-            <th>Pertemuan</th>
-            <th></th>
-            <?php if ($_SESSION['level'] != 'kepala') { ?>
-              <th style="width:70px">Action</th>
-            <?php } ?>
-          </tr>
-        </thead>
-        <tbody>
-          <?php
-          $idGuru = mysql_real_escape_string($_SESSION['id']);
+    // Get the filter values for month and year, default to current month and year
+    // $filterBulan = isset($_GET['bulan']) ? $_GET['bulan'] : date('m');
+    // $filterTahun = isset($_GET['tahun']) ? (strlen($_GET['tahun']) == 2 ? '20' . $_GET['tahun'] : $_GET['tahun']) : date('Y');
+    // $jumlahHari  = cal_days_in_month(CAL_GREGORIAN, $filterBulan, $filterTahun);
+    ?>
+    <div class="box">
+        <div class="box-body">
+            <table id="example1" class="table table-bordered table-striped">
+                <thead>
+                    <tr>
+                        <th style='width:20px'>No</th>
+                        <!-- <th>Kode Pelajaran</th> -->
+                        <th>Nama Pelajaran</th>
+                        <th>Kelas</th>
+                        <th>Guru</th>
+                        <th>Hari</th>
+                        <th>Tanggal</th>
+                        <th>Mulai</th>
+                        <th>Selesai</th>
+                        <th>Ruangan</th>
+                        <th>Semester</th>
+                        <th>Pertemuan</th>
+                        <th></th>
+                        <?php if ($_SESSION['level'] != 'kepala') { ?>
+                            <th style="width:70px">Action</th>
+                        <?php } ?>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php
+                    $idGuru = mysql_real_escape_string($_SESSION['id']);
 
-          $tampil = mysql_query("
+                    $tampil = mysql_query("
              SELECT a.*,
                     e.nama_kelas,
                     b.namamatapelajaran,
@@ -358,75 +361,75 @@ exit;
              ORDER BY a.hari DESC
          ");
 
-          // cek apakah query jalan
-          if (!$tampil) {
-            die('Query Error : ' . mysql_error());
-          }
+                    // cek apakah query jalan
+                    if (!$tampil) {
+                        die('Query Error : ' . mysql_error());
+                    }
 
-          $r = mysql_fetch_array($tampil);
-          var_dump($r);   // 🟢 akan menampilkan array lengkap kolom
-          exit;
+                    $r = mysql_fetch_array($tampil);
+                    var_dump($r);   // 🟢 akan menampilkan array lengkap kolom
+                    exit;
 
-          if (isset($_GET['hapus'])) {
-            mysql_query("DELETE FROM hari_libur_nasional WHERE id='{$_GET['hapus']}'");
-            echo "<script>document.location='index.php?view=hari_libur_nasional';</script>";
-          }
-          echo "</tbody>
+                    if (isset($_GET['hapus'])) {
+                        mysql_query("DELETE FROM hari_libur_nasional WHERE id='{$_GET['hapus']}'");
+                        echo "<script>document.location='index.php?view=hari_libur_nasional';</script>";
+                    }
+                    echo "</tbody>
                 </table>
                 </div>
                 </div>";
-          ?>
+                    ?>
 
-          <?php
+                    <?php
 } // end elseif
 ?>
 
 
-        <style>
-          @media print {
+                <style>
+                    @media print {
 
-            .btn,
-            .box-header,
-            form {
-              display: none;
-            }
+                        .btn,
+                        .box-header,
+                        form {
+                            display: none;
+                        }
 
-            @page {
-              size: A4 landscape;
-              /* Ensure A4 size in landscape mode */
-              margin: 0;
-              /* Remove default margin */
-              margin-top: 4px;
-              /* Remove default margin */
-            }
+                        @page {
+                            size: A4 landscape;
+                            /* Ensure A4 size in landscape mode */
+                            margin: 0;
+                            /* Remove default margin */
+                            margin-top: 4px;
+                            /* Remove default margin */
+                        }
 
-            /* Scale the content to fit on A4 landscape */
-            .print-page {
-              transform-origin: top center;
-              /* Scale from the top-center */
-              width: 100%;
-              margin: 0;
-            }
+                        /* Scale the content to fit on A4 landscape */
+                        .print-page {
+                            transform-origin: top center;
+                            /* Scale from the top-center */
+                            width: 100%;
+                            margin: 0;
+                        }
 
-            .table-responsive {
-              width: 100%;
-              overflow-x: visible;
-            }
+                        .table-responsive {
+                            width: 100%;
+                            overflow-x: visible;
+                        }
 
-            table {
-              width: 100%;
-              /* Ensure table takes up the full page width */
-            }
+                        table {
+                            width: 100%;
+                            /* Ensure table takes up the full page width */
+                        }
 
-            /* Optional: Remove margin and padding of the page for cleaner printing */
-            html,
-            body {
-              margin: 0;
-              padding: 0;
-            }
-          }
+                        /* Optional: Remove margin and padding of the page for cleaner printing */
+                        html,
+                        body {
+                            margin: 0;
+                            padding: 0;
+                        }
+                    }
 
-          .table-responsive {
-            overflow-x: auto;
-          }
-        </style>
+                    .table-responsive {
+                        overflow-x: auto;
+                    }
+                </style>

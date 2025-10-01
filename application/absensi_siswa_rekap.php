@@ -49,7 +49,17 @@
                     <!-- Dropdown Kelas -->
                     <select name='kelas' style='padding:4px' onchange="this.form.submit()">
                         <?php
-                        echo "<option value=''>- Pilih Kelas -</option>";
+
+$tampil = mysql_query("SELECT * FROM rb_kelas ke JOIN rb_guru gu ON ke.nip=gu.nip WHERE ke.nip='$_SESSION[id]'");
+if (mysql_num_rows($tampil) > 0) {
+  $tampil = mysql_fetch_array(mysql_query("SELECT * FROM rb_kelas ke JOIN rb_guru gu ON ke.nip=gu.nip WHERE ke.nip='$_SESSION[id]'"));
+  $tahun = mysql_fetch_array(mysql_query("SELECT * FROM rb_tahun_akademik ORDER BY id_tahun_akademik DESC;
+"));
+                        
+var_dump($tampil);
+exit;
+                        echo "<option value=''>- Pilih Kelas - </option>";
+
 
                         // Query untuk mendapatkan semua kelas
                         $kelas = mysql_query("SELECT * FROM rb_kelas");

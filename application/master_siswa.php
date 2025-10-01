@@ -207,6 +207,7 @@ if ($_GET[act] == '') {
             }
             ?>
           </select>
+          <button style='margin-top:-5px' type='submit' name='pindahkelas' class='btn btn-sm btn-info'>Proses</button>
 
           <!-- Tambahan: pilih status -->
           <select name="status_baru" style="padding:4px">
@@ -215,7 +216,6 @@ if ($_GET[act] == '') {
             <option value="Tidak Aktif">Tidak Aktif</option>
           </select>
 
-          <button style='margin-top:-5px' type='submit' name='pindahkelas' class='btn btn-sm btn-info'>Proses</button>
           <button style='margin-top:-5px' type='submit' name='ubahstatus' class='btn btn-sm btn-warning'>Ubah Status</button>
 
           <a href='index.php?view=siswa'>

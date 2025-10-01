@@ -129,8 +129,8 @@ if ($_GET[act] == '') {
                               <td>$r[nama]</td>
                               <td>$r[angkatan]</td>
                               <td>$r[nama_jurusan]</td>
-                              <td>$r[status_siswa]</td>
                               <td>$r[nama_kelas]</td>
+                              <td>$r[status_siswa]</td>
                               
                               ";
             if ($_SESSION[level] != 'kepala') {

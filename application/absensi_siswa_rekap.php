@@ -79,6 +79,8 @@
                         }
                         ?>
 
+                    </select>
+
             </div><!-- /.box-header -->
             <div class="box-body">
                 <div class="table-responsive">

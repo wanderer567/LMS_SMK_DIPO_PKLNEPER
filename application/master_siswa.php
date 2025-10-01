@@ -94,6 +94,7 @@ if ($_GET[act] == '') {
                         <th>Angkatan</th>
                         <th>Jurusan</th>
                         <th>Kelas</th>
+                        <th>Status</th>
                         <th>Action</th>
                         </tr>
                     </thead>
@@ -128,7 +129,10 @@ if ($_GET[act] == '') {
                               <td>$r[nama]</td>
                               <td>$r[angkatan]</td>
                               <td>$r[nama_jurusan]</td>
-                              <td>$r[nama_kelas]</td>";
+                              <td>$r[status_siswa]</td>
+                              <td>$r[nama_kelas]</td>
+                              
+                              ";
             if ($_SESSION[level] != 'kepala') {
               echo "<td><center>
                                   <a class='btn btn-default btn-xs' title='Lihat Detail' href='?view=siswa&act=detailsiswa&id=$r[nisn]'><span class='glyphicon glyphicon-search'></span></a>

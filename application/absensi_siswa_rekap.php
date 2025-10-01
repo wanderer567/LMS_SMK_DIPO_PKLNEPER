@@ -58,6 +58,7 @@ if (mysql_num_rows($tampil) > 0) {
                         
 var_dump($tampil);
 exit;
+}
                         echo "<option value=''>- Pilih Kelas - </option>";
 
 

@@ -239,7 +239,7 @@ while ($row = mysql_fetch_array($query)) {
     ];
 }
 
-foreach ($jadwal as $j) {
+foreach ($jadwalTanggal as $j) {
     echo "Pertemuan ke-" . $j['pertemuan'] . " : " . date('d-m-Y', strtotime($j['tanggal'])) . "<br>";
 }
 

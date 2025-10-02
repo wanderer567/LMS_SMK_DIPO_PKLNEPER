@@ -272,7 +272,7 @@ echo "</tr>";
 if ($jumlahTanggal > 0) {
     echo "<tr>";
     foreach ($jadwalTanggal as $tanggal) {
-        $tgl = date('d-m-Y', strtotime($tanggal['tanggal'])); // tanggal asli
+        $tgl = date('d', strtotime($tanggal['tanggal'])); // tanggal asli
         echo "<th>$tgl<br>Pertemuan Ke-" . $tanggal['pertemuan'] . "</th>";
     }
     echo "</tr>";

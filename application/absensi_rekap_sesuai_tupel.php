@@ -238,9 +238,9 @@ while ($row = mysql_fetch_array($query)) {
     ];
 }
 
-// foreach ($jadwal as $j) {
-//     echo "Pertemuan ke-" . $j['pertemuan'] . " : " . date('d-m-Y', strtotime($j['tanggal'])) . "<br>";
-// }
+foreach ($jadwal as $j) {
+    echo "Pertemuan ke-" . $j['pertemuan'] . " : " . date('d-m-Y', strtotime($j['tanggal'])) . "<br>";
+}
 
 // Hitung jumlah tanggal untuk colspan
 $jumlahTanggal = count($jadwalTanggal);

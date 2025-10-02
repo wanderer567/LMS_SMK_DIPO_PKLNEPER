@@ -223,10 +223,11 @@ $query = mysql_query("
         a.tanggal
     FROM rb_journal_list a, (SELECT @rownum := 0) r
     WHERE a.kodejdwl = '" . mysql_real_escape_string($_GET['jdwl']) . "'
-      AND MONTH(a.tanggal) = '" . mysql_real_escape_string($filterBulan) . "'
-      AND YEAR(a.tanggal) = '" . mysql_real_escape_string($filterTahun) . "'
+      AND DATE_FORMAT(a.tanggal, '%c') = '" . (int)$filterBulan . "'
+      AND DATE_FORMAT(a.tanggal, '%Y') = '" . (int)$filterTahun . "'
     ORDER BY a.tanggal ASC
 ");
+
 
 
 // Buat array tanggal

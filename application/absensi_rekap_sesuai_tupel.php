@@ -271,7 +271,7 @@ if ($jumlahTanggal > 0) {
     echo "<tr>";
     foreach ($jadwalTanggal as $tanggal) {
         $tgl = date('d', strtotime($tanggal));
-        echo "<th>$tgl - $j[pertemuan]</th>";
+        echo "<th>$tgl - $tanggal[pertemuan]</th>";
     }
     echo "</tr>";
 }

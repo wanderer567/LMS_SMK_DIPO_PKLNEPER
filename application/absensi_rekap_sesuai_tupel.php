@@ -268,14 +268,16 @@ if ($jumlahTanggal > 0) {
 echo "</tr>";
 
 // --- Baris kedua header: tanggal per kolom
+// --- Baris kedua header: tanggal per kolom
 if ($jumlahTanggal > 0) {
     echo "<tr>";
     foreach ($jadwalTanggal as $tanggal) {
-        $tgl = date('d', strtotime($tanggal));
-        echo "<th>$tgl<br>". 'Pertemuan Ke-' .  $tanggal['pertemuan']."</th>";
+        $tgl = date('d-m-Y', strtotime($tanggal['tanggal'])); // tanggal asli
+        echo "<th>$tgl<br>Pertemuan Ke-" . $tanggal['pertemuan'] . "</th>";
     }
     echo "</tr>";
 }
+
 
 echo "</thead><tbody>";
 

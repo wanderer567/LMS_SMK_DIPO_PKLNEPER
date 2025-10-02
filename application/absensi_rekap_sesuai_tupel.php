@@ -217,18 +217,35 @@ $filterBulan = isset($_GET['bulan']) ? $_GET['bulan'] : date('m');
 $filterTahun = isset($_GET['tahun']) ? (strlen($_GET['tahun']) == 2 ? '20' . $_GET['tahun'] : $_GET['tahun']) : date('Y');
 
 // --- Ambil semua tanggal jadwal mengajar DI BULAN & TAHUN ini
-// Buat array jadwal (isi tanggal + pertemuan_ke)
-// Buat array jadwal (isi tanggal + pertemuan_ke)
-$jadwalTanggal = [];
+$query = mysql_query("
+    SELECT 
+        @rownum := @rownum + 1 AS pertemuan,
+        a.tanggal
+    FROM rb_journal_list a, (SELECT @rownum := 0) r
+    WHERE a.kodejdwl = '" . mysql_real_escape_string($_GET['jdwl']) . "'
+      AND MONTH(a.tanggal) = '" . mysql_real_escape_string($filterBulan) . "'
+      AND YEAR(a.tanggal) = '" . mysql_real_escape_string($filterTahun) . "'
+    ORDER BY a.tanggal ASC
+");
+
+
+// Buat array tanggal
+$jadwal = [];
 while ($row = mysql_fetch_array($query)) {
-    $jadwalTanggal[] = [
-        'pertemuan' => $row['pertemuan_ke'],
+    $jadwal[] = [
+        'pertemuan' => $row['pertemuan'],
         'tanggal'   => $row['tanggal']
     ];
 }
 
+foreach ($jadwal as $j) {
+    echo "Pertemuan ke-" . $j['pertemuan'] . " : " . date('d-m-Y', strtotime($j['tanggal'])) . "<br>";
+}
+
+// Hitung jumlah tanggal untuk colspan
 $jumlahTanggal = count($jadwalTanggal);
 
+// --- Tampilkan HTML
 echo "<div class='table-responsive'>
         <table class='table table-condensed table-bordered table-striped table-hover'>
             <thead>
@@ -238,9 +255,9 @@ echo "<div class='table-responsive'>
                     <th rowspan='2'>Nama Siswa</th>
                     <th rowspan='2'>JK</th>";
 
-// Kolom pertemuan
+// Hanya tampilkan header tanggal jika ada jadwal
 if ($jumlahTanggal > 0) {
-    echo "<th colspan='$jumlahTanggal'>Pertemuan</th>
+    echo "<th colspan='$jumlahTanggal'>Tanggal</th>
           <th rowspan='2'>H</th>
           <th rowspan='2'>S</th>
           <th rowspan='2'>I</th>
@@ -249,26 +266,17 @@ if ($jumlahTanggal > 0) {
 
 echo "</tr>";
 
-// --- Baris kedua header: nomor pertemuan
+// --- Baris kedua header: tanggal per kolom
 if ($jumlahTanggal > 0) {
     echo "<tr>";
-    foreach ($jadwalTanggal as $jadwal) {
-        echo "<th>P".$jadwal['pertemuan']."</th>";
-    }
-    echo "</tr>";
-
-    // --- Baris ketiga header: tanggal
-    echo "<tr>
-            <th colspan='4'></th>"; // kosongkan kolom No, NISN, Nama, JK
-    foreach ($jadwalTanggal as $jadwal) {
-        $tgl = date('d-m-Y', strtotime($jadwal['tanggal']));
+    foreach ($jadwalTanggal as $tanggal) {
+        $tgl = date('d', strtotime($tanggal));
         echo "<th>$tgl</th>";
     }
-    echo "<th colspan='4'></th></tr>";
+    echo "</tr>";
 }
 
 echo "</thead><tbody>";
-
 
 // --- Loop siswa
 $no = 1;

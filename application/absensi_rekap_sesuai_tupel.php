@@ -230,66 +230,53 @@ $query = mysql_query("
 
 
 // Buat array tanggal
-$jadwal = [];
+$jadwalTanggal = [];
 while ($row = mysql_fetch_array($query)) {
-    $jadwal[] = [
+    $jadwalTanggal[] = [
         'pertemuan' => $row['pertemuan'],
         'tanggal'   => $row['tanggal']
     ];
 }
 
-// --- Buat array jadwal (sudah ada dari query sebelumnya)
-$jadwal = [];
-while ($row = mysql_fetch_assoc($query)) {
-    $jadwal[] = [
-        'pertemuan' => $row['pertemuan'],
-        'tanggal'   => $row['tanggal']
-    ];
-}
+// foreach ($jadwal as $j) {
+//     echo "Pertemuan ke-" . $j['pertemuan'] . " : " . date('d-m-Y', strtotime($j['tanggal'])) . "<br>";
+// }
 
-// Hitung jumlah pertemuan
-$jumlahTanggal = count($jadwal);
+// Hitung jumlah tanggal untuk colspan
+$jumlahTanggal = count($jadwalTanggal);
 
 // --- Tampilkan HTML
 echo "<div class='table-responsive'>
         <table class='table table-condensed table-bordered table-striped table-hover'>
             <thead>
                 <tr>
-                    <th rowspan='3'>No</th>
-                    <th rowspan='3'>NISN</th>
-                    <th rowspan='3'>Nama Siswa</th>
-                    <th rowspan='3'>JK</th>";
+                    <th rowspan='2'>No</th>
+                    <th rowspan='2'>NISN</th>
+                    <th rowspan='2'>Nama Siswa</th>
+                    <th rowspan='2'>JK</th>";
 
-// Header Pertemuan
+// Hanya tampilkan header tanggal jika ada jadwal
 if ($jumlahTanggal > 0) {
-    echo "<th colspan='$jumlahTanggal'>Pertemuan</th>
-          <th rowspan='3'>H</th>
-          <th rowspan='3'>S</th>
-          <th rowspan='3'>I</th>
-          <th rowspan='3'>A</th>";
+    echo "<th colspan='$jumlahTanggal'>Tanggal</th>
+          <th rowspan='2'>H</th>
+          <th rowspan='2'>S</th>
+          <th rowspan='2'>I</th>
+          <th rowspan='2'>A</th>";
 }
 
 echo "</tr>";
 
-// --- Baris kedua header: nomor pertemuan
+// --- Baris kedua header: tanggal per kolom
 if ($jumlahTanggal > 0) {
     echo "<tr>";
-    foreach ($jadwal as $j) {
-        echo "<th>P".$j['pertemuan']."</th>";
-    }
-    echo "</tr>";
-
-    // --- Baris ketiga header: tanggal
-    echo "<tr>";
-    foreach ($jadwal as $j) {
-        $tgl = date('d-m-Y', strtotime($j['tanggal']));
-        echo "<th>$tgl</th>";
+    foreach ($jadwalTanggal as $tanggal) {
+        $tgl = date('d', strtotime($tanggal));
+        echo "<th>$tgl - $pertemuan</th>";
     }
     echo "</tr>";
 }
 
 echo "</thead><tbody>";
-
 
 // --- Loop siswa
 $no = 1;

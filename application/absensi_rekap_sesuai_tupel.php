@@ -299,7 +299,7 @@ while ($r = mysql_fetch_array($tampil)) {
 
     if ($jumlahTanggal > 0) {
         foreach ($jadwalTanggal as $tanggal) {
-            $status = isset($absensiData[$r['nisn']][$tanggal]) ? $absensiData[$r['nisn']][$tanggal] : '-';
+            $status = isset($absensiData[$r['nisn']][$tanggal['tanggal']]) ? $absensiData[$r['nisn']][$tanggal['tanggal']] : '-';
 
             if ($status == 'H') $totalHadir++;
             elseif ($status == 'S') $totalSakit++;

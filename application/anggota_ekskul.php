@@ -27,16 +27,16 @@
                     <tbody>
                         <?php
                         $nip_pembina = mysql_real_escape_string($_SESSION['id']); // ambil nip dari session
-
+                    
                         // cek apakah pembina punya ekskul
                         $qPembina = mysql_query("SELECT id_ekstrakulikuler 
                                                  FROM rb_pembina_ekstrakulikuler 
                                                  WHERE nip_pembina = '$nip_pembina'") or die(mysql_error());
-                        
+
                         if (mysql_num_rows($qPembina) > 0) {
                             $rowPembina = mysql_fetch_assoc($qPembina);
                             $idEkskul = $rowPembina['id_ekstrakulikuler'];
-                        
+
                             // ambil anggota ekskul sesuai ekskul pembina
                             $tampil = mysql_query("
                                 SELECT a.*, s.nama AS nama_siswa, e.nama_ekstrakulikuler
@@ -270,30 +270,25 @@
                                         <?php
                                         // Ambil semua kelas
                                         $kelas_q = mysql_query("
-                                                SELECT k.kode_kelas, k.nama_kelas
-                                                FROM rb_kelas k
-                                                ORDER BY k.nama_kelas ASC
-                                            ");
-                                        while ($k = mysql_fetch_array($kelas_q)) {
+                SELECT k.kode_kelas, k.nama_kelas
+                FROM rb_kelas k
+                ORDER BY k.nama_kelas ASC
+            ");
 
-                                            // Buka group per kelas
+                                        while ($k = mysql_fetch_array($kelas_q)) {
                                             echo "<optgroup label='Kelas $k[nama_kelas]'>";
 
-                                            // Ambil siswa aktif berdasarkan kode_kelas
-                                            $siswa = mysql_query("
-                                            SELECT s.nisn, s.nama
-                                            FROM rb_siswa s
-                                            WHERE s.status_siswa = 'Aktif'
-                                              AND s.kode_kelas = '$k[kode_kelas]'
-                                              AND s.nisn NOT IN (
-                                                  SELECT a.nisn
-                                                  FROM rb_anggota_ekstrakulikuler a
-                                              )
-                                            ORDER BY s.nama ASC
-                                        ");
+                                            // Ambil semua siswa aktif berdasarkan kelas
+                                            $siswa_q = mysql_query("
+                    SELECT s.nisn, s.nama
+                    FROM rb_siswa s
+                    WHERE s.status_siswa = 'Aktif'
+                      AND s.kode_kelas = '$k[kode_kelas]'
+                    ORDER BY s.nama ASC
+                ");
 
-                                            while ($g = mysql_fetch_array($siswa)) {
-                                                echo "<option value='$g[nisn]'>$g[nisn] - $g[nama]</option>";
+                                            while ($s = mysql_fetch_array($siswa_q)) {
+                                                echo "<option value='{$s['nisn']}'>{$s['nisn']} - {$s['nama']}</option>";
                                             }
 
                                             echo "</optgroup>";
@@ -301,19 +296,29 @@
                                         ?>
                                     </select>
                                 </td>
-
-                                <!-- TomSelect -->
-                                <script>
-                                    document.addEventListener("DOMContentLoaded", function () {
-                                        new TomSelect("#select-siswa", {
-                                            create: false,
-                                            sortField: { field: "text", direction: "asc" },
-                                            placeholder: "Pilih Siswa Aktif"
-                                        });
-                                    });
-                                </script>
-
                             </tr>
+
+                            <!-- TomSelect -->
+                            <script>
+                                document.addEventListener("DOMContentLoaded", function () {
+                                    new TomSelect("#select-siswa", {
+                                        create: false,
+                                        sortField: {
+                                            field: "text",
+                                            direction: "asc"
+                                        },
+                                        placeholder: "Cari siswa aktif...",
+                                        maxOptions: 1000, // biar tidak kepotong kalau datanya banyak
+                                        render: {
+                                            option: function (data, escape) {
+                                                return '<div>' + escape(data.text) + '</div>';
+                                            }
+                                        },
+                                        dropdownParent: 'body' // hindari dropdown terpotong jika di dalam modal
+                                    });
+                                });
+                            </script>
+
                             <tr>
                                 <th>Ekstrakulikuler</th>
                                 <td>

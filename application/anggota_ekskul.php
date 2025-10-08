@@ -135,34 +135,36 @@
                                     <select id="select-siswa" class="form-control" name="nisn" required>
                                         <option value="">-- Pilih Siswa Aktif --</option>
                                         <?php
+                                        // Ambil nisn siswa yang sedang di-edit (misalnya dari data edit)
+                                        $nisn_edit = isset($row['nisn']) ? $row['nisn'] : '';
+
                                         // Ambil semua kelas
                                         $kelas_q = mysql_query("
-                                                SELECT k.kode_kelas, k.nama_kelas
-                                                FROM rb_kelas k
-                                                ORDER BY k.nama_kelas ASC
-                                            ");
-                                        while ($k = mysql_fetch_array($kelas_q)) {
+                SELECT k.kode_kelas, k.nama_kelas
+                FROM rb_kelas k
+                ORDER BY k.nama_kelas ASC
+            ");
 
-                                            // Buka group per kelas
+                                        while ($k = mysql_fetch_array($kelas_q)) {
                                             echo "<optgroup label='Kelas $k[nama_kelas]'>";
 
-                                            // Ambil siswa aktif berdasarkan kode_kelas
-                                            $siswa = mysql_query("
-                                                SELECT s.nisn, s.nama
-                                                FROM rb_siswa s
-                                                WHERE s.status_siswa = 'Aktif'
-                                                AND s.kode_kelas = '$k[kode_kelas]'
-                                                AND s.nisn NOT IN (
-                                                    SELECT a.nisn
-                                                    FROM rb_anggota_ekstrakulikuler a
-                                                )
-                                                ORDER BY s.nama ASC
-                                            ");
+                                            // Ambil semua siswa aktif berdasarkan kelas
+                                            $siswa_q = mysql_query("
+                    SELECT s.nisn, s.nama
+                    FROM rb_siswa s
+                    WHERE s.status_siswa = 'Aktif'
+                      AND s.kode_kelas = '$k[kode_kelas]'
+                      AND (
+                          s.nisn = '$nisn_edit' OR 
+                          s.nisn NOT IN (SELECT a.nisn FROM rb_anggota_ekstrakulikuler a)
+                      )
+                    ORDER BY s.nama ASC
+                ");
 
-                                            while ($g = mysql_fetch_array($siswa)) {
+                                            while ($s = mysql_fetch_array($siswa_q)) {
                                                 // Tandai siswa yang sedang di-edit
-                                                $sel = ($s['nisn'] == $g['nisn']) ? 'selected' : '';
-                                                echo "<option value='$g[nisn]' $sel>$g[nisn] - $g[nama]</option>";
+                                                $sel = ($s['nisn'] == $nisn_edit) ? 'selected' : '';
+                                                echo "<option value='{$s['nisn']}' $sel>{$s['nisn']} - {$s['nama']}</option>";
                                             }
 
                                             echo "</optgroup>";
@@ -170,19 +172,21 @@
                                         ?>
                                     </select>
                                 </td>
-
-                                <!-- TomSelect untuk dropdown -->
-                                <script>
-                                    document.addEventListener("DOMContentLoaded", function () {
-                                        new TomSelect("#select-siswa", {
-                                            create: false,
-                                            sortField: { field: "text", direction: "asc" },
-                                            placeholder: "Pilih Siswa Aktif"
-                                        });
-                                    });
-                                </script>
-
                             </tr>
+
+                            <!-- TomSelect untuk dropdown search -->
+                            <script>
+                                document.addEventListener("DOMContentLoaded", function () {
+                                    new TomSelect("#select-siswa", {
+                                        create: false,
+                                        sortField: { field: "text", direction: "asc" },
+                                        placeholder: "Cari siswa aktif...",
+                                        maxOptions: false, // biar semua data tetap muncul
+                                        dropdownParent: 'body'
+                                    });
+                                });
+                            </script>
+
                             <tr>
                                 <th>Ekstrakulikuler</th>
                                 <td>
@@ -308,7 +312,7 @@
                                             direction: "asc"
                                         },
                                         placeholder: "Cari siswa aktif...",
-                                        maxOptions: 1000, // biar tidak kepotong kalau datanya banyak
+                                        maxOptions: false, // biar tidak kepotong kalau datanya banyak
                                         render: {
                                             option: function (data, escape) {
                                                 return '<div>' + escape(data.text) + '</div>';

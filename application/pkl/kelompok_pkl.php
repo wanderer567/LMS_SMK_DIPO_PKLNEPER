@@ -102,31 +102,7 @@
                     <tbody>
                         <input type='hidden' name='id' value='" . $s['id_kelompok_pkl'] . "'>
 
-                        <!-- Dropdown Kelas -->
-                        <tr><th width='150px'>Kode Kelas</th>
-                            <td>
-                            <select class='form-control' name='kode_kelas' required>";
-    $kelas = mysql_query("SELECT * FROM rb_kelas WHERE LOWER(nama_kelas) LIKE 'xii%'");
-    while ($k = mysql_fetch_array($kelas)) {
-        $selected = ($s['kode_kelas'] == $k['kode_kelas']) ? 'selected' : '';
-        echo "<option value='" . $k['kode_kelas'] . "' $selected>" . $k['nama_kelas'] . "</option>";
-    }
-    echo "  </select>
-                            </td>
-                        </tr>
-
-                        <!-- Dropdown Jurusan -->
-                        <tr><th>Jurusan</th>
-                            <td>
-                            <select class='form-control' name='id_jurusan' required>";
-    $jurusan = mysql_query("SELECT * FROM rb_jurusan");
-    while ($j = mysql_fetch_array($jurusan)) {
-        $selected = ($s['id_jurusan'] == $j['kode_jurusan']) ? 'selected' : '';
-        echo "<option value='" . $j['kode_jurusan'] . "' $selected>" . $j['nama_jurusan'] . "</option>";
-    }
-    echo "  </select>
-                            </td>
-                        </tr>
+                        
 
                         <tr>
   <th>Tempat PKL</th>
@@ -213,34 +189,7 @@ VALUES
                 <div class='col-md-12'>
                     <table class='table table-condensed table-bordered'>
                         <tbody>
-                            <tr>
-                                <th width='150px'>Kode Kelas</th>
-                                <td>
-                                    <select class='form-control' name='kode_kelas' required>
-                                        <option value='' disabled selected>-- Pilih Kelas --</option>";
-    $kelas = mysql_query("SELECT * FROM rb_kelas WHERE LOWER(nama_kelas) LIKE
-                                        'xii%'");
-    while ($k = mysql_fetch_array($kelas)) {
-        echo "<option value='" . $k['kode_kelas'] . "'>" . $k['nama_kelas'] . "</option>";
-    }
-    echo "
-                                    </select>
-                                </td>
-                            </tr>
 
-                            <tr>
-                                <th>Jurusan</th>
-                                <td>
-                                    <select class='form-control' name='id_jurusan' required>
-                                        <option value='' disabled selected>-- Pilih Jurusan --</option>";
-    $jurusan = mysql_query("SELECT * FROM rb_jurusan");
-    while ($j = mysql_fetch_array($jurusan)) {
-        echo "<option value='" . $j['kode_jurusan'] . "'>" . $j['nama_jurusan'] . "</option>";
-    }
-    echo "
-                                    </select>
-                                </td>
-                            </tr>
 
                              <tr>
                                 <th>Tempat PKL</th>

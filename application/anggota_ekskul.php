@@ -146,7 +146,7 @@
             ");
 
                                         while ($k = mysql_fetch_array($kelas_q)) {
-                                            echo "<optgroup label='Kelas $k[nama_kelas]'>";
+                                            echo "<optgroup label='📕 Kelas $k[nama_kelas]'>";
 
                                             // Ambil semua siswa aktif berdasarkan kelas
                                             $siswa_q = mysql_query("
@@ -280,7 +280,7 @@
             ");
 
                                         while ($k = mysql_fetch_array($kelas_q)) {
-                                            echo "<optgroup label='Kelas $k[nama_kelas]'>";
+                                            echo "<optgroup label='📕 Kelas $k[nama_kelas]'>";
 
                                             // Ambil semua siswa aktif berdasarkan kelas
                                             $siswa_q = mysql_query("

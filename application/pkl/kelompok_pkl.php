@@ -76,8 +76,6 @@
 } elseif ($_GET['act'] == 'edit') {
     if (isset($_POST['update'])) {
         mysql_query("UPDATE rb_kelompok_pkl SET 
-                            kode_kelas='" . $_POST['kode_kelas'] . "',
-                            id_jurusan='" . $_POST['id_jurusan'] . "',
                             tempat_pkl='" . $_POST['tempat_pkl'] . "',
                             mulai_pkl='" . $_POST['mulai_pkl'] . "',
                             selesai_pkl='" . $_POST['selesai_pkl'] . "',
@@ -191,11 +189,9 @@
 
     if (isset($_POST['tambah'])) {
         mysql_query("INSERT INTO rb_kelompok_pkl
-(kode_kelas, id_jurusan, tempat_pkl, mulai_pkl, selesai_pkl, nama_instruktur_pkl, nip_guru_pembimbing)
+(tempat_pkl, mulai_pkl, selesai_pkl, nama_instruktur_pkl, nip_guru_pembimbing)
 VALUES
-('" . $_POST['kode_kelas'] . "',
-'" . $_POST['id_jurusan'] . "',
-'" . $_POST['tempat_pkl'] . "',
+('" . $_POST['tempat_pkl'] . "',
 '" . $_POST['mulai_pkl'] . "',
 '" . $_POST['selesai_pkl'] . "',
 '" . $_POST['nama_instruktur_pkl'] . "',

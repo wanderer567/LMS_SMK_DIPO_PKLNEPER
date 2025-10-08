@@ -14,8 +14,7 @@
                     <thead>
                         <tr>
                             <th style='width:40px'>No</th>
-                            <th>Kode Kelas</th>
-                            <th>Jurusan</th>
+                       
                             <th>Tempat PKL</th>
                             <th>Mulai</th>
                             <th>Selesai</th>
@@ -44,8 +43,6 @@
                         while ($r = mysql_fetch_array($tampil)) {
                             echo "<tr>
                         <td>$no</td>
-                        <td>" . $r['nama_kelas'] . "</td>
-                        <td>" . $r['nama_jurusan'] . "</td>
                         <td>" . $r['nama_perusahaan'] . "</td>
                         <td>" . $r['mulai_pkl'] . "</td>
                         <td>" . $r['selesai_pkl'] . "</td>

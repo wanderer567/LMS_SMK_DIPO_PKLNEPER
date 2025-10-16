@@ -360,10 +360,14 @@ if ($_GET[act] == '') {
         if ($_FILES['c']['error'] === UPLOAD_ERR_OK) {
             // Cek jika file berhasil dipindahkan ke direktori tujuan
             if (move_uploaded_file($_FILES['c']['tmp_name'], $uploadfile)) {
-                // Jika berhasil, masukkan data ke dalam database
-                mysql_query("INSERT INTO rb_elearning VALUES ('','$_POST[a]','$_GET[jdwl]','$_POST[b]','$filenamee','$_POST[d]','$_POST[e]','$_POST[f]', '$_POST[g]')");
-                echo "<script>document.location='index.php?view=bahantugas&act=listbahantugas&jdwl=" . $_GET['jdwl'] . "&id=" . $_GET['id'] . "&kd=" . $_GET['kd'] . "';</script>";
-            } else {
+              // Jika berhasil, masukkan data ke dalam database
+              $query = "INSERT INTO rb_elearning VALUES ('','$_POST[a]','$_GET[jdwl]','$_POST[b]','$filenamee','$_POST[d]','$_POST[e]','$_POST[f]', '$_POST[g]')";
+              $result = mysql_query($query) or die('Query gagal: ' . mysql_error() . '<br>SQL: ' . $query);
+              
+              echo "<script>document.location='index.php?view=bahantugas&act=listbahantugas&jdwl=" . $_GET['jdwl'] . "&id=" . $_GET['id'] . "&kd=" . $_GET['kd'] . "';</script>";
+          }
+          
+          else {
                 // Gagal memindahkan file
                 echo "<script>window.alert('Gagal upload file ke direktori tujuan.');
                       window.location='index.php?view=bahantugas&act=listbahantugas&jdwl=" . $_GET['jdwl'] . "&id=" . $_GET['id'] . "&kd=" . $_GET['kd'] . "'</script>";

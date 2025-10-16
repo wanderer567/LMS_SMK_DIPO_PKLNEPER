@@ -1,6 +1,6 @@
 <?php
 if ($_GET[act] == '') {
-  cek_session_admin();  
+  cek_session_admin();
   ?>
   <div class="col-xs-12">
     <div class="box">
@@ -171,13 +171,13 @@ if ($_GET[act] == '') {
 
   // Periksa level user
   if ($_SESSION['level'] == 'siswa') {
-      $tampil = mysql_query("SELECT * FROM rb_elearning a 
+    $tampil = mysql_query("SELECT * FROM rb_elearning a 
                             JOIN rb_kategori_elearning b ON a.id_kategori_elearning=b.id_kategori_elearning 
                             WHERE kodejdwl='$_GET[jdwl]' AND a.status='active' 
                             ORDER BY a.id_elearning");
   } else {
-      // Tampilkan semua tugas untuk user selain siswa
-      $tampil = mysql_query("SELECT * FROM rb_elearning a 
+    // Tampilkan semua tugas untuk user selain siswa
+    $tampil = mysql_query("SELECT * FROM rb_elearning a 
                               JOIN rb_kategori_elearning b ON a.id_kategori_elearning=b.id_kategori_elearning 
                               WHERE kodejdwl='$_GET[jdwl]' 
                               ORDER BY a.id_elearning");
@@ -207,7 +207,7 @@ if ($_GET[act] == '') {
         echo "<a class='btn btn-success btn-xs' title='Edit Bahan dan Tugas' href='index.php?view=bahantugas&act=edit&jdwl=$_GET[jdwl]&id=$_GET[id]&kd=$_GET[kd]&edit=$r[id_elearning]'><span class='glyphicon glyphicon-edit'></span></a>
               <a class='btn btn-danger btn-xs' title='Delete Bahan dan Tugas' href='index.php?view=bahantugas&act=listbahantugas&jdwl=$_GET[jdwl]&id=$_GET[id]&kd=$_GET[kd]&hapus=$r[id_elearning]' onclick=\"return confirm('Apa anda yakin untuk hapus Data ini?')\"><span class='glyphicon glyphicon-trash'></span></a>
               </td></tr>";
-    }
+      }
     } elseif ($_SESSION['level'] == 'guru') {
       if ($r['id_kategori_elearning'] == '1') {
         echo "<td><a style='width:185px' class='btn btn-info btn-xs' title='Download Bahan dan Tugas' href='download.php?file=$r[file_upload]'><span class='glyphicon glyphicon-download'></span> Download File</a>";
@@ -217,7 +217,7 @@ if ($_GET[act] == '') {
       }
       echo "<a style='margin-left:3px' class='btn btn-warning btn-xs' title='Edit $r[nama_kategori_elearning]' href='index.php?view=bahantugas&act=edit&jdwl=" . $_GET['jdwl'] . "&id=" . $_GET['id'] . "&kd=" . $_GET['kd'] . "&edit=$r[id_elearning]'><span class='glyphicon glyphicon-edit'></span></a>
                                         <a class='btn btn-danger btn-xs' title='Delete $r[nama_kategori_elearning]' href='index.php?view=bahantugas&act=listbahantugas&jdwl=" . $_GET['jdwl'] . "&id=" . $_GET['id'] . "&kd=" . $_GET['kd'] . "&hapus=$r[id_elearning]' onclick=\"return confirm('Apa anda yakin untuk hapus Data ini?')\"><span class='glyphicon glyphicon-remove'></span></a></td></tr>";
-    }elseif($_SESSION['level'] == ''){
+    } elseif ($_SESSION['level'] == '') {
       echo "<td><a class='btn btn-info btn-xs' title='Download Bahan dan Tugas' href='download.php?file=$r[file_upload]'><span class='glyphicon glyphicon-download'></span> Download</a>
       <a class='btn btn-success btn-xs' title='Kirim Bahan dan Tugas' href='index.php?view=bahantugas&act=kirim&jdwl=$_GET[jdwl]&id=$_GET[id]&kd=$_GET[kd]'><span class='glyphicon glyphicon-upload'></span> Kirim</a>";
     }
@@ -225,9 +225,28 @@ if ($_GET[act] == '') {
   }
 
   if (isset($_GET['hapus'])) {
-    mysql_query("DELETE FROM rb_elearning WHERE id_elearning='$_GET[hapus]'");
-    echo "<script>document.location='index.php?view=bahantugas&act=listbahantugas&jdwl=" . $_GET['jdwl'] . "&id=" . $_GET['id'] . "&kd=" . $_GET['kd'] . "';</script>";
+    // Ambil nama file dari database
+    $query = mysql_query("SELECT file_upload FROM rb_elearning WHERE id_elearning='$_GET[hapus]'");
+    $data = mysql_fetch_assoc($query);
+
+    if ($data && !empty($data['file_upload'])) {
+      $filepath = 'files/' . $data['file_upload'];
+      if (file_exists($filepath)) {
+        unlink($filepath); // hapus file dari folder
+      }
+    }
+
+    // Hapus data dari database
+    mysql_query("DELETE FROM rb_elearning WHERE id_elearning='$_GET[hapus]'")
+      or die('Gagal hapus data: ' . mysql_error());
+
+    // Redirect kembali ke halaman list
+    echo "<script>
+        document.location='index.php?view=bahantugas&act=listbahantugas&jdwl=" . $_GET['jdwl'] . "&id=" . $_GET['id'] . "&kd=" . $_GET['kd'] . "';
+    </script>";
   }
+
+
 
   echo "</tbody>
                   </table>
@@ -236,7 +255,7 @@ if ($_GET[act] == '') {
               </form>
             </div>";
 
-}elseif($_GET[act] == 'bahantugassiswa'){
+} elseif ($_GET[act] == 'bahantugassiswa') {
   cek_session_siswa();
   $d = mysql_fetch_array(mysql_query("SELECT * FROM rb_kelas where kode_kelas='$_GET[id]'"));
   $m = mysql_fetch_array(mysql_query("SELECT * FROM rb_mata_pelajaran where kode_pelajaran='$_GET[kd]'"));
@@ -280,8 +299,8 @@ if ($_GET[act] == '') {
 
   $no = 1;
 
- 
-    $tampil = mysql_query("SELECT * FROM rb_elearning a 
+
+  $tampil = mysql_query("SELECT * FROM rb_elearning a 
                            JOIN rb_kategori_elearning b ON a.id_kategori_elearning=b.id_kategori_elearning 
                            WHERE kodejdwl='$_GET[jdwl]' AND a.status='active' 
                            ORDER BY a.id_elearning");
@@ -295,15 +314,15 @@ if ($_GET[act] == '') {
             <td>$r[tanggal_selesai] WIB</td>
             <td>$r[status]</td>
             <td>";
-            if ($r['id_kategori_elearning'] == '1') {
-              echo "<td><a style='width:185px' class='btn btn-info btn-xs' title='Download Bahan dan Tugas' href='download.php?file=$r[file_upload]'><span class='glyphicon glyphicon-download'></span> Download File</a>";
-            } else {
-              echo "<td>
+    if ($r['id_kategori_elearning'] == '1') {
+      echo "<td><a style='width:185px' class='btn btn-info btn-xs' title='Download Bahan dan Tugas' href='download.php?file=$r[file_upload]'><span class='glyphicon glyphicon-download'></span> Download File</a>";
+    } else {
+      echo "<td>
               <a class='btn btn-warning btn-xs' title='Download Bahan dan Tugas' href='index.php?view=bahantugas&act=lihat&file=$r[file_upload]&jdwl=$_GET[jdwl]&id=$_GET[id]&kd=$_GET[kd]&ide=$r[id_elearning]'><span class='glyphicon glyphicon-download'></span> Lihat</a>
               <a class='btn btn-info btn-xs' title='Download Bahan dan Tugas' href='download.php?file=$r[file_upload]'><span class='glyphicon glyphicon-download'></span> Download</a>
               <a class='btn btn-success btn-xs' title='Kirim Bahan dan Tugas' href='index.php?view=bahantugas&act=kirim&jdwl=$_GET[jdwl]&id=$_GET[id]&kd=$_GET[kd]&ide=$r[id_elearning]'><span class='glyphicon glyphicon-upload'></span> Kirim Tugas</a>
               <td>";
-            }
+    }
     echo "</tr>";
     $no++;
   }
@@ -313,32 +332,32 @@ if ($_GET[act] == '') {
 </div>
 </form>
 </div>";
-}elseif($_GET[act] == 'lihat'){
+} elseif ($_GET[act] == 'lihat') {
   cek_session_siswa();
- 
+
   echo "<div class='col-md-12'>
               <div class='box box-info'>
                 <div class='box-header with-border'>
                   <h3 class='box-title'>List Tugas</b></h3>";
   echo "  </div>
               <div class='box-body'>";
-              $file = $_GET['file'];
-              // var_dump($file);
-              $extension = pathinfo($file, PATHINFO_EXTENSION);
-              // echo "Ekstensi file adalah: " . $extension;
+  $file = $_GET['file'];
+  // var_dump($file);
+  $extension = pathinfo($file, PATHINFO_EXTENSION);
+  // echo "Ekstensi file adalah: " . $extension;
 
-              if($extension == 'jpeg' || $extension == 'jpg' || $extension == 'png'){
-                echo"<img src='files/$file' alt='Deskripsi Gambar' style='max-width:100%; height:auto;'>";
-              }elseif($extension == 'pdf') {
-                echo"<embed src='files/$file' quality='high' name='fb' allowScriptAccess='always' allowFullScreen='true' pluginpage='http://www.adobe.com/go/getreader' type='application/pdf' width='100%' height='1100'></embed>";
-              }elseif($extension == 'docx'){
-                echo "<iframe src='https://docs.google.com/gview?url=https://siakad.demogmt.online/files/$file&embedded=true' width='100%' height='1100'></iframe>";
-              }else{
-                echo"file ini tidak di dukung";
-              }
-              
-              // echo"<img src='files/$file' alt='Deskripsi Gambar' style='max-width:100%; height:auto;'>
-              echo"<a class='btn btn-info btn-xs' title='Download Bahan dan Tugas' href='download.php?file=$_GET[file]'><span class='glyphicon glyphicon-download'></span> Download</a>
+  if ($extension == 'jpeg' || $extension == 'jpg' || $extension == 'png') {
+    echo "<img src='files/$file' alt='Deskripsi Gambar' style='max-width:100%; height:auto;'>";
+  } elseif ($extension == 'pdf') {
+    echo "<embed src='files/$file' quality='high' name='fb' allowScriptAccess='always' allowFullScreen='true' pluginpage='http://www.adobe.com/go/getreader' type='application/pdf' width='100%' height='1100'></embed>";
+  } elseif ($extension == 'docx') {
+    echo "<iframe src='https://docs.google.com/gview?url=https://siakad.demogmt.online/files/$file&embedded=true' width='100%' height='1100'></iframe>";
+  } else {
+    echo "file ini tidak di dukung";
+  }
+
+  // echo"<img src='files/$file' alt='Deskripsi Gambar' style='max-width:100%; height:auto;'>
+  echo "<a class='btn btn-info btn-xs' title='Download Bahan dan Tugas' href='download.php?file=$_GET[file]'><span class='glyphicon glyphicon-download'></span> Download</a>
               <a class='btn btn-success btn-xs' title='Kirim Bahan dan Tugas' href='index.php?view=bahantugas&act=kirim&jdwl=$_GET[jdwl]&id=$_GET[id]&kd=$_GET[kd]&ide=$_GET[ide]'><span class='glyphicon glyphicon-upload'></span> Kirim Tugas</a>
               </div>";
 } elseif ($_GET[act] == 'tambah') {
@@ -347,7 +366,7 @@ if ($_GET[act] == '') {
     // Tampilkan semua data POST untuk debug
     // var_dump($_POST);
     // exit;
-  
+
 
     $dir_gambar = 'files/';
     $filename = basename($_FILES['c']['name']);
@@ -356,33 +375,31 @@ if ($_GET[act] == '') {
 
     // Cek apakah file sudah dipilih
     if ($filename != '') {
-        // Cek error saat upload
-        if ($_FILES['c']['error'] === UPLOAD_ERR_OK) {
-            // Cek jika file berhasil dipindahkan ke direktori tujuan
-            if (move_uploaded_file($_FILES['c']['tmp_name'], $uploadfile)) {
-              // Jika berhasil, masukkan data ke dalam database
-              $query = "INSERT INTO rb_elearning VALUES (NULL,'$_POST[a]','$_GET[jdwl]','$_POST[b]','$filenamee','$_POST[d]','$_POST[e]','$_POST[f]', '$_POST[g]')";
-              $result = mysql_query($query) or die('Query gagal: ' . mysql_error() . '<br>SQL: ' . $query);
-              
-              echo "<script>document.location='index.php?view=bahantugas&act=listbahantugas&jdwl=" . $_GET['jdwl'] . "&id=" . $_GET['id'] . "&kd=" . $_GET['kd'] . "';</script>";
-          }
-          
-          else {
-                // Gagal memindahkan file
-                echo "<script>window.alert('Gagal upload file ke direktori tujuan.');
-                      window.location='index.php?view=bahantugas&act=listbahantugas&jdwl=" . $_GET['jdwl'] . "&id=" . $_GET['id'] . "&kd=" . $_GET['kd'] . "'</script>";
-            }
+      // Cek error saat upload
+      if ($_FILES['c']['error'] === UPLOAD_ERR_OK) {
+        // Cek jika file berhasil dipindahkan ke direktori tujuan
+        if (move_uploaded_file($_FILES['c']['tmp_name'], $uploadfile)) {
+          // Jika berhasil, masukkan data ke dalam database
+          $query = "INSERT INTO rb_elearning VALUES (NULL,'$_POST[a]','$_GET[jdwl]','$_POST[b]','$filenamee','$_POST[d]','$_POST[e]','$_POST[f]', '$_POST[g]')";
+          $result = mysql_query($query) or die('Query gagal: ' . mysql_error() . '<br>SQL: ' . $query);
+
+          echo "<script>document.location='index.php?view=bahantugas&act=listbahantugas&jdwl=" . $_GET['jdwl'] . "&id=" . $_GET['id'] . "&kd=" . $_GET['kd'] . "';</script>";
         } else {
-            // Jika terdapat error upload
-            echo "<script>window.alert('Terjadi kesalahan saat mengunggah file. Kode Error: " . $_FILES['c']['error'] . "');
-                  window.location='index.php?view=bahantugas&act=listbahantugas&jdwl=" . $_GET['jdwl'] . "&id=" . $_GET['id'] . "&kd=" . $_GET['kd'] . "'</script>";
+          // Gagal memindahkan file
+          echo "<script>window.alert('Gagal upload file ke direktori tujuan.');
+                      window.location='index.php?view=bahantugas&act=listbahantugas&jdwl=" . $_GET['jdwl'] . "&id=" . $_GET['id'] . "&kd=" . $_GET['kd'] . "'</script>";
         }
+      } else {
+        // Jika terdapat error upload
+        echo "<script>window.alert('Terjadi kesalahan saat mengunggah file. Kode Error: " . $_FILES['c']['error'] . "');
+                  window.location='index.php?view=bahantugas&act=listbahantugas&jdwl=" . $_GET['jdwl'] . "&id=" . $_GET['id'] . "&kd=" . $_GET['kd'] . "'</script>";
+      }
     } else {
-        // Jika file tidak dipilih, simpan data tanpa file
-        mysql_query("INSERT INTO rb_elearning VALUES (NULL,'$_POST[a]','$_GET[jdwl]','$_POST[b]','','$_POST[d]','$_POST[e]','$_POST[f]', '$_POST[g]')");
-        echo "<script>document.location='index.php?view=bahantugas&act=listbahantugas&jdwl=" . $_GET['jdwl'] . "&id=" . $_GET['id'] . "&kd=" . $_GET['kd'] . "';</script>";
+      // Jika file tidak dipilih, simpan data tanpa file
+      mysql_query("INSERT INTO rb_elearning VALUES (NULL,'$_POST[a]','$_GET[jdwl]','$_POST[b]','','$_POST[d]','$_POST[e]','$_POST[f]', '$_POST[g]')");
+      echo "<script>document.location='index.php?view=bahantugas&act=listbahantugas&jdwl=" . $_GET['jdwl'] . "&id=" . $_GET['id'] . "&kd=" . $_GET['kd'] . "';</script>";
     }
-}
+  }
 
   echo "<div class='col-md-12'>
           <div class='row'>
@@ -399,15 +416,15 @@ if ($_GET[act] == '') {
                           <tbody>
                             <tr><th width='120px' scope='row'>Kategori</th> <td><select class='form-control' name='a'> 
                              <option value='0' selected>- Pilih Kategori Tugas -</option>";
-                            $kategori = mysql_query("SELECT * FROM rb_kategori_elearning");
-                            while ($a = mysql_fetch_array($kategori)) {
-                              if ($s[id_kategori_elearning] == $a[id_kategori_elearning]) {
-                                echo "<option value='$a[id_kategori_elearning]' selected>$a[nama_kategori_elearning]</option>";
-                              } else {
-                                echo "<option value='$a[id_kategori_elearning]'>$a[nama_kategori_elearning]</option>";
-                              }
-                            }
-                            echo "</select>
+  $kategori = mysql_query("SELECT * FROM rb_kategori_elearning");
+  while ($a = mysql_fetch_array($kategori)) {
+    if ($s[id_kategori_elearning] == $a[id_kategori_elearning]) {
+      echo "<option value='$a[id_kategori_elearning]' selected>$a[nama_kategori_elearning]</option>";
+    } else {
+      echo "<option value='$a[id_kategori_elearning]'>$a[nama_kategori_elearning]</option>";
+    }
+  }
+  echo "</select>
                     </td></tr>
                             <tr>
                               <th width='120px' scope='row'>Status</th>
@@ -426,15 +443,15 @@ if ($_GET[act] == '') {
                             <tr><th width=120px scope='row'> File</th>             <td><div style='position:relative;''>
                                                                           <a class='btn btn-primary' href='javascript:;'>
                                                                             <span class='glyphicon glyphicon-search'></span> Cari File Tugas yang akan dikirim..."; ?>
-    <input type='file' class='files' name='c' onchange='$("#upload-file-info").html($(this).val());'>
-    <?php
-                  include('library.php');
+  <input type='file' class='files' name='c' onchange='$("#upload-file-info").html($(this).val());'>
+  <?php
+  include('library.php');
 
-                  // Mendapatkan waktu saat ini dalam format yang sesuai
-                  $currentDateTime = date('Y-m-d\TH:i');
+  // Mendapatkan waktu saat ini dalam format yang sesuai
+  $currentDateTime = date('Y-m-d\TH:i');
 
-                  // Tampilkan form dalam satu pernyataan echo
-                  echo "</a> 
+  // Tampilkan form dalam satu pernyataan echo
+  echo "</a> 
                   <span style='width:155px' class='label label-info' id='upload-file-info'></span>
                     </div>
                   </td>
@@ -662,50 +679,50 @@ if ($_GET[act] == '') {
   cek_session_siswa();
   ?>
   <div class="col-xs-12">
-  <div class="box">
-    <div class="box-header">
-      <h3 class="box-title"><?php if (isset($_GET['kelas']) and isset($_GET['tahun'])) {
-        echo "Bahan dan Tugas";
-      } else {
-        echo "Bahan dan Tugas " . date('Y');
-      } ?></h3>
-      <form style='margin-right:5px; margin-top:0px' class='pull-right' action='' method='GET'>
-        <input type="hidden" name='view' value='bahantugas'>
-        <input type="hidden" name='act' value='listbahantugassiswa'>
-        <select name='tahun' style='padding:4px'>
-          <?php
-          echo "<option value=''>- Pilih Tahun Akademik -</option>";
-          $tahun = mysql_query("SELECT * FROM rb_tahun_akademik");
-          while ($k = mysql_fetch_array($tahun)) {
-            if ($_GET['tahun'] == $k['id_tahun_akademik']) {
-              echo "<option value='$k[id_tahun_akademik]' selected>$k[nama_tahun]</option>";
-            } else {
-              echo "<option value='$k[id_tahun_akademik]'>$k[nama_tahun]</option>";
-            }
-          }
-          ?>
-        </select>
-        <input type="submit" style='margin-top:-4px' class='btn btn-success btn-sm' value='Lihat'>
-      </form>
-    </div><!-- /.box-header -->
-
-    <div class="box-body">
-      <div class="table-responsive">
-        <table id="example1" class="table table-bordered table-striped">
-          <thead>
-            <tr>
-              <th style='width:20px'>No123</th>
-              <th>Jadwal Pelajaran</th>
-              <th>Kelas</th>
-              <th>Guru</th>
-              <th>Semester</th>
-              <th>Total</th>
-            </tr>
-          </thead>
-          <tbody>
+    <div class="box">
+      <div class="box-header">
+        <h3 class="box-title"><?php if (isset($_GET['kelas']) and isset($_GET['tahun'])) {
+          echo "Bahan dan Tugas";
+        } else {
+          echo "Bahan dan Tugas " . date('Y');
+        } ?></h3>
+        <form style='margin-right:5px; margin-top:0px' class='pull-right' action='' method='GET'>
+          <input type="hidden" name='view' value='bahantugas'>
+          <input type="hidden" name='act' value='listbahantugassiswa'>
+          <select name='tahun' style='padding:4px'>
             <?php
-            if (isset($_GET['tahun'])) {
-              $tampil = mysql_query("SELECT a.*, e.nama_kelas, b.namamatapelajaran, b.kode_pelajaran, b.kode_kurikulum, c.nama_guru, t.nama_tahun FROM rb_jadwal_pelajaran a 
+            echo "<option value=''>- Pilih Tahun Akademik -</option>";
+            $tahun = mysql_query("SELECT * FROM rb_tahun_akademik");
+            while ($k = mysql_fetch_array($tahun)) {
+              if ($_GET['tahun'] == $k['id_tahun_akademik']) {
+                echo "<option value='$k[id_tahun_akademik]' selected>$k[nama_tahun]</option>";
+              } else {
+                echo "<option value='$k[id_tahun_akademik]'>$k[nama_tahun]</option>";
+              }
+            }
+            ?>
+          </select>
+          <input type="submit" style='margin-top:-4px' class='btn btn-success btn-sm' value='Lihat'>
+        </form>
+      </div><!-- /.box-header -->
+
+      <div class="box-body">
+        <div class="table-responsive">
+          <table id="example1" class="table table-bordered table-striped">
+            <thead>
+              <tr>
+                <th style='width:20px'>No123</th>
+                <th>Jadwal Pelajaran</th>
+                <th>Kelas</th>
+                <th>Guru</th>
+                <th>Semester</th>
+                <th>Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              <?php
+              if (isset($_GET['tahun'])) {
+                $tampil = mysql_query("SELECT a.*, e.nama_kelas, b.namamatapelajaran, b.kode_pelajaran, b.kode_kurikulum, c.nama_guru, t.nama_tahun FROM rb_jadwal_pelajaran a 
                                             JOIN rb_mata_pelajaran b ON a.kode_pelajaran=b.kode_pelajaran
                                               JOIN rb_guru c ON a.nip=c.nip 
                                                   JOIN rb_kelas e ON a.kode_kelas=e.kode_kelas 
@@ -714,8 +731,8 @@ if ($_GET[act] == '') {
                                                     AND a.id_tahun_akademik='$_GET[tahun]' 
                                                       AND b.kode_kurikulum='$kurikulum[kode_kurikulum]' 
                                                         ORDER BY a.hari DESC");
-            } else {
-              $tampil = mysql_query("SELECT a.*, e.nama_kelas, b.namamatapelajaran, b.kode_pelajaran, b.kode_kurikulum, c.nama_guru, t.nama_tahun FROM rb_jadwal_pelajaran a 
+              } else {
+                $tampil = mysql_query("SELECT a.*, e.nama_kelas, b.namamatapelajaran, b.kode_pelajaran, b.kode_kurikulum, c.nama_guru, t.nama_tahun FROM rb_jadwal_pelajaran a 
                                             JOIN rb_mata_pelajaran b ON a.kode_pelajaran=b.kode_pelajaran
                                               JOIN rb_guru c ON a.nip=c.nip 
                                                 JOIN rb_kelas e ON a.kode_kelas=e.kode_kelas 
@@ -723,16 +740,16 @@ if ($_GET[act] == '') {
                                                   where b.kode_kurikulum='$kurikulum[kode_kurikulum]' 
                                                     AND a.kode_kelas='$_SESSION[kode_kelas]' 
                                                       AND a.id_tahun_akademik LIKE '" . date('Y') . "%' ORDER BY a.hari DESC");
-            }
-            $no = 1;
-            while ($r = mysql_fetch_array($tampil)) {
-              $total = mysql_num_rows(mysql_query("SELECT * FROM rb_elearning where kodejdwl='$r[kodejdwl]'"));
+              }
+              $no = 1;
+              while ($r = mysql_fetch_array($tampil)) {
+                $total = mysql_num_rows(mysql_query("SELECT * FROM rb_elearning where kodejdwl='$r[kodejdwl]'"));
 
-              $jadwal_hari = mysql_query("SELECT * FROM rb_jadwal_hari_pelajaran a
+                $jadwal_hari = mysql_query("SELECT * FROM rb_jadwal_hari_pelajaran a
                                                     JOIN rb_ruangan d ON a.kode_ruangan=d.kode_ruangan
                                                     WHERE kodejdwl='$r[kodejdwl]'");
 
-              echo "<tr><td>$no</td>
+                echo "<tr><td>$no</td>
                               <td>$r[namamatapelajaran]</td>
                               <td>$r[nama_kelas]</td>
                               <td>$r[nama_guru]</td>
@@ -741,28 +758,28 @@ if ($_GET[act] == '') {
                               <td><a class='btn btn-success btn-xs' title='List Bahan dan Tugas' href='index.php?view=bahantugas&act=bahantugassiswa&jdwl=$r[kodejdwl]&id=$r[kode_kelas]&kd=$r[kode_pelajaran]'><span class='glyphicon glyphicon-th'></span> Tampilkan</a></td>
                           </tr>";
 
-                          if($jadwal_hari){
-                            while ($j = mysql_fetch_array($jadwal_hari)) {
-                              echo "<tr><td>#</td>
+                if ($jadwal_hari) {
+                  while ($j = mysql_fetch_array($jadwal_hari)) {
+                    echo "<tr><td>#</td>
                                   <td>$j[hari]</td>
                                   <td>Mulai : $j[jam_mulai]</td>
                                   <td>Selesai : $j[jam_selesai]</td>
                                   <td>Ruangan : $j[nama_ruangan]</td>
                                   <td></td>
                                   <td></td>";
-                              echo "</tr>";
-                            }
-                          }
+                    echo "</tr>";
+                  }
+                }
 
-              $no++;
-            }
-            ?>
-          </tbody>
-        </table>
-      </div>
-    </div><!-- /.box-body -->
+                $no++;
+              }
+              ?>
+            </tbody>
+          </table>
+        </div>
+      </div><!-- /.box-body -->
+    </div>
   </div>
-</div>
 
   <?php
 } elseif ($_GET[act] == 'kirim') {
@@ -778,28 +795,28 @@ if ($_GET[act] == '') {
       $filename = basename($_FILES['c']['name']);
       $filenamee = date("YmdHis") . '-' . basename($_FILES['c']['name']);
       $uploadfile = $dir_gambar . $filenamee;
-  
+
       if ($filename != '') {
-          $waktuu = date("Y-m-d H:i:s");
-  
-          // Cek hasil move_uploaded_file
-          if (move_uploaded_file($_FILES['c']['tmp_name'], $uploadfile)) {
-              // Ganti mysql_query dengan mysqli_query atau PDO
-              mysql_query("INSERT INTO rb_elearning_jawab VALUES (NULL,'$_GET[ide]','$iden[nisn]','$_POST[a]','$filenamee','$waktuu', NULL)");
-              echo "<script>window.alert('Berhasil Kirim Tugas');
+        $waktuu = date("Y-m-d H:i:s");
+
+        // Cek hasil move_uploaded_file
+        if (move_uploaded_file($_FILES['c']['tmp_name'], $uploadfile)) {
+          // Ganti mysql_query dengan mysqli_query atau PDO
+          mysql_query("INSERT INTO rb_elearning_jawab VALUES (NULL,'$_GET[ide]','$iden[nisn]','$_POST[a]','$filenamee','$waktuu', NULL)");
+          echo "<script>window.alert('Berhasil Kirim Tugas');
               window.location='index.php?view=bahantugas&act=bahantugassiswa&jdwl=" . $_GET['jdwl'] . "&id=" . $_GET['id'] . "&kd=" . $_GET['kd'] . "'</script>";
-          } else {
-              echo "<script>window.alert('Gagal Kirimkan Data Tugas.');
-                      window.location='index.php?view=bahantugas&act=listbahantugas&jdwl=" . $_GET['jdwl'] . "&id=" . $_GET['id'] . "&kd=" . $_GET['kd'] . "'</script>";
-          }
-      } else {
+        } else {
           echo "<script>window.alert('Gagal Kirimkan Data Tugas.');
+                      window.location='index.php?view=bahantugas&act=listbahantugas&jdwl=" . $_GET['jdwl'] . "&id=" . $_GET['id'] . "&kd=" . $_GET['kd'] . "'</script>";
+        }
+      } else {
+        echo "<script>window.alert('Gagal Kirimkan Data Tugas.');
                   window.location='index.php?view=bahantugas&act=listbahantugas&jdwl=" . $_GET['jdwl'] . "&id=" . $_GET['id'] . "&kd=" . $_GET['kd'] . "'</script>";
       }
-  }
-  
-  
-    
+    }
+
+
+
 
     echo "<div class='col-md-12'>
               <div class='box box-info'>
@@ -878,11 +895,11 @@ if ($_GET[act] == '') {
                         <th>Action</th>
                       </tr>";
 
- // Ambil id tugas dari URL
-$id_tugas = (int)$_GET['ide']; // Pastikan menggunakan parameter yang benar (ide)
+  // Ambil id tugas dari URL
+  $id_tugas = (int) $_GET['ide']; // Pastikan menggunakan parameter yang benar (ide)
 
-// Modifikasi query dengan menambahkan kondisi yang lebih spesifik
-$tampil = mysql_query("SELECT a.*, b.* 
+  // Modifikasi query dengan menambahkan kondisi yang lebih spesifik
+  $tampil = mysql_query("SELECT a.*, b.* 
                                 FROM rb_elearning_jawab a 
                                 JOIN rb_siswa b ON a.nisn = b.nisn 
                                 JOIN rb_elearning c ON a.id_elearning = c.id_elearning 
@@ -893,71 +910,71 @@ $tampil = mysql_query("SELECT a.*, b.*
                                 ORDER BY a.id_elearning_jawab DESC");
 
 
-// Periksa apakah query berhasil
+  // Periksa apakah query berhasil
 
 
-$no = 1;
-while ($r = mysql_fetch_array($tampil)) {
+  $no = 1;
+  while ($r = mysql_fetch_array($tampil)) {
     // Tambahkan pengecekan apakah jawaban ini memang untuk tugas yang dipilih
-    if($r['id_elearning'] == $id_tugas) {
-        echo "<tr>
+    if ($r['id_elearning'] == $id_tugas) {
+      echo "<tr>
                 <td>$no</td>
                 <td>$r[nisn]</td>
                 <td>$r[nama]</td>
                 <td>$r[keterangan]</td>
                 <td>$r[waktu] WIB</td>
                 <td>";
-        
-        if($r['nilai']){
-            echo "<input name='nilai' value='$r[nilai]' type='number' style='padding:4px' disabled/>";
-        } else {
-            echo "<form method='POST' class='form-horizontal' action='' id='nilaiForm'>
+
+      if ($r['nilai']) {
+        echo "<input name='nilai' value='$r[nilai]' type='number' style='padding:4px' disabled/>";
+      } else {
+        echo "<form method='POST' class='form-horizontal' action='' id='nilaiForm'>
                     <input type='hidden' name='id_elearning_jawab' value='$r[id_elearning_jawab]'>
                     <input name='nilai' type='number' style='padding:4px' onchange='submitFormWithAlert(this)'/>   
                   </form>";
-        }
-
-        if (isset($_POST['nilai'])) {
-          // Memeriksa data yang dikirimkan melalui form
-          // var_dump($_POST['nilai']);
-          // exit; // Menampilkan isi $_POST untuk melihat data yang dikirim
-          // Menghapus exit agar proses dapat melanjutkan ke query
-          $coba = mysql_query("UPDATE rb_elearning_jawab SET nilai='{$_POST['nilai']}' WHERE id_elearning_jawab='{$_POST['id_elearning_jawab']}'");
-      
-          // Redirect setelah query dijalankan
-          echo "<script>document.location='index.php?view=bahantugas&act=kirimjawaban&jdwl={$_GET['jdwl']}&id={$_GET['id']}&kd={$_GET['kd']}&ide={$_GET['ide']}';</script>";
       }
 
-    //    // Query untuk mendapatkan semua data predikat
-    // $predikatQuery = mysql_query("SELECT * FROM rb_kriteria_nilai");
+      if (isset($_POST['nilai'])) {
+        // Memeriksa data yang dikirimkan melalui form
+        // var_dump($_POST['nilai']);
+        // exit; // Menampilkan isi $_POST untuk melihat data yang dikirim
+        // Menghapus exit agar proses dapat melanjutkan ke query
+        $coba = mysql_query("UPDATE rb_elearning_jawab SET nilai='{$_POST['nilai']}' WHERE id_elearning_jawab='{$_POST['id_elearning_jawab']}'");
 
-    // // Ambil nilai sesuai nomor siswa
-    // $nilaiSiswa = isset($r['nilai']) ? $r['nilai'] : 0; // Pastikan nilai ada
-    // // var_dump($nilaiSiswa); // Memeriksa nilai siswa
+        // Redirect setelah query dijalankan
+        echo "<script>document.location='index.php?view=bahantugas&act=kirimjawaban&jdwl={$_GET['jdwl']}&id={$_GET['id']}&kd={$_GET['kd']}&ide={$_GET['ide']}';</script>";
+      }
 
-    // // Variabel untuk menyimpan kode nilai yang cocok
-    // $kode_nilai = '';
+      //    // Query untuk mendapatkan semua data predikat
+      // $predikatQuery = mysql_query("SELECT * FROM rb_kriteria_nilai");
 
-    // // Loop melalui semua hasil data predikat
-    // while ($predikatData = mysql_fetch_array($predikatQuery)) {
-    //   // var_dump($predikatData); // Memeriksa data predikat
+      // // Ambil nilai sesuai nomor siswa
+      // $nilaiSiswa = isset($r['nilai']) ? $r['nilai'] : 0; // Pastikan nilai ada
+      // // var_dump($nilaiSiswa); // Memeriksa nilai siswa
 
-    //   // Cek apakah nilai siswa berada dalam rentang predikat
-    //   if ($nilaiSiswa >= $predikatData['nilai_bawah'] && $nilaiSiswa <= $predikatData['nilai_atas']) {
-    //     $kode_nilai = $predikatData['kode_nilai'];
-    //     break; // Hentikan loop setelah menemukan predikat yang sesuai
-    //   }
-    // }
+      // // Variabel untuk menyimpan kode nilai yang cocok
+      // $kode_nilai = '';
 
-    // // Output kode predikat yang cocok, jika ada
-    // if ($kode_nilai && $nilaiSiswa) {
-    //   echo "<td>$kode_nilai</td>";
-    // } else {
-    //   echo "<td>Tidak ada predikat yang sesuai</td>";
-    // }
-      
-        
-        echo "</td>
+      // // Loop melalui semua hasil data predikat
+      // while ($predikatData = mysql_fetch_array($predikatQuery)) {
+      //   // var_dump($predikatData); // Memeriksa data predikat
+
+      //   // Cek apakah nilai siswa berada dalam rentang predikat
+      //   if ($nilaiSiswa >= $predikatData['nilai_bawah'] && $nilaiSiswa <= $predikatData['nilai_atas']) {
+      //     $kode_nilai = $predikatData['kode_nilai'];
+      //     break; // Hentikan loop setelah menemukan predikat yang sesuai
+      //   }
+      // }
+
+      // // Output kode predikat yang cocok, jika ada
+      // if ($kode_nilai && $nilaiSiswa) {
+      //   echo "<td>$kode_nilai</td>";
+      // } else {
+      //   echo "<td>Tidak ada predikat yang sesuai</td>";
+      // }
+
+
+      echo "</td>
               <td style='width:70px !important'><center>
                 <a class='btn btn-success btn-xs' title='Download Tugas' 
                    href='download.php?file=$r[file_tugas]'>
@@ -965,14 +982,14 @@ while ($r = mysql_fetch_array($tampil)) {
                 </a>
               </center></td>
             </tr>";
-        $no++;
+      $no++;
     }
-}
+  }
 
-// Jika tidak ada data yang ditampilkan
-if($no == 1) {
+  // Jika tidak ada data yang ditampilkan
+  if ($no == 1) {
     echo "<tr><td colspan='7' class='text-center'>Belum ada jawaban untuk tugas ini</td></tr>";
-}
+  }
 
   echo "</tbody>
                   </table>
@@ -984,33 +1001,35 @@ if($no == 1) {
 ?>
 
 <script>
-function submitFormWithAlert(selectElement) {
+  function submitFormWithAlert(selectElement) {
     const selectedValue = selectElement.value;
     if (selectedValue) {
-        const confirmSubmit = confirm(`Apakah Anda yakin ingin memberikan nilai ${selectedValue}?`);
-        if (confirmSubmit) {
-            document.getElementById('nilaiForm').submit();
-        }
+      const confirmSubmit = confirm(`Apakah Anda yakin ingin memberikan nilai ${selectedValue}?`);
+      if (confirmSubmit) {
+        document.getElementById('nilaiForm').submit();
+      }
     }
-}
+  }
 
-function openModal() {
+  function openModal() {
     document.getElementById('imageModal').style.display = 'flex';
-}
+  }
 
-function closeModal() {
+  function closeModal() {
     document.getElementById('imageModal').style.display = 'none';
-}
+  }
 </script>
 
 <style>
   .table-responsive {
-    overflow-x: auto; /* Hanya aktifkan scroll horizontal jika diperlukan */
-}
+    overflow-x: auto;
+    /* Hanya aktifkan scroll horizontal jika diperlukan */
+  }
 
-@media (min-width: 768px) {
+  @media (min-width: 768px) {
     .table-responsive {
-        overflow-x: visible; /* Nonaktifkan scroll horizontal di desktop */
+      overflow-x: visible;
+      /* Nonaktifkan scroll horizontal di desktop */
     }
-}
+  }
 </style>

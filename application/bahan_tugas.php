@@ -361,7 +361,7 @@ if ($_GET[act] == '') {
             // Cek jika file berhasil dipindahkan ke direktori tujuan
             if (move_uploaded_file($_FILES['c']['tmp_name'], $uploadfile)) {
               // Jika berhasil, masukkan data ke dalam database
-              $query = "INSERT INTO rb_elearning VALUES ('','$_POST[a]','$_GET[jdwl]','$_POST[b]','$filenamee','$_POST[d]','$_POST[e]','$_POST[f]', '$_POST[g]')";
+              $query = "INSERT INTO rb_elearning VALUES (NULL,'$_POST[a]','$_GET[jdwl]','$_POST[b]','$filenamee','$_POST[d]','$_POST[e]','$_POST[f]', '$_POST[g]')";
               $result = mysql_query($query) or die('Query gagal: ' . mysql_error() . '<br>SQL: ' . $query);
               
               echo "<script>document.location='index.php?view=bahantugas&act=listbahantugas&jdwl=" . $_GET['jdwl'] . "&id=" . $_GET['id'] . "&kd=" . $_GET['kd'] . "';</script>";
@@ -379,7 +379,7 @@ if ($_GET[act] == '') {
         }
     } else {
         // Jika file tidak dipilih, simpan data tanpa file
-        mysql_query("INSERT INTO rb_elearning VALUES ('','$_POST[a]','$_GET[jdwl]','$_POST[b]','','$_POST[d]','$_POST[e]','$_POST[f]', '$_POST[g]')");
+        mysql_query("INSERT INTO rb_elearning VALUES (NULL,'$_POST[a]','$_GET[jdwl]','$_POST[b]','','$_POST[d]','$_POST[e]','$_POST[f]', '$_POST[g]')");
         echo "<script>document.location='index.php?view=bahantugas&act=listbahantugas&jdwl=" . $_GET['jdwl'] . "&id=" . $_GET['id'] . "&kd=" . $_GET['kd'] . "';</script>";
     }
 }

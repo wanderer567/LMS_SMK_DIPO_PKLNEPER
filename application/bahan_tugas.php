@@ -346,6 +346,7 @@ if ($_GET[act] == '') {
   if (isset($_POST['tambah'])) {
     // Tampilkan semua data POST untuk debug
     var_dump($_POST);
+    exit;
   
 
     $dir_gambar = 'files/';

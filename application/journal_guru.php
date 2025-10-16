@@ -462,7 +462,7 @@ $tampilInput = mysql_query("SELECT jl.*, g.nama_guru
     // exit;
 
     // Tentukan lokasi file
-    $file_path = 'files/' . $data['file'];
+    $file_path = $data['file'];
 
     // Hapus file jika ada
     if (!empty($data['file']) && file_exists($file_path)) {

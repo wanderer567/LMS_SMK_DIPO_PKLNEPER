@@ -336,8 +336,9 @@ while ($r = mysql_fetch_array($ratings)) {
 // Ambil semua pertanyaan refleksi
 $pertanyaan = mysql_query("SELECT * FROM rb_pertanyaan_penilaian WHERE status='refleksi' ORDER BY id_pertanyaan_penilaian ASC");
 
-// Tampilkan tabel
-echo "<table border='1' cellpadding='5' cellspacing='0' style='border-collapse:collapse;'>
+echo "
+<div class='box-body'>
+<table border='1' id='example1' cellpadding='5' cellspacing='0' style='border-collapse:collapse;'>
         <thead>
             <tr>
                 <th>No</th>
@@ -369,7 +370,7 @@ while ($p = mysql_fetch_array($pertanyaan)) {
     $no++;
 }
 
-echo "</tbody></table>";
+echo "</tbody></table></div>";
                       // if (isset($_GET[hapus])){
                       //     mysql_query("DELETE FROM rb_pertanyaan_penilaian where id_pertanyaan_penilaian='$_GET[hapus]'");
                       //     echo "<script>document.location='index.php?view=penilaiandiri';</script>";

@@ -1,74 +1,89 @@
 <?php
 if ($_GET['act'] == '') {
-  $d = mysql_fetch_array(mysql_query("SELECT * FROM rb_kelas where kode_kelas='$_GET[id]'"));
-  $m = mysql_fetch_array(mysql_query("SELECT * FROM rb_mata_pelajaran where kode_pelajaran='$_GET[kd]'"));
+  $d = mysql_fetch_array(mysql_query("SELECT * FROM rb_kelas WHERE kode_kelas='$_GET[id]'"));
+  $m = mysql_fetch_array(mysql_query("SELECT * FROM rb_mata_pelajaran WHERE kode_pelajaran='$_GET[kd]'"));
+
   echo "<div class='col-md-12'>
-              <div class='box box-info'>
-                <div class='box-header with-border'>
-                  <h3 class='box-title'>Hasil Refleksi Guru $_GET[tahun]</h3>
-                </div>
-              <div class='box-body'>
+          <div class='box box-info'>
+            <div class='box-header with-border'>
+              <h3 class='box-title'>Hasil Refleksi Guru " . ($_GET['tahun'] ? "(Tahun Akademik $_GET[tahun])" : "") . "</h3>
+            </div>
+            <div class='box-body'>
 
-              <div class='col-md-12'></div>
+            <div class='col-md-12'></div>
 
-              <form method='POST' class='form-horizontal' action='' enctype='multipart/form-data'>
-                <div class='col-md-12'>
-                  <table class='table table-condensed table-bordered table-striped'>
-                      <thead>
-                      <tr>
-                        <th>No</th>
-                        <th>Nip</th>
-                        <th>Nama Guru</th>";
+            <form method='POST' class='form-horizontal' action='' enctype='multipart/form-data'>
+              <div class='col-md-12'>
+                <table class='table table-condensed table-bordered table-striped'>
+                  <thead>
+                    <tr>
+                      <th>No</th>
+                      <th>NIP</th>
+                      <th>Nama Guru</th>";
 
-  // Simpan data rating ke dalam array untuk digunakan kembali
-  $rating_query = mysql_query("SELECT * FROM rb_rating ORDER BY id");
+  // Ambil daftar rating (misal: Sangat Baik, Baik, dll)
+  $ratingArray = [];
+  $rating_query = mysql_query("SELECT * FROM rb_rating ORDER BY id ASC");
   while ($rating = mysql_fetch_array($rating_query)) {
-    echo "<th>" . $rating["kesan"] . "</th>";
+    echo "<th>" . htmlspecialchars($rating['kesan']) . "</th>";
     $ratingArray[] = $rating['id']; // Simpan ID rating
   }
 
-  echo "
-                      </tr>
-                    </thead>
-                    <tbody>";
+  echo "      </tr>
+                  </thead>
+                  <tbody>";
 
-  // Loop data guru dan tampilkan data berdasarkan ratingArray
+  // Ambil semua guru (kecuali jenis PTK tertentu)
   $no = 1;
   $tampil = mysql_query("
         SELECT g.nip, g.nama_guru 
         FROM rb_guru g 
-        WHERE g.id_jenis_ptk NOT IN (6, 7) 
+        WHERE g.id_jenis_ptk NOT IN (6,7) 
         ORDER BY g.nama_guru ASC
-    ");
+  ");
+
+  $id_tahun = isset($_GET['tahun']) ? $_GET['tahun'] : '';
 
   while ($r = mysql_fetch_array($tampil)) {
     echo "<tr>
-                <td>$no</td>
-                <td>$r[nip]</td>
-                <td>$r[nama_guru]</td>";
+            <td>$no</td>
+            <td>$r[nip]</td>
+            <td>$r[nama_guru]</td>";
 
-    // Loop untuk menampilkan jawaban berdasarkan ratingArray
     foreach ($ratingArray as $ratingID) {
-      $nip = $r['nip']; // pastikan ini ada dan valid
-      $jawaban_query = mysql_query("SELECT * FROM rb_pertanyaan_penilaian_jawab WHERE nip='$nip' AND id_rating='$ratingID'") or die(mysql_error());
+      $nip = $r['nip'];
 
-      // Cek jumlah jawaban untuk rating ini & nip ini
-      $count_query = mysql_query("SELECT COUNT(*) as total FROM rb_pertanyaan_penilaian_jawab WHERE nip='$nip' AND id_rating='$ratingID'") or die(mysql_error());
-      $count_result = mysql_fetch_array($count_query);
+      // Query count dengan relasi ke rb_jadwal_pelajaran untuk filter tahun akademik
+      $query = "
+        SELECT COUNT(*) as total 
+        FROM rb_pertanyaan_penilaian_jawab j
+        JOIN rb_jadwal_pelajaran jp ON j.kodejdwl = jp.kodejdwl
+        WHERE j.nip = '$nip'
+          AND j.id_rating = '$ratingID'
+      ";
 
-      // var_dump($count_result);
+      // Tambahkan filter tahun akademik jika ada
+      if (!empty($id_tahun)) {
+        $query .= " AND jp.id_tahun_akademik = '$id_tahun'";
+      }
 
-      echo "<td>" . ($count_result['total'] > 0 ? $count_result['total'] : '-') . "</td>";
+      $count_query = mysql_query($query) or die(mysql_error());
+      $count_result = mysql_fetch_assoc($count_query);
+      $total = $count_result['total'];
+
+      echo "<td align='center'>" . ($total > 0 ? $total : '-') . "</td>";
     }
-
 
     echo "</tr>";
     $no++;
   }
 
-  echo "</tbody>
-                  </table>
-                </div>
+  echo "      </tbody>
+                </table>
               </div>
-            </div>";
+            </form>
+          </div>
+        </div>
+      </div>";
 }
+?>

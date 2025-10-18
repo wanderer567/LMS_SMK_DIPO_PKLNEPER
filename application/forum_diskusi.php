@@ -360,7 +360,7 @@ while ($p = mysql_fetch_array($pertanyaan)) {
         $count = mysql_num_rows(mysql_query("
             SELECT * FROM rb_pertanyaan_penilaian_jawab
             WHERE id_pertanyaan_penilaian = '$p[id_pertanyaan_penilaian]'
-              AND id_rating = '$id_rating'
+              AND id_rating = '$id_rating' AND nip='$_SESSION[id]' AND kodejdwl = '$_GET[jdwl]'
         "));
         echo "<td align='center'>$count</td>";
     }

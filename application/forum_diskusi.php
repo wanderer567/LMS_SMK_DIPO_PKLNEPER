@@ -325,24 +325,61 @@ if ($_GET[act] == '') {
                     </thead>
                     <tbody>";
                  
-                    $tampil = mysql_query("SELECT * FROM rb_pertanyaan_penilaian where status='refleksi' ORDER BY id_pertanyaan_penilaian DESC");
-                    $jwb = mysql_query("SELECT * FROM rb_pertanyaan_penilaian_jawab WHERE id_pertanyaan_penilaian='$_GET[id_jawaban]' AND kodejdwl='$_GET[jdwl]' AND nip='$_SESSION[id]'");
-                    $no = 1;
-                    while($r=mysql_fetch_array($jwb)){
-                      // var_dump($r);
-                      // var_dump($jwb);
-                    echo "<tr><td>$no</td>
-                              <td>$r[jawaban]</td>";
-                              if($_SESSION[level]!='kepala'){
-                                // <a class='btn btn-success btn-xs' title='Edit Data' href='index.php?view=penilaiandiri&act=edit&id=$r[id_pertanyaan_penilaian]'><span class='glyphicon glyphicon-edit'></span></a>
-                                // <a class='btn btn-danger btn-xs' title='Delete Data' href='index.php?view=penilaiandiri&hapus=$r[id_pertanyaan_penilaian]'><span class='glyphicon glyphicon-remove'></span></a>
-                        echo "<td><center>
-                                
-                              </center></td>";
-                              }
-                            echo "</tr>";
-                      $no++;
-                      }
+// Ambil semua pertanyaan refleksi
+$tampil = mysql_query("SELECT * FROM rb_pertanyaan_penilaian WHERE status='refleksi' ORDER BY id_pertanyaan_penilaian ASC");
+
+// Ambil daftar rating (1–5)
+$ratings = mysql_query("SELECT * FROM rb_rating ORDER BY bintang ASC");
+$ratingLabels = [];
+while ($r = mysql_fetch_array($ratings)) {
+    $ratingLabels[$r['bintang']] = $r['kesan'];
+}
+
+// Tabel header
+echo "<table border='1' cellpadding='5' cellspacing='0' style='border-collapse:collapse;'>
+        <thead>
+          <tr>
+            <th>No</th>
+            <th>Pertanyaan</th>
+            <th>Jawaban Anda</th>";
+foreach ($ratingLabels as $label) {
+    echo "<th>$label</th>";
+}
+echo "  </tr>
+        </thead>
+        <tbody>";
+
+$no = 1;
+while ($p = mysql_fetch_array($tampil)) {
+    // Cek jawaban user untuk pertanyaan ini
+    $jwb = mysql_fetch_array(mysql_query("SELECT * FROM rb_pertanyaan_penilaian_jawab 
+                                          WHERE id_pertanyaan_penilaian='$p[id_pertanyaan_penilaian]' 
+                                          AND kodejdwl='$_GET[jdwl]' 
+                                          AND nip='$_SESSION[id]'"));
+
+    // Hitung jumlah semua rating per pertanyaan (semua user)
+    $countRating = [];
+    foreach ($ratingLabels as $bintang => $label) {
+        $countRating[$bintang] = mysql_num_rows(mysql_query("
+            SELECT * FROM rb_pertanyaan_penilaian_jawab 
+            WHERE id_pertanyaan_penilaian='$p[id_pertanyaan_penilaian]' 
+            AND jawaban='$bintang'
+        "));
+    }
+
+    echo "<tr>
+            <td>$no</td>
+            <td>$p[pertanyaan]</td>
+            <td align='center'>" . ($jwb ? $jwb['jawaban'] : '-') . "</td>";
+    
+    foreach ($ratingLabels as $bintang => $label) {
+        echo "<td align='center'>{$countRating[$bintang]}</td>";
+    }
+    echo "</tr>";
+
+    $no++;
+}
+echo "</tbody></table>";
 
                       // if (isset($_GET[hapus])){
                       //     mysql_query("DELETE FROM rb_pertanyaan_penilaian where id_pertanyaan_penilaian='$_GET[hapus]'");

@@ -16,7 +16,7 @@ if ($_GET['act'] == '') {
 
             <!-- Dropdown Filter Tahun Akademik -->
             <form method='GET' action='' class='form-inline'>
-              <input type='hidden' name='view' value='refleksi'>
+              <input type='hidden' name='view' value='refleksiguru'>
               <div class='form-group'>
                 <label for='tahun'>Tahun Akademik :</label>
                 <select name='tahun' id='tahun' class='form-control' style='margin-left:10px;' onchange='this.form.submit()'>

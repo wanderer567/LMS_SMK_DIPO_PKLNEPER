@@ -358,7 +358,7 @@ $tampilInput = mysql_query("SELECT jl.*, g.nama_guru
                       FROM rb_journal_list jl 
                       LEFT JOIN rb_guru g ON jl.users = g.nip 
                       WHERE jl.kodejdwl='$_GET[id]' 
-                      ORDER BY jl.id_journal DESC");
+                      ORDER BY jl.tanggal ASC");
   $no = 1;
   $Pertemuan = 1; // ⬅️ Pindahkan ke luar loop utama
   $today = date('Y-m-d');

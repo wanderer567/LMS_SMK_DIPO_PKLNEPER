@@ -316,196 +316,96 @@
                 <input type='hidden' name='pelajaran' value='$_GET[kd]'>
                 <input type='hidden' name='jdwl' value='$_GET[idjr]'>
                 <input type='hidden' name='kodejdwl' value='$_GET[idjr]'>
-                <div class='col-md-12'>
-                    <div class='table-responsive'>
-                        <table class='table table-condensed table-bordered table-striped'>
-                            <thead>
-                                <tr>
-                                    <th>No</th>
-                                    <th>NIPD</th>
-                                    <th>NISN</th>
-                                    <th width='120px'>Kehadiran</th>
-                                    <th class='sticky-col'>Nama Siswa</th>
-                                    <th>Jenis Kelamin</th>
-                                    <th " . ($pengetahuan_set ? 'hidden' : '') . ">Nilai Pengetahuan</th>
-                                    <th " . ($keterampilan_set ? 'hidden' : '') . ">Nilai Keterampilan</th>
-                                    <th " . ($sikap_set ? 'hidden' : '') . ">Nilai Sikap</th>
-                                    <th " . ($j['id_parent_journal'] ? 'hidden' : '') . ">Total</th>
-                                </tr>
-                            </thead>
-                            <tbody>";
+<div class='col-md-12'>
+  <div class='table-responsive'>
+    <table class='table table-condensed table-bordered table-striped'>
+      <thead>
+        <tr style='position: sticky; top: 0; background: #fff; z-index: 10;'>
+          <th>No</th>
+          <th>NIPD</th>
+          <th>NISN</th>
+          <th width='120px'>Kehadiran</th>
+          <th style='position: sticky; left: 0; background: #fff; z-index: 11;'>Nama Siswa</th>
+          <th>Jenis Kelamin</th>
+          <th " . ($pengetahuan_set ? 'hidden' : '') . ">Nilai Pengetahuan</th>
+          <th " . ($keterampilan_set ? 'hidden' : '') . ">Nilai Keterampilan</th>
+          <th " . ($sikap_set ? 'hidden' : '') . ">Nilai Sikap</th>
+          <th " . ($j['id_parent_journal'] ? 'hidden' : '') . ">Total</th>
+        </tr>
+      </thead>
+      <tbody>
+";
 
   $no = 1;
   $tugas = mysql_query("SELECT * FROM rb_elearning WHERE 
-                        kodejdwl='$_GET[idjr]' AND 
-                        DATE(tanggal_tugas)='$_GET[tgl]' AND
-                        id_kategori_elearning = 2");
+                      kodejdwl='$_GET[idjr]' AND 
+                      DATE(tanggal_tugas)='$_GET[tgl]' AND
+                      id_kategori_elearning = 2");
 
   $data_tugas = mysql_fetch_array($tugas);
   $jumlah_data = mysql_num_rows($tugas);
 
-
-  $tampil = mysql_query("SELECT * FROM rb_siswa a JOIN rb_jenis_kelamin b ON 
-                          a.id_jenis_kelamin=b.id_jenis_kelamin 
-                          where a.kode_kelas='$_GET[id]' AND status_siswa = 'Aktif' ORDER BY a.id_siswa");
-
-  // while ($r = mysql_fetch_array($tampil)) {
-
-  //   $nilai = mysql_fetch_array(mysql_query("SELECT nilai FROM rb_elearning_jawab WHERE id_elearning='$data_tugas[id_elearning]' AND nisn='$r[nisn]'"));
-
-  //   $a = mysql_fetch_array(mysql_query("SELECT * FROM rb_absensi_siswa 
-  //                                       where kodejdwl='$_GET[idjr]' AND 
-  //                                       tanggal='$_GET[tgl]' AND nisn='$r[nisn]'"));
-
-  // echo "<tr bgcolor=$warna>
-  //                             <td>$no</td>
-  //                             <td>$r[nipd]</td>
-  //                             <td>$r[nisn]</td>
-  //                             <td>$r[nama]</td>
-  //                             <td>$r[jenis_kelamin]</td>
-  //                             <td>";
-
-
-
-  // else {
-  //   if (strtotime(date('Y-m-d')) > strtotime($_GET['tgl'])) {
-  //     echo "nilai sikap<input type='number' value='{$a['nilai']}' name='nilai[$no]' style='width:50px;' disabled>";
-  //   } else {
-  //     echo "nilai sikap<input type='number' value='{$a['nilai']}' name='nilai[$no]' style='width:50px;'>";
-  //   }
-  // }
-
-  // // Query untuk mendapatkan semua data predikat
-  // $predikatQuery = mysql_query("SELECT * FROM rb_kriteria_nilai");
-
-  // // Ambil nilai sesuai nomor siswa
-  // $nilaiSiswa = isset($a['nilai']) ? $a['nilai'] : 0; // Pastikan nilai ada
-  // // var_dump($nilaiSiswa); // Memeriksa nilai siswa
-
-  // // Variabel untuk menyimpan kode nilai yang cocok
-  // $kode_nilai = '';
-
-  // // Loop melalui semua hasil data predikat
-  // while ($predikatData = mysql_fetch_array($predikatQuery)) {
-  //   // var_dump($predikatData); // Memeriksa data predikat
-
-  //   // Cek apakah nilai siswa berada dalam rentang predikat
-  //   if ($nilaiSiswa >= $predikatData['nilai_bawah'] && $nilaiSiswa <= $predikatData['nilai_atas']) {
-  //     $kode_nilai = $predikatData['kode_nilai'];
-  //     break; // Hentikan loop setelah menemukan predikat yang sesuai
-  //   }
-  // }
-
-  // Output kode predikat yang cocok, jika ada
-  // if ($kode_nilai && $nilaiSiswa) {
-  //   echo "<td>$kode_nilai</td>";
-  // } else {
-  //   echo "<td>Tidak ada predikat yang sesuai</td>";
-  // }
+  $tampil = mysql_query("SELECT * FROM rb_siswa a 
+                        JOIN rb_jenis_kelamin b ON a.id_jenis_kelamin=b.id_jenis_kelamin 
+                        WHERE a.kode_kelas='$_GET[id]' 
+                        AND status_siswa='Aktif' 
+                        ORDER BY a.id_siswa");
 
   while ($r = mysql_fetch_array($tampil)) {
 
-    // Ambil nilai dari tabel terkait
     $nilai_pengetahuan = mysql_fetch_array(mysql_query("SELECT nilai_pengetahuan FROM rb_elearning_jawab WHERE id_elearning='$data_tugas[id_elearning]' AND nisn='$r[nisn]' AND jenis_nilai='pengetahuan'"));
     $nilai_keterampilan = mysql_fetch_array(mysql_query("SELECT nilai_keterampilan FROM rb_elearning_jawab WHERE id_elearning='$data_tugas[id_elearning]' AND nisn='$r[nisn]' AND jenis_nilai='keterampilan'"));
     $nilai_sikap = mysql_fetch_array(mysql_query("SELECT nilai_sikap FROM rb_elearning_jawab WHERE id_elearning='$data_tugas[id_elearning]' AND nisn='$r[nisn]' AND jenis_nilai='sikap'"));
-
-    // echo "Total data: $total_data\n";
-    // echo "Nilai keterampilan kosong: $keterampilan_kosong\n";
-    // echo "Nilai pengetahuan kosong: $pengetahuan_kosong\n";
-    // echo "Nilai sikap kosong: $sikap_kosong\n";
-
-
-    // Ambil data
-    //   while ($row = mysql_fetch_assoc($jadwal)) {
-    //     // Menampilkan data per baris
-    //     echo "<pre>";
-    //     print_r($row);
-    //     echo "</pre>";
-    // };
 
     $a = mysql_fetch_array(mysql_query("SELECT * FROM rb_absensi_siswa 
                                     WHERE kodejdwl='" . mysql_real_escape_string($_GET['idjr']) . "' 
                                     AND DATE(waktu_input)='" . mysql_real_escape_string($_GET['tgl']) . "' 
                                     AND nisn='" . mysql_real_escape_string($r['nisn']) . "'"));
-    // var_dump($a);
-    // exit;
+
     echo "<tr>
-              <td>$no</td>
-              <td>$r[nipd]</td>
-              <td>
-              $r[nisn]
-              <input type='number' value='$r[nisn]' name='nisn[$no]' style='width:50px;' hidden>
-              </td>";
-
-
-    echo "<td><select style='width:100px;' name='kehadiran[$no]' id='$a[kode_kehadiran]' class='form-control'>";
+          <td>$no</td>
+          <td>$r[nipd]</td>
+          <td>$r[nisn]
+            <input type='number' value='$r[nisn]' name='nisn[$no]' style='width:50px;' hidden>
+          </td>
+          <td><select style='width:100px;' name='kehadiran[$no]' id='$a[kode_kehadiran]' class='form-control'>";
 
     $kehadiran = mysql_query("SELECT * FROM rb_kehadiran");
     while ($k = mysql_fetch_array($kehadiran)) {
-      echo "<option value='$k[kode_kehadiran]' " . ($a['kode_kehadiran'] == $k['kode_kehadiran'] ? "selected" : "") . ">$k[nama_kehadiran]</option>";
+      echo "<option value='$k[kode_kehadiran]' " . ($a['kode_kehadiran'] == $k['kode_kehadiran'] ? 'selected' : '') . ">$k[nama_kehadiran]</option>";
     }
 
+    echo "</select></td>
+        <td style='position: sticky; left: 0; background: #fff; z-index: 9;'>$r[nama]</td>
+        <td>" . ($r['id_jenis_kelamin'] == 1 ? 'L' : 'P') . "</td>";
 
-    echo "</select></td>";
-    echo "
-       <td>$r[nama]</td>";
-      echo"<td>";
-       if($r['id_jenis_kelamin'] == 1){
-        echo"L
-       ";
-       }else{
-        echo "P";
-       }
-
-       echo"</td>";
-      
-
-    // Nilai Pengetahuan
     if ($pengetahuan_set) {
-      echo "<td hidden>5<input type='number' value='$a[nilai_pengetahuan]' name='nilai_pengetahuan[$no]' style='width:50px;'></td>";
+      echo "<td hidden><input type='number' value='$a[nilai_pengetahuan]' name='nilai_pengetahuan[$no]' style='width:50px;'></td>";
     } else {
-      if (strtotime(date('Y-m-d')) > strtotime($_GET['tgl'])) {
-        echo "<td><input type='number' value='$a[nilai_pengetahuan]' name='nilai_pengetahuan[$no]' style='width:50px;'></td>";
-      } else {
-        echo "<td><input type='number' value='$a[nilai_pengetahuan]' name='nilai_pengetahuan[$no]' style='width:50px;'></td>";
-      }
+      echo "<td><input type='number' value='$a[nilai_pengetahuan]' name='nilai_pengetahuan[$no]' style='width:50px;'></td>";
     }
 
-    // Nilai Keterampilan
     if ($keterampilan_set) {
       echo "<td hidden><input type='number' value='$a[nilai_keterampilan]' name='nilai_keterampilan[$no]' style='width:50px;'></td>";
     } else {
-      if (strtotime(date('Y-m-d')) > strtotime($_GET['tgl'])) {
-        echo "<td><input type='number' value='$a[nilai_keterampilan]' name='nilai_keterampilan[$no]' style='width:50px;'></td>";
-      } else {
-        echo "<td><input type='number' value='$a[nilai_keterampilan]' name='nilai_keterampilan[$no]' style='width:50px;'></td>";
-      }
+      echo "<td><input type='number' value='$a[nilai_keterampilan]' name='nilai_keterampilan[$no]' style='width:50px;'></td>";
     }
 
-    // Nilai Sikap
     if ($sikap_set) {
-      echo "<td hidden>5<input type='number' value='$a[nilai_sikap]' name='nilai_sikap[$no]' style='width:50px;'></td>";
+      echo "<td hidden><input type='number' value='$a[nilai_sikap]' name='nilai_sikap[$no]' style='width:50px;'></td>";
     } else {
-      if (strtotime(date('Y-m-d')) > strtotime($_GET['tgl'])) {
-        echo "<td><input type='number' value='$a[nilai_sikap]' name='nilai_sikap[$no]' style='width:50px;'></td>";
-      } else {
-        echo "<td><input type='number' value='$a[nilai_sikap]' name='nilai_sikap[$no]' style='width:50px;'></td>";
-      }
+      echo "<td><input type='number' value='$a[nilai_sikap]' name='nilai_sikap[$no]' style='width:50px;'></td>";
     }
 
     if (!$j['id_parent_journal']) {
       echo "<td>" . (isset($a['total']) && $a['total'] !== '' ? $a['total'] : 0) . "</td>";
     }
 
-    // Kehadiran
-    // echo "<td><select style='width:100px;' name='kehadiran[$no]' class='form-control' " . (strtotime(date('Y-m-d')) > strtotime($_GET['tgl']) ? "disabled" : "") . ">";
-
-
-
     echo "</tr>";
     $no++;
   }
+
+  echo "</tbody></table></div></div>";
 
 
   if ($_SESSION['level'] != 'kepala') {

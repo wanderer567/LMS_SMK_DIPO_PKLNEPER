@@ -181,50 +181,49 @@
 
   // cek nilai
   $tujuan_pembelajaran = mysql_real_escape_string($j['tujuan_pembelajaran']);
-    
+
   $jadwal = mysql_query("SELECT * FROM rb_journal_list WHERE tujuan_pembelajaran = '$tujuan_pembelajaran'");
-  
+
   $total_data = 0;
   $keterampilan_kosong = 0;
   $pengetahuan_kosong = 0;
   $sikap_kosong = 0;
 
   while ($row = mysql_fetch_assoc($jadwal)) {
-    
-      $kodejdwl = $row['kodejdwl'];
-      $tanggal = $row['tanggal'];
 
-      $absensi = mysql_query("SELECT * FROM rb_absensi_siswa WHERE kodejdwl = '$kodejdwl' AND tanggal = '$tanggal'");
+    $kodejdwl = $row['kodejdwl'];
+    $tanggal = $row['tanggal'];
 
-      // echo "$row[tanggal] : $row[kodejdwl], ";
+    $absensi = mysql_query("SELECT * FROM rb_absensi_siswa WHERE kodejdwl = '$kodejdwl' AND tanggal = '$tanggal'");
 
-      while ($absen = mysql_fetch_assoc($absensi)) {
-          $total_data++;
+    // echo "$row[tanggal] : $row[kodejdwl], ";
 
-          // echo "$absen[nisn] : $absen[nilai_keterampilan], ";
+    while ($absen = mysql_fetch_assoc($absensi)) {
+      $total_data++;
 
-          // Hitung data nilai_keterampilan yang 0, NULL, atau ''
-          // echo "nilai_keterampilan kosong atau $absen[nilai_keterampilan]\n";
-          if (empty($absen['nilai_keterampilan']) || $absen['nilai_keterampilan'] == 0) {
-            $keterampilan_kosong++;
-          }
-          
-          // Cek nilai_pengetahuan
-          // echo "nilai_pengetahuan kosong atau $absen[nilai_pengetahuan]\]\n";
-          if (empty($absen['nilai_pengetahuan']) || $absen['nilai_pengetahuan'] == 0) {
-              $pengetahuan_kosong++;
-          }
-      
-          // Cek nilai_sikap
-          // echo "nilai_sikap kosong atau $absen[nilai_sikap]\n";
-          if (empty($absen['nilai_sikap']) || $absen['nilai_sikap'] == 0) {
-              $sikap_kosong++;
-          }
-          echo "\n";
+      // echo "$absen[nisn] : $absen[nilai_keterampilan], ";
+
+      // Hitung data nilai_keterampilan yang 0, NULL, atau ''
+      // echo "nilai_keterampilan kosong atau $absen[nilai_keterampilan]\n";
+      if (empty($absen['nilai_keterampilan']) || $absen['nilai_keterampilan'] == 0) {
+        $keterampilan_kosong++;
       }
 
+      // Cek nilai_pengetahuan
+      // echo "nilai_pengetahuan kosong atau $absen[nilai_pengetahuan]\]\n";
+      if (empty($absen['nilai_pengetahuan']) || $absen['nilai_pengetahuan'] == 0) {
+        $pengetahuan_kosong++;
+      }
+
+      // Cek nilai_sikap
+      // echo "nilai_sikap kosong atau $absen[nilai_sikap]\n";
+      if (empty($absen['nilai_sikap']) || $absen['nilai_sikap'] == 0) {
+        $sikap_kosong++;
+      }
+      echo "\n";
+    }
   }
-  
+
   $keterampilan_set = false;
   $pengetahuan_set = false;
   $sikap_set = false;
@@ -239,7 +238,7 @@
   }
 
   if ($sikap_kosong != $total_data && $j['id_parent_journal']) {
-      $sikap_set = true;
+    $sikap_set = true;
   }
 
 
@@ -277,12 +276,12 @@
                             </tr>
                             <tr>
                                 <th scope='row'>";
-                                if ($j['id_parent_journal'] === null) {
-                                    echo "Menu Utama";
-                                } else {
-                                    echo "Sub Menu";
-                                }
-                                echo "   
+  if ($j['id_parent_journal'] === null) {
+    echo "Menu Utama";
+  } else {
+    echo "Sub Menu";
+  }
+  echo "   
                                 </th>
                             </tr>
                         </tbody>
@@ -403,9 +402,9 @@
   // } else {
   //   echo "<td>Tidak ada predikat yang sesuai</td>";
   // }
-  
+
   while ($r = mysql_fetch_array($tampil)) {
-    
+
     // Ambil nilai dari tabel terkait
     $nilai_pengetahuan = mysql_fetch_array(mysql_query("SELECT nilai_pengetahuan FROM rb_elearning_jawab WHERE id_elearning='$data_tugas[id_elearning]' AND nisn='$r[nisn]' AND jenis_nilai='pengetahuan'"));
     $nilai_keterampilan = mysql_fetch_array(mysql_query("SELECT nilai_keterampilan FROM rb_elearning_jawab WHERE id_elearning='$data_tugas[id_elearning]' AND nisn='$r[nisn]' AND jenis_nilai='keterampilan'"));
@@ -417,14 +416,14 @@
     // echo "Nilai sikap kosong: $sikap_kosong\n";
 
 
-      // Ambil data
+    // Ambil data
     //   while ($row = mysql_fetch_assoc($jadwal)) {
     //     // Menampilkan data per baris
     //     echo "<pre>";
     //     print_r($row);
     //     echo "</pre>";
     // };
-    
+
     $a = mysql_fetch_array(mysql_query("SELECT * FROM rb_absensi_siswa 
                                     WHERE kodejdwl='" . mysql_real_escape_string($_GET['idjr']) . "' 
                                     AND DATE(waktu_input)='" . mysql_real_escape_string($_GET['tgl']) . "' 
@@ -438,50 +437,8 @@
               $r[nisn]
               <input type='number' value='$r[nisn]' name='nisn[$no]' style='width:50px;' hidden>
               </td>
-              <td>$r[nama]</td>
-              <td>$r[jenis_kelamin]</td>";
-
-    // Nilai Pengetahuan
-    if ($pengetahuan_set) {
-      echo "<td hidden>5<input type='number' value='$a[nilai_pengetahuan]' name='nilai_pengetahuan[$no]' style='width:50px;'></td>";
-    } else {
-      if (strtotime(date('Y-m-d')) > strtotime($_GET['tgl'])) {
-          echo "<td><input type='number' value='$a[nilai_pengetahuan]' name='nilai_pengetahuan[$no]' style='width:50px;'></td>";
-      } else {
-          echo "<td><input type='number' value='$a[nilai_pengetahuan]' name='nilai_pengetahuan[$no]' style='width:50px;'></td>";
-      }
-    }
-
-    // Nilai Keterampilan
-    if ($keterampilan_set) {
-      echo "<td hidden><input type='number' value='$a[nilai_keterampilan]' name='nilai_keterampilan[$no]' style='width:50px;'></td>";
-    } else {
-      if (strtotime(date('Y-m-d')) > strtotime($_GET['tgl'])) {
-          echo "<td><input type='number' value='$a[nilai_keterampilan]' name='nilai_keterampilan[$no]' style='width:50px;'></td>";
-      } else {
-          echo "<td><input type='number' value='$a[nilai_keterampilan]' name='nilai_keterampilan[$no]' style='width:50px;'></td>";
-      }
-    }
-
-    // Nilai Sikap
-    if ($sikap_set) {
-      echo "<td hidden>5<input type='number' value='$a[nilai_sikap]' name='nilai_sikap[$no]' style='width:50px;'></td>";
-    } else {
-      if (strtotime(date('Y-m-d')) > strtotime($_GET['tgl'])) {
-          echo "<td><input type='number' value='$a[nilai_sikap]' name='nilai_sikap[$no]' style='width:50px;'></td>";
-        } else {
-          echo "<td><input type='number' value='$a[nilai_sikap]' name='nilai_sikap[$no]' style='width:50px;'></td>";
-        }
-      }
-      
-      if(!$j['id_parent_journal']){
-        echo "<td>" . (isset($a['total']) && $a['total'] !== '' ? $a['total'] : 0) . "</td>";
-      }
-
-    // Kehadiran
-    // echo "<td><select style='width:100px;' name='kehadiran[$no]' class='form-control' " . (strtotime(date('Y-m-d')) > strtotime($_GET['tgl']) ? "disabled" : "") . ">";
-
-
+              <td>$r[nama]</td>";
+              
     echo "<td><select style='width:100px;' name='kehadiran[$no]' id='$a[kode_kehadiran]' class='form-control'>";
 
     $kehadiran = mysql_query("SELECT * FROM rb_kehadiran");
@@ -490,6 +447,51 @@
     }
 
     echo "</select></td>";
+
+    echo "<td>$r[jenis_kelamin]</td>";
+
+    // Nilai Pengetahuan
+    if ($pengetahuan_set) {
+      echo "<td hidden>5<input type='number' value='$a[nilai_pengetahuan]' name='nilai_pengetahuan[$no]' style='width:50px;'></td>";
+    } else {
+      if (strtotime(date('Y-m-d')) > strtotime($_GET['tgl'])) {
+        echo "<td><input type='number' value='$a[nilai_pengetahuan]' name='nilai_pengetahuan[$no]' style='width:50px;'></td>";
+      } else {
+        echo "<td><input type='number' value='$a[nilai_pengetahuan]' name='nilai_pengetahuan[$no]' style='width:50px;'></td>";
+      }
+    }
+
+    // Nilai Keterampilan
+    if ($keterampilan_set) {
+      echo "<td hidden><input type='number' value='$a[nilai_keterampilan]' name='nilai_keterampilan[$no]' style='width:50px;'></td>";
+    } else {
+      if (strtotime(date('Y-m-d')) > strtotime($_GET['tgl'])) {
+        echo "<td><input type='number' value='$a[nilai_keterampilan]' name='nilai_keterampilan[$no]' style='width:50px;'></td>";
+      } else {
+        echo "<td><input type='number' value='$a[nilai_keterampilan]' name='nilai_keterampilan[$no]' style='width:50px;'></td>";
+      }
+    }
+
+    // Nilai Sikap
+    if ($sikap_set) {
+      echo "<td hidden>5<input type='number' value='$a[nilai_sikap]' name='nilai_sikap[$no]' style='width:50px;'></td>";
+    } else {
+      if (strtotime(date('Y-m-d')) > strtotime($_GET['tgl'])) {
+        echo "<td><input type='number' value='$a[nilai_sikap]' name='nilai_sikap[$no]' style='width:50px;'></td>";
+      } else {
+        echo "<td><input type='number' value='$a[nilai_sikap]' name='nilai_sikap[$no]' style='width:50px;'></td>";
+      }
+    }
+
+    if (!$j['id_parent_journal']) {
+      echo "<td>" . (isset($a['total']) && $a['total'] !== '' ? $a['total'] : 0) . "</td>";
+    }
+
+    // Kehadiran
+    // echo "<td><select style='width:100px;' name='kehadiran[$no]' class='form-control' " . (strtotime(date('Y-m-d')) > strtotime($_GET['tgl']) ? "disabled" : "") . ">";
+
+
+
     echo "</tr>";
     $no++;
   }
@@ -498,7 +500,7 @@
   if ($_SESSION['level'] != 'kepala') {
     $tglAbsen = $_GET['tgl'];
     $isDisabled = (strtotime(date('Y-m-d')) > strtotime($tglAbsen)) ? 'hidden' : '';
-      echo "
+    echo "
        </tbody>
     </table>
     </div>
@@ -533,12 +535,12 @@
 
     // var_dump('test', $_POST);
     // exit;
-    if($j['id_parent_journal']){
+    if ($j['id_parent_journal']) {
       $dataParentQuery = mysql_query("SELECT * FROM rb_journal_list WHERE id_journal='$j[id_parent_journal]'");
       // echo "SELECT * FROM rb_journal_list WHERE id_journal='$j[id_parent_journal]";
       $dataParent = mysql_fetch_array($dataParentQuery);
     }
-    
+
     for ($i = 1; $i <= $jml_data; $i++) {
       $cek = mysql_query("SELECT * FROM rb_absensi_siswa WHERE kodejdwl='$kodejdwl' AND nisn='" . $nisn[$i] . "' AND tanggal='$tgl'");
       $total = mysql_num_rows($cek);
@@ -555,7 +557,7 @@
       if ($total >= 1) {
         // Update data jika sudah ada di tabel
         $updateAbsensiSiswa = mysql_query(
-            "UPDATE rb_absensi_siswa 
+          "UPDATE rb_absensi_siswa 
             SET kode_kehadiran='" . mysql_real_escape_string($a[$i]) . "', 
                 nilai_sikap='" . (isset($nilai_sikapInput[$i]) ? mysql_real_escape_string($nilai_sikapInput[$i]) : '') . "',
                 nilai_pengetahuan='" . (isset($nilai_pengetahuanInput[$i]) ? mysql_real_escape_string($nilai_pengetahuanInput[$i]) : '') . "',
@@ -575,155 +577,154 @@
                           AND tanggal='" . mysql_real_escape_string($dataParent['tanggal']) . "'";
           $result = mysql_query($querySelect);
           $dataParent = mysql_fetch_assoc($result);
-      
+
           if ($dataParent) {
-              // Membuat query awal
-              $updateQuery = "UPDATE rb_absensi_siswa SET ";
-              $queryParts = "";
-      
-              // Ambil nilai dari parent terlebih dahulu
-              $nilai_sikap_parent = isset($dataParent['nilai_sikap']) ? $dataParent['nilai_sikap'] : 0;
-              $nilai_pengetahuan_parent = isset($dataParent['nilai_pengetahuan']) ? $dataParent['nilai_pengetahuan'] : 0;
-              $nilai_keterampilan_parent = isset($dataParent['nilai_keterampilan']) ? $dataParent['nilai_keterampilan'] : 0;
-      
-              // Tambahkan nilai dari input dengan nilai parent
-              if (isset($nilai_sikapInsert) && $nilai_sikapInsert !== null && $nilai_sikapInsert !== 0 && $nilai_sikapInsert !== "") {
-                  $nilai_sikap = $nilai_sikap_parent + $nilai_sikapInsert; // Penjumlahan
-                  $queryParts .= "nilai_sikap='" . mysql_real_escape_string($nilai_sikap) . "', ";
-              } else {
-                  $nilai_sikap = $nilai_sikap_parent;
-              }
-      
-              if (isset($nilai_pengetahuanInsert) && $nilai_pengetahuanInsert !== null && $nilai_pengetahuanInsert !== 0 && $nilai_pengetahuanInsert !== "") {
-                  $nilai_pengetahuan = $nilai_pengetahuan_parent + $nilai_pengetahuanInsert; // Penjumlahan
-                  $queryParts .= "nilai_pengetahuan='" . mysql_real_escape_string($nilai_pengetahuan) . "', ";
-              } else {
-                  $nilai_pengetahuan = $nilai_pengetahuan_parent;
-              }
-      
-              if (isset($nilai_keterampilanInsert) && $nilai_keterampilanInsert !== null && $nilai_keterampilanInsert !== 0 && $nilai_keterampilanInsert !== "") {
-                  $nilai_keterampilan = $nilai_keterampilan_parent + $nilai_keterampilanInsert; // Penjumlahan
-                  $queryParts .= "nilai_keterampilan='" . mysql_real_escape_string($nilai_keterampilan) . "', ";
-              } else {
-                  $nilai_keterampilan = $nilai_keterampilan_parent;
-              }
-      
-              // Hitung total berdasarkan nilai yang tersedia
-              $total = round(($nilai_sikap + $nilai_pengetahuan + $nilai_keterampilan) / 3);
-              $queryParts .= "total='" . mysql_real_escape_string($total) . "', ";
-      
-              // Menghapus koma terakhir
-              $queryParts = rtrim($queryParts, ', ');
-      
-              // Jika ada bagian query yang ditambahkan, jalankan query
-              if (!empty($queryParts)) {
-                  $updateQuery .= $queryParts . " 
+            // Membuat query awal
+            $updateQuery = "UPDATE rb_absensi_siswa SET ";
+            $queryParts = "";
+
+            // Ambil nilai dari parent terlebih dahulu
+            $nilai_sikap_parent = isset($dataParent['nilai_sikap']) ? $dataParent['nilai_sikap'] : 0;
+            $nilai_pengetahuan_parent = isset($dataParent['nilai_pengetahuan']) ? $dataParent['nilai_pengetahuan'] : 0;
+            $nilai_keterampilan_parent = isset($dataParent['nilai_keterampilan']) ? $dataParent['nilai_keterampilan'] : 0;
+
+            // Tambahkan nilai dari input dengan nilai parent
+            if (isset($nilai_sikapInsert) && $nilai_sikapInsert !== null && $nilai_sikapInsert !== 0 && $nilai_sikapInsert !== "") {
+              $nilai_sikap = $nilai_sikap_parent + $nilai_sikapInsert; // Penjumlahan
+              $queryParts .= "nilai_sikap='" . mysql_real_escape_string($nilai_sikap) . "', ";
+            } else {
+              $nilai_sikap = $nilai_sikap_parent;
+            }
+
+            if (isset($nilai_pengetahuanInsert) && $nilai_pengetahuanInsert !== null && $nilai_pengetahuanInsert !== 0 && $nilai_pengetahuanInsert !== "") {
+              $nilai_pengetahuan = $nilai_pengetahuan_parent + $nilai_pengetahuanInsert; // Penjumlahan
+              $queryParts .= "nilai_pengetahuan='" . mysql_real_escape_string($nilai_pengetahuan) . "', ";
+            } else {
+              $nilai_pengetahuan = $nilai_pengetahuan_parent;
+            }
+
+            if (isset($nilai_keterampilanInsert) && $nilai_keterampilanInsert !== null && $nilai_keterampilanInsert !== 0 && $nilai_keterampilanInsert !== "") {
+              $nilai_keterampilan = $nilai_keterampilan_parent + $nilai_keterampilanInsert; // Penjumlahan
+              $queryParts .= "nilai_keterampilan='" . mysql_real_escape_string($nilai_keterampilan) . "', ";
+            } else {
+              $nilai_keterampilan = $nilai_keterampilan_parent;
+            }
+
+            // Hitung total berdasarkan nilai yang tersedia
+            $total = round(($nilai_sikap + $nilai_pengetahuan + $nilai_keterampilan) / 3);
+            $queryParts .= "total='" . mysql_real_escape_string($total) . "', ";
+
+            // Menghapus koma terakhir
+            $queryParts = rtrim($queryParts, ', ');
+
+            // Jika ada bagian query yang ditambahkan, jalankan query
+            if (!empty($queryParts)) {
+              $updateQuery .= $queryParts . " 
                                   WHERE nisn='" . mysql_real_escape_string($nisn[$i]) . "' 
                                   AND kodejdwl='" . mysql_real_escape_string($kodejdwl) . "' 
                                   AND tanggal='" . mysql_real_escape_string($dataParent['tanggal']) . "'";
-      
-                  // Jalankan query
-                  $updateAbsensiSiswaParent = mysql_query($updateQuery);
-      
-                  // Cek keberhasilan query
-                  if ($updateAbsensiSiswaParent) {
-                      echo "Update berhasil.";
-                  } else {
-                      echo "Update gagal: " . mysql_error();
-                  }
+
+              // Jalankan query
+              $updateAbsensiSiswaParent = mysql_query($updateQuery);
+
+              // Cek keberhasilan query
+              if ($updateAbsensiSiswaParent) {
+                echo "Update berhasil.";
               } else {
-                  echo "Tidak ada data yang perlu diupdate.";
+                echo "Update gagal: " . mysql_error();
               }
+            } else {
+              echo "Tidak ada data yang perlu diupdate.";
+            }
           } else {
-              echo "Data parent tidak ditemukan.";
+            echo "Data parent tidak ditemukan.";
           }
-      }
-      
-      
-      
+        }
+
+
+
 
 
         if ($updateAbsensiSiswa && !$guruInserted) {
           $insertAbsensiGuru = mysql_query("INSERT INTO rb_absensi_guru VALUES(NULL, '$kodejdwl', '$nip', '$kdhadir','$jam_ke', '$tgl', NOW())");
           $guruInserted = true;
           $updatePemberitahuan = mysql_query("UPDATE rb_pemberitahuan_guru SET is_read = 1 WHERE id_journal = '$_GET[id_journal]'");
-
         }
       } else {
         // Insert data jika belum ada di tabel
 
         if ($j['id_parent_journal']) {
-            // Cari data dari rb_absensi_siswa
-            $querySelect = "SELECT * FROM rb_absensi_siswa 
+          // Cari data dari rb_absensi_siswa
+          $querySelect = "SELECT * FROM rb_absensi_siswa 
                             WHERE nisn='" . mysql_real_escape_string($nisn[$i]) . "' 
                             AND kodejdwl='" . mysql_real_escape_string($kodejdwl) . "' 
                             AND tanggal='" . mysql_real_escape_string($dataParent['tanggal']) . "'";
-            $result = mysql_query($querySelect);
-            $dataParent = mysql_fetch_assoc($result);
-        
-            if ($dataParent) {
-                // Membuat query awal
-                $updateQuery = "UPDATE rb_absensi_siswa SET ";
-                $queryParts = "";
-        
-                // Ambil nilai dari parent terlebih dahulu
-                $nilai_sikap_parent = isset($dataParent['nilai_sikap']) ? $dataParent['nilai_sikap'] : 0;
-                $nilai_pengetahuan_parent = isset($dataParent['nilai_pengetahuan']) ? $dataParent['nilai_pengetahuan'] : 0;
-                $nilai_keterampilan_parent = isset($dataParent['nilai_keterampilan']) ? $dataParent['nilai_keterampilan'] : 0;
-        
-                // Tambahkan nilai dari input dengan nilai parent
-                if (isset($nilai_sikapInsert) && $nilai_sikapInsert !== null && $nilai_sikapInsert !== 0 && $nilai_sikapInsert !== "") {
-                    $nilai_sikap = $nilai_sikap_parent + $nilai_sikapInsert; // Penjumlahan
-                    $queryParts .= "nilai_sikap='" . mysql_real_escape_string($nilai_sikap) . "', ";
-                } else {
-                    $nilai_sikap = $nilai_sikap_parent;
-                }
-        
-                if (isset($nilai_pengetahuanInsert) && $nilai_pengetahuanInsert !== null && $nilai_pengetahuanInsert !== 0 && $nilai_pengetahuanInsert !== "") {
-                    $nilai_pengetahuan = $nilai_pengetahuan_parent + $nilai_pengetahuanInsert; // Penjumlahan
-                    $queryParts .= "nilai_pengetahuan='" . mysql_real_escape_string($nilai_pengetahuan) . "', ";
-                } else {
-                    $nilai_pengetahuan = $nilai_pengetahuan_parent;
-                }
-        
-                if (isset($nilai_keterampilanInsert) && $nilai_keterampilanInsert !== null && $nilai_keterampilanInsert !== 0 && $nilai_keterampilanInsert !== "") {
-                    $nilai_keterampilan = $nilai_keterampilan_parent + $nilai_keterampilanInsert; // Penjumlahan
-                    $queryParts .= "nilai_keterampilan='" . mysql_real_escape_string($nilai_keterampilan) . "', ";
-                } else {
-                    $nilai_keterampilan = $nilai_keterampilan_parent;
-                }
-        
-                // Hitung total berdasarkan nilai yang tersedia
-                $total = round(($nilai_sikap + $nilai_pengetahuan + $nilai_keterampilan) / 3);
-                $queryParts .= "total='" . mysql_real_escape_string($total) . "', ";
-        
-                // Menghapus koma terakhir
-                $queryParts = rtrim($queryParts, ', ');
-        
-                // Jika ada bagian query yang ditambahkan, jalankan query
-                if (!empty($queryParts)) {
-                    $updateQuery .= $queryParts . " 
+          $result = mysql_query($querySelect);
+          $dataParent = mysql_fetch_assoc($result);
+
+          if ($dataParent) {
+            // Membuat query awal
+            $updateQuery = "UPDATE rb_absensi_siswa SET ";
+            $queryParts = "";
+
+            // Ambil nilai dari parent terlebih dahulu
+            $nilai_sikap_parent = isset($dataParent['nilai_sikap']) ? $dataParent['nilai_sikap'] : 0;
+            $nilai_pengetahuan_parent = isset($dataParent['nilai_pengetahuan']) ? $dataParent['nilai_pengetahuan'] : 0;
+            $nilai_keterampilan_parent = isset($dataParent['nilai_keterampilan']) ? $dataParent['nilai_keterampilan'] : 0;
+
+            // Tambahkan nilai dari input dengan nilai parent
+            if (isset($nilai_sikapInsert) && $nilai_sikapInsert !== null && $nilai_sikapInsert !== 0 && $nilai_sikapInsert !== "") {
+              $nilai_sikap = $nilai_sikap_parent + $nilai_sikapInsert; // Penjumlahan
+              $queryParts .= "nilai_sikap='" . mysql_real_escape_string($nilai_sikap) . "', ";
+            } else {
+              $nilai_sikap = $nilai_sikap_parent;
+            }
+
+            if (isset($nilai_pengetahuanInsert) && $nilai_pengetahuanInsert !== null && $nilai_pengetahuanInsert !== 0 && $nilai_pengetahuanInsert !== "") {
+              $nilai_pengetahuan = $nilai_pengetahuan_parent + $nilai_pengetahuanInsert; // Penjumlahan
+              $queryParts .= "nilai_pengetahuan='" . mysql_real_escape_string($nilai_pengetahuan) . "', ";
+            } else {
+              $nilai_pengetahuan = $nilai_pengetahuan_parent;
+            }
+
+            if (isset($nilai_keterampilanInsert) && $nilai_keterampilanInsert !== null && $nilai_keterampilanInsert !== 0 && $nilai_keterampilanInsert !== "") {
+              $nilai_keterampilan = $nilai_keterampilan_parent + $nilai_keterampilanInsert; // Penjumlahan
+              $queryParts .= "nilai_keterampilan='" . mysql_real_escape_string($nilai_keterampilan) . "', ";
+            } else {
+              $nilai_keterampilan = $nilai_keterampilan_parent;
+            }
+
+            // Hitung total berdasarkan nilai yang tersedia
+            $total = round(($nilai_sikap + $nilai_pengetahuan + $nilai_keterampilan) / 3);
+            $queryParts .= "total='" . mysql_real_escape_string($total) . "', ";
+
+            // Menghapus koma terakhir
+            $queryParts = rtrim($queryParts, ', ');
+
+            // Jika ada bagian query yang ditambahkan, jalankan query
+            if (!empty($queryParts)) {
+              $updateQuery .= $queryParts . " 
                                     WHERE nisn='" . mysql_real_escape_string($nisn[$i]) . "' 
                                     AND kodejdwl='" . mysql_real_escape_string($kodejdwl) . "' 
                                     AND tanggal='" . mysql_real_escape_string($dataParent['tanggal']) . "'";
-        
-                    // Jalankan query
-                    $updateAbsensiSiswaParent = mysql_query($updateQuery);
-        
-                    // Cek keberhasilan query
-                    if ($updateAbsensiSiswaParent) {
-                        echo "Update berhasil.";
-                    } else {
-                        echo "Update gagal: " . mysql_error();
-                    }
-                } else {
-                    echo "Tidak ada data yang perlu diupdate.";
-                }
+
+              // Jalankan query
+              $updateAbsensiSiswaParent = mysql_query($updateQuery);
+
+              // Cek keberhasilan query
+              if ($updateAbsensiSiswaParent) {
+                echo "Update berhasil.";
+              } else {
+                echo "Update gagal: " . mysql_error();
+              }
             } else {
-                echo "Data parent tidak ditemukan.";
+              echo "Tidak ada data yang perlu diupdate.";
             }
+          } else {
+            echo "Data parent tidak ditemukan.";
+          }
         }
-      
+
 
         $insertAbsensiSiswa = mysql_query("
         INSERT INTO rb_absensi_siswa 
@@ -741,34 +742,33 @@
                 '$tgl " . date('H:i:s') . "'
             )
     ") or die("MySQL Error: " . mysql_error());
-    
-      //   echo " INSERT INTO rb_absensi_siswa 
-      //   VALUES (
-      //     NULL, 
-      //     '$kodejdwl', 
-      //     '$nisn[$i]', 
-      //     '$a[$i]', 
-      //     '$nilai_sikapInsert', 
-      //     '$nilai_pengetahuanInsert', 
-      //     '$nilai_keterampilanInsert', 
-      //     '$nilaiJadi', 
-      //     '$tgl', 
-      //     '$tahun_akademik ', 
-      //     '$tgl " . date('H:i:s') . "'
-      // )";
-      // exit;
 
-        
+        //   echo " INSERT INTO rb_absensi_siswa 
+        //   VALUES (
+        //     NULL, 
+        //     '$kodejdwl', 
+        //     '$nisn[$i]', 
+        //     '$a[$i]', 
+        //     '$nilai_sikapInsert', 
+        //     '$nilai_pengetahuanInsert', 
+        //     '$nilai_keterampilanInsert', 
+        //     '$nilaiJadi', 
+        //     '$tgl', 
+        //     '$tahun_akademik ', 
+        //     '$tgl " . date('H:i:s') . "'
+        // )";
+        // exit;
+
+
         // echo "<pre>";
         // print_r($insertAbsensiSiswa);
         // echo "</pre>";
         // exit;
-      
+
         if ($insertAbsensiSiswa && !$guruInserted) {
           $insertAbsensiGuru = mysql_query("INSERT INTO rb_absensi_guru VALUES(NULL, '$kodejdwl', '$nip', '$kdhadir','$jam_ke', '$tgl', NOW())");
           $guruInserted = true;
           $updatePemberitahuan = mysql_query("UPDATE rb_pemberitahuan_guru SET is_read = 1 WHERE id_journal = '$_GET[id_journal]'");
-
         }
       }
 
@@ -867,50 +867,49 @@
 
   // cek nilai
   $tujuan_pembelajaran = mysql_real_escape_string($j['tujuan_pembelajaran']);
-    
+
   $jadwal = mysql_query("SELECT * FROM rb_journal_list WHERE tujuan_pembelajaran = '$tujuan_pembelajaran'");
-  
+
   $total_data = 0;
   $keterampilan_kosong = 0;
   $pengetahuan_kosong = 0;
   $sikap_kosong = 0;
 
   while ($row = mysql_fetch_assoc($jadwal)) {
-    
-      $kodejdwl = $row['kodejdwl'];
-      $tanggal = $row['tanggal'];
 
-      $absensi = mysql_query("SELECT * FROM rb_absensi_siswa WHERE kodejdwl = '$kodejdwl' AND tanggal = '$tanggal'");
+    $kodejdwl = $row['kodejdwl'];
+    $tanggal = $row['tanggal'];
 
-      // echo "$row[tanggal] : $row[kodejdwl], ";
+    $absensi = mysql_query("SELECT * FROM rb_absensi_siswa WHERE kodejdwl = '$kodejdwl' AND tanggal = '$tanggal'");
 
-      while ($absen = mysql_fetch_assoc($absensi)) {
-          $total_data++;
+    // echo "$row[tanggal] : $row[kodejdwl], ";
 
-          // echo "$absen[nisn] : $absen[nilai_keterampilan], ";
+    while ($absen = mysql_fetch_assoc($absensi)) {
+      $total_data++;
 
-          // Hitung data nilai_keterampilan yang 0, NULL, atau ''
-          // echo "nilai_keterampilan kosong atau $absen[nilai_keterampilan]\n";
-          if (empty($absen['nilai_keterampilan']) || $absen['nilai_keterampilan'] == 0) {
-            $keterampilan_kosong++;
-          }
-          
-          // Cek nilai_pengetahuan
-          // echo "nilai_pengetahuan kosong atau $absen[nilai_pengetahuan]\]\n";
-          if (empty($absen['nilai_pengetahuan']) || $absen['nilai_pengetahuan'] == 0) {
-              $pengetahuan_kosong++;
-          }
-      
-          // Cek nilai_sikap
-          // echo "nilai_sikap kosong atau $absen[nilai_sikap]\n";
-          if (empty($absen['nilai_sikap']) || $absen['nilai_sikap'] == 0) {
-              $sikap_kosong++;
-          }
-          echo "\n";
+      // echo "$absen[nisn] : $absen[nilai_keterampilan], ";
+
+      // Hitung data nilai_keterampilan yang 0, NULL, atau ''
+      // echo "nilai_keterampilan kosong atau $absen[nilai_keterampilan]\n";
+      if (empty($absen['nilai_keterampilan']) || $absen['nilai_keterampilan'] == 0) {
+        $keterampilan_kosong++;
       }
 
+      // Cek nilai_pengetahuan
+      // echo "nilai_pengetahuan kosong atau $absen[nilai_pengetahuan]\]\n";
+      if (empty($absen['nilai_pengetahuan']) || $absen['nilai_pengetahuan'] == 0) {
+        $pengetahuan_kosong++;
+      }
+
+      // Cek nilai_sikap
+      // echo "nilai_sikap kosong atau $absen[nilai_sikap]\n";
+      if (empty($absen['nilai_sikap']) || $absen['nilai_sikap'] == 0) {
+        $sikap_kosong++;
+      }
+      echo "\n";
+    }
   }
-  
+
   $keterampilan_set = false;
   $pengetahuan_set = false;
   $sikap_set = false;
@@ -925,7 +924,7 @@
   }
 
   if ($sikap_kosong != $total_data && $j['id_parent_journal']) {
-      $sikap_set = true;
+    $sikap_set = true;
   }
 
 
@@ -963,12 +962,12 @@
                             </tr>
                             <tr>
                                 <th scope='row'>";
-                                if ($j['id_parent_journal'] === null) {
-                                    echo "Menu Utama";
-                                } else {
-                                    echo "Sub Menu";
-                                }
-                                echo "   
+  if ($j['id_parent_journal'] === null) {
+    echo "Menu Utama";
+  } else {
+    echo "Sub Menu";
+  }
+  echo "   
                                 </th>
                             </tr>
                         </tbody>
@@ -1066,9 +1065,9 @@
   // } else {
   //   echo "<td>Tidak ada predikat yang sesuai</td>";
   // }
-  
+
   while ($r = mysql_fetch_array($tampil)) {
-    
+
     // Ambil nilai dari tabel terkait
     $nilai_pengetahuan = mysql_fetch_array(mysql_query("SELECT nilai_pengetahuan FROM rb_elearning_jawab WHERE id_elearning='$data_tugas[id_elearning]' AND nisn='$r[nisn]' AND jenis_nilai='pengetahuan'"));
     $nilai_keterampilan = mysql_fetch_array(mysql_query("SELECT nilai_keterampilan FROM rb_elearning_jawab WHERE id_elearning='$data_tugas[id_elearning]' AND nisn='$r[nisn]' AND jenis_nilai='keterampilan'"));
@@ -1080,14 +1079,14 @@
     // echo "Nilai sikap kosong: $sikap_kosong\n";
 
 
-      // Ambil data
+    // Ambil data
     //   while ($row = mysql_fetch_assoc($jadwal)) {
     //     // Menampilkan data per baris
     //     echo "<pre>";
     //     print_r($row);
     //     echo "</pre>";
     // };
-    
+
     $a = mysql_fetch_array(mysql_query("SELECT * FROM rb_absensi_siswa 
                                     WHERE kodejdwl='" . mysql_real_escape_string($_GET['idjr']) . "' 
                                     AND DATE(waktu_input)='" . mysql_real_escape_string($_GET['tgl']) . "' 
@@ -1136,7 +1135,7 @@
     //       echo "<td><input type='number' value='$a[nilai_sikap]' name='nilai_sikap[$no]' style='width:50px;'></td>";
     //     }
     //   }
-      
+
     //   if(!$j['id_parent_journal']){
     //     echo "<td>" . (isset($a['total']) && $a['total'] !== '' ? $a['total'] : 0) . "</td>";
     //   }
@@ -1161,7 +1160,7 @@
   if ($_SESSION['level'] != 'kepala') {
     $tglAbsen = $_GET['tgl'];
     $isDisabled = (strtotime(date('Y-m-d')) > strtotime($tglAbsen)) ? 'hidden' : '';
-      echo "
+    echo "
        </tbody>
     </table>
     </div>
@@ -1169,9 +1168,9 @@
 
         ";
   }
-//   <div class='box-footer'>
-//   <button type='submit' name='simpann' class='btn btn-info pull-right' >Simpan Absensi</button>
-// </div>
+  //   <div class='box-footer'>
+  //   <button type='submit' name='simpann' class='btn btn-info pull-right' >Simpan Absensi</button>
+  // </div>
   echo "
     </form>
   </div>";
@@ -1196,12 +1195,12 @@
 
     // var_dump('test', $_POST);
     // exit;
-    if($j['id_parent_journal']){
+    if ($j['id_parent_journal']) {
       $dataParentQuery = mysql_query("SELECT * FROM rb_journal_list WHERE id_journal='$j[id_parent_journal]'");
       // echo "SELECT * FROM rb_journal_list WHERE id_journal='$j[id_parent_journal]";
       $dataParent = mysql_fetch_array($dataParentQuery);
     }
-    
+
     for ($i = 1; $i <= $jml_data; $i++) {
       $cek = mysql_query("SELECT * FROM rb_absensi_siswa WHERE kodejdwl='$kodejdwl' AND nisn='" . $nisn[$i] . "' AND tanggal='$tgl'");
       $total = mysql_num_rows($cek);
@@ -1218,7 +1217,7 @@
       if ($total >= 1) {
         // Update data jika sudah ada di tabel
         $updateAbsensiSiswa = mysql_query(
-            "UPDATE rb_absensi_siswa 
+          "UPDATE rb_absensi_siswa 
             SET kode_kehadiran='" . mysql_real_escape_string($a[$i]) . "', 
                 nilai_sikap='" . (isset($nilai_sikapInput[$i]) ? mysql_real_escape_string($nilai_sikapInput[$i]) : '') . "',
                 nilai_pengetahuan='" . (isset($nilai_pengetahuanInput[$i]) ? mysql_real_escape_string($nilai_pengetahuanInput[$i]) : '') . "',
@@ -1238,155 +1237,154 @@
                           AND tanggal='" . mysql_real_escape_string($dataParent['tanggal']) . "'";
           $result = mysql_query($querySelect);
           $dataParent = mysql_fetch_assoc($result);
-      
+
           if ($dataParent) {
-              // Membuat query awal
-              $updateQuery = "UPDATE rb_absensi_siswa SET ";
-              $queryParts = "";
-      
-              // Ambil nilai dari parent terlebih dahulu
-              $nilai_sikap_parent = isset($dataParent['nilai_sikap']) ? $dataParent['nilai_sikap'] : 0;
-              $nilai_pengetahuan_parent = isset($dataParent['nilai_pengetahuan']) ? $dataParent['nilai_pengetahuan'] : 0;
-              $nilai_keterampilan_parent = isset($dataParent['nilai_keterampilan']) ? $dataParent['nilai_keterampilan'] : 0;
-      
-              // Tambahkan nilai dari input dengan nilai parent
-              if (isset($nilai_sikapInsert) && $nilai_sikapInsert !== null && $nilai_sikapInsert !== 0 && $nilai_sikapInsert !== "") {
-                  $nilai_sikap = $nilai_sikap_parent + $nilai_sikapInsert; // Penjumlahan
-                  $queryParts .= "nilai_sikap='" . mysql_real_escape_string($nilai_sikap) . "', ";
-              } else {
-                  $nilai_sikap = $nilai_sikap_parent;
-              }
-      
-              if (isset($nilai_pengetahuanInsert) && $nilai_pengetahuanInsert !== null && $nilai_pengetahuanInsert !== 0 && $nilai_pengetahuanInsert !== "") {
-                  $nilai_pengetahuan = $nilai_pengetahuan_parent + $nilai_pengetahuanInsert; // Penjumlahan
-                  $queryParts .= "nilai_pengetahuan='" . mysql_real_escape_string($nilai_pengetahuan) . "', ";
-              } else {
-                  $nilai_pengetahuan = $nilai_pengetahuan_parent;
-              }
-      
-              if (isset($nilai_keterampilanInsert) && $nilai_keterampilanInsert !== null && $nilai_keterampilanInsert !== 0 && $nilai_keterampilanInsert !== "") {
-                  $nilai_keterampilan = $nilai_keterampilan_parent + $nilai_keterampilanInsert; // Penjumlahan
-                  $queryParts .= "nilai_keterampilan='" . mysql_real_escape_string($nilai_keterampilan) . "', ";
-              } else {
-                  $nilai_keterampilan = $nilai_keterampilan_parent;
-              }
-      
-              // Hitung total berdasarkan nilai yang tersedia
-              $total = round(($nilai_sikap + $nilai_pengetahuan + $nilai_keterampilan) / 3);
-              $queryParts .= "total='" . mysql_real_escape_string($total) . "', ";
-      
-              // Menghapus koma terakhir
-              $queryParts = rtrim($queryParts, ', ');
-      
-              // Jika ada bagian query yang ditambahkan, jalankan query
-              if (!empty($queryParts)) {
-                  $updateQuery .= $queryParts . " 
+            // Membuat query awal
+            $updateQuery = "UPDATE rb_absensi_siswa SET ";
+            $queryParts = "";
+
+            // Ambil nilai dari parent terlebih dahulu
+            $nilai_sikap_parent = isset($dataParent['nilai_sikap']) ? $dataParent['nilai_sikap'] : 0;
+            $nilai_pengetahuan_parent = isset($dataParent['nilai_pengetahuan']) ? $dataParent['nilai_pengetahuan'] : 0;
+            $nilai_keterampilan_parent = isset($dataParent['nilai_keterampilan']) ? $dataParent['nilai_keterampilan'] : 0;
+
+            // Tambahkan nilai dari input dengan nilai parent
+            if (isset($nilai_sikapInsert) && $nilai_sikapInsert !== null && $nilai_sikapInsert !== 0 && $nilai_sikapInsert !== "") {
+              $nilai_sikap = $nilai_sikap_parent + $nilai_sikapInsert; // Penjumlahan
+              $queryParts .= "nilai_sikap='" . mysql_real_escape_string($nilai_sikap) . "', ";
+            } else {
+              $nilai_sikap = $nilai_sikap_parent;
+            }
+
+            if (isset($nilai_pengetahuanInsert) && $nilai_pengetahuanInsert !== null && $nilai_pengetahuanInsert !== 0 && $nilai_pengetahuanInsert !== "") {
+              $nilai_pengetahuan = $nilai_pengetahuan_parent + $nilai_pengetahuanInsert; // Penjumlahan
+              $queryParts .= "nilai_pengetahuan='" . mysql_real_escape_string($nilai_pengetahuan) . "', ";
+            } else {
+              $nilai_pengetahuan = $nilai_pengetahuan_parent;
+            }
+
+            if (isset($nilai_keterampilanInsert) && $nilai_keterampilanInsert !== null && $nilai_keterampilanInsert !== 0 && $nilai_keterampilanInsert !== "") {
+              $nilai_keterampilan = $nilai_keterampilan_parent + $nilai_keterampilanInsert; // Penjumlahan
+              $queryParts .= "nilai_keterampilan='" . mysql_real_escape_string($nilai_keterampilan) . "', ";
+            } else {
+              $nilai_keterampilan = $nilai_keterampilan_parent;
+            }
+
+            // Hitung total berdasarkan nilai yang tersedia
+            $total = round(($nilai_sikap + $nilai_pengetahuan + $nilai_keterampilan) / 3);
+            $queryParts .= "total='" . mysql_real_escape_string($total) . "', ";
+
+            // Menghapus koma terakhir
+            $queryParts = rtrim($queryParts, ', ');
+
+            // Jika ada bagian query yang ditambahkan, jalankan query
+            if (!empty($queryParts)) {
+              $updateQuery .= $queryParts . " 
                                   WHERE nisn='" . mysql_real_escape_string($nisn[$i]) . "' 
                                   AND kodejdwl='" . mysql_real_escape_string($kodejdwl) . "' 
                                   AND tanggal='" . mysql_real_escape_string($dataParent['tanggal']) . "'";
-      
-                  // Jalankan query
-                  $updateAbsensiSiswaParent = mysql_query($updateQuery);
-      
-                  // Cek keberhasilan query
-                  if ($updateAbsensiSiswaParent) {
-                      echo "Update berhasil.";
-                  } else {
-                      echo "Update gagal: " . mysql_error();
-                  }
+
+              // Jalankan query
+              $updateAbsensiSiswaParent = mysql_query($updateQuery);
+
+              // Cek keberhasilan query
+              if ($updateAbsensiSiswaParent) {
+                echo "Update berhasil.";
               } else {
-                  echo "Tidak ada data yang perlu diupdate.";
+                echo "Update gagal: " . mysql_error();
               }
+            } else {
+              echo "Tidak ada data yang perlu diupdate.";
+            }
           } else {
-              echo "Data parent tidak ditemukan.";
+            echo "Data parent tidak ditemukan.";
           }
-      }
-      
-      
-      
+        }
+
+
+
 
 
         if ($updateAbsensiSiswa && !$guruInserted) {
           $insertAbsensiGuru = mysql_query("INSERT INTO rb_absensi_guru VALUES(NULL, '$kodejdwl', '$nip', '$kdhadir','$jam_ke', '$tgl', NOW())");
           $guruInserted = true;
           $updatePemberitahuan = mysql_query("UPDATE rb_pemberitahuan_guru SET is_read = 1 WHERE id_journal = '$_GET[id_journal]'");
-
         }
       } else {
         // Insert data jika belum ada di tabel
 
         if ($j['id_parent_journal']) {
-            // Cari data dari rb_absensi_siswa
-            $querySelect = "SELECT * FROM rb_absensi_siswa 
+          // Cari data dari rb_absensi_siswa
+          $querySelect = "SELECT * FROM rb_absensi_siswa 
                             WHERE nisn='" . mysql_real_escape_string($nisn[$i]) . "' 
                             AND kodejdwl='" . mysql_real_escape_string($kodejdwl) . "' 
                             AND tanggal='" . mysql_real_escape_string($dataParent['tanggal']) . "'";
-            $result = mysql_query($querySelect);
-            $dataParent = mysql_fetch_assoc($result);
-        
-            if ($dataParent) {
-                // Membuat query awal
-                $updateQuery = "UPDATE rb_absensi_siswa SET ";
-                $queryParts = "";
-        
-                // Ambil nilai dari parent terlebih dahulu
-                $nilai_sikap_parent = isset($dataParent['nilai_sikap']) ? $dataParent['nilai_sikap'] : 0;
-                $nilai_pengetahuan_parent = isset($dataParent['nilai_pengetahuan']) ? $dataParent['nilai_pengetahuan'] : 0;
-                $nilai_keterampilan_parent = isset($dataParent['nilai_keterampilan']) ? $dataParent['nilai_keterampilan'] : 0;
-        
-                // Tambahkan nilai dari input dengan nilai parent
-                if (isset($nilai_sikapInsert) && $nilai_sikapInsert !== null && $nilai_sikapInsert !== 0 && $nilai_sikapInsert !== "") {
-                    $nilai_sikap = $nilai_sikap_parent + $nilai_sikapInsert; // Penjumlahan
-                    $queryParts .= "nilai_sikap='" . mysql_real_escape_string($nilai_sikap) . "', ";
-                } else {
-                    $nilai_sikap = $nilai_sikap_parent;
-                }
-        
-                if (isset($nilai_pengetahuanInsert) && $nilai_pengetahuanInsert !== null && $nilai_pengetahuanInsert !== 0 && $nilai_pengetahuanInsert !== "") {
-                    $nilai_pengetahuan = $nilai_pengetahuan_parent + $nilai_pengetahuanInsert; // Penjumlahan
-                    $queryParts .= "nilai_pengetahuan='" . mysql_real_escape_string($nilai_pengetahuan) . "', ";
-                } else {
-                    $nilai_pengetahuan = $nilai_pengetahuan_parent;
-                }
-        
-                if (isset($nilai_keterampilanInsert) && $nilai_keterampilanInsert !== null && $nilai_keterampilanInsert !== 0 && $nilai_keterampilanInsert !== "") {
-                    $nilai_keterampilan = $nilai_keterampilan_parent + $nilai_keterampilanInsert; // Penjumlahan
-                    $queryParts .= "nilai_keterampilan='" . mysql_real_escape_string($nilai_keterampilan) . "', ";
-                } else {
-                    $nilai_keterampilan = $nilai_keterampilan_parent;
-                }
-        
-                // Hitung total berdasarkan nilai yang tersedia
-                $total = round(($nilai_sikap + $nilai_pengetahuan + $nilai_keterampilan) / 3);
-                $queryParts .= "total='" . mysql_real_escape_string($total) . "', ";
-        
-                // Menghapus koma terakhir
-                $queryParts = rtrim($queryParts, ', ');
-        
-                // Jika ada bagian query yang ditambahkan, jalankan query
-                if (!empty($queryParts)) {
-                    $updateQuery .= $queryParts . " 
+          $result = mysql_query($querySelect);
+          $dataParent = mysql_fetch_assoc($result);
+
+          if ($dataParent) {
+            // Membuat query awal
+            $updateQuery = "UPDATE rb_absensi_siswa SET ";
+            $queryParts = "";
+
+            // Ambil nilai dari parent terlebih dahulu
+            $nilai_sikap_parent = isset($dataParent['nilai_sikap']) ? $dataParent['nilai_sikap'] : 0;
+            $nilai_pengetahuan_parent = isset($dataParent['nilai_pengetahuan']) ? $dataParent['nilai_pengetahuan'] : 0;
+            $nilai_keterampilan_parent = isset($dataParent['nilai_keterampilan']) ? $dataParent['nilai_keterampilan'] : 0;
+
+            // Tambahkan nilai dari input dengan nilai parent
+            if (isset($nilai_sikapInsert) && $nilai_sikapInsert !== null && $nilai_sikapInsert !== 0 && $nilai_sikapInsert !== "") {
+              $nilai_sikap = $nilai_sikap_parent + $nilai_sikapInsert; // Penjumlahan
+              $queryParts .= "nilai_sikap='" . mysql_real_escape_string($nilai_sikap) . "', ";
+            } else {
+              $nilai_sikap = $nilai_sikap_parent;
+            }
+
+            if (isset($nilai_pengetahuanInsert) && $nilai_pengetahuanInsert !== null && $nilai_pengetahuanInsert !== 0 && $nilai_pengetahuanInsert !== "") {
+              $nilai_pengetahuan = $nilai_pengetahuan_parent + $nilai_pengetahuanInsert; // Penjumlahan
+              $queryParts .= "nilai_pengetahuan='" . mysql_real_escape_string($nilai_pengetahuan) . "', ";
+            } else {
+              $nilai_pengetahuan = $nilai_pengetahuan_parent;
+            }
+
+            if (isset($nilai_keterampilanInsert) && $nilai_keterampilanInsert !== null && $nilai_keterampilanInsert !== 0 && $nilai_keterampilanInsert !== "") {
+              $nilai_keterampilan = $nilai_keterampilan_parent + $nilai_keterampilanInsert; // Penjumlahan
+              $queryParts .= "nilai_keterampilan='" . mysql_real_escape_string($nilai_keterampilan) . "', ";
+            } else {
+              $nilai_keterampilan = $nilai_keterampilan_parent;
+            }
+
+            // Hitung total berdasarkan nilai yang tersedia
+            $total = round(($nilai_sikap + $nilai_pengetahuan + $nilai_keterampilan) / 3);
+            $queryParts .= "total='" . mysql_real_escape_string($total) . "', ";
+
+            // Menghapus koma terakhir
+            $queryParts = rtrim($queryParts, ', ');
+
+            // Jika ada bagian query yang ditambahkan, jalankan query
+            if (!empty($queryParts)) {
+              $updateQuery .= $queryParts . " 
                                     WHERE nisn='" . mysql_real_escape_string($nisn[$i]) . "' 
                                     AND kodejdwl='" . mysql_real_escape_string($kodejdwl) . "' 
                                     AND tanggal='" . mysql_real_escape_string($dataParent['tanggal']) . "'";
-        
-                    // Jalankan query
-                    $updateAbsensiSiswaParent = mysql_query($updateQuery);
-        
-                    // Cek keberhasilan query
-                    if ($updateAbsensiSiswaParent) {
-                        echo "Update berhasil.";
-                    } else {
-                        echo "Update gagal: " . mysql_error();
-                    }
-                } else {
-                    echo "Tidak ada data yang perlu diupdate.";
-                }
+
+              // Jalankan query
+              $updateAbsensiSiswaParent = mysql_query($updateQuery);
+
+              // Cek keberhasilan query
+              if ($updateAbsensiSiswaParent) {
+                echo "Update berhasil.";
+              } else {
+                echo "Update gagal: " . mysql_error();
+              }
             } else {
-                echo "Data parent tidak ditemukan.";
+              echo "Tidak ada data yang perlu diupdate.";
             }
+          } else {
+            echo "Data parent tidak ditemukan.";
+          }
         }
-      
+
 
         $insertAbsensiSiswa = mysql_query("
         INSERT INTO rb_absensi_siswa 
@@ -1404,34 +1402,33 @@
                 '$tgl " . date('H:i:s') . "'
             )
     ") or die("MySQL Error: " . mysql_error());
-    
-      //   echo " INSERT INTO rb_absensi_siswa 
-      //   VALUES (
-      //     NULL, 
-      //     '$kodejdwl', 
-      //     '$nisn[$i]', 
-      //     '$a[$i]', 
-      //     '$nilai_sikapInsert', 
-      //     '$nilai_pengetahuanInsert', 
-      //     '$nilai_keterampilanInsert', 
-      //     '$nilaiJadi', 
-      //     '$tgl', 
-      //     '$tahun_akademik ', 
-      //     '$tgl " . date('H:i:s') . "'
-      // )";
-      // exit;
 
-        
+        //   echo " INSERT INTO rb_absensi_siswa 
+        //   VALUES (
+        //     NULL, 
+        //     '$kodejdwl', 
+        //     '$nisn[$i]', 
+        //     '$a[$i]', 
+        //     '$nilai_sikapInsert', 
+        //     '$nilai_pengetahuanInsert', 
+        //     '$nilai_keterampilanInsert', 
+        //     '$nilaiJadi', 
+        //     '$tgl', 
+        //     '$tahun_akademik ', 
+        //     '$tgl " . date('H:i:s') . "'
+        // )";
+        // exit;
+
+
         // echo "<pre>";
         // print_r($insertAbsensiSiswa);
         // echo "</pre>";
         // exit;
-      
+
         if ($insertAbsensiSiswa && !$guruInserted) {
           $insertAbsensiGuru = mysql_query("INSERT INTO rb_absensi_guru VALUES(NULL, '$kodejdwl', '$nip', '$kdhadir','$jam_ke', '$tgl', NOW())");
           $guruInserted = true;
           $updatePemberitahuan = mysql_query("UPDATE rb_pemberitahuan_guru SET is_read = 1 WHERE id_journal = '$_GET[id_journal]'");
-
         }
       }
 

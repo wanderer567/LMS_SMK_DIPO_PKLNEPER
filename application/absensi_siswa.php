@@ -324,13 +324,13 @@
                                     <th>No</th>
                                     <th>NIPD</th>
                                     <th>NISN</th>
+                                    <th width='120px'>Kehadiran</th>
                                     <th>Nama Siswa</th>
                                     <th>Jenis Kelamin</th>
                                     <th " . ($pengetahuan_set ? 'hidden' : '') . ">Nilai Pengetahuan</th>
                                     <th " . ($keterampilan_set ? 'hidden' : '') . ">Nilai Keterampilan</th>
                                     <th " . ($sikap_set ? 'hidden' : '') . ">Nilai Sikap</th>
                                     <th " . ($j['id_parent_journal'] ? 'hidden' : '') . ">Total</th>
-                                    <th width='120px'>Kehadiran</th>
                                 </tr>
                             </thead>
                             <tbody>";
@@ -436,9 +436,9 @@
               <td>
               $r[nisn]
               <input type='number' value='$r[nisn]' name='nisn[$no]' style='width:50px;' hidden>
-              </td>
-              <td>$r[nama]</td>";
-              
+              </td>";
+
+
     echo "<td><select style='width:100px;' name='kehadiran[$no]' id='$a[kode_kehadiran]' class='form-control'>";
 
     $kehadiran = mysql_query("SELECT * FROM rb_kehadiran");
@@ -446,9 +446,10 @@
       echo "<option value='$k[kode_kehadiran]' " . ($a['kode_kehadiran'] == $k['kode_kehadiran'] ? "selected" : "") . ">$k[nama_kehadiran]</option>";
     }
 
-    echo "</select></td>";
 
-    echo "<td>$r[jenis_kelamin]</td>";
+    echo "</select></td>";
+    echo "<td>$r[jenis_kelamin]</td>
+       <td>$r[nama]</td>";
 
     // Nilai Pengetahuan
     if ($pengetahuan_set) {

@@ -325,7 +325,7 @@
                                     <th>NIPD</th>
                                     <th>NISN</th>
                                     <th width='120px'>Kehadiran</th>
-                                    <th>Nama Siswa</th>
+                                    <th class='sticky-col'>Nama Siswa</th>
                                     <th>Jenis Kelamin</th>
                                     <th " . ($pengetahuan_set ? 'hidden' : '') . ">Nilai Pengetahuan</th>
                                     <th " . ($keterampilan_set ? 'hidden' : '') . ">Nilai Keterampilan</th>

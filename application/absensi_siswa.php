@@ -448,8 +448,18 @@
 
 
     echo "</select></td>";
-    echo "<td>$r[jenis_kelamin]</td>
+    echo "
        <td>$r[nama]</td>";
+      echo"<td>";
+       if($r['id_jenis_kelamin'] == 1){
+        echo"L
+       ";
+       }else{
+        echo "P";
+       }
+
+       echo"</td>";
+      
 
     // Nilai Pengetahuan
     if ($pengetahuan_set) {

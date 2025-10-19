@@ -324,8 +324,8 @@
           <th>No</th>
           <th>NIPD</th>
           <th>NISN</th>
-          <th width='120px'>Kehadiran</th>
-          <th style='position: sticky; left: 0; background: #fff; z-index: 11;'>Nama Siswa</th>
+          <th>Nama Siswa</th>
+          <th  style='position: sticky; left: 0; background: #fff; z-index: 11;' width='120px'>Kehadiran</th>
           <th>Jenis Kelamin</th>
           <th " . ($pengetahuan_set ? 'hidden' : '') . ">Nilai Pengetahuan</th>
           <th " . ($keterampilan_set ? 'hidden' : '') . ">Nilai Keterampilan</th>
@@ -368,15 +368,15 @@
           <td>$r[nisn]
             <input type='number' value='$r[nisn]' name='nisn[$no]' style='width:50px;' hidden>
           </td>
-          <td><select style='width:100px;' name='kehadiran[$no]' id='$a[kode_kehadiran]' class='form-control'>";
+          <td >$r[nama]</td>
+          <td><select style='position: sticky; left: 0; background: #fff; z-index: 9; width:100px' name='kehadiran[$no]' id='$a[kode_kehadiran]' class='form-control'>";
 
     $kehadiran = mysql_query("SELECT * FROM rb_kehadiran");
     while ($k = mysql_fetch_array($kehadiran)) {
-      echo "<option value='$k[kode_kehadiran]' " . ($a['kode_kehadiran'] == $k['kode_kehadiran'] ? 'selected' : '') . ">$k[nama_kehadiran]</option>";
+      echo "<option  value='$k[kode_kehadiran]' " . ($a['kode_kehadiran'] == $k['kode_kehadiran'] ? 'selected' : '') . ">$k[nama_kehadiran]</option>";
     }
 
     echo "</select></td>
-        <td style='position: sticky; left: 0; background: #fff; z-index: 9;'>$r[nama]</td>
         <td>" . ($r['id_jenis_kelamin'] == 1 ? 'L' : 'P') . "</td>";
 
     if ($pengetahuan_set) {

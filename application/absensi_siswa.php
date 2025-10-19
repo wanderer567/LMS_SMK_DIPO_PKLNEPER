@@ -324,9 +324,9 @@
           <th>No</th>
           <th>NIPD</th>
           <th>NISN</th>
+          <th>JK</th>
           <th style='position: sticky; left: 0; background: #fff; z-index: 12;'>Nama Siswa</th>
           <th style='position: sticky; left: 150px; background: #fff; z-index: 11;' width='120px'>Kehadiran</th>
-          <th>Jenis Kelamin</th>
           <th " . ($pengetahuan_set ? 'hidden' : '') . ">Nilai Pengetahuan</th>
           <th " . ($keterampilan_set ? 'hidden' : '') . ">Nilai Keterampilan</th>
           <th " . ($sikap_set ? 'hidden' : '') . ">Nilai Sikap</th>
@@ -368,6 +368,7 @@
           <td>$r[nisn]
             <input type='number' value='$r[nisn]' name='nisn[$no]' style='width:50px;' hidden>
           </td>
+           <td>" . ($r['id_jenis_kelamin'] == 1 ? 'L' : 'P') . "</td>
           <td style='position: sticky; left: 0; background: #fff; z-index: 9;'>$r[nama]</td>
           <td style='position: sticky; left: 150px; background: #fff; z-index: 8;'>
             <select style='width:100px;' name='kehadiran[$no]' id='$a[kode_kehadiran]' class='form-control'>";
@@ -377,8 +378,7 @@
       echo "<option value='$k[kode_kehadiran]' " . ($a['kode_kehadiran'] == $k['kode_kehadiran'] ? 'selected' : '') . ">$k[nama_kehadiran]</option>";
     }
 
-    echo "</select></td>
-        <td>" . ($r['id_jenis_kelamin'] == 1 ? 'L' : 'P') . "</td>";
+    echo "</select></td>";
 
     if ($pengetahuan_set) {
       echo "<td hidden><input type='number' value='$a[nilai_pengetahuan]' name='nilai_pengetahuan[$no]' style='width:50px;'></td>";

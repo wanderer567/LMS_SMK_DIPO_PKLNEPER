@@ -392,8 +392,8 @@ echo "</tbody></table></div>";
                     }
 
                     $r = mysql_fetch_array($tampil);
-                    var_dump($r);   // 🟢 akan menampilkan array lengkap kolom
-                    exit;
+                    // var_dump($r);   // 🟢 akan menampilkan array lengkap kolom
+                    // exit;
 
                     if (isset($_GET['hapus'])) {
                         mysql_query("DELETE FROM hari_libur_nasional WHERE id='{$_GET['hapus']}'");

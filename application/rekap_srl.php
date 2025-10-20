@@ -47,7 +47,7 @@
       </div>
       <div class="box-body">
         <div style="max-width: 100%; overflow-x: auto;">
-          <?php $kodejdwl = $_GET[idjr]; ?> 
+          <?php $kodejdwl = $_GET[idjr]; ?>
 
           <table style="width: 100%; border-collapse: collapse;" id="myTable">
             <thead>
@@ -166,7 +166,7 @@
                     mysql_query($queryInsert);
                   }
                   if ($_GET['absen'] == 'true') {
-                    echo "<script>document.location='index.php?view=absensiswa&act=tampilabsen&id=" . $_GET['id'] . "&kd=" . $_GET['kd'] . "&idjr=" . $_GET['idjr'] . "&tgl=" . $_GET['tgl'] . "&jam=" . $_GET['jam'] . "&tahun=" . $tahun_akademik . "&id_journal=" . $_GET['id_journal'] .  "';</script>";
+                    echo "<script>document.location='index.php?view=absensiswa&act=tampilabsen&id=" . $_GET['id'] . "&kd=" . $_GET['kd'] . "&idjr=" . $_GET['idjr'] . "&tgl=" . $_GET['tgl'] . "&jam=" . $_GET['jam'] . "&tahun=" . $tahun_akademik . "&id_journal=" . $_GET['id_journal'] . "';</script>";
                   }
 
                   echo round($rataRata, 2); // Tampilkan nilai rata-rata
@@ -177,9 +177,14 @@
 
                 echo "<td>";
                 $cekNilai = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_srl WHERE kodejdwl='" . mysql_real_escape_string($_GET['idjr']) . "' AND nisn='" . mysql_real_escape_string($r['nisn']) . "'"));
+                $query = "SELECT * FROM rb_nilai_srl WHERE kodejdwl='" . mysql_real_escape_string($_GET['idjr']) . "' AND nisn='" . mysql_real_escape_string($r['nisn']) . "'";
+                $result = mysql_query($query) or die(mysql_error());
+                $cekNilai = mysql_fetch_array($result);
+                var_dump($cekNilai);
+                exit;
+
                 if ($cekNilai && $cekNilai['nilai'] < $kk['kktp']) {
-                  var_dump($cekNilai, $cekNilai['nilai']);
-                  exit;
+
                   echo "<a href='#' style='color: red;'>Remedial</a>";
                 } else {
                   echo "<span style='color: green;'>Lulus</span>";
@@ -319,7 +324,7 @@
                 echo "<td>";
                 $cekNilai = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_srl WHERE kodejdwl='" . mysql_real_escape_string($_GET['idjr']) . "' AND nisn='" . mysql_real_escape_string($r['nisn']) . "'"));
                 if ($cekNilai && $cekNilai['nilai'] < $kk['kktp']) {
-              
+
                   echo "<a href='#' style='color: red;'>Remedial</a>";
                 } else {
                   echo "<span style='color: green;'>Lulus</span>";
@@ -338,7 +343,7 @@
     </div>
   </div>
 
-  
+
 
 <?php } ?>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>

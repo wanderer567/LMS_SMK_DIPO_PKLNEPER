@@ -316,9 +316,9 @@
 
                 echo "<td>";
                 $cekNilai = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_srl WHERE kodejdwl='" . mysql_real_escape_string($_GET['idjr']) . "' AND nisn='" . mysql_real_escape_string($r['nisn']) . "'"));
+                var_dump($cekNilai, $cekNilai['nilai']);
+                exit;
                 if ($cekNilai && $cekNilai['nilai'] < $kk['kktp']) {
-                  var_dump($cekNilai, $cekNilai['nilai']);
-                  exit;
                   echo "<a href='#' style='color: red;'>Remedial</a>";
                 } else {
                   echo "<span style='color: green;'>Lulus</span>";

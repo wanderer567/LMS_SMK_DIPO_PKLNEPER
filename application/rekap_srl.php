@@ -155,7 +155,7 @@
                     // Jika data belum ada, lakukan insert
                     $queryInsert = "INSERT INTO rb_nilai_srl (id_nilai_srl,kodejdwl, nisn, nilai, nilai_tertinggi, nilai_terendah, waktu_input)
 
-                                    VALUES ('',
+                                    VALUES (NULL,
                                             '" . mysql_real_escape_string($_GET['idjr']) . "', 
                                             '" . mysql_real_escape_string($r['nisn']) . "', 
                                             '" . mysql_real_escape_string($rataRata) . "', 
@@ -176,15 +176,15 @@
                 echo "</td>";
 
                 echo "<td>";
-                $cekNilai = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_srl WHERE kodejdwl='" . mysql_real_escape_string($_GET['idjr']) . "' AND nisn='" . mysql_real_escape_string($r['nisn']) . "'"));
-                if ($cekNilai && $cekNilai['nilai'] < $kk['kktp']) {
-                  // var_dump($cekNilai, $cekNilai['nilai']);
-                  // exit;
-                  echo "<a href='#' style='color: red;'>Remedial</a>";
-                } elseif($cekNilai && $cekNilai['nilai'] >= $kk['kktp']) {
-                  echo "<span style='color: green;'>Lulus</span>";
-                }else{
-                  echo "<span style='color: black;'>0</span>";
+                  $cekNilai = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_srl WHERE kodejdwl='" . mysql_real_escape_string($_GET['idjr']) . "' AND nisn='" . mysql_real_escape_string($r['nisn']) . "'"));
+                  if ($cekNilai && $cekNilai['nilai'] < $kk['kktp']) {
+                    // var_dump($cekNilai, $cekNilai['nilai']);
+                    // exit;
+                    echo "<a href='#' style='color: red;'>Remedial</a>";
+                  } elseif($cekNilai && $cekNilai['nilai'] >= $kk['kktp']) {
+                    echo "<span style='color: green;'>Lulus</span>";
+                  }else{
+                    echo "<span style='color: black;'>0</span>";
 
                 }
                 echo "</td>";

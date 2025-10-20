@@ -208,8 +208,10 @@ while ($jam >= 24) {
 $bataswaktu = sprintf('%04d-%02d-%02d %02d:%02d:%02d', $tahun, $bulan, $hari, $jam, $menit, $detik);
 
 // Menyimpan ke database
-mysql_query("INSERT INTO rb_quiz_ujian VALUES ('','$_POST[a]','$_GET[jdwl]','$_POST[b]','$bataswaktu')");
-echo "INSERT INTO rb_quiz_ujian VALUES ('','$_POST[a]','$_GET[jdwl]','$_POST[b]','$bataswaktu')";
+mysql_query("INSERT INTO rb_quiz_ujian VALUES (NULL,'$_POST[a]','$_GET[jdwl]','$_POST[b]','$bataswaktu')") 
+    or die('Query gagal: ' . mysql_error());
+
+// echo "INSERT INTO rb_quiz_ujian VALUES ('','$_POST[a]','$_GET[jdwl]','$_POST[b]','$bataswaktu')";
     // var_dump($_POST['tambah']);
     echo "<script>document.location='index.php?view=soal&act=listsoal&jdwl=" . $_GET[jdwl] . "&kode_kelas=" . $_GET[kode_kelas] . "&kd=" . $_GET[kd] . "';</script>";
   }
@@ -578,7 +580,7 @@ elseif ($_GET[act] == 'semuasoal') {
 
   $no = 1;
   $tampil = mysql_query("SELECT * FROM rb_siswa a JOIN rb_jenis_kelamin b ON a.id_jenis_kelamin=b.id_jenis_kelamin 
-                                              where a.kode_kelas='$_GET[kode_kelas]' ORDER BY a.nisn ASC");
+                                              where a.kode_kelas='$_GET[kode_kelas]' ORDER BY a.nama ASC");
                                               // echo "SELECT * FROM rb_siswa a JOIN rb_jenis_kelamin b ON a.id_jenis_kelamin=b.id_jenis_kelamin 
                                               // where a.kode_kelas='$_GET[kode_kelas]' ORDER BY a.nisn ASC";
                                               // var_dump($tampil);

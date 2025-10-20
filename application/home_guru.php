@@ -130,19 +130,19 @@
                           </form>";
                         }
 
+                        //  <a class='btn btn-primary btn-xs' href='index.php?view=rekap_absen_siswa_pertemuan&act=tampilabsen&id=$r[kodejdwl]&tahun=$r[id_tahun_akademik]&kode_kelas=$r[kode_kelas]&kd=$r[kode_pelajaran]'>
+                        //      Rekap Absen
+                        //  </a>";
+
                         echo "
-                        
                         <td>
                             <a class='btn btn-success btn-xs' href='index.php?view=journalguru&act=lihat&id=$r[kodejdwl]&tahun=$r[id_tahun_akademik]&kode_kelas=$r[kode_kelas]'>
                             Agenda Mengajar
                             </a>
-                            <a class='btn btn-primary btn-xs' href='index.php?view=rekap_absen_siswa_pertemuan&act=tampilabsen&id=$r[kodejdwl]&tahun=$r[id_tahun_akademik]&kode_kelas=$r[kode_kelas]&kd=$r[kode_pelajaran]'>
-                            Rekap Absen
-                            </a>";
+                           ";
                            $bulanNow = date('m');
                     $tahunNow = date('Y');
-                    echo "
-                    <a class='btn btn-success btn-xs' href='index.php?view=rekapabsensiswa_hari_mengajar&act=tampilabsen&id={$r['kode_kelas']}&jdwl={$r['kodejdwl']}&tahun={$r['id_tahun_akademik']}&kode_kelas={$r['kode_kelas']}&kd={$r['kode_pelajaran']}&bulan=$bulanNow&tahun=$tahunNow'>
+                    echo "<a class='btn btn-success btn-xs' href='index.php?view=rekapabsensiswa_hari_mengajar&act=tampilabsen&id={$r['kode_kelas']}&jdwl={$r['kodejdwl']}&tahun={$r['id_tahun_akademik']}&kode_kelas={$r['kode_kelas']}&kd={$r['kode_pelajaran']}&bulan=$bulanNow&tahun=$tahunNow'>
                             Rekap Sesuai Jam Mengajar
                         </a>";
 

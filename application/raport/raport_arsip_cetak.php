@@ -741,15 +741,26 @@
         </div> -->
     </div>
 
-    <script>
+<script>
+    // Wait for document to fully load before executing
+    window.onload = function() {
         // Set current date for signature
         const months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 
                        'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
         const today = new Date();
         const dateString = today.getDate() + ' ' + months[today.getMonth()] + ' ' + today.getFullYear();
-        document.getElementById('currentDate').textContent = dateString;
+        
+        // Check if element exists before setting content
+        const currentDateElement = document.getElementById('currentDate');
+        if (currentDateElement) {
+            currentDateElement.textContent = dateString;
+        }
 
-        window.print()
-    </script>
+        // Add small delay before printing to ensure content is fully rendered
+        setTimeout(function() {
+            window.print();
+        }, 500);
+    }
+</script>
 </body>
 </html>

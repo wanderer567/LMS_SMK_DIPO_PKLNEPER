@@ -3,764 +3,646 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Transkrip Nilai SMK - Rekayasa Perangkat Lunak</title>
+    <title>Transkrip Nilai Peserta Didik - SMK</title>
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
-
+        
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            font-family: 'Times New Roman', serif;
+            background-color: #fff;
             padding: 20px;
-            line-height: 1.6;
+            font-size: 11pt;
         }
-
+        
         .container {
-            max-width: 1200px;
+            max-width: 210mm;
             margin: 0 auto;
             background: white;
-            padding: 40px;
-            border-radius: 10px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            padding: 15mm;
         }
-
+        
         .header {
-            text-align: center;
-            border-bottom: 3px solid #1e40af;
-            padding-bottom: 20px;
-            margin-bottom: 30px;
-        }
-
-        .header h1 {
-            color: #1e40af;
-            font-size: 28px;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
             margin-bottom: 10px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
+            border-bottom: 3px solid #000;
+            padding-bottom: 10px;
         }
-
-        .header .school-name {
-            font-size: 32px;
+        
+        .logo {
+            width: 80px;
+            height: 80px;
+            background: #ddd;
+            border: 2px solid #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            text-align: center;
+        }
+        
+        .header-text {
+            flex: 1;
+            text-align: center;
+            padding: 0 15px;
+        }
+        
+        .header-text h1 {
+            font-size: 13pt;
             font-weight: bold;
-            color: #1e40af;
+            margin: 2px 0;
+        }
+        
+        .header-text h2 {
+            font-size: 11pt;
+            font-weight: bold;
+            margin: 2px 0;
+        }
+        
+        .header-text p {
+            font-size: 9pt;
+            margin: 1px 0;
+        }
+        
+        .title {
+            text-align: center;
+            margin: 15px 0 10px 0;
+        }
+        
+        .title h3 {
+            font-size: 13pt;
+            font-weight: bold;
+            text-decoration: underline;
             margin-bottom: 5px;
         }
-
-        .header p {
-            color: #64748b;
-            font-size: 14px;
+        
+        .title p {
+            font-size: 10pt;
         }
-
-        .document-title {
-            text-align: center;
-            margin: 30px 0;
-            position: relative;
-        }
-
-        .document-title h2 {
-            font-size: 24px;
-            color: #0f172a;
-            display: inline-block;
-            padding-bottom: 10px;
-            border-bottom: 3px solid #f59e0b;
-            font-weight: bold;
-        }
-
+        
         .student-info {
-            background: #f8fafc;
-            padding: 25px;
-            border-radius: 8px;
-            margin-bottom: 30px;
-            border-left: 4px solid #1e40af;
+            margin: 15px 0;
+            font-size: 10pt;
         }
-
-        .info-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 15px;
+        
+        .student-info table {
+            width: 100%;
         }
-
-        .info-item {
-            display: flex;
-            font-size: 15px;
+        
+        .student-info td {
+            padding: 2px 0;
+            vertical-align: top;
         }
-
-        .info-label {
-            font-weight: 600;
-            width: 140px;
-            color: #0f172a;
+        
+        .student-info td:first-child {
+            width: 200px;
         }
-
-        .info-value {
-            color: #475569;
+        
+        .student-info td:nth-child(2) {
+            width: 10px;
         }
-
-        table {
+        
+        .grades-table {
             width: 100%;
             border-collapse: collapse;
-            margin: 30px 0;
-            font-size: 14px;
+            margin: 15px 0;
+            font-size: 9pt;
         }
-
-        thead {
-            background: #1e40af;
-            color: white;
-        }
-
-        thead th {
-            padding: 15px 10px;
+        
+        .grades-table th,
+        .grades-table td {
+            border: 1px solid #000;
+            padding: 4px;
             text-align: center;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            font-size: 13px;
         }
-
-        tbody tr {
-            border-bottom: 1px solid #e2e8f0;
-            transition: background-color 0.2s;
+        
+        .grades-table th {
+            background-color: #f0f0f0;
+            font-weight: bold;
         }
-
-        tbody tr:hover {
-            background-color: #f8fafc;
+        
+        .grades-table td.subject-name {
+            text-align: left;
+            padding-left: 8px;
         }
-
-        tbody td {
-            padding: 12px 10px;
+        
+        .grades-table .group-header {
+            background-color: #e0e0e0;
+            font-weight: bold;
+            text-align: left;
+            padding-left: 8px;
         }
-
-        tbody td:first-child {
-            font-weight: 600;
-            color: #1e40af;
+        
+        .summary {
+            margin: 15px 0;
+            font-size: 10pt;
         }
-
-        tbody td:nth-child(2) {
-            color: #334155;
+        
+        .summary table {
+            width: 100%;
+            border-collapse: collapse;
         }
-
-        tbody td:nth-child(3),
-        tbody td:nth-child(4),
-        tbody td:nth-child(5),
-        tbody td:nth-child(6),
-        tbody td:nth-child(7),
-        tbody td:nth-child(8) {
-            text-align: center;
-            font-weight: 600;
-            color: #0f172a;
+        
+        .summary td {
+            padding: 3px 0;
         }
-
-        .grade-a { color: #059669 !important; }
-        .grade-b { color: #3b82f6 !important; }
-        .grade-c { color: #f59e0b !important; }
-        .grade-empty { color: #cbd5e1 !important; }
-
-        .summary-section {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 20px;
-            margin-top: 30px;
-        }
-
-        .summary-card {
-            background: #f8fafc;
-            padding: 25px;
-            border-radius: 8px;
-            border-top: 4px solid #1e40af;
-        }
-
-        .summary-card h3 {
-            color: #0f172a;
-            font-size: 18px;
-            margin-bottom: 15px;
-            padding-bottom: 10px;
-            border-bottom: 2px solid #e2e8f0;
-        }
-
-        .semester-list {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .semester-item {
+        
+        .footer-section {
             display: flex;
             justify-content: space-between;
-            align-items: center;
-            padding: 8px 0;
+            margin-top: 20px;
+            font-size: 10pt;
         }
-
-        .semester-name {
-            font-weight: 600;
-            color: #334155;
-        }
-
-        .semester-gpa {
-            font-weight: 700;
-            color: #1e40af;
-            font-size: 16px;
-        }
-
-        .cumulative-card {
-            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
-            color: white;
-            border-top: none;
-        }
-
-        .cumulative-card h3 {
-            color: white;
-            border-bottom-color: rgba(255, 255, 255, 0.3);
-        }
-
-        .cumulative-value {
-            text-align: center;
-            margin: 20px 0;
-        }
-
-        .cumulative-value .value {
-            font-size: 48px;
-            font-weight: bold;
-            color: #fbbf24;
-        }
-
-        .cumulative-value .label {
-            font-size: 14px;
-            color: rgba(255, 255, 255, 0.9);
-            margin-top: 5px;
-        }
-
-        .achievement {
-            text-align: center;
-            padding: 15px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 5px;
-            margin-top: 15px;
-        }
-
-        .achievement-label {
-            font-size: 12px;
-            color: rgba(255, 255, 255, 0.8);
-            margin-bottom: 5px;
-        }
-
-        .achievement-value {
-            font-size: 18px;
-            font-weight: 700;
-            color: #fbbf24;
-        }
-
+        
         .legend {
-            background: #fffbeb;
-            padding: 20px;
-            border-radius: 8px;
-            margin-top: 30px;
-            border-left: 4px solid #f59e0b;
+            width: 45%;
         }
-
-        .legend h4 {
-            color: #92400e;
-            margin-bottom: 15px;
-            font-size: 14px;
-            font-weight: 700;
+        
+        .legend table {
+            width: 100%;
+            font-size: 9pt;
         }
-
-        .legend-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 10px;
-            font-size: 13px;
-            color: #78350f;
+        
+        .legend td {
+            padding: 2px;
         }
-
-        .print-button {
-            display: block;
-            margin: 30px auto 0;
-            padding: 12px 30px;
-            background: #1e40af;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background-color 0.3s;
-        }
-
-        .print-button:hover {
-            background: #1e3a8a;
-        }
-
-        .signature-section {
-            display: none;
-            margin-top: 60px;
-            text-align: right;
-        }
-
-        .signature-box {
-            display: inline-block;
+        
+        .signature {
+            width: 45%;
             text-align: center;
-            min-width: 250px;
         }
-
+        
         .signature-space {
-            height: 80px;
-        }
-
-        .signature-name {
-            font-weight: 600;
-            border-top: 2px solid #0f172a;
-            padding-top: 8px;
+            margin-top: 60px;
+            border-bottom: 1px solid #000;
             display: inline-block;
             min-width: 200px;
         }
-
+        
+        .stamp-area {
+            position: relative;
+            height: 100px;
+            margin: 10px 0;
+        }
+        
+        .qr-code {
+            margin-top: 20px;
+            text-align: left;
+            font-size: 9pt;
+        }
+        
+        .qr-placeholder {
+            width: 100px;
+            height: 100px;
+            border: 1px solid #000;
+            display: inline-block;
+            background: #f0f0f0;
+        }
+        
+        .note {
+            margin-top: 15px;
+            font-size: 9pt;
+            font-style: italic;
+        }
+        
         @media print {
             body {
-                background: white;
                 padding: 0;
             }
-
             .container {
-                box-shadow: none;
-                padding: 20px;
+                padding: 10mm;
             }
-
-            .print-button {
+            .no-print {
                 display: none;
             }
-
-            .signature-section {
-                display: block;
-            }
-
-            tbody tr:hover {
-                background-color: transparent;
-            }
         }
-
-        @media (max-width: 768px) {
-            .container {
-                padding: 20px;
-            }
-
-            .header .school-name {
-                font-size: 24px;
-            }
-
-            .document-title h2 {
-                font-size: 20px;
-            }
-
-            table {
-                font-size: 12px;
-            }
-
-            thead th {
-                padding: 10px 5px;
-                font-size: 11px;
-            }
-
-            tbody td {
-                padding: 8px 5px;
-            }
-
-            .info-grid {
-                grid-template-columns: 1fr;
-            }
+        
+        .print-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 12px 24px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+        
+        .print-button:hover {
+            background: #1d4ed8;
         }
     </style>
 </head>
 <body>
+    <button class="print-button no-print" onclick="window.print()">🖨️ Cetak Transkrip</button>
+    
     <div class="container">
         <!-- Header -->
         <div class="header">
-            <div class="school-name">SMK NEGERI 1 JAKARTA</div>
-            <p>Jl. Pendidikan No. 45, Jakarta Selatan 12345</p>
-            <p>Telp: (021) 7654321 | Email: info@smkn1jakarta.sch.id</p>
-        </div>
-
-        <!-- Document Title -->
-        <div class="document-title">
-            <h2>TRANSKRIP NILAI SISWA</h2>
-        </div>
-
-        <!-- Student Info -->
-        <div class="student-info">
-            <div class="info-grid">
-                <div>
-                    <div class="info-item">
-                        <span class="info-label">Nama Siswa</span>
-                        <span class="info-value">: Andi Pratama Wijaya</span>
-                    </div>
-                    <div class="info-item">
-                        <span class="info-label">NISN</span>
-                        <span class="info-value">: 0051234567</span>
-                    </div>
-                    <div class="info-item">
-                        <span class="info-label">NIS</span>
-                        <span class="info-value">: 2021/0123</span>
-                    </div>
-                </div>
-                <div>
-                    <div class="info-item">
-                        <span class="info-label">Kompetensi Keahlian</span>
-                        <span class="info-value">: Rekayasa Perangkat Lunak</span>
-                    </div>
-                    <div class="info-item">
-                        <span class="info-label">Tahun Masuk</span>
-                        <span class="info-value">: 2021</span>
-                    </div>
-                    <div class="info-item">
-                        <span class="info-label">Tahun Lulus</span>
-                        <span class="info-value">: 2024</span>
-                    </div>
-                </div>
+            <div class="logo">
+                [LOGO<br>PROVINSI]
+            </div>
+            <div class="header-text">
+                <h1>PEMERINTAH PROVINSI JAWA BARAT</h1>
+                <h1>DINAS PENDIDIKAN DAN KEBUDAYAAN</h1>
+                <h2>UNIT PELAKSANA TEKNIS</h2>
+                <h1>SMK NEGERI 1 BANDUNG</h1>
+                <p>Jalan Wastukencana No. 3 Telp. (022) 4231189 Fax. (022) 4231189</p>
+                <p>Website: https://www.smkn1bandung.sch.id</p>
+                <p>Email: info@smkn1bandung.sch.id</p>
+            </div>
+            <div class="logo">
+                [LOGO<br>SEKOLAH]
             </div>
         </div>
-
-        <!-- Transcript Table -->
-        <table>
+        
+        <!-- Title -->
+        <div class="title">
+            <h3>TRANSKRIP NILAI PESERTA DIDIK</h3>
+            <p>Nomor : 421.3/638/SMA.05/PPG/Adm/2023</p>
+        </div>
+        
+        <!-- Student Information -->
+        <div class="student-info">
+            <table>
+                <tr>
+                    <td>Nama</td>
+                    <td>:</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Tempat, Tanggal Lahir</td>
+                    <td>:</td>
+                    <td>Bandung, 15 Mei 2006</td>
+                </tr>
+                <tr>
+                    <td>Nama Orang Tua / Wali</td>
+                    <td>:</td>
+                    <td>Ahmad Suryadi</td>
+                </tr>
+                <tr>
+                    <td>Nomor Induk Siswa</td>
+                    <td>:</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Nomor Induk Siswa Nasional</td>
+                    <td>:</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>Peminatan / Jurusan</td>
+                    <td>:</td>
+                    <td>Rekayasa Perangkat Lunak (RPL)</td>
+                </tr>
+            </table>
+        </div>
+        
+        <!-- Grades Table -->
+        <table class="grades-table">
             <thead>
                 <tr>
-                    <th>Kode</th>
-                    <th>Mata Pelajaran</th>
-                    <th>SM1</th>
-                    <th>SM2</th>
-                    <th>SM3</th>
-                    <th>SM4</th>
-                    <th>SM5</th>
-                    <th>SM6</th>
+                    <th rowspan="3">NO.</th>
+                    <th rowspan="3">Mata Pelajaran<br>(Kurikulum 2013)</th>
+                    <th colspan="2">SM1</th>
+                    <th colspan="2">SMA2</th>
+                    <th colspan="2">SM3</th>
+                    <th colspan="2">SPA4</th>
+                    <th colspan="2">SM5</th>
+                    <th colspan="2">SM6</th>
+                    <th rowspan="3">Rerata</th>
+                    <th rowspan="3">a-S</th>
+                </tr>
+                <tr>
+                    <th>P</th>
+                    <th>K</th>
+                    <th>P</th>
+                    <th>K</th>
+                    <th>P</th>
+                    <th>K</th>
+                    <th>P</th>
+                    <th>K</th>
+                    <th>P</th>
+                    <th>K</th>
+                    <th>P</th>
+                    <th>K</th>
+                </tr>
+                <tr>
+                    <th colspan="2">70</th>
+                    <th colspan="2">70</th>
+                    <th colspan="2">71</th>
+                    <th colspan="2">71</th>
+                    <th colspan="2">72</th>
+                    <th colspan="2">72</th>
                 </tr>
             </thead>
             <tbody>
-                <!-- Kelompok A: Mata Pelajaran Umum -->
-                <tr style="background-color: #f1f5f9;">
-                    <td colspan="8" style="font-weight: 700; color: #1e40af; padding: 10px;">KELOMPOK A - MATA PELAJARAN UMUM</td>
+                <!-- Kelompok A (Wajib) -->
+                <tr>
+                    <td colspan="16" class="group-header">Kelompok A (Wajib)</td>
                 </tr>
                 <tr>
-                    <td>A1</td>
-                    <td>Pendidikan Agama dan Budi Pekerti</td>
-                    <td class="grade-a">90</td>
-                    <td class="grade-a">91</td>
-                    <td class="grade-a">92</td>
-                    <td class="grade-a">90</td>
-                    <td class="grade-a">93</td>
-                    <td class="grade-a">94</td>
+                    <td>1</td>
+                    <td class="subject-name">Pendidikan Agama dan Budi Pekerti</td>
+                    <td>80</td><td>82</td>
+                    <td>85</td><td>86</td>
+                    <td>87</td><td>88</td>
+                    <td>89</td><td>90</td>
+                    <td>88</td><td>89</td>
+                    <td>90</td><td>91</td>
+                    <td>87.5</td>
+                    <td>90.0</td>
                 </tr>
                 <tr>
-                    <td>A2</td>
-                    <td>Pendidikan Pancasila dan Kewarganegaraan</td>
-                    <td class="grade-a">88</td>
-                    <td class="grade-a">89</td>
-                    <td class="grade-a">90</td>
-                    <td class="grade-a">91</td>
-                    <td class="grade-a">90</td>
-                    <td class="grade-a">92</td>
+                    <td>2</td>
+                    <td class="subject-name">Pendidikan Pancasila dan Kewarganegaraan</td>
+                    <td>78</td><td>80</td>
+                    <td>82</td><td>83</td>
+                    <td>85</td><td>86</td>
+                    <td>87</td><td>88</td>
+                    <td>86</td><td>87</td>
+                    <td>88</td><td>89</td>
+                    <td>85.0</td>
+                    <td>88.0</td>
                 </tr>
                 <tr>
-                    <td>A3</td>
-                    <td>Bahasa Indonesia</td>
-                    <td class="grade-b">85</td>
-                    <td class="grade-b">86</td>
-                    <td class="grade-a">88</td>
-                    <td class="grade-a">89</td>
-                    <td class="grade-a">90</td>
-                    <td class="grade-a">91</td>
+                    <td>3</td>
+                    <td class="subject-name">Bahasa Indonesia</td>
+                    <td>82</td><td>84</td>
+                    <td>85</td><td>86</td>
+                    <td>87</td><td>88</td>
+                    <td>89</td><td>90</td>
+                    <td>90</td><td>91</td>
+                    <td>92</td><td>93</td>
+                    <td>88.0</td>
+                    <td>92.0</td>
                 </tr>
                 <tr>
-                    <td>A4</td>
-                    <td>Matematika</td>
-                    <td class="grade-b">84</td>
-                    <td class="grade-b">85</td>
-                    <td class="grade-b">86</td>
-                    <td class="grade-a">88</td>
-                    <td class="grade-a">89</td>
-                    <td class="grade-a">90</td>
+                    <td>4</td>
+                    <td class="subject-name">Bahasa Inggris</td>
+                    <td>75</td><td>77</td>
+                    <td>80</td><td>82</td>
+                    <td>83</td><td>84</td>
+                    <td>85</td><td>86</td>
+                    <td>87</td><td>88</td>
+                    <td>89</td><td>90</td>
+                    <td>84.0</td>
+                    <td>88.0</td>
                 </tr>
                 <tr>
-                    <td>A5</td>
-                    <td>Sejarah Indonesia</td>
-                    <td class="grade-a">87</td>
-                    <td class="grade-a">88</td>
-                    <td class="grade-a">89</td>
-                    <td class="grade-a">90</td>
-                    <td class="grade-a">88</td>
-                    <td class="grade-a">91</td>
+                    <td>5</td>
+                    <td class="subject-name">Matematika</td>
+                    <td>80</td><td>82</td>
+                    <td>83</td><td>84</td>
+                    <td>85</td><td>86</td>
+                    <td>87</td><td>88</td>
+                    <td>89</td><td>90</td>
+                    <td>91</td><td>92</td>
+                    <td>86.5</td>
+                    <td>90.0</td>
                 </tr>
                 <tr>
-                    <td>A6</td>
-                    <td>Bahasa Inggris</td>
-                    <td class="grade-b">86</td>
-                    <td class="grade-a">87</td>
-                    <td class="grade-a">88</td>
-                    <td class="grade-a">90</td>
-                    <td class="grade-a">91</td>
-                    <td class="grade-a">92</td>
+                    <td>6</td>
+                    <td class="subject-name">Sejarah Indonesia</td>
+                    <td>78</td><td>80</td>
+                    <td>81</td><td>82</td>
+                    <td>83</td><td>84</td>
+                    <td>85</td><td>86</td>
+                    <td>87</td><td>88</td>
+                    <td>89</td><td>90</td>
+                    <td>84.5</td>
+                    <td>88.0</td>
                 </tr>
-
-                <!-- Kelompok B: Mata Pelajaran Umum -->
-                <tr style="background-color: #f1f5f9;">
-                    <td colspan="8" style="font-weight: 700; color: #1e40af; padding: 10px;">KELOMPOK B - MATA PELAJARAN UMUM</td>
+                
+                <!-- Kelompok B (Wajib) -->
+                <tr>
+                    <td colspan="16" class="group-header">Kelompok B (Wajib)</td>
                 </tr>
                 <tr>
-                    <td>B1</td>
-                    <td>Seni Budaya</td>
-                    <td class="grade-a">88</td>
-                    <td class="grade-a">89</td>
-                    <td class="grade-a">90</td>
-                    <td class="grade-a">91</td>
-                    <td class="grade-empty">-</td>
-                    <td class="grade-empty">-</td>
+                    <td>7</td>
+                    <td class="subject-name">Seni Budaya</td>
+                    <td>82</td><td>84</td>
+                    <td>85</td><td>86</td>
+                    <td>87</td><td>88</td>
+                    <td>89</td><td>90</td>
+                    <td>91</td><td>92</td>
+                    <td>93</td><td>94</td>
+                    <td>88.5</td>
+                    <td>92.0</td>
                 </tr>
                 <tr>
-                    <td>B2</td>
-                    <td>Pendidikan Jasmani, Olahraga dan Kesehatan</td>
-                    <td class="grade-a">90</td>
-                    <td class="grade-a">91</td>
-                    <td class="grade-a">92</td>
-                    <td class="grade-a">93</td>
-                    <td class="grade-a">92</td>
-                    <td class="grade-a">94</td>
-                </tr>
-
-                <!-- Kelompok C1: Dasar Program Keahlian -->
-                <tr style="background-color: #f1f5f9;">
-                    <td colspan="8" style="font-weight: 700; color: #1e40af; padding: 10px;">KELOMPOK C1 - DASAR PROGRAM KEAHLIAN</td>
+                    <td>8</td>
+                    <td class="subject-name">Pendidikan Jasmani, Olahraga dan Kesehatan</td>
+                    <td>85</td><td>86</td>
+                    <td>87</td><td>88</td>
+                    <td>89</td><td>90</td>
+                    <td>91</td><td>92</td>
+                    <td>92</td><td>93</td>
+                    <td>94</td><td>95</td>
+                    <td>90.5</td>
+                    <td>93.0</td>
                 </tr>
                 <tr>
-                    <td>C1.1</td>
-                    <td>Simulasi dan Komunikasi Digital</td>
-                    <td class="grade-a">90</td>
-                    <td class="grade-a">91</td>
-                    <td class="grade-empty">-</td>
-                    <td class="grade-empty">-</td>
-                    <td class="grade-empty">-</td>
-                    <td class="grade-empty">-</td>
+                    <td>9</td>
+                    <td class="subject-name">Prakarya dan Kewirausahaan</td>
+                    <td>80</td><td>82</td>
+                    <td>83</td><td>84</td>
+                    <td>85</td><td>86</td>
+                    <td>87</td><td>88</td>
+                    <td>89</td><td>90</td>
+                    <td>91</td><td>92</td>
+                    <td>86.5</td>
+                    <td>90.0</td>
+                </tr>
+                
+                <!-- Kelompok C (Peminatan) -->
+                <tr>
+                    <td colspan="16" class="group-header">Kelompok C (Peminatan)</td>
                 </tr>
                 <tr>
-                    <td>C1.2</td>
-                    <td>Fisika</td>
-                    <td class="grade-b">84</td>
-                    <td class="grade-b">85</td>
-                    <td class="grade-empty">-</td>
-                    <td class="grade-empty">-</td>
-                    <td class="grade-empty">-</td>
-                    <td class="grade-empty">-</td>
+                    <td>10</td>
+                    <td class="subject-name">Pemrograman Dasar</td>
+                    <td>85</td><td>87</td>
+                    <td>88</td><td>89</td>
+                    <td>90</td><td>91</td>
+                    <td>92</td><td>93</td>
+                    <td>93</td><td>94</td>
+                    <td>95</td><td>96</td>
+                    <td>91.5</td>
+                    <td>94.0</td>
                 </tr>
                 <tr>
-                    <td>C1.3</td>
-                    <td>Kimia</td>
-                    <td class="grade-b">82</td>
-                    <td class="grade-b">83</td>
-                    <td class="grade-empty">-</td>
-                    <td class="grade-empty">-</td>
-                    <td class="grade-empty">-</td>
-                    <td class="grade-empty">-</td>
-                </tr>
-
-                <!-- Kelompok C2: Kompetensi Keahlian -->
-                <tr style="background-color: #f1f5f9;">
-                    <td colspan="8" style="font-weight: 700; color: #1e40af; padding: 10px;">KELOMPOK C2 - KOMPETENSI KEAHLIAN RPL</td>
+                    <td>11</td>
+                    <td class="subject-name">Basis Data</td>
+                    <td>83</td><td>85</td>
+                    <td>86</td><td>87</td>
+                    <td>88</td><td>89</td>
+                    <td>90</td><td>91</td>
+                    <td>92</td><td>93</td>
+                    <td>94</td><td>95</td>
+                    <td>89.5</td>
+                    <td>93.0</td>
                 </tr>
                 <tr>
-                    <td>C2.1</td>
-                    <td>Pemrograman Dasar</td>
-                    <td class="grade-a">92</td>
-                    <td class="grade-a">93</td>
-                    <td class="grade-a">94</td>
-                    <td class="grade-empty">-</td>
-                    <td class="grade-empty">-</td>
-                    <td class="grade-empty">-</td>
+                    <td>12</td>
+                    <td class="subject-name">Pemrograman Berorientasi Objek</td>
+                    <td>82</td><td>84</td>
+                    <td>85</td><td>86</td>
+                    <td>87</td><td>88</td>
+                    <td>89</td><td>90</td>
+                    <td>91</td><td>92</td>
+                    <td>93</td><td>94</td>
+                    <td>88.5</td>
+                    <td>92.0</td>
                 </tr>
                 <tr>
-                    <td>C2.2</td>
-                    <td>Dasar Design Grafis</td>
-                    <td class="grade-a">88</td>
-                    <td class="grade-a">89</td>
-                    <td class="grade-a">90</td>
-                    <td class="grade-empty">-</td>
-                    <td class="grade-empty">-</td>
-                    <td class="grade-empty">-</td>
+                    <td>13</td>
+                    <td class="subject-name">Pemrograman Web dan Mobile</td>
+                    <td>84</td><td>86</td>
+                    <td>87</td><td>88</td>
+                    <td>89</td><td>90</td>
+                    <td>91</td><td>92</td>
+                    <td>93</td><td>94</td>
+                    <td>95</td><td>96</td>
+                    <td>90.5</td>
+                    <td>94.0</td>
                 </tr>
                 <tr>
-                    <td>C2.3</td>
-                    <td>Sistem Komputer</td>
-                    <td class="grade-a">87</td>
-                    <td class="grade-a">88</td>
-                    <td class="grade-empty">-</td>
-                    <td class="grade-empty">-</td>
-                    <td class="grade-empty">-</td>
-                    <td class="grade-empty">-</td>
+                    <td>14</td>
+                    <td class="subject-name">Produk Kreatif dan Kewirausahaan</td>
+                    <td>81</td><td>83</td>
+                    <td>84</td><td>85</td>
+                    <td>86</td><td>87</td>
+                    <td>88</td><td>89</td>
+                    <td>90</td><td>91</td>
+                    <td>92</td><td>93</td>
+                    <td>87.5</td>
+                    <td>91.0</td>
                 </tr>
-                <tr>
-                    <td>C2.4</td>
-                    <td>Komputer dan Jaringan Dasar</td>
-                    <td class="grade-a">86</td>
-                    <td class="grade-a">87</td>
-                    <td class="grade-a">88</td>
-                    <td class="grade-empty">-</td>
-                    <td class="grade-empty">-</td>
-                    <td class="grade-empty">-</td>
+                
+                <!-- Summary Row -->
+                <tr style="font-weight: bold;">
+                    <td colspan="2">Jumlah</td>
+                    <td colspan="2">1143</td>
+                    <td colspan="2">1182</td>
+                    <td colspan="2">1208</td>
+                    <td colspan="2">1247</td>
+                    <td colspan="2">1268</td>
+                    <td colspan="2">1294</td>
+                    <td colspan="2">1237</td>
                 </tr>
-                <tr>
-                    <td>C2.5</td>
-                    <td>Pemrograman Berorientasi Objek</td>
-                    <td class="grade-empty">-</td>
-                    <td class="grade-empty">-</td>
-                    <td class="grade-a">91</td>
-                    <td class="grade-a">92</td>
-                    <td class="grade-a">93</td>
-                    <td class="grade-empty">-</td>
+                <tr style="font-weight: bold;">
+                    <td colspan="2">Rata-rata</td>
+                    <td colspan="2">81.6</td>
+                    <td colspan="2">84.4</td>
+                    <td colspan="2">86.3</td>
+                    <td colspan="2">89.1</td>
+                    <td colspan="2">90.6</td>
+                    <td colspan="2">92.4</td>
+                    <td colspan="2">88.4</td>
                 </tr>
-                <tr>
-                    <td>C2.6</td>
-                    <td>Basis Data</td>
-                    <td class="grade-empty">-</td>
-                    <td class="grade-empty">-</td>
-                    <td class="grade-a">90</td>
-                    <td class="grade-a">91</td>
-                    <td class="grade-a">92</td>
-                    <td class="grade-empty">-</td>
+                <tr style="font-weight: bold;">
+                    <td colspan="2">Indek Prestasi Kumulatif</td>
+                    <td colspan="14">3.28</td>
                 </tr>
-                <tr>
-                    <td>C2.7</td>
-                    <td>Pemrograman Web dan Perangkat Bergerak</td>
-                    <td class="grade-empty">-</td>
-                    <td class="grade-empty">-</td>
-                    <td class="grade-a">89</td>
-                    <td class="grade-a">90</td>
-                    <td class="grade-a">92</td>
-                    <td class="grade-a">93</td>
-                </tr>
-                <tr>
-                    <td>C2.8</td>
-                    <td>Produk Kreatif dan Kewirausahaan</td>
-                    <td class="grade-empty">-</td>
-                    <td class="grade-empty">-</td>
-                    <td class="grade-empty">-</td>
-                    <td class="grade-a">88</td>
-                    <td class="grade-a">90</td>
-                    <td class="grade-a">91</td>
-                </tr>
-                <tr>
-                    <td>C2.9</td>
-                    <td>Praktik Kerja Lapangan (PKL)</td>
-                    <td class="grade-empty">-</td>
-                    <td class="grade-empty">-</td>
-                    <td class="grade-empty">-</td>
-                    <td class="grade-empty">-</td>
-                    <td class="grade-a">95</td>
-                    <td class="grade-empty">-</td>
-                </tr>
-                <tr>
-                    <td>C2.10</td>
-                    <td>Uji Kompetensi Keahlian</td>
-                    <td class="grade-empty">-</td>
-                    <td class="grade-empty">-</td>
-                    <td class="grade-empty">-</td>
-                    <td class="grade-empty">-</td>
-                    <td class="grade-empty">-</td>
-                    <td class="grade-a">96</td>
+                <tr style="font-weight: bold;">
+                    <td colspan="2">Predikat</td>
+                    <td colspan="14">Sangat Memuaskan</td>
                 </tr>
             </tbody>
         </table>
-
-        <!-- Summary Section -->
-        <div class="summary-section">
-            <!-- Semester GPA -->
-            <div class="summary-card">
-                <h3>Rata-rata Nilai Per Semester</h3>
-                <div class="semester-list">
-                    <div class="semester-item">
-                        <span class="semester-name">Semester 1</span>
-                        <span class="semester-gpa">87.3</span>
-                    </div>
-                    <div class="semester-item">
-                        <span class="semester-name">Semester 2</span>
-                        <span class="semester-gpa">88.1</span>
-                    </div>
-                    <div class="semester-item">
-                        <span class="semester-name">Semester 3</span>
-                        <span class="semester-gpa">89.5</span>
-                    </div>
-                    <div class="semester-item">
-                        <span class="semester-name">Semester 4</span>
-                        <span class="semester-gpa">90.2</span>
-                    </div>
-                    <div class="semester-item">
-                        <span class="semester-name">Semester 5</span>
-                        <span class="semester-gpa">91.4</span>
-                    </div>
-                    <div class="semester-item">
-                        <span class="semester-name">Semester 6</span>
-                        <span class="semester-gpa">92.8</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Cumulative Average -->
-            <div class="summary-card cumulative-card">
-                <h3>Ringkasan Kelulusan</h3>
-                <div class="cumulative-value">
-                    <div class="value">89.88</div>
-                    <div class="label">Rata-rata Nilai Akhir</div>
-                </div>
-                <div class="achievement">
-                    <div class="achievement-label">Predikat Kelulusan</div>
-                    <div class="achievement-value">SANGAT MEMUASKAN</div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Legend -->
-        <div class="legend">
-            <h4>KETERANGAN NILAI:</h4>
-            <div class="legend-grid">
-                <div>91 - 100 = Sangat Baik (A)</div>
-                <div>81 - 90 = Baik (B)</div>
-                <div>71 - 80 = Cukup (C)</div>
-                <div>≤ 70 = Kurang (D)</div>
-                <div>- = Belum diambil</div>
-            </div>
-        </div>
-
-        <!-- Print Button -->
-        <!-- <button class="print-button" onclick="window.print()">🖨️ Cetak Transkrip</button> -->
-
-        <!-- Signature (only visible when printed) -->
-        <!-- <div class="signature-section">
-            <p style="margin-bottom: 5px;">Jakarta, <span id="currentDate"></span></p>
-            <p style="margin-bottom: 60px;">Kepala Sekolah,</p>
-            <div class="signature-box">
-                <div class="signature-space"></div>
-                <div class="signature-name">Drs. Budi Santoso, M.Pd</div>
-                <div style="font-size: 13px; color: #64748b; margin-top: 5px;">NIP. 197001011995031001</div>
-            </div>
-        </div> -->
-    </div>
-
-<script>
-    // Wait for document to fully load before executing
-    window.onload = function() {
-        // Set current date for signature
-        const months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 
-                       'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
-        const today = new Date();
-        const dateString = today.getDate() + ' ' + months[today.getMonth()] + ' ' + today.getFullYear();
         
-        // Check if element exists before setting content
-        const currentDateElement = document.getElementById('currentDate');
-        if (currentDateElement) {
-            currentDateElement.textContent = dateString;
-        }
-
-        // Add small delay before printing to ensure content is fully rendered
-        setTimeout(function() {
-            window.print();
-        }, 500);
-    }
-</script>
+        <!-- Footer Section -->
+        <div class="footer-section">
+            <div class="legend">
+                <p><strong>Keterangan:</strong></p>
+                <table>
+                    <tr>
+                        <td>P</td>
+                        <td>:</td>
+                        <td>Nilai Pengetahuan</td>
+                        <td>IPK</td>
+                        <td>:</td>
+                        <td>Indek Prestasi Kumulatif</td>
+                    </tr>
+                    <tr>
+                        <td>K</td>
+                        <td>:</td>
+                        <td>Nilai Keterampilan</td>
+                        <td>Predikat</td>
+                        <td>:</td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>AS</td>
+                        <td>:</td>
+                        <td>Nilai Akhir Semester</td>
+                        <td>93 - 100</td>
+                        <td>:</td>
+                        <td>Sangat Memuaskan</td>
+                    </tr>
+                    <tr>
+                        <td>NGPA</td>
+                        <td>:</td>
+                        <td>Kriteria Ketuntasan Minimal</td>
+                        <td>84 - 92</td>
+                        <td>:</td>
+                        <td>Memuaskan</td>
+                    </tr>
+                    <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td>75 - 83</td>
+                        <td>:</td>
+                        <td>Cukup Memuaskan</td>
+                    </tr>
+                    <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td>< 75</td>
+                        <td>:</td>
+                        <td>Kurang Memuaskan</td>
+                    </tr>
+                </table>
+            </div>
+            
+            <div class="signature">
+                <p>Bandung, 25 Juni 2023</p>
+                <p><strong>Kepala Sekolah,</strong></p>
+                <div class="stamp-area">
+                    <div style="width: 120px; height: 120px; border: 2px dashed #999; border-radius: 50%; margin: 10px auto; display: flex; align-items: center; justify-content: center; font-size: 9pt;">
+                        [CAP SEKOLAH]
+                    </div>
+                </div>
+                <div style="margin-top: 10px;">
+                    <div class="signature-space" style="min-width: 180px; margin-bottom: 5px;"></div>
+                    <p><strong>Drs. Supardi, M.Pd.</strong></p>
+                    <p>NIP. 197008182005021010</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- QR Code Section -->
+        <div class="qr-code">
+            <div class="qr-placeholder" style="display: inline-block; vertical-align: top;"></div>
+        </div>
+        
+        <!-- Note -->
+        <div class="note">
+            <p><strong>Catatan:</strong></p>
+            <p>Transkrip nilai ini dicetak/generated tanpa tanda tangan oleh sistem informasi akademik peserta didik</p>
+        </div>
+    </div>
 </body>
 </html>

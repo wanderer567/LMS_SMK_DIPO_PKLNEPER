@@ -594,7 +594,7 @@ if (isset($_SESSION['id'])) {
           } elseif ($_GET[view] == 'transkrip_nilai') {
             // cek_session_admin();
             echo "<div class='row'>";
-            include "raport/raport_arsip_cetak.php";
+            include "application/raport/raport_arsip_cetak.php";
             echo "</div>";
           } elseif ($_GET[view] == 'raport_arsip') {
             // cek_session_admin();

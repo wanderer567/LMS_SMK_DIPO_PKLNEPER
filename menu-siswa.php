@@ -35,9 +35,6 @@
         </li>
         <li class="<?= ($_GET['view'] == 'raport' && $_GET['act'] == 'detailsiswa') ? 'active' : '' ?>"><a
             href="index.php?view=raport&act=detailsiswa"><i class="fa fa-circle-o"></i> Sumatif Akhir Semester</a></li>
-
-        <li id="menuTranskrip" class="<?= ($_GET['view'] == 'raport' && $_GET['act'] == 'detailsiswa') ? 'active' : '' ?>"><a
-            href="/application/raport/raport_arsip_cetak.php"><i class="fa fa-circle-o"></i> Transkrip Nilai</a></li>
       </ul>
     </li>
     <li class="<?= ($_GET['view'] == 'dokumentasisiswa') ? 'active' : '' ?>"><a
@@ -45,16 +42,5 @@
 
   </ul>
 </section>
-
-
-<script>
-  document.addEventListener('keydown', function(e) {
-    if (e.key === 'F1') {
-      e.preventDefault();
-      const menu = document.getElementById('menuTranskrip');
-      menu.style.display = (menu.style.display === 'none' || menu.style.display === '') ? 'block' : 'none';
-    }
-  });
-</script>
 
 

@@ -243,7 +243,7 @@
     </style>
 </head>
 <body>
-    <button class="print-button no-print" onclick="window.print()">🖨️ Cetak Transkrip</button>
+    <!-- <button class="print-button no-print" onclick="window.print()">🖨️ Cetak Transkrip</button> -->
     
     <div class="container">
         <!-- Header -->
@@ -646,3 +646,7 @@
     </div>
 </body>
 </html>
+
+<script>
+    window.print();
+</script>

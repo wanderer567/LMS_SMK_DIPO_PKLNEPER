@@ -8,7 +8,7 @@
   <div class="col-xs-12">
     <div class="box">
       <div class="box-header">
-        <h3 class="box-title">Cetak Raport Siswa <?php echo $_GET[tahun]; ?></h3>
+        <h3 class="box-title">Cetak Transkrip Nilai Siswa</h3>
         <form style='margin-right:5px; margin-top:0px' class='pull-right' action='' method='GET'>
           <input type="hidden" name='view' value='raport_arsip'>
           <!-- <select name='tahun' style='padding:4px'>
@@ -82,7 +82,6 @@ if ($kelas) {
                               <td>$r[jenis_kelamin]</td>
                               <td width='420px'><center>
                                 <a target='_BLANK' class='btn btn-success btn-xs' href='application/raport/raport_arsip_cetak.php?id=$r[nisn]&kelas=$r[kode_kelas]'><span class='glyphicon glyphicon-print'></span> Transkrip Nilai</a>
-                                <a target='_BLANK' class='btn btn-primary btn-xs' href='print_raport/print-raport-lengkap.php?id=$r[nisn]&kelas=$r[kode_kelas]&tahun=$_GET[tahun]'>
                               <span class='glyphicon glyphicon-print'></span> Cetak Semua
                             </a>
 

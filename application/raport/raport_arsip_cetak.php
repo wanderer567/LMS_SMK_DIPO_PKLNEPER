@@ -252,12 +252,12 @@
                 [LOGO<br>PROVINSI]
             </div>
             <div class="header-text">
-                <h1>PEMERINTAH PROVINSI JAWA BARAT</h1>
+                <h1>PEMERINTAH PROVINSI JAWA TENGAH</h1>
                 <h1>DINAS PENDIDIKAN DAN KEBUDAYAAN</h1>
                 <h2>UNIT PELAKSANA TEKNIS</h2>
-                <h1>SMK NEGERI 1 BANDUNG</h1>
+                <h1>SMK ISLAM DIPONEGORO</h1>
                 <p>Jalan Wastukencana No. 3 Telp. (022) 4231189 Fax. (022) 4231189</p>
-                <p>Website: https://www.smkn1bandung.sch.id</p>
+                <p>Website: https://www.smkdiponegoro.sch.id</p>
                 <p>Email: info@smkn1bandung.sch.id</p>
             </div>
             <div class="logo">

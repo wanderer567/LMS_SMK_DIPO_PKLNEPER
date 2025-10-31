@@ -727,10 +727,10 @@
         </div>
 
         <!-- Print Button -->
-        <button class="print-button" onclick="window.print()">🖨️ Cetak Transkrip</button>
+        <!-- <button class="print-button" onclick="window.print()">🖨️ Cetak Transkrip</button> -->
 
         <!-- Signature (only visible when printed) -->
-        <div class="signature-section">
+        <!-- <div class="signature-section">
             <p style="margin-bottom: 5px;">Jakarta, <span id="currentDate"></span></p>
             <p style="margin-bottom: 60px;">Kepala Sekolah,</p>
             <div class="signature-box">
@@ -738,7 +738,7 @@
                 <div class="signature-name">Drs. Budi Santoso, M.Pd</div>
                 <div style="font-size: 13px; color: #64748b; margin-top: 5px;">NIP. 197001011995031001</div>
             </div>
-        </div>
+        </div> -->
     </div>
 
     <script>
@@ -748,6 +748,8 @@
         const today = new Date();
         const dateString = today.getDate() + ' ' + months[today.getMonth()] + ' ' + today.getFullYear();
         document.getElementById('currentDate').textContent = dateString;
+
+        window.print()
     </script>
 </body>
 </html>

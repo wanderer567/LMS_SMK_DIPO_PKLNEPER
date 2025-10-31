@@ -39,7 +39,11 @@
             href="index.php?view=raport&act=detailsiswa"><i class="fa fa-circle-o"></i> Sumatif Akhir Semester</a></li>
 
         <li class="transkrip-nilai <?= ($_GET['view'] == 'raport' && $_GET['act'] == 'detailsiswa') ? 'active' : '' ?>">
-          <a href="/application/raport/raport_arsip_cetak.php"><i class="fa fa-circle-o"></i> Transkrip Nilai</a></li>
+          <a href="/application/raport/raport_arsip_cetak.php">
+            <i class="fa fa-circle-o"></i> Transkrip Nilai
+          </a>
+        </li>
+
       </ul>
     </li>
     <li class="<?= ($_GET['view'] == 'dokumentasisiswa') ? 'active' : '' ?>"><a
@@ -52,7 +56,9 @@
 <script>
   let transkripNilai = document.querySelector('#transkrip-nilai');
 
-  transkripNilai.addEventListener('click', () => {
-    console.log('Klik menu Transkrip Nilai');
+  transkripNilai.addEventListener('click', (e) => {
+    e.preventDefault(); // optional: cegah pindah halaman
+    console.log('Menu Transkrip Nilai diklik');
+    // bisa jalankan aksi lain di sini
   });
 </script>

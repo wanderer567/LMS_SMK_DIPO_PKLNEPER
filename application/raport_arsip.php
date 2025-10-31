@@ -81,11 +81,7 @@ if ($kelas) {
                               <td>$r[nama]</td>
                               <td>$r[jenis_kelamin]</td>
                               <td width='420px'><center>
-                                <a target='_BLANK' class='btn btn-success btn-xs' href='print_raport/print-hal.php?id=$r[nisn]&kelas=$r[kode_kelas]&tahun=$_GET[tahun]'><span class='glyphicon glyphicon-print'></span> Cover</a>
-                                <a target='_BLANK' class='btn btn-success btn-xs' href='print_raport/print-hal1.php?id=$r[nisn]&kelas=$r[kode_kelas]&tahun=$_GET[tahun]'><span class='glyphicon glyphicon-print'></span> Hal 1</a>
-                                <a target='_BLANK' class='btn btn-success btn-xs' href='print_raport/print-hal2.php?id=$r[nisn]&kelas=$r[kode_kelas]&tahun=$_GET[tahun]'><span class='glyphicon glyphicon-print'></span> Hal 2</a>
-                                <a target='_BLANK' class='btn btn-success btn-xs' href='print_raport/print-hal4.php?id=$r[nisn]&kelas=$r[kode_kelas]&tahun=$_GET[tahun]'><span class='glyphicon glyphicon-print'></span> Hal 3</a>
-                                <a target='_BLANK' class='btn btn-success btn-xs' href='print_raport/print-hal6.php?id=$r[nisn]&kelas=$r[kode_kelas]&tahun=$_GET[tahun]'><span class='glyphicon glyphicon-print'></span> Hal 4</a>
+                                <a target='_BLANK' class='btn btn-success btn-xs' href='application/raport/raport_arsip_cetak.php?id=$r[nisn]&kelas=$r[kode_kelas]'><span class='glyphicon glyphicon-print'></span> Transkrip Nilai</a>
                                 <a target='_BLANK' class='btn btn-primary btn-xs' href='print_raport/print-raport-lengkap.php?id=$r[nisn]&kelas=$r[kode_kelas]&tahun=$_GET[tahun]'>
                               <span class='glyphicon glyphicon-print'></span> Cetak Semua
                             </a>

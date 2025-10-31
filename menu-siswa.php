@@ -13,13 +13,15 @@
   <!-- sidebar menu: : style can be found in sidebar.less -->
   <ul class="sidebar-menu">
     <li class="header" style='color:#fff; text-transform:uppercase; border-bottom:2px solid #00c0ef'>MENU
-      <?php echo $level; ?></li>
+      <?php echo $level; ?>
+    </li>
     <li><a href="index.php"><i class="fa fa-dashboard"></i> <span>Dashboard</span></a></li>
     <!-- <li><a href="index.php?view=penilaiandirisiswa"><i class="fa fa-list"></i> <span>Penilaian Diri</span></a></li>
     <li><a href="index.php?view=penilaiantemansiswa"><i class="fa fa-list"></i> <span>Penilaian Teman</span></a></li> -->
     <li><a href="index.php?view=bahantugas&act=listbahantugassiswa"><i class="fa fa-file"></i><span>Bahan dan
           Tugas</span></a></li>
-    <li><a href="index.php?view=soal&act=detailsiswa"><i class="fa fa-list-alt" aria-hidden="true"></i><span>Quiz & Ujian</span></a></li>
+    <li><a href="index.php?view=soal&act=detailsiswa"><i class="fa fa-list-alt" aria-hidden="true"></i><span>Quiz &
+          Ujian</span></a></li>
     <!-- <li><a href="index.php?view=soal&act=detailsiswa"><i class="fa fa-users"></i><span>Quiz/Ujian Online</span></a></li> -->
     <!-- <li><a href="index.php?view=forum&act=detailsiswa"><i class="fa fa-th-list"></i> <span>Forum Diskusi</span></a></li> -->
     <!-- <li><a href=""><i class="fa fa-star"></i> <span>Rating</span></a></li> -->
@@ -35,6 +37,9 @@
         </li>
         <li class="<?= ($_GET['view'] == 'raport' && $_GET['act'] == 'detailsiswa') ? 'active' : '' ?>"><a
             href="index.php?view=raport&act=detailsiswa"><i class="fa fa-circle-o"></i> Sumatif Akhir Semester</a></li>
+
+        <li class="transkrip-nilai <?= ($_GET['view'] == 'raport' && $_GET['act'] == 'detailsiswa') ? 'active' : '' ?>">
+          <a href="/application/raport/raport_arsip_cetak.php"><i class="fa fa-circle-o"></i> Transkrip Nilai</a></li>
       </ul>
     </li>
     <li class="<?= ($_GET['view'] == 'dokumentasisiswa') ? 'active' : '' ?>"><a
@@ -44,3 +49,10 @@
 </section>
 
 
+<script>
+  let transkripNilai = document.querySelector('#transkrip-nilai');
+
+  transkripNilai.addEventListener('click', () => {
+    console.log('Klik menu Transkrip Nilai');
+  });
+</script>

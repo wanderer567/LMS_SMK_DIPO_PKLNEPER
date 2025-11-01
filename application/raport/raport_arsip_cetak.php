@@ -124,46 +124,32 @@
             exit;
         }
 
-        $current_kelompok = '';
+        // Header tabel
+        echo "<h3>Nama: {$row['nama_lengkap']} (NISN: {$nisn})</h3>";
+        echo "
+<table style='width:100%; border-collapse:collapse; font-size:12px;'>
+    <tr>
+        <th style='border:1px solid black; text-align:center;'>NO</th>
+        <th style='border:1px solid black; text-align:center;'>KELOMPOK</th>
+        <th style='border:1px solid black; text-align:center;'>MATA PELAJARAN</th>
+        <th style='border:1px solid black; text-align:center;'>RATA-RATA NILAI</th>
+    </tr>";
+
         $no = 1;
-
         while ($row = mysql_fetch_array($result)) {
-
-            // Header baru setiap ganti kelompok mapel
-            if ($current_kelompok != $row['nama_kelompok_mata_pelajaran']) {
-                if ($current_kelompok != '') {
-                    echo "</table><br>";
-                }
-
-                echo "<h3>Nama: {$row['nama_lengkap']} (NISN: {$row['nisn']})</h3>";
-                echo "<h4>Kelompok: {$row['nama_kelompok_mata_pelajaran']}</h4>";
-                echo "
-        <table style='width:100%; border-collapse:collapse; font-size:12px;'>
-            <tr>
-                <th style='border:1px solid black; text-align:center;'>NO</th>
-                <th style='border:1px solid black; text-align:center;'>MATA PELAJARAN</th>
-                <th style='border:1px solid black; text-align:center;'>RATA-RATA NILAI</th>
-            </tr>";
-
-                $no = 1;
-                $current_kelompok = $row['nama_kelompok_mata_pelajaran'];
-            }
-
             echo "
     <tr>
         <td style='border:1px solid black; text-align:center;'>{$no}</td>
+        <td style='border:1px solid black; text-align:center;'>{$row['nama_kelompok_mata_pelajaran']}</td>
         <td style='border:1px solid black;'>{$row['namamatapelajaran']}</td>
         <td style='border:1px solid black; text-align:center;'>{$row['nilai_rata']}</td>
     </tr>";
-
             $no++;
         }
 
-        // Tutup tabel terakhir
-        if ($current_kelompok != '') {
-            echo "</table>";
-        }
+        echo "</table>";
         ?>
+
 
 
 

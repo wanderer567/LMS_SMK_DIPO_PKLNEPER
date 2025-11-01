@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Transkip Nilai - SMK Islam Diponegoro Losari</title>
+  <title>Transkrip Nilai - SMK Islam Diponegoro Losari</title>
   <style>
     * {
       margin: 0;
@@ -13,9 +13,9 @@
 
     body {
       font-family: "Times New Roman", Times, serif;
-      padding: 40px;
       background: white;
       color: black;
+      padding: 35px;
     }
 
     .container {
@@ -27,37 +27,33 @@
     /* === HEADER === */
     .header {
       text-align: center;
-      margin-bottom: 20px;
-      border-bottom: 3px solid black;
-      padding-bottom: 15px;
+      border-bottom: 2.5px solid black;
+      padding-bottom: 10px;
+      margin-bottom: 15px;
     }
 
     .header-content {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 20px;
+      gap: 18px;
     }
 
     .logo {
-      width: 80px;
+      width: 75px;
       height: auto;
     }
 
-    .header-text {
-      text-align: center;
-    }
-
     .header-text h2 {
-      font-size: 18px;
+      font-size: 17px;
       font-weight: bold;
-      margin: 2px 0;
+      margin: 1px 0;
     }
 
     .header-text h3 {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: bold;
-      margin: 2px 0;
+      margin: 1px 0;
     }
 
     .header-text p {
@@ -68,14 +64,14 @@
     /* === TITLE === */
     .title {
       text-align: center;
-      margin: 25px 0;
+      margin: 18px 0;
     }
 
     .title h1 {
-      font-size: 18px;
+      font-size: 17px;
       font-weight: bold;
       text-decoration: underline;
-      margin-bottom: 5px;
+      margin-bottom: 3px;
     }
 
     .title p {
@@ -84,17 +80,23 @@
 
     /* === STUDENT INFO === */
     .student-info {
-      margin: 20px 0;
+      margin: 10px 0 18px;
       font-size: 13px;
-      line-height: 1.8;
+      line-height: 1.4;
     }
 
     .student-info table {
       width: 100%;
+      border-collapse: collapse;
+    }
+
+    .student-info td {
+      padding: 1px 4px;
+      vertical-align: top;
     }
 
     .student-info td:first-child {
-      width: 220px;
+      width: 200px;
     }
 
     .student-info td:nth-child(2) {
@@ -138,8 +140,7 @@
       font-weight: bold;
       text-align: left;
       border: none;
-      padding-top: 6px;
-      padding-bottom: 4px;
+      padding: 5px 0 3px;
     }
 
     .summary td {
@@ -149,7 +150,7 @@
 
     /* === SIGNATURE === */
     .signature-section {
-      margin-top: 50px;
+      margin-top: 45px;
       display: flex;
       justify-content: space-between;
       font-size: 13px;
@@ -161,7 +162,7 @@
     }
 
     .signature-space {
-      height: 60px;
+      height: 55px;
     }
 
     .underline {
@@ -180,20 +181,20 @@
     <!-- HEADER -->
     <div class="header">
       <div class="header-content">
-        <img src="/logo-sekolah.jpg" alt="Logo" class="logo">
+        <img src="/logo-sekolah.jpg" alt="Logo Sekolah" class="logo">
         <div class="header-text">
           <h2>YAYASAN WAKAF ISLAM DIPONEGORO</h2>
           <h3>YWID SMK ISLAM DIPONEGORO LOSARI</h3>
-          <p>Jln. Jendral Sudirman No. 34 Telp.(0231) 8835558 Losari – Brebes 52255</p>
-          <p>Email : smki.diponegoro@gmail.com Website : smkisdip.mysch.id</p>
-          <p>NPSN : 69968899 NSS : 402032910097</p>
+          <p>Jln. Jendral Sudirman No. 34 Telp. (0231) 8835558 Losari – Brebes 52255</p>
+          <p>Email: smki.diponegoro@gmail.com | Website: smkisdip.mysch.id</p>
+          <p>NPSN: 69968899 | NSS: 402032910097</p>
         </div>
       </div>
     </div>
 
     <!-- TITLE -->
     <div class="title">
-      <h1>TRANSKIP NILAI</h1>
+      <h1>TRANSKRIP NILAI</h1>
       <p>Nomor 400.3.14.5/125/SMKID/VI/2025</p>
     </div>
 
@@ -212,7 +213,7 @@
       </table>
     </div>
 
-    <!-- NILAI -->
+    <!-- TABLE NILAI -->
     <table>
       <tr>
         <th>NO</th>

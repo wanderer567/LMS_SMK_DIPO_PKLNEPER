@@ -95,21 +95,22 @@
         mysql_query("SET SESSION sql_mode = (SELECT REPLACE(@@sql_mode, 'ONLY_FULL_GROUP_BY', ''))");
 
         // Ambil semua mapel
-        $query = "SELECT 
-            s.*,
-            mp.kode_pelajaran,
-            mp.namamatapelajaran,
-            km.nama_kelompok_mata_pelajaran,
-            km.jenis_kelompok_mata_pelajaran,
-            ROUND(AVG(np.nilai_akhir), 0) AS nilai_rata
-        FROM rb_nilai_pengetahuan AS np
-        JOIN rb_jadwal_pelajaran AS jp ON np.kodejdwl = jp.kodejdwl
-        JOIN rb_mata_pelajaran AS mp ON jp.kode_pelajaran = mp.kode_pelajaran
-        JOIN rb_kelompok_mata_pelajaran AS km ON mp.id_kelompok_mata_pelajaran = km.id_kelompok_mata_pelajaran
-        JOIN rb_siswa AS s ON np.nisn = s.nisn
-        WHERE s.nisn = '$nisn'
-        GROUP BY mp.kode_pelajaran
-        ORDER BY km.jenis_kelompok_mata_pelajaran ASC, mp.namamatapelajaran ASC
+        $query = "
+SELECT 
+    s.*,
+    mp.kode_pelajaran,
+    mp.namamatapelajaran,
+    km.nama_kelompok_mata_pelajaran,
+    km.jenis_kelompok_mata_pelajaran,
+    ROUND(AVG(np.nilai_akhir), 0) AS nilai_rata
+FROM rb_nilai_pengetahuan AS np
+JOIN rb_jadwal_pelajaran AS jp ON np.kodejdwl = jp.kodejdwl
+JOIN rb_mata_pelajaran AS mp ON jp.kode_pelajaran = mp.kode_pelajaran
+JOIN rb_kelompok_mata_pelajaran AS km ON mp.id_kelompok_mata_pelajaran = km.id_kelompok_mata_pelajaran
+JOIN rb_siswa AS s ON np.nisn = s.nisn
+WHERE s.nisn = '$nisn'
+GROUP BY mp.kode_pelajaran
+ORDER BY km.jenis_kelompok_mata_pelajaran ASC, mp.namamatapelajaran ASC
 ";
 
         $result = mysql_query($query);
@@ -137,28 +138,49 @@
 
         $no = 1;
         $current_kelompok = '';
+        $muatan_lokal = [];
         $kejuruan = [];
 
-        // Pisahkan mapel Kejuruan, lainnya langsung tampil
+        // Pisahkan Kejuruan dan Muatan Lokal
         while ($row = mysql_fetch_array($result)) {
             if ($row['nama_kelompok_mata_pelajaran'] == 'Kejuruan') {
                 $kejuruan[] = $row;
-                continue;
-            }
+            } elseif ($row['nama_kelompok_mata_pelajaran'] == 'Muatan Lokal') {
+                $muatan_lokal[] = $row;
+            } else {
+                // tampil langsung kelompok umum
+                if ($current_kelompok != $row['nama_kelompok_mata_pelajaran']) {
+                    echo "<tr>
+            <td colspan='3' style='border:1px solid black; background:#eee; font-weight:bold;'>{$row['jenis_kelompok_mata_pelajaran']}. {$row['nama_kelompok_mata_pelajaran']}</td>
+          </tr>";
+                    $current_kelompok = $row['nama_kelompok_mata_pelajaran'];
+                }
 
-            // Header kelompok baru
-            if ($current_kelompok != $row['nama_kelompok_mata_pelajaran']) {
                 echo "<tr>
-        <td colspan='3' style='border:1px solid black; background:#eee; font-weight:bold;'>{$row['jenis_kelompok_mata_pelajaran']}. {$row['nama_kelompok_mata_pelajaran']}</td>
-      </tr>";
-                $current_kelompok = $row['nama_kelompok_mata_pelajaran'];
+            <td style='border:1px solid black; text-align:center;'>{$no}</td>
+            <td style='border:1px solid black;'>{$row['namamatapelajaran']}</td>
+            <td style='border:1px solid black; text-align:center;'>{$row['nilai_rata']}</td>
+          </tr>";
+                $no++;
             }
+        }
 
+        // Tambahkan Muatan Lokal sebagai sub-item Umum
+        if (!empty($muatan_lokal)) {
             echo "<tr>
         <td style='border:1px solid black; text-align:center;'>{$no}</td>
-        <td style='border:1px solid black;'>{$row['namamatapelajaran']}</td>
-        <td style='border:1px solid black; text-align:center;'>{$row['nilai_rata']}</td>
-      </tr>";
+        <td colspan='2' style='border:1px solid black; font-weight:bold; padding-left:15px;'>Muatan Lokal</td>
+    </tr>";
+
+            $sub_no = 'a';
+            foreach ($muatan_lokal as $ml) {
+                echo "<tr>
+            <td style='border:1px solid black; text-align:center;'>&nbsp;</td>
+            <td style='border:1px solid black; padding-left:30px;'>{$sub_no}. {$ml['namamatapelajaran']}</td>
+            <td style='border:1px solid black; text-align:center;'>{$ml['nilai_rata']}</td>
+        </tr>";
+                $sub_no++;
+            }
             $no++;
         }
 
@@ -184,6 +206,7 @@
 
         echo "</table>";
         ?>
+
 
 
 

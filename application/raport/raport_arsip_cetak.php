@@ -91,6 +91,9 @@
             echo "<p style='color:red;'>NISN tidak ditemukan di URL.</p>";
             exit;
         }
+        
+        mysql_query("SET SESSION sql_mode = (SELECT REPLACE(@@sql_mode, 'ONLY_FULL_GROUP_BY', ''))");
+
 
         // Query ambil data nilai untuk NISN tersebut
         $query = "SELECT * FROM rb_nilai_pengetahuan AS np

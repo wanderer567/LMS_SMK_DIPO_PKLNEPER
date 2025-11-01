@@ -91,7 +91,7 @@
             echo "<p style='color:red;'>NISN tidak ditemukan di URL.</p>";
             exit;
         }
-        
+
         mysql_query("SET SESSION sql_mode = (SELECT REPLACE(@@sql_mode, 'ONLY_FULL_GROUP_BY', ''))");
 
 
@@ -148,8 +148,8 @@
             echo "
             <tr>
                 <td style='border:1px solid black; text-align:center;'>{$no}</td>
-                <td style='border:1px solid black;'>{$row['nama_pelajaran']}</td>
-                <td style='border:1px solid black; text-align:center;'>{$row['nilai_rata']}</td>
+                <td style='border:1px solid black;'>{$row['namamatapelajaran']}</td>
+                <td style='border:1px solid black; text-align:center;'>{$row['nilai_akhir']}</td>
             </tr>
             ";
 

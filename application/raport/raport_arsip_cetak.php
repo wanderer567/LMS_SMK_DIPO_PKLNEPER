@@ -119,8 +119,7 @@
                 WHERE s.nisn = '$nisn'
                 GROUP BY s.nisn, jp.id_tahun_akademik, km.id_kelompok_mata_pelajaran, mp.kode_pelajaran
                 HAVING jumlah_mapel = 6
-                ORDER BY jp.id_tahun_akademik, km.nama_kelompok_mata_pelajaran, mp.namamatapelajaran
-;
+                ORDER BY jp.id_tahun_akademik, km.nama_kelompok_mata_pelajaran, mp.namamatapelajaran";
 
         $result = mysql_query($query);
 

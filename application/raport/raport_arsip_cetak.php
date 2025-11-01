@@ -86,17 +86,14 @@
         <?php
         include "../../config/koneksi.php";
 
-        // Ambil NISN dari URL
         $nisn = isset($_GET['id']) ? mysql_real_escape_string($_GET['id']) : '';
         if (empty($nisn)) {
             echo "<p style='color:red;'>NISN tidak ditemukan di URL.</p>";
             exit;
         }
 
-        // Hilangkan mode ONLY_FULL_GROUP_BY
         mysql_query("SET SESSION sql_mode = (SELECT REPLACE(@@sql_mode, 'ONLY_FULL_GROUP_BY', ''))");
 
-        // Ambil rata-rata nilai akhir per mata pelajaran untuk seluruh tahun akademik
         $query = "SELECT 
                 s.*,
                 mp.kode_pelajaran,
@@ -124,31 +121,45 @@
             exit;
         }
 
-        // Header tabel
-        echo "<h3>Nama: {$row['nama_lengkap']} (NISN: {$nisn})</h3>";
-        echo "
-<table style='width:100%; border-collapse:collapse; font-size:12px;'>
+        // Ambil nama siswa dari baris pertama
+        $first_row = mysql_fetch_array($result);
+        echo "<h3>Nama: {$first_row['nama_lengkap']} (NISN: {$first_row['nisn']})</h3>";
+
+        // Buat tabel
+        echo "<table style='width:100%; border-collapse:collapse; font-size:12px;'>
     <tr>
         <th style='border:1px solid black; text-align:center;'>NO</th>
-        <th style='border:1px solid black; text-align:center;'>KELOMPOK</th>
         <th style='border:1px solid black; text-align:center;'>MATA PELAJARAN</th>
         <th style='border:1px solid black; text-align:center;'>RATA-RATA NILAI</th>
     </tr>";
 
+        // Set ulang pointer hasil query
+        mysql_data_seek($result, 0);
+
+        $current_kelompok = '';
         $no = 1;
+
         while ($row = mysql_fetch_array($result)) {
-            echo "
-    <tr>
-        <td style='border:1px solid black; text-align:center;'>{$no}</td>
-        <td style='border:1px solid black; text-align:center;'>{$row['nama_kelompok_mata_pelajaran']}</td>
-        <td style='border:1px solid black;'>{$row['namamatapelajaran']}</td>
-        <td style='border:1px solid black; text-align:center;'>{$row['nilai_rata']}</td>
-    </tr>";
+
+            // Jika kelompok baru, tambahkan baris header kelompok
+            if ($current_kelompok != $row['nama_kelompok_mata_pelajaran']) {
+                echo "<tr>
+                <td colspan='3' style='border:1px solid black; background:#eee; font-weight:bold;'>Kelompok: {$row['nama_kelompok_mata_pelajaran']}</td>
+              </tr>";
+                $current_kelompok = $row['nama_kelompok_mata_pelajaran'];
+            }
+
+            echo "<tr>
+            <td style='border:1px solid black; text-align:center;'>{$no}</td>
+            <td style='border:1px solid black;'>{$row['namamatapelajaran']}</td>
+            <td style='border:1px solid black; text-align:center;'>{$row['nilai_rata']}</td>
+          </tr>";
             $no++;
         }
 
         echo "</table>";
         ?>
+
 
 
 

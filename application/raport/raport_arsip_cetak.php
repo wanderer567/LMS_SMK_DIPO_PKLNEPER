@@ -93,8 +93,7 @@
         }
 
         // Query ambil data nilai untuk NISN tersebut
-        $query = "
-        SELECT
+        $query = "SELECT
         s.nisn,
         s.nama_lengkap,
         mp.nama_mapel AS nama_pelajaran,

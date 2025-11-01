@@ -84,35 +84,29 @@
 
 
         <?php
-        include "../../config/koneksi.php"; 
+        include "../../config/koneksi.php";
         // Ambil NISN dari URL, misal ?nisn=0067378030
         $nisn = isset($_GET['id']) ? mysql_real_escape_string($_GET['id']) : '';
         if (empty($nisn)) {
-        echo "<p style='color:red;'>NISN tidak ditemukan di URL.</p>";
-        exit;
+            echo "<p style='color:red;'>NISN tidak ditemukan di URL.</p>";
+            exit;
         }
 
         // Query ambil data nilai untuk NISN tersebut
-        $query = "SELECT
-        s.nisn,
-        s.nama_lengkap,
-        mp.nama_mapel AS nama_pelajaran,
-        jp.id_tahun_akademik,
-        ROUND(AVG(np.nilai_akhir), 2) AS nilai_rata
-        FROM rb_nilai_pengetahuan AS np
-        JOIN rb_jadwal_pelajaran AS jp ON np.kodejdwl = jp.kodejdwl
-        JOIN rb_mata_pelajaran AS mp ON jp.kode_pelajaran = mp.kode_pelajaran
-        JOIN rb_siswa AS s ON np.nisn = s.nisn
-        WHERE s.nisn = '$nisn'
-        GROUP BY s.nisn, mp.kode_pelajaran, jp.id_tahun_akademik
-        ORDER BY jp.id_tahun_akademik, mp.nama_mapel
+        $query = "SELECT * FROM rb_nilai_pengetahuan AS np
+            JOIN rb_jadwal_pelajaran AS jp ON np.kodejdwl = jp.kodejdwl
+            JOIN rb_mata_pelajaran AS mp ON jp.kode_pelajaran = mp.kode_pelajaran
+            JOIN rb_siswa AS s ON np.nisn = s.nisn
+            WHERE s.nisn = '$nisn'
+            GROUP BY s.nisn, mp.kode_pelajaran, jp.id_tahun_akademik
+            ORDER BY jp.id_tahun_akademik, mp.namamatapelajaran;
         ";
 
         $result = mysql_query($query);
 
         if (mysql_num_rows($result) == 0) {
-        echo "<p>Tidak ada data nilai untuk NISN <b>$nisn</b>.</p>";
-        exit;
+            echo "<p>Tidak ada data nilai untuk NISN <b>$nisn</b>.</p>";
+            exit;
         }
 
         $current_nisn = '';
@@ -121,16 +115,16 @@
 
         while ($row = mysql_fetch_array($result)) {
 
-        // jika nisn atau tahun akademik berubah → buat header baru
-        if ($current_nisn != $row['nisn'] || $current_tahun != $row['id_tahun_akademik']) {
-        if ($current_nisn != '') {
-        echo "</table><br>";
-        }
+            // jika nisn atau tahun akademik berubah → buat header baru
+            if ($current_nisn != $row['nisn'] || $current_tahun != $row['id_tahun_akademik']) {
+                if ($current_nisn != '') {
+                    echo "</table><br>";
+                }
 
-        echo "<h3>Nama: {$row['nama_lengkap']} (NISN: {$row['nisn']})</h3>";
-        echo "<p><b>Tahun Akademik:</b> {$row['id_tahun_akademik']}</p>";
+                echo "<h3>Nama: {$row['nama_lengkap']} (NISN: {$row['nisn']})</h3>";
+                echo "<p><b>Tahun Akademik:</b> {$row['id_tahun_akademik']}</p>";
 
-        echo "
+                echo "
         <table style='width:100%; border-collapse:collapse; font-size:12px;'>
             <tr>
                 <th style='border:1px solid black; text-align:center;'>NO</th>
@@ -139,9 +133,9 @@
             </tr>
             ";
 
-            $no = 1;
-            $current_nisn = $row['nisn'];
-            $current_tahun = $row['id_tahun_akademik'];
+                $no = 1;
+                $current_nisn = $row['nisn'];
+                $current_tahun = $row['id_tahun_akademik'];
             }
 
             echo "
@@ -153,9 +147,9 @@
             ";
 
             $no++;
-            }
+        }
 
-            if ($current_nisn != '') {
+        if ($current_nisn != '') {
             echo "
         </table>";
         }

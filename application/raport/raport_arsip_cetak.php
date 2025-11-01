@@ -85,25 +85,37 @@
 
         <?php
         include "../../config/koneksi.php";
-        // Ambil NISN dari URL, misal ?nisn=0067378030
+
+        // Ambil NISN dari URL
         $nisn = isset($_GET['id']) ? mysql_real_escape_string($_GET['id']) : '';
         if (empty($nisn)) {
             echo "<p style='color:red;'>NISN tidak ditemukan di URL.</p>";
             exit;
         }
 
+        // Hilangkan mode ONLY_FULL_GROUP_BY
         mysql_query("SET SESSION sql_mode = (SELECT REPLACE(@@sql_mode, 'ONLY_FULL_GROUP_BY', ''))");
 
-
-        // Query ambil data nilai untuk NISN tersebut
-        $query = "SELECT * FROM rb_nilai_pengetahuan AS np
-            JOIN rb_jadwal_pelajaran AS jp ON np.kodejdwl = jp.kodejdwl
-            JOIN rb_mata_pelajaran AS mp ON jp.kode_pelajaran = mp.kode_pelajaran
-            JOIN rb_siswa AS s ON np.nisn = s.nisn
-            WHERE s.nisn = '$nisn'
-            GROUP BY s.nisn, mp.kode_pelajaran, jp.id_tahun_akademik
-            ORDER BY jp.id_tahun_akademik, mp.namamatapelajaran;
-        ";
+        // Ambil data nilai, kelompok mapel, dan rata-rata nilai_akhir
+        $query = "
+SELECT 
+    s.nisn,
+    s.nama_lengkap,
+    mp.namamatapelajaran,
+    km.nama_kelompok_mata_pelajaran,
+    jp.id_tahun_akademik,
+    ROUND(AVG(np.nilai_akhir), 2) AS nilai_rata,
+    COUNT(mp.kode_pelajaran) AS jumlah_mapel
+FROM rb_nilai_pengetahuan AS np
+JOIN rb_jadwal_pelajaran AS jp ON np.kodejdwl = jp.kodejdwl
+JOIN rb_mata_pelajaran AS mp ON jp.kode_pelajaran = mp.kode_pelajaran
+JOIN rb_kelompok_mata_pelajaran AS km ON mp.id_kelompok_mata_pelajaran = km.id_kelompok_mata_pelajaran
+JOIN rb_siswa AS s ON np.nisn = s.nisn
+WHERE s.nisn = '$nisn'
+GROUP BY s.nisn, jp.id_tahun_akademik, km.id_kelompok_mata_pelajaran, mp.kode_pelajaran
+HAVING jumlah_mapel = 6
+ORDER BY jp.id_tahun_akademik, km.nama_kelompok_mata_pelajaran, mp.namamatapelajaran
+";
 
         $result = mysql_query($query);
 
@@ -112,55 +124,63 @@
         }
 
         if (mysql_num_rows($result) == 0) {
-            echo "<p>Tidak ada data nilai untuk NISN <b>$nisn</b>.</p>";
+            echo "<p>Tidak ada data nilai untuk NISN <b>$nisn</b> dengan jumlah mapel tepat 6.</p>";
             exit;
         }
 
-        $current_nisn = '';
         $current_tahun = '';
+        $current_kelompok = '';
         $no = 1;
 
         while ($row = mysql_fetch_array($result)) {
 
-            // jika nisn atau tahun akademik berubah → buat header baru
-            if ($current_nisn != $row['nisn'] || $current_tahun != $row['id_tahun_akademik']) {
-                if ($current_nisn != '') {
+            // Header baru setiap ganti tahun akademik
+            if ($current_tahun != $row['id_tahun_akademik']) {
+                if ($current_tahun != '') {
                     echo "</table><br>";
                 }
 
                 echo "<h3>Nama: {$row['nama_lengkap']} (NISN: {$row['nisn']})</h3>";
                 echo "<p><b>Tahun Akademik:</b> {$row['id_tahun_akademik']}</p>";
 
+                $current_tahun = $row['id_tahun_akademik'];
+            }
+
+            // Header baru setiap ganti kelompok mapel
+            if ($current_kelompok != $row['nama_kelompok_mata_pelajaran']) {
+                if ($current_kelompok != '') {
+                    echo "</table><br>";
+                }
+
+                echo "<h4>Kelompok: {$row['nama_kelompok_mata_pelajaran']}</h4>";
                 echo "
         <table style='width:100%; border-collapse:collapse; font-size:12px;'>
             <tr>
                 <th style='border:1px solid black; text-align:center;'>NO</th>
                 <th style='border:1px solid black; text-align:center;'>MATA PELAJARAN</th>
-                <th style='border:1px solid black; text-align:center;'>NILAI</th>
-            </tr>
-            ";
+                <th style='border:1px solid black; text-align:center;'>RATA-RATA NILAI</th>
+            </tr>";
 
                 $no = 1;
-                $current_nisn = $row['nisn'];
-                $current_tahun = $row['id_tahun_akademik'];
+                $current_kelompok = $row['nama_kelompok_mata_pelajaran'];
             }
 
             echo "
-            <tr>
-                <td style='border:1px solid black; text-align:center;'>{$no}</td>
-                <td style='border:1px solid black;'>{$row['namamatapelajaran']}</td>
-                <td style='border:1px solid black; text-align:center;'>{$row['nilai_akhir']}</td>
-            </tr>
-            ";
+    <tr>
+        <td style='border:1px solid black; text-align:center;'>{$no}</td>
+        <td style='border:1px solid black;'>{$row['namamatapelajaran']}</td>
+        <td style='border:1px solid black; text-align:center;'>{$row['nilai_rata']}</td>
+    </tr>";
 
             $no++;
         }
 
-        if ($current_nisn != '') {
-            echo "
-        </table>";
+        // Tutup tabel terakhir
+        if ($current_kelompok != '') {
+            echo "</table>";
         }
         ?>
+
 
         <!-- SIGNATURE -->
         <div style="display:flex; justify-content:space-between; font-size:12px;">

@@ -5,10 +5,10 @@ date_default_timezone_set('Asia/Jakarta');
 // $username = "root";
 // $password = "";
 // $database = "perpus-dipo";
-$server = "127.0.0.1";
-$username = "u610515881_db_diponegoro";
-$password = "SMKI-Dipo@1";
-$database = "u610515881_db_diponegoro";
+// $server = "127.0.0.1";
+// $username = "u610515881_db_diponegoro";
+// $password = "SMKI-Dipo@1";
+// $database = "u610515881_db_diponegoro";
 
 
 // PRODUCTION VPS

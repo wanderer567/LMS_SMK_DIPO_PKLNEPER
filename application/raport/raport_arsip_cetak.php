@@ -83,112 +83,132 @@
         </div>
 
 
-        <?php
-        include "../../config/koneksi.php";
+   <?php
+include "../../config/koneksi.php";
 
-        $nisn = isset($_GET['id']) ? mysql_real_escape_string($_GET['id']) : '';
-        if (empty($nisn)) {
-            echo "<p style='color:red;'>NISN tidak ditemukan di URL.</p>";
-            exit;
-        }
+$nisn = isset($_GET['id']) ? mysql_real_escape_string($_GET['id']) : '';
+if (empty($nisn)) {
+    echo "<p style='color:red;'>NISN tidak ditemukan di URL.</p>";
+    exit;
+}
 
-        mysql_query("SET SESSION sql_mode = (SELECT REPLACE(@@sql_mode, 'ONLY_FULL_GROUP_BY', ''))");
+mysql_query("SET SESSION sql_mode = (SELECT REPLACE(@@sql_mode, 'ONLY_FULL_GROUP_BY', ''))");
 
-        // Ambil semua mapel dan kelompoknya, tetap kelompok Muatan Lokal masuk ke Umum
-        $query = "SELECT 
-                    s.*,
-                    mp.kode_pelajaran,
-                    mp.namamatapelajaran,
-                    km.nama_kelompok_mata_pelajaran,
-                    km.id_kelompok_mata_pelajaran,
-                    ROUND(AVG(np.nilai_akhir), 2) AS nilai_rata
-                FROM rb_nilai_pengetahuan AS np
-                JOIN rb_jadwal_pelajaran AS jp ON np.kodejdwl = jp.kodejdwl
-                JOIN rb_mata_pelajaran AS mp ON jp.kode_pelajaran = mp.kode_pelajaran
-                JOIN rb_kelompok_mata_pelajaran AS km ON mp.id_kelompok_mata_pelajaran = km.id_kelompok_mata_pelajaran
-                JOIN rb_siswa AS s ON np.nisn = s.nisn
-                WHERE s.nisn = '$nisn'
-                GROUP BY mp.kode_pelajaran
-                ORDER BY 
-                    -- Urutkan Umum dulu, tapi Muatan Lokal tetap diurut di akhir Umum
-                    CASE WHEN km.nama_kelompok_mata_pelajaran = 'Muatan Lokal' THEN 1 ELSE 0 END,
-                    km.nama_kelompok_mata_pelajaran,
-                    mp.namamatapelajaran
+$query = "
+SELECT 
+    s.*,
+    mp.kode_pelajaran,
+    mp.namamatapelajaran,
+    km.nama_kelompok_mata_pelajaran,
+    km.id_kelompok_mata_pelajaran,
+    ROUND(AVG(np.nilai_akhir), 2) AS nilai_rata
+FROM rb_nilai_pengetahuan AS np
+JOIN rb_jadwal_pelajaran AS jp ON np.kodejdwl = jp.kodejdwl
+JOIN rb_mata_pelajaran AS mp ON jp.kode_pelajaran = mp.kode_pelajaran
+JOIN rb_kelompok_mata_pelajaran AS km ON mp.id_kelompok_mata_pelajaran = km.id_kelompok_mata_pelajaran
+JOIN rb_siswa AS s ON np.nisn = s.nisn
+WHERE s.nisn = '$nisn'
+GROUP BY mp.kode_pelajaran
+ORDER BY 
+    CASE WHEN km.nama_kelompok_mata_pelajaran = 'Umum' THEN 0
+         WHEN km.nama_kelompok_mata_pelajaran = 'Muatan Lokal' THEN 1
+         ELSE 2 END,
+    mp.namamatapelajaran
 ";
 
-        $result = mysql_query($query);
+$result = mysql_query($query);
 
-        if (!$result) {
-            die('Query Error: ' . mysql_error());
-        }
+if (!$result) {
+    die('Query Error: ' . mysql_error());
+}
 
-        if (mysql_num_rows($result) == 0) {
-            echo "<p>Tidak ada data nilai untuk NISN <b>$nisn</b>.</p>";
-            exit;
-        }
+if (mysql_num_rows($result) == 0) {
+    echo "<p>Tidak ada data nilai untuk NISN <b>$nisn</b>.</p>";
+    exit;
+}
 
-        $first_row = mysql_fetch_array($result);
-        echo "<h3>Nama: {$first_row['nama_lengkap']} (NISN: {$first_row['nisn']})</h3>";
+$first_row = mysql_fetch_array($result);
+echo "<h3>Nama: {$first_row['nama_lengkap']} (NISN: {$first_row['nisn']})</h3>";
 
-        mysql_data_seek($result, 0);
+mysql_data_seek($result, 0);
 
-        echo "<table style='width:100%; border-collapse:collapse; font-size:12px;'>
+echo "<table style='width:100%; border-collapse:collapse; font-size:12px;'>
 <tr>
     <th style='border:1px solid black; text-align:center;'>NO</th>
     <th style='border:1px solid black; text-align:center;'>MATA PELAJARAN</th>
     <th style='border:1px solid black; text-align:center;'>RATA-RATA NILAI</th>
 </tr>";
 
-        $current_kelompok = '';
-        $no = 1;
+$no = 1;
+$current_kelompok = '';
+$muatan_lokal = [];
+$kejuruan = [];
 
-        // Simpan mapel Muatan Lokal dulu
-        $muatan_lokal = [];
-
-        while ($row = mysql_fetch_array($result)) {
-            // Jika mapel Muatan Lokal, simpan ke array khusus
-            if ($row['nama_kelompok_mata_pelajaran'] == 'Muatan Lokal') {
-                $muatan_lokal[] = $row;
-                continue;
-            }
-
-            // Header kelompok baru
-            if ($current_kelompok != $row['nama_kelompok_mata_pelajaran']) {
-                echo "<tr>
-        <td colspan='3' style='border:1px solid black; background:#eee; font-weight:bold;'>Kelompok: {$row['nama_kelompok_mata_pelajaran']}</td>
-      </tr>";
-                $current_kelompok = $row['nama_kelompok_mata_pelajaran'];
-            }
-
+// Pisahkan data
+while ($row = mysql_fetch_array($result)) {
+    if ($row['nama_kelompok_mata_pelajaran'] == 'Muatan Lokal') {
+        $muatan_lokal[] = $row;
+    } elseif ($row['nama_kelompok_mata_pelajaran'] == 'Kejuruan') {
+        $kejuruan[] = $row;
+    } else {
+        // Tampilkan kelompok Umum
+        if ($current_kelompok != $row['nama_kelompok_mata_pelajaran']) {
             echo "<tr>
-        <td style='border:1px solid black; text-align:center;'>{$no}</td>
-        <td style='border:1px solid black;'>{$row['namamatapelajaran']}</td>
-        <td style='border:1px solid black; text-align:center;'>{$row['nilai_rata']}</td>
-      </tr>";
-            $no++;
+            <td colspan='3' style='border:1px solid black; background:#eee; font-weight:bold;'>Kelompok: {$row['nama_kelompok_mata_pelajaran']}</td>
+          </tr>";
+            $current_kelompok = $row['nama_kelompok_mata_pelajaran'];
         }
 
-        // Tambahkan Muatan Lokal sebagai sub-item di kelompok Umum
-        if (!empty($muatan_lokal)) {
-            // Header Muatan Lokal
-            echo "<tr>
+        echo "<tr>
+            <td style='border:1px solid black; text-align:center;'>{$no}</td>
+            <td style='border:1px solid black;'>{$row['namamatapelajaran']}</td>
+            <td style='border:1px solid black; text-align:center;'>{$row['nilai_rata']}</td>
+          </tr>";
+        $no++;
+    }
+}
+
+// Tampilkan Muatan Lokal sebagai sub-item di Umum
+if (!empty($muatan_lokal)) {
+    echo "<tr>
         <td style='border:1px solid black; text-align:center;'>{$no}</td>
         <td colspan='2' style='border:1px solid black; font-weight:bold; padding-left:15px;'>Muatan Lokal</td>
     </tr>";
 
-            $sub_no = 'a';
-            foreach ($muatan_lokal as $ml) {
-                echo "<tr>
+    $sub_no = 'a';
+    foreach ($muatan_lokal as $ml) {
+        echo "<tr>
             <td style='border:1px solid black; text-align:center;'>&nbsp;</td>
             <td style='border:1px solid black; padding-left:30px;'>{$sub_no}. {$ml['namamatapelajaran']}</td>
             <td style='border:1px solid black; text-align:center;'>{$ml['nilai_rata']}</td>
         </tr>";
-                $sub_no++;
-            }
+        $sub_no++;
+    }
+    $no++;
+}
+
+// Tampilkan Kejuruan
+if (!empty($kejuruan)) {
+    $current_kelompok = '';
+    foreach ($kejuruan as $kj) {
+        if ($current_kelompok != $kj['nama_kelompok_mata_pelajaran']) {
+            echo "<tr>
+            <td colspan='3' style='border:1px solid black; background:#eee; font-weight:bold;'>Kelompok: {$kj['nama_kelompok_mata_pelajaran']}</td>
+          </tr>";
+            $current_kelompok = $kj['nama_kelompok_mata_pelajaran'];
         }
 
-        echo "</table>";
-        ?>
+        echo "<tr>
+            <td style='border:1px solid black; text-align:center;'>{$no}</td>
+            <td style='border:1px solid black;'>{$kj['namamatapelajaran']}</td>
+            <td style='border:1px solid black; text-align:center;'>{$kj['nilai_rata']}</td>
+        </tr>";
+        $no++;
+    }
+}
+
+echo "</table>";
+?>
 
 
 

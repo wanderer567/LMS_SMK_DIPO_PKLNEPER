@@ -99,8 +99,7 @@
         // Ambil data nilai, kelompok mapel, dan rata-rata nilai_akhir
         $query = "
 SELECT 
-    s.nisn,
-    s.nama_lengkap,
+    s.*,
     mp.namamatapelajaran,
     km.nama_kelompok_mata_pelajaran,
     jp.id_tahun_akademik,

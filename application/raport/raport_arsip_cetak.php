@@ -86,6 +86,7 @@
         <?php
         // Ambil NISN dari URL, misal ?nisn=0067378030
         $nisn = isset($_GET['id']) ? mysql_real_escape_string($_GET['id']) : '';
+        var_dump($_GET);
         var_dump($nisn) ;
         exit;
         if (empty($nisn)) {

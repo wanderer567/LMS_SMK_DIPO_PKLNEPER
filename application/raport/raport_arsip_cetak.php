@@ -97,24 +97,30 @@
         mysql_query("SET SESSION sql_mode = (SELECT REPLACE(@@sql_mode, 'ONLY_FULL_GROUP_BY', ''))");
 
         // Ambil data nilai, kelompok mapel, dan rata-rata nilai_akhir
-        $query = "
-SELECT 
-    s.*,
-    mp.namamatapelajaran,
-    km.nama_kelompok_mata_pelajaran,
-    jp.id_tahun_akademik,
-    ROUND(AVG(np.nilai_akhir), 2) AS nilai_rata,
-    COUNT(mp.kode_pelajaran) AS jumlah_mapel
-FROM rb_nilai_pengetahuan AS np
-JOIN rb_jadwal_pelajaran AS jp ON np.kodejdwl = jp.kodejdwl
-JOIN rb_mata_pelajaran AS mp ON jp.kode_pelajaran = mp.kode_pelajaran
-JOIN rb_kelompok_mata_pelajaran AS km ON mp.id_kelompok_mata_pelajaran = km.id_kelompok_mata_pelajaran
-JOIN rb_siswa AS s ON np.nisn = s.nisn
-WHERE s.nisn = '$nisn'
-GROUP BY s.nisn, jp.id_tahun_akademik, km.id_kelompok_mata_pelajaran, mp.kode_pelajaran
-HAVING jumlah_mapel = 6
-ORDER BY jp.id_tahun_akademik, km.nama_kelompok_mata_pelajaran, mp.namamatapelajaran
-";
+        $query = "SELECT 
+                    s.*,
+                    mp.namamatapelajaran,
+                    km.nama_kelompok_mata_pelajaran,
+                    jp.id_tahun_akademik,
+                    ROUND(AVG(np.nilai_akhir), 2) AS nilai_rata,
+                    (
+                        SELECT COUNT(DISTINCT mp2.kode_pelajaran)
+                        FROM rb_nilai_pengetahuan AS np2
+                        JOIN rb_jadwal_pelajaran AS jp2 ON np2.kodejdwl = jp2.kodejdwl
+                        JOIN rb_mata_pelajaran AS mp2 ON jp2.kode_pelajaran = mp2.kode_pelajaran
+                        WHERE jp2.id_tahun_akademik = jp.id_tahun_akademik
+                        AND np2.nisn = s.nisn
+                    ) AS jumlah_mapel
+                FROM rb_nilai_pengetahuan AS np
+                JOIN rb_jadwal_pelajaran AS jp ON np.kodejdwl = jp.kodejdwl
+                JOIN rb_mata_pelajaran AS mp ON jp.kode_pelajaran = mp.kode_pelajaran
+                JOIN rb_kelompok_mata_pelajaran AS km ON mp.id_kelompok_mata_pelajaran = km.id_kelompok_mata_pelajaran
+                JOIN rb_siswa AS s ON np.nisn = s.nisn
+                WHERE s.nisn = '$nisn'
+                GROUP BY s.nisn, jp.id_tahun_akademik, km.id_kelompok_mata_pelajaran, mp.kode_pelajaran
+                HAVING jumlah_mapel = 6
+                ORDER BY jp.id_tahun_akademik, km.nama_kelompok_mata_pelajaran, mp.namamatapelajaran
+;
 
         $result = mysql_query($query);
 

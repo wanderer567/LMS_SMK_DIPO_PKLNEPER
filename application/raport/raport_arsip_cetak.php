@@ -85,7 +85,7 @@
 
         <?php
         // Ambil NISN dari URL, misal ?nisn=0067378030
-        $nisn = isset($_GET['nisn']) ? mysql_real_escape_string($_GET['nisn']) : '';
+        $nisn = isset($_GET['id']) ? mysql_real_escape_string($_GET['id']) : '';
 
         if (empty($nisn)) {
         echo "<p style='color:red;'>NISN tidak ditemukan di URL.</p>";

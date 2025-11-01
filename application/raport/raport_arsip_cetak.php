@@ -98,7 +98,7 @@
         s.nama_lengkap,
         mp.nama_mapel AS nama_pelajaran,
         jp.id_tahun_akademik,
-        ROUND(AVG(np.nilai), 2) AS nilai_rata
+        ROUND(AVG(np.nilai_akhir), 2) AS nilai_rata
         FROM rb_nilai_pengetahuan AS np
         JOIN rb_jadwal_pelajaran AS jp ON np.kodejdwl = jp.kodejdwl
         JOIN rb_mata_pelajaran AS mp ON jp.kode_pelajaran = mp.kode_pelajaran

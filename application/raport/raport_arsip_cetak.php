@@ -96,30 +96,22 @@
         // Hilangkan mode ONLY_FULL_GROUP_BY
         mysql_query("SET SESSION sql_mode = (SELECT REPLACE(@@sql_mode, 'ONLY_FULL_GROUP_BY', ''))");
 
-        // Ambil data nilai, kelompok mapel, dan rata-rata nilai_akhir
+        // Ambil rata-rata nilai akhir per mata pelajaran untuk seluruh tahun akademik
         $query = "SELECT 
-                    s.*,
-                    mp.namamatapelajaran,
-                    km.nama_kelompok_mata_pelajaran,
-                    jp.id_tahun_akademik,
-                    ROUND(AVG(np.nilai_akhir), 2) AS nilai_rata,
-                    (
-                        SELECT COUNT(DISTINCT mp2.kode_pelajaran)
-                        FROM rb_nilai_pengetahuan AS np2
-                        JOIN rb_jadwal_pelajaran AS jp2 ON np2.kodejdwl = jp2.kodejdwl
-                        JOIN rb_mata_pelajaran AS mp2 ON jp2.kode_pelajaran = mp2.kode_pelajaran
-                        WHERE jp2.id_tahun_akademik = jp.id_tahun_akademik
-                        AND np2.nisn = s.nisn
-                    ) AS jumlah_mapel
-                FROM rb_nilai_pengetahuan AS np
-                JOIN rb_jadwal_pelajaran AS jp ON np.kodejdwl = jp.kodejdwl
-                JOIN rb_mata_pelajaran AS mp ON jp.kode_pelajaran = mp.kode_pelajaran
-                JOIN rb_kelompok_mata_pelajaran AS km ON mp.id_kelompok_mata_pelajaran = km.id_kelompok_mata_pelajaran
-                JOIN rb_siswa AS s ON np.nisn = s.nisn
-                WHERE s.nisn = '$nisn'
-                GROUP BY s.nisn, jp.id_tahun_akademik, km.id_kelompok_mata_pelajaran, mp.kode_pelajaran
-                HAVING jumlah_mapel = 6
-                ORDER BY jp.id_tahun_akademik, km.nama_kelompok_mata_pelajaran, mp.namamatapelajaran";
+                s.*,
+                mp.kode_pelajaran,
+                mp.namamatapelajaran,
+                km.nama_kelompok_mata_pelajaran,
+                ROUND(AVG(np.nilai_akhir), 2) AS nilai_rata
+            FROM rb_nilai_pengetahuan AS np
+            JOIN rb_jadwal_pelajaran AS jp ON np.kodejdwl = jp.kodejdwl
+            JOIN rb_mata_pelajaran AS mp ON jp.kode_pelajaran = mp.kode_pelajaran
+            JOIN rb_kelompok_mata_pelajaran AS km ON mp.id_kelompok_mata_pelajaran = km.id_kelompok_mata_pelajaran
+            JOIN rb_siswa AS s ON np.nisn = s.nisn
+            WHERE s.nisn = '$nisn'
+            GROUP BY mp.kode_pelajaran
+            ORDER BY km.nama_kelompok_mata_pelajaran, mp.namamatapelajaran
+";
 
         $result = mysql_query($query);
 
@@ -128,27 +120,14 @@
         }
 
         if (mysql_num_rows($result) == 0) {
-            echo "<p>Tidak ada data nilai untuk NISN <b>$nisn</b> dengan jumlah mapel tepat 6.</p>";
+            echo "<p>Tidak ada data nilai untuk NISN <b>$nisn</b>.</p>";
             exit;
         }
 
-        $current_tahun = '';
         $current_kelompok = '';
         $no = 1;
 
         while ($row = mysql_fetch_array($result)) {
-
-            // Header baru setiap ganti tahun akademik
-            if ($current_tahun != $row['id_tahun_akademik']) {
-                if ($current_tahun != '') {
-                    echo "</table><br>";
-                }
-
-                echo "<h3>Nama: {$row['nama_lengkap']} (NISN: {$row['nisn']})</h3>";
-                echo "<p><b>Tahun Akademik:</b> {$row['id_tahun_akademik']}</p>";
-
-                $current_tahun = $row['id_tahun_akademik'];
-            }
 
             // Header baru setiap ganti kelompok mapel
             if ($current_kelompok != $row['nama_kelompok_mata_pelajaran']) {
@@ -156,6 +135,7 @@
                     echo "</table><br>";
                 }
 
+                echo "<h3>Nama: {$row['nama_lengkap']} (NISN: {$row['nisn']})</h3>";
                 echo "<h4>Kelompok: {$row['nama_kelompok_mata_pelajaran']}</h4>";
                 echo "
         <table style='width:100%; border-collapse:collapse; font-size:12px;'>
@@ -184,6 +164,7 @@
             echo "</table>";
         }
         ?>
+
 
 
         <!-- SIGNATURE -->

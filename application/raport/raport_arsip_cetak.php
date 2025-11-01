@@ -80,7 +80,7 @@
     </table>
 
     <!-- SIGNATURE -->
-    <div style="margin-top:45px; display:flex; justify-content:space-between; font-size:12px;">
+    <div style="display:flex; justify-content:space-between; font-size:12px;">
       <div style="text-align:center; width:45%;">
         <p>Mengetahui,</p>
         <p>Wali Kelas</p>

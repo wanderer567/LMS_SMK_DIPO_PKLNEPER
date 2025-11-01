@@ -83,7 +83,7 @@
         </div>
 
 
-   <?php
+       <?php
 include "../../config/koneksi.php";
 
 $nisn = isset($_GET['id']) ? mysql_real_escape_string($_GET['id']) : '';
@@ -94,6 +94,7 @@ if (empty($nisn)) {
 
 mysql_query("SET SESSION sql_mode = (SELECT REPLACE(@@sql_mode, 'ONLY_FULL_GROUP_BY', ''))");
 
+// Ambil semua mapel dan kelompoknya, tetap kelompok Muatan Lokal masuk ke Umum
 $query = "
 SELECT 
     s.*,
@@ -110,9 +111,9 @@ JOIN rb_siswa AS s ON np.nisn = s.nisn
 WHERE s.nisn = '$nisn'
 GROUP BY mp.kode_pelajaran
 ORDER BY 
-    CASE WHEN km.nama_kelompok_mata_pelajaran = 'Umum' THEN 0
-         WHEN km.nama_kelompok_mata_pelajaran = 'Muatan Lokal' THEN 1
-         ELSE 2 END,
+    -- Urutkan Umum dulu, tapi Muatan Lokal tetap diurut di akhir Umum
+    CASE WHEN km.nama_kelompok_mata_pelajaran = 'Muatan Lokal' THEN 1 ELSE 0 END,
+    km.nama_kelompok_mata_pelajaran,
     mp.namamatapelajaran
 ";
 
@@ -139,37 +140,38 @@ echo "<table style='width:100%; border-collapse:collapse; font-size:12px;'>
     <th style='border:1px solid black; text-align:center;'>RATA-RATA NILAI</th>
 </tr>";
 
-$no = 1;
 $current_kelompok = '';
-$muatan_lokal = [];
-$kejuruan = [];
+$no = 1;
 
-// Pisahkan data
+// Simpan mapel Muatan Lokal dulu
+$muatan_lokal = [];
+
 while ($row = mysql_fetch_array($result)) {
+    // Jika mapel Muatan Lokal, simpan ke array khusus
     if ($row['nama_kelompok_mata_pelajaran'] == 'Muatan Lokal') {
         $muatan_lokal[] = $row;
-    } elseif ($row['nama_kelompok_mata_pelajaran'] == 'Kejuruan') {
-        $kejuruan[] = $row;
-    } else {
-        // Tampilkan kelompok Umum
-        if ($current_kelompok != $row['nama_kelompok_mata_pelajaran']) {
-            echo "<tr>
-            <td colspan='3' style='border:1px solid black; background:#eee; font-weight:bold;'>Kelompok: {$row['nama_kelompok_mata_pelajaran']}</td>
-          </tr>";
-            $current_kelompok = $row['nama_kelompok_mata_pelajaran'];
-        }
-
-        echo "<tr>
-            <td style='border:1px solid black; text-align:center;'>{$no}</td>
-            <td style='border:1px solid black;'>{$row['namamatapelajaran']}</td>
-            <td style='border:1px solid black; text-align:center;'>{$row['nilai_rata']}</td>
-          </tr>";
-        $no++;
+        continue;
     }
+
+    // Header kelompok baru
+    if ($current_kelompok != $row['nama_kelompok_mata_pelajaran']) {
+        echo "<tr>
+        <td colspan='3' style='border:1px solid black; background:#eee; font-weight:bold;'>{$row['jenis_kelompok_mata_pelajaran']}. {$row['nama_kelompok_mata_pelajaran']}</td>
+      </tr>";
+        $current_kelompok = $row['nama_kelompok_mata_pelajaran'];
+    }
+
+    echo "<tr>
+        <td style='border:1px solid black; text-align:center;'>{$no}</td>
+        <td style='border:1px solid black;'>{$row['namamatapelajaran']}</td>
+        <td style='border:1px solid black; text-align:center;'>{$row['nilai_rata']}</td>
+      </tr>";
+    $no++;
 }
 
-// Tampilkan Muatan Lokal sebagai sub-item di Umum
+// Tambahkan Muatan Lokal sebagai sub-item di kelompok Umum
 if (!empty($muatan_lokal)) {
+    // Header Muatan Lokal
     echo "<tr>
         <td style='border:1px solid black; text-align:center;'>{$no}</td>
         <td colspan='2' style='border:1px solid black; font-weight:bold; padding-left:15px;'>Muatan Lokal</td>
@@ -184,32 +186,10 @@ if (!empty($muatan_lokal)) {
         </tr>";
         $sub_no++;
     }
-    $no++;
-}
-
-// Tampilkan Kejuruan
-if (!empty($kejuruan)) {
-    $current_kelompok = '';
-    foreach ($kejuruan as $kj) {
-        if ($current_kelompok != $kj['nama_kelompok_mata_pelajaran']) {
-            echo "<tr>
-            <td colspan='3' style='border:1px solid black; background:#eee; font-weight:bold;'>Kelompok: {$kj['nama_kelompok_mata_pelajaran']}</td>
-          </tr>";
-            $current_kelompok = $kj['nama_kelompok_mata_pelajaran'];
-        }
-
-        echo "<tr>
-            <td style='border:1px solid black; text-align:center;'>{$no}</td>
-            <td style='border:1px solid black;'>{$kj['namamatapelajaran']}</td>
-            <td style='border:1px solid black; text-align:center;'>{$kj['nilai_rata']}</td>
-        </tr>";
-        $no++;
-    }
 }
 
 echo "</table>";
 ?>
-
 
 
 

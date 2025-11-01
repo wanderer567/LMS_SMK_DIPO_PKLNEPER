@@ -84,17 +84,17 @@
 
 
         <?php
-        include "../../config/koneksi.php";
+include "../../config/koneksi.php";
 
-        $nisn = isset($_GET['id']) ? mysql_real_escape_string($_GET['id']) : '';
-        if (empty($nisn)) {
-            echo "<p style='color:red;'>NISN tidak ditemukan di URL.</p>";
-            exit;
-        }
+$nisn = isset($_GET['id']) ? mysql_real_escape_string($_GET['id']) : '';
+if (empty($nisn)) {
+    echo "<p style='color:red;'>NISN tidak ditemukan di URL.</p>";
+    exit;
+}
 
-        mysql_query("SET SESSION sql_mode = (SELECT REPLACE(@@sql_mode, 'ONLY_FULL_GROUP_BY', ''))");
+mysql_query("SET SESSION sql_mode = (SELECT REPLACE(@@sql_mode, 'ONLY_FULL_GROUP_BY', ''))");
 
-        $query = "
+$query = "
 SELECT 
     s.*,
     mp.kode_pelajaran,
@@ -112,84 +112,83 @@ GROUP BY mp.kode_pelajaran
 ORDER BY km.jenis_kelompok_mata_pelajaran ASC, mp.namamatapelajaran ASC
 ";
 
-        $result = mysql_query($query);
-        if (!$result) die('Query Error: ' . mysql_error());
-        if (mysql_num_rows($result) == 0) {
-            echo "<p>Tidak ada data nilai untuk NISN <b>$nisn</b>.</p>";
-            exit;
-        }
+$result = mysql_query($query);
+if (!$result) die('Query Error: ' . mysql_error());
+if (mysql_num_rows($result) == 0) {
+    echo "<p>Tidak ada data nilai untuk NISN <b>$nisn</b>.</p>";
+    exit;
+}
 
-        $first_row = mysql_fetch_array($result);
-        echo "<h3>Nama: {$first_row['nama_lengkap']} (NISN: {$first_row['nisn']})</h3>";
-        mysql_data_seek($result, 0);
+$first_row = mysql_fetch_array($result);
+echo "<h3>Nama: {$first_row['nama_lengkap']} (NISN: {$first_row['nisn']})</h3>";
 
-        echo "<table style='width:100%; border-collapse:collapse; font-size:12px;'>
+mysql_data_seek($result, 0);
+
+$umum = [];
+$kejuruan = [];
+
+while ($row = mysql_fetch_array($result)) {
+    if ($row['nama_kelompok_mata_pelajaran'] == 'Kejuruan') {
+        $kejuruan[] = $row;
+    } else {
+        $umum[] = $row;
+    }
+}
+
+// Tampilkan Umum (termasuk Muatan Lokal)
+echo "<table style='width:100%; border-collapse:collapse; font-size:12px;'>
 <tr>
     <th style='border:1px solid black; text-align:center;'>NO</th>
     <th style='border:1px solid black; text-align:center;'>MATA PELAJARAN</th>
     <th style='border:1px solid black; text-align:center;'>RATA-RATA NILAI</th>
 </tr>";
 
-        $no = 1;
-        $current_kelompok = '';
-        $sub_no = 'a';
+$no = 1;
+$sub_no = 'a';
+$current_kelompok = '';
 
-        while ($row = mysql_fetch_array($result)) {
-
-            if ($row['nama_kelompok_mata_pelajaran'] == 'Kejuruan') {
-                continue; // simpan Kejuruan untuk nanti
-            }
-
-            // Header kelompok umum
-            if ($current_kelompok != $row['nama_kelompok_mata_pelajaran'] && $current_kelompok == '') {
-                echo "<tr>
+foreach ($umum as $row) {
+    if ($row['nama_kelompok_mata_pelajaran'] != $current_kelompok && $current_kelompok == '') {
+        echo "<tr>
             <td colspan='3' style='border:1px solid black; background:#eee; font-weight:bold;'>A. Kelompok Umum</td>
         </tr>";
-                $current_kelompok = $row['nama_kelompok_mata_pelajaran'];
-            }
+        $current_kelompok = $row['nama_kelompok_mata_pelajaran'];
+    }
 
-            if ($row['nama_kelompok_mata_pelajaran'] == 'Muatan Lokal') {
-                // tampil sebagai sub-item
-                echo "<tr>
+    if ($row['nama_kelompok_mata_pelajaran'] == 'Muatan Lokal') {
+        echo "<tr>
             <td style='border:1px solid black; text-align:center;'>&nbsp;</td>
             <td style='border:1px solid black; padding-left:30px;'>{$sub_no}. {$row['namamatapelajaran']}</td>
             <td style='border:1px solid black; text-align:center;'>{$row['nilai_rata']}</td>
         </tr>";
-                $sub_no++;
-            } else {
-                // tampil mapel umum
-                echo "<tr>
+        $sub_no++;
+    } else {
+        echo "<tr>
             <td style='border:1px solid black; text-align:center;'>{$no}</td>
             <td style='border:1px solid black;'>{$row['namamatapelajaran']}</td>
             <td style='border:1px solid black; text-align:center;'>{$row['nilai_rata']}</td>
         </tr>";
-                $no++;
-            }
-        }
+        $no++;
+    }
+}
 
-        // Tampilkan Kejuruan terakhir
-        mysql_data_seek($result, 0);
-        $current_kelompok = '';
-        while ($row = mysql_fetch_array($result)) {
-            if ($row['nama_kelompok_mata_pelajaran'] != 'Kejuruan') continue;
-
-            if ($current_kelompok == '') {
-                echo "<tr>
-            <td colspan='3' style='border:1px solid black; background:#eee; font-weight:bold;'>B. Kelompok Kejuruan</td>
-        </tr>";
-                $current_kelompok = $row['nama_kelompok_mata_pelajaran'];
-            }
-
-            echo "<tr>
-        <td style='border:1px solid black; text-align:center;'>{$no}</td>
-        <td style='border:1px solid black;'>{$row['namamatapelajaran']}</td>
-        <td style='border:1px solid black; text-align:center;'>{$row['nilai_rata']}</td>
+// Tampilkan Kejuruan
+if (!empty($kejuruan)) {
+    echo "<tr>
+        <td colspan='3' style='border:1px solid black; background:#eee; font-weight:bold;'>B. Kelompok Kejuruan</td>
     </tr>";
-            $no++;
-        }
+    foreach ($kejuruan as $row) {
+        echo "<tr>
+            <td style='border:1px solid black; text-align:center;'>{$no}</td>
+            <td style='border:1px solid black;'>{$row['namamatapelajaran']}</td>
+            <td style='border:1px solid black; text-align:center;'>{$row['nilai_rata']}</td>
+        </tr>";
+        $no++;
+    }
+}
 
-        echo "</table>";
-        ?>
+echo "</table>";
+?>
 
 
 

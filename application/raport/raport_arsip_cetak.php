@@ -82,67 +82,83 @@
             </table>
         </div>
 
-        <!-- TABLE NILAI -->
+
         <?php
-        // ambil semua data nilai + join jadwal + mapel + siswa
+        // Ambil NISN dari URL, misal ?nisn=0067378030
+        $nisn = isset($_GET['nisn']) ? mysql_real_escape_string($_GET['nisn']) : '';
+
+        if (empty($nisn)) {
+        echo "<p style='color:red;'>NISN tidak ditemukan di URL.</p>";
+        exit;
+        }
+
+        // Query ambil data nilai untuk NISN tersebut
         $query = "
-                SELECT 
-                    s.nisn,
-                    s.nama_lengkap,
-                    mp.nama_mapel AS nama_pelajaran,
-                    jp.id_tahun_akademik,
-                    ROUND(AVG(np.nilai), 2) AS nilai_rata
-                FROM rb_nilai_pengetahuan AS np
-                JOIN rb_jadwal_pelajaran AS jp ON np.kodejdwl = jp.kodejdwl
-                JOIN rb_mata_pelajaran AS mp ON jp.kode_pelajaran = mp.kode_pelajaran
-                JOIN rb_siswa AS s ON np.nisn = s.nisn
-                GROUP BY s.nisn, mp.kode_pelajaran, jp.id_tahun_akademik
-                ORDER BY s.nisn, jp.id_tahun_akademik, mp.nama_mapel
-            ";
+        SELECT
+        s.nisn,
+        s.nama_lengkap,
+        mp.nama_mapel AS nama_pelajaran,
+        jp.id_tahun_akademik,
+        ROUND(AVG(np.nilai), 2) AS nilai_rata
+        FROM rb_nilai_pengetahuan AS np
+        JOIN rb_jadwal_pelajaran AS jp ON np.kodejdwl = jp.kodejdwl
+        JOIN rb_mata_pelajaran AS mp ON jp.kode_pelajaran = mp.kode_pelajaran
+        JOIN rb_siswa AS s ON np.nisn = s.nisn
+        WHERE s.nisn = '$nisn'
+        GROUP BY s.nisn, mp.kode_pelajaran, jp.id_tahun_akademik
+        ORDER BY jp.id_tahun_akademik, mp.nama_mapel
+        ";
 
         $result = mysql_query($query);
+
+        if (mysql_num_rows($result) == 0) {
+        echo "<p>Tidak ada data nilai untuk NISN <b>$nisn</b>.</p>";
+        exit;
+        }
+
         $current_nisn = '';
         $current_tahun = '';
         $no = 1;
 
         while ($row = mysql_fetch_array($result)) {
 
-            // jika nisn berubah → tampilkan header baru
-            if ($current_nisn != $row['nisn'] || $current_tahun != $row['id_tahun_akademik']) {
-                if ($current_nisn != '') {
-                    echo "</table><br>";
-                }
+        // jika nisn atau tahun akademik berubah → buat header baru
+        if ($current_nisn != $row['nisn'] || $current_tahun != $row['id_tahun_akademik']) {
+        if ($current_nisn != '') {
+        echo "</table><br>";
+        }
 
-                echo "<h3>Nama: {$row['nama_lengkap']} (NISN: {$row['nisn']})</h3>";
-                echo "<p><b>Tahun Akademik:</b> {$row['id_tahun_akademik']}</p>";
+        echo "<h3>Nama: {$row['nama_lengkap']} (NISN: {$row['nisn']})</h3>";
+        echo "<p><b>Tahun Akademik:</b> {$row['id_tahun_akademik']}</p>";
 
-                echo "
+        echo "
         <table style='width:100%; border-collapse:collapse; font-size:12px;'>
-          <tr>
-            <th style='border:1px solid black; text-align:center;'>NO</th>
-            <th style='border:1px solid black; text-align:center;'>MATA PELAJARAN</th>
-            <th style='border:1px solid black; text-align:center;'>NILAI</th>
-          </tr>
-        ";
+            <tr>
+                <th style='border:1px solid black; text-align:center;'>NO</th>
+                <th style='border:1px solid black; text-align:center;'>MATA PELAJARAN</th>
+                <th style='border:1px solid black; text-align:center;'>NILAI</th>
+            </tr>
+            ";
 
-                $no = 1;
-                $current_nisn = $row['nisn'];
-                $current_tahun = $row['id_tahun_akademik'];
+            $no = 1;
+            $current_nisn = $row['nisn'];
+            $current_tahun = $row['id_tahun_akademik'];
             }
 
             echo "
-      <tr>
-        <td style='border:1px solid black; text-align:center;'>{$no}</td>
-        <td style='border:1px solid black;'>{$row['nama_pelajaran']}</td>
-        <td style='border:1px solid black; text-align:center;'>{$row['nilai_rata']}</td>
-      </tr>
-    ";
+            <tr>
+                <td style='border:1px solid black; text-align:center;'>{$no}</td>
+                <td style='border:1px solid black;'>{$row['nama_pelajaran']}</td>
+                <td style='border:1px solid black; text-align:center;'>{$row['nilai_rata']}</td>
+            </tr>
+            ";
 
             $no++;
-        }
+            }
 
-        if ($current_nisn != '') {
-            echo "</table>";
+            if ($current_nisn != '') {
+            echo "
+        </table>";
         }
         ?>
 

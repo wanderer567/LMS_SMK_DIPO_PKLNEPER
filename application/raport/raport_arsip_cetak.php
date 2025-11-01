@@ -104,6 +104,10 @@
 
         $result = mysql_query($query);
 
+        if (!$result) {
+            die('Query Error: ' . mysql_error());
+        }
+
         if (mysql_num_rows($result) == 0) {
             echo "<p>Tidak ada data nilai untuk NISN <b>$nisn</b>.</p>";
             exit;

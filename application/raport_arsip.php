@@ -58,8 +58,11 @@
           <input type="submit" style="margin-top:-4px;" class="btn btn-success btn-sm" value="Lihat">
         </form>
         <?php if (isset($_GET['angkatan']) && isset($_GET['id'])) { ?>
-          <a href="/application/raport/cetak_semua_transkrip.php?angkatan=<?php $_GET['angkatan'] ?>&id=<?php $_GET['id'] ?>" class="btn btn-success">Cetak Semua</a>
-        <? } ?>
+          <a href="/application/raport/cetak_semua_transkrip.php?angkatan=<?php echo $_GET['angkatan']; ?>&id=<?php echo $_GET['id']; ?>" class="btn btn-success">
+            Cetak Semua
+          </a>
+        <?php } ?>
+
 
 
       </div><!-- /.box-header -->

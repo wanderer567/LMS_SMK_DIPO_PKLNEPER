@@ -135,7 +135,7 @@ ORDER BY km.nama_kelompok_mata_pelajaran ASC, mp.namamatapelajaran ASC
         echo "<h3>Nama: {$first_row['nama_lengkap']} (NISN: {$first_row['nisn']})</h3>";
         mysql_data_seek($result, 0);
 
-        echo "<table style='width:100%; border-collapse:collapse; font-size:12px;'>
+        echo "<table style='width:100%; border-collapse:collapse; font-size:14px;'>
 <tr>
     <th style='border:1px solid black; text-align:center;'>NO</th>
     <th style='border:1px solid black; text-align:center;'>MATA PELAJARAN</th>

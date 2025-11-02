@@ -55,31 +55,32 @@
             ?>
           </select>
 
-          <input type="submit" style="mar
+          <input type="submit" style="margin-top:-4px;" class="btn btn-success btn-sm" value="Lihat">
+        </form>
 
 
       </div><!-- /.box-header -->
-      <div class=" box-body">
-          <div class="table-responsive">
-            <table id="example" class="table table-bordered table-striped">
-              <thead>
-                <tr>
-                  <th>No</th>
-                  <th>NIPD</th>
-                  <th>NISN</th>
-                  <th>Nama Siswa</th>
-                  <th>Jenis Kelamin</th>
-                  <th>Action</th>
-                </tr>
-              </thead>
-              <tbody>
-                <?php
-                $tampil = mysql_query("SELECT * FROM rb_siswa a
+      <div class="box-body">
+        <div class="table-responsive">
+          <table id="example" class="table table-bordered table-striped">
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>NIPD</th>
+                <th>NISN</th>
+                <th>Nama Siswa</th>
+                <th>Jenis Kelamin</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <?php
+              $tampil = mysql_query("SELECT * FROM rb_siswa a
                                               JOIN rb_jenis_kelamin b ON a.id_jenis_kelamin=b.id_jenis_kelamin 
-                                                where a.kode_kelas='$_GET[id]' AND status_siswa='Aktif' ORDER BY a.id_siswa");
-                $no = 1;
-                while ($r = mysql_fetch_array($tampil)) {
-                  echo "<tr><td width=40px>$no</td>
+                                                where a.kode_kelas='$_GET[id]' AND a.angkatan = '$_GET[angkatan]' AND status_siswa='Aktif' ORDER BY a.id_siswa");
+              $no = 1;
+              while ($r = mysql_fetch_array($tampil)) {
+                echo "<tr><td width=40px>$no</td>
                               <td>$r[nipd]</td>
                               <td>$r[nisn]</td>
                               <td>$r[nama]</td>
@@ -91,15 +92,15 @@
 
                                
                                 </center></td>";
-                  echo "</tr>";
-                  $no++;
-                }
-                // <a target='_BLANK' class='btn btn-success btn-xs' href='print_raport/print-hal3.php?id=$r[nisn]&kelas=$r[kode_kelas]&tahun=$_GET[tahun]'><span class='glyphicon glyphicon-print'></span> Hal 3</a>
-                // <a target='_BLANK' class='btn btn-success btn-xs' href='print_raport/print-hal5.php?id=$r[nisn]&kelas=$r[kode_kelas]&tahun=$_GET[tahun]'><span class='glyphicon glyphicon-print'></span> Hal 5</a>
-                ?>
-              </tbody>
-            </table>
-          </div>
+                echo "</tr>";
+                $no++;
+              }
+              // <a target='_BLANK' class='btn btn-success btn-xs' href='print_raport/print-hal3.php?id=$r[nisn]&kelas=$r[kode_kelas]&tahun=$_GET[tahun]'><span class='glyphicon glyphicon-print'></span> Hal 3</a>
+              // <a target='_BLANK' class='btn btn-success btn-xs' href='print_raport/print-hal5.php?id=$r[nisn]&kelas=$r[kode_kelas]&tahun=$_GET[tahun]'><span class='glyphicon glyphicon-print'></span> Hal 5</a>
+              ?>
+            </tbody>
+          </table>
+        </div>
       </div><!-- /.box-body -->
       <?php
       if ($_GET[kelas] == '' and $_GET[tahun] == '') {

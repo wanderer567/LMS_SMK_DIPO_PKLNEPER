@@ -90,6 +90,8 @@ $iden = mysql_fetch_array(mysql_query("SELECT * FROM rb_identitas_sekolah ORDER 
 
 
         <?php
+        include "../../config/koneksi.php";
+
         $nisn = isset($_GET['id']) ? mysql_real_escape_string($_GET['id']) : '';
         if (empty($nisn)) {
             echo "<p style='color:red;'>NISN tidak ditemukan di URL.</p>";
@@ -113,7 +115,11 @@ JOIN rb_kelompok_mata_pelajaran AS km ON mp.id_kelompok_mata_pelajaran = km.id_k
 JOIN rb_siswa AS s ON np.nisn = s.nisn
 WHERE s.nisn = '$nisn'
 GROUP BY mp.kode_pelajaran
-ORDER BY km.jenis_kelompok_mata_pelajaran ASC, mp.namamatapelajaran ASC
+-- paksa urutan: Kelompok Umum -> Muatan Lokal -> Kejuruan
+ORDER BY 
+    FIELD(TRIM(km.nama_kelompok_mata_pelajaran), 'Kelompok Umum', 'Muatan Lokal', 'Kejuruan'),
+    km.jenis_kelompok_mata_pelajaran ASC,
+    mp.namamatapelajaran ASC
 ";
 
         $result = mysql_query($query);
@@ -122,12 +128,13 @@ ORDER BY km.jenis_kelompok_mata_pelajaran ASC, mp.namamatapelajaran ASC
         }
 
         if (mysql_num_rows($result) == 0) {
-            echo "<p>Tidak ada data nilai untuk NISN <b>$nisn</b>.</p>";
+            echo "<p>Tidak ada data nilai untuk NISN <b>" . htmlspecialchars($nisn) . "</b>.</p>";
             exit;
         }
 
-        $first_row = mysql_fetch_array($result);
-        echo "<h3>Nama: {$first_row['nama_lengkap']} (NISN: {$first_row['nisn']})</h3>";
+        // ambil info siswa dari baris pertama lalu kembalikan pointer
+        $first_row = mysql_fetch_assoc($result);
+        echo "<h3>Nama: " . htmlspecialchars($first_row['nama_lengkap']) . " (NISN: " . htmlspecialchars($first_row['nisn']) . ")</h3>";
         mysql_data_seek($result, 0);
 
         echo "<table style='width:100%; border-collapse:collapse; font-size:12px;'>
@@ -142,11 +149,12 @@ ORDER BY km.jenis_kelompok_mata_pelajaran ASC, mp.namamatapelajaran ASC
         $muatan_lokal = [];
         $kejuruan = [];
 
-        // === Pisahkan data berdasarkan kelompok ===
-        while ($row = mysql_fetch_array($result)) {
-            if ($row['nama_kelompok_mata_pelajaran'] == 'Kejuruan') {
+        // === Pisahkan data berdasarkan kelompok (case-insensitive, trim) ===
+        while ($row = mysql_fetch_assoc($result)) {
+            $kel = trim($row['nama_kelompok_mata_pelajaran']);
+            if (strcasecmp($kel, 'Kejuruan') === 0) {
                 $kejuruan[] = $row;
-            } elseif ($row['nama_kelompok_mata_pelajaran'] == 'Muatan Lokal') {
+            } elseif (strcasecmp($kel, 'Muatan Lokal') === 0) {
                 $muatan_lokal[] = $row;
             } else {
                 $umum[] = $row;
@@ -158,19 +166,20 @@ ORDER BY km.jenis_kelompok_mata_pelajaran ASC, mp.namamatapelajaran ASC
         // =====================
         $current_kelompok = '';
         foreach ($umum as $row) {
-            if ($current_kelompok != $row['nama_kelompok_mata_pelajaran']) {
+            $nama_kel = $row['nama_kelompok_mata_pelajaran'];
+            if ($current_kelompok != $nama_kel) {
                 echo "<tr>
-            <td colspan='3' style='border:1px solid black; background:#eee; font-weight:bold;'>
-                {$row['jenis_kelompok_mata_pelajaran']}. {$row['nama_kelompok_mata_pelajaran']}
-            </td>
+            <td colspan='3' style='border:1px solid black; background:#eee; font-weight:bold; padding:6px;'>" .
+                    htmlspecialchars($row['jenis_kelompok_mata_pelajaran']) . ". " . htmlspecialchars($nama_kel) .
+                    "</td>
         </tr>";
-                $current_kelompok = $row['nama_kelompok_mata_pelajaran'];
+                $current_kelompok = $nama_kel;
             }
 
             echo "<tr>
-        <td style='border:1px solid black; text-align:center;'>{$no}</td>
-        <td style='border:1px solid black;'>{$row['namamatapelajaran']}</td>
-        <td style='border:1px solid black; text-align:center;'>{$row['nilai_rata']}</td>
+        <td style='border:1px solid black; text-align:center;'>" . $no . "</td>
+        <td style='border:1px solid black; padding-left:6px;'>" . htmlspecialchars($row['namamatapelajaran']) . "</td>
+        <td style='border:1px solid black; text-align:center;'>" . htmlspecialchars($row['nilai_rata']) . "</td>
     </tr>";
             $no++;
         }
@@ -180,16 +189,16 @@ ORDER BY km.jenis_kelompok_mata_pelajaran ASC, mp.namamatapelajaran ASC
         // =====================
         if (!empty($muatan_lokal)) {
             echo "<tr>
-        <td colspan='3' style='border:1px solid black; font-weight:bold; background:#f5f5f5;'>
+        <td colspan='3' style='border:1px solid black; font-weight:bold; background:#f5f5f5; padding:6px;'>
             Muatan Lokal
         </td>
     </tr>";
 
             foreach ($muatan_lokal as $ml) {
                 echo "<tr>
-            <td style='border:1px solid black; text-align:center;'>{$no}</td>
-            <td style='border:1px solid black; padding-left:25px;'>{$ml['namamatapelajaran']}</td>
-            <td style='border:1px solid black; text-align:center;'>{$ml['nilai_rata']}</td>
+            <td style='border:1px solid black; text-align:center;'>" . $no . "</td>
+            <td style='border:1px solid black; padding-left:25px;'>" . htmlspecialchars($ml['namamatapelajaran']) . "</td>
+            <td style='border:1px solid black; text-align:center;'>" . htmlspecialchars($ml['nilai_rata']) . "</td>
         </tr>";
                 $no++;
             }
@@ -200,25 +209,27 @@ ORDER BY km.jenis_kelompok_mata_pelajaran ASC, mp.namamatapelajaran ASC
         // =====================
         $current_kelompok = '';
         foreach ($kejuruan as $kj) {
-            if ($current_kelompok != $kj['nama_kelompok_mata_pelajaran']) {
+            $nama_kel = $kj['nama_kelompok_mata_pelajaran'];
+            if ($current_kelompok != $nama_kel) {
                 echo "<tr>
-            <td colspan='3' style='border:1px solid black; background:#eee; font-weight:bold;'>
-                {$kj['jenis_kelompok_mata_pelajaran']}. {$kj['nama_kelompok_mata_pelajaran']}
-            </td>
+            <td colspan='3' style='border:1px solid black; background:#eee; font-weight:bold; padding:6px;'>" .
+                    htmlspecialchars($kj['jenis_kelompok_mata_pelajaran']) . ". " . htmlspecialchars($nama_kel) .
+                    "</td>
         </tr>";
-                $current_kelompok = $kj['nama_kelompok_mata_pelajaran'];
+                $current_kelompok = $nama_kel;
             }
 
             echo "<tr>
-        <td style='border:1px solid black; text-align:center;'>{$no}</td>
-        <td style='border:1px solid black;'>{$kj['namamatapelajaran']}</td>
-        <td style='border:1px solid black; text-align:center;'>{$kj['nilai_rata']}</td>
+        <td style='border:1px solid black; text-align:center;'>" . $no . "</td>
+        <td style='border:1px solid black; padding-left:6px;'>" . htmlspecialchars($kj['namamatapelajaran']) . "</td>
+        <td style='border:1px solid black; text-align:center;'>" . htmlspecialchars($kj['nilai_rata']) . "</td>
     </tr>";
             $no++;
         }
 
         echo "</table>";
         ?>
+
 
 
 

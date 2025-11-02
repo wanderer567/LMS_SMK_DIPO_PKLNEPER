@@ -32,7 +32,8 @@
     <li><a href="index.php?view=refleksiguru&tahun=<?= $tahun_akademik['id_tahun_akademik'] ?>"><i class="fa fa-thumbs-up" aria-hidden="true"></i><span>Hasil Refleksi</span></a></li>
     <li><a href="index.php?view=aktivitaspembelajaran"><i class="glyphicon glyphicon-align-justify"></i> <span>Aktivitas Pembelajaran</span></a></li>
     <li><a href="index.php?view=rekap_absen_pertemuan"><i class="fa fa-list" aria-hidden="true"></i> <span>Rekap Absensi Guru</span></a></li>
-    <li><a href="index.php?view=rekapabsensiswa"><i class="fa fa-th-large"></i> <span>Rekap Absensi Siswa</span></a></li>
+    <li><a href="index.php?view=raport_arsip"><i class="fa fa-th-large"></i> <span>Rekap Absensi Siswa</span></a></li>
+    <li><a href="index.php?view=rekapabsensiswa"><i class="fa fa-th-large"></i> <span>Transkip Nilai Siswa</span></a></li>
     <li><a href="index.php?view=hari_libur_nasional"><i class="fa fa-th-large"></i> <span>Hari Libur Nasional</span></a></li>
     <li><a href="index.php?view=master_kelompok_pkl"><i class="fa fa-clipboard"></i> <span>Master Kelompok PKL</span></a></li>
     <li><a href="index.php?view=master_mapel_pkl"><i class="glyphicon glyphicon-book"></i> <span>Master Mata Pelajaran PKL</span></a></li>

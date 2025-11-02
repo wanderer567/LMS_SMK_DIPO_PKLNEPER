@@ -81,8 +81,8 @@ if ($kelas) {
                               <td>$r[nama]</td>
                               <td>$r[jenis_kelamin]</td>
                               <td width='420px'><center>
-                                <a target='_BLANK' class='btn btn-success btn-xs' href='application/raport/raport_arsip_cetak.php?id=$r[nisn]&kelas=$r[kode_kelas]'><span class='glyphicon glyphicon-print'></span> Transkrip Nilai</a>
-                              <span class='glyphicon glyphicon-print'></span> Cetak Semua
+                                <a target='_BLANK' class='btn btn-success btn-xs' href='application/raport/raport_arsip_cetak.php?id=$r[nisn]&kelas=$r[kode_kelas]'><span class='glyphicon glyphicon-print'></span> Cetak Transkrip Nilai</a>
+                              
                             </a>
 
                                

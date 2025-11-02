@@ -2,7 +2,7 @@
 date_default_timezone_set('Asia/Jakarta');
 include "../../config/koneksi.php";
 
-// Format tanggal Indonesia
+// === Helper tanggal Indonesia ===
 function tgl_indo($tanggal)
 {
     if (empty($tanggal) || $tanggal == '0000-00-00') return '-';
@@ -24,7 +24,7 @@ function tgl_indo($tanggal)
     return intval($p[2]) . ' ' . $bulan[intval($p[1])] . ' ' . intval($p[0]);
 }
 
-// Ambil parameter
+// === Parameter ===
 $id_raw = isset($_GET['id']) ? trim($_GET['id']) : '';
 $angkatan_raw = isset($_GET['angkatan']) ? trim($_GET['angkatan']) : '';
 
@@ -36,20 +36,21 @@ if ($id_raw === '' || $angkatan_raw === '') {
 $id = mysql_real_escape_string($id_raw);
 $angkatan = mysql_real_escape_string($angkatan_raw);
 
-// Data sekolah
+// === Identitas sekolah ===
 $iden = mysql_fetch_assoc(mysql_query("SELECT * FROM rb_identitas_sekolah ORDER BY id_identitas_sekolah DESC LIMIT 1"));
 
-// Data siswa per kelas & angkatan
+// === Data siswa ===
 $siswa_q = mysql_query("SELECT * FROM rb_siswa WHERE kode_kelas='$id' AND angkatan='$angkatan' ORDER BY nama ASC") or die(mysql_error());
 if (mysql_num_rows($siswa_q) == 0) {
     echo "<p>Tidak ditemukan siswa untuk kelas <b>$id</b> dan angkatan <b>$angkatan</b>.</p>";
     exit;
 }
 
-// Fungsi render per siswa
+// === Fungsi render per siswa ===
 function render_transkrip_for($iden, $nisn)
 {
     $id_safe = mysql_real_escape_string($nisn);
+
     $siswa = mysql_fetch_assoc(mysql_query("
         SELECT s.*, j.nama_jurusan, j.bidang_keahlian
         FROM rb_siswa s 
@@ -59,7 +60,6 @@ function render_transkrip_for($iden, $nisn)
 
     if (!$siswa) return "<p>Data siswa tidak ditemukan.</p>";
 
-    // Ambil nilai
     mysql_query("SET SESSION sql_mode = (SELECT REPLACE(@@sql_mode, 'ONLY_FULL_GROUP_BY', ''))");
     $q = mysql_query("
         SELECT 
@@ -76,6 +76,7 @@ function render_transkrip_for($iden, $nisn)
         ORDER BY km.nama_kelompok_mata_pelajaran ASC, mp.namamatapelajaran ASC
     ") or die(mysql_error());
 
+    // --- Kelompokkan mapel ---
     $umum = [];
     $muatan = [];
     $kejuruan = [];
@@ -94,7 +95,7 @@ function render_transkrip_for($iden, $nisn)
         }
     }
 
-    // Hitung rata-rata pilihan (jika ada)
+    // --- Hitung rata-rata pilihan ---
     $pilihan_avg = null;
     if (!empty($pilihan)) {
         $sum = 0;
@@ -103,10 +104,10 @@ function render_transkrip_for($iden, $nisn)
             $sum += floatval($p['nilai_rata']);
             $cnt++;
         }
-        $pilihan_avg = $cnt > 0 ? round($sum / $cnt, 2) : null;
+        if ($cnt > 0) $pilihan_avg = round($sum / $cnt, 2);
     }
 
-    // Header sekolah
+    // === MULAI HTML ===
     echo "
     <div style='max-width:210mm;margin:0 auto;background:white;padding:15px;'>
         <div style='text-align:center;border-bottom:2px solid black;padding-bottom:10px;margin-bottom:15px;'>
@@ -144,9 +145,9 @@ function render_transkrip_for($iden, $nisn)
                 <th style='border:1px solid black;text-align:center;'>NILAI</th>
             </tr>";
 
-    // ===== KELOMPOK UMUM =====
-    $current_kelompok = '';
+    // === KELOMPOK UMUM ===
     $no = 1;
+    $current_kelompok = '';
     foreach ($umum as $row) {
         if ($current_kelompok != $row['nama_kelompok_mata_pelajaran']) {
             echo "<tr><td colspan='3' style='border:1px solid black;background:#eee;font-weight:bold;'>{$row['jenis_kelompok_mata_pelajaran']}. {$row['nama_kelompok_mata_pelajaran']}</td></tr>";
@@ -160,21 +161,24 @@ function render_transkrip_for($iden, $nisn)
         $no++;
     }
 
-    // ===== MUATAN LOKAL (sebagai sub dari umum) =====
+    // === MUATAN LOKAL (sub dari umum, seperti contoh kamu) ===
     if (!empty($muatan)) {
-        echo "<tr><td colspan='3' style='border:1px solid black;background:#f5f5f5;font-weight:bold;'>Muatan Lokal</td></tr>";
-        $huruf = 'a';
+        echo "<tr>
+            <td colspan='3' style='border:1px solid black;font-weight:bold;background:#f5f5f5;padding:6px;'>Muatan Lokal</td>
+        </tr>";
+
+        $sub = 'a';
         foreach ($muatan as $ml) {
             echo "<tr>
-                    <td style='border:1px solid black;text-align:center;'>&nbsp;</td>
-                    <td style='border:1px solid black;padding-left:25px;'>$huruf. {$ml['namamatapelajaran']}</td>
-                    <td style='border:1px solid black;text-align:center;'>{$ml['nilai_rata']}</td>
-                  </tr>";
-            $huruf++;
+                <td style='border:1px solid black;text-align:center;'>&nbsp;</td>
+                <td style='border:1px solid black;padding-left:25px;'>{$sub}. {$ml['namamatapelajaran']}</td>
+                <td style='border:1px solid black;text-align:center;'>{$ml['nilai_rata']}</td>
+            </tr>";
+            $sub++;
         }
     }
 
-    // ===== KELOMPOK KEJURUAN (termasuk PILIHAN) =====
+    // === KELOMPOK KEJURUAN (termasuk mapel pilihan dirata-rata) ===
     if (!empty($kejuruan) || $pilihan_avg !== null) {
         echo "<tr><td colspan='3' style='border:1px solid black;background:#eee;font-weight:bold;'>B. Kelompok Kejuruan</td></tr>";
         foreach ($kejuruan as $kj) {

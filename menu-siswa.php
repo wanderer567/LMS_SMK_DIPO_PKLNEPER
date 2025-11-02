@@ -39,7 +39,7 @@
             href="index.php?view=raport&act=detailsiswa"><i class="fa fa-circle-o"></i> Sumatif Akhir Semester</a></li>
 
         <li class="transkrip-nilai <?= ($_GET['view'] == 'raport' && $_GET['act'] == 'detailsiswa') ? 'active' : '' ?>">
-          <a href="/application/raport/raport_arsip_cetak.php?id=<?= $_GET['id'] ?>">
+          <a href="/application/raport/raport_arsip_cetak.php?id=<?= $_SESSION['id'] ?>">
             <i class="fa fa-circle-o"></i> Cetak Transkrip Nilai
           </a>
         </li>

@@ -37,7 +37,7 @@ $siswa = mysql_fetch_array(mysql_query("SELECT * FROM rb_siswa siswa LEFT JOIN r
         <!-- TITLE -->
         <div style="text-align:center; margin:18px 0;">
             <h1 style="font-size:17px; font-weight:bold; text-decoration:underline; margin-bottom:3px;">TRANSKRIP NILAI</h1>
-            <p style="font-size:12px;">Nomor 400.3.14.5/125/SMKID/VI/2025</p>
+            <p style="font-size:12px;">Nomor 400.3.14.5/125/SMKID/VI/<?php echo date('Y'); ?></p>
         </div>
 
         <!-- STUDENT INFO -->

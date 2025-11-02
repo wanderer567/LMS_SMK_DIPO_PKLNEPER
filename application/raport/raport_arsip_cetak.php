@@ -251,6 +251,10 @@ ORDER BY km.nama_kelompok_mata_pelajaran ASC, mp.namamatapelajaran ASC
         </div>
 
     </div>
+
+    <script>
+        window.print();
+    </script>
 </body>
 
 </html>

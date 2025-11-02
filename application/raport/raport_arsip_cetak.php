@@ -23,7 +23,7 @@ $iden = mysql_fetch_array(mysql_query("SELECT * FROM rb_identitas_sekolah ORDER 
                 <img src="/logo-sekolah.jpg" alt="Logo Sekolah" style="width:75px; height:auto;">
                 <div>
                     <h2 style="font-size:17px; font-weight:bold; margin:1px 0;">YAYASAN WAKAF ISLAM DIPONEGORO</h2>
-                    <h3 style="font-size:15px; font-weight:bold; margin:1px 0;"><?php echo $iden['nama_sekolah']; ?></h3>
+                    <h3 style="font-size:15px; font-weight:bold; margin:1px 0;"><?php echo strtoupper($iden['nama_sekolah']); ?></h3>
                     <p style="font-size:11px; margin:1px 0;"><?php echo $iden['alamat_sekolah']; ?> Telp. <?php echo $iden['no_telpon']; ?> <?php echo $iden['kecamatan']; ?> – <?php echo $iden['kabupaten_kota']; ?> <?php echo $iden['kode_pos']; ?></p>
                     <p style="font-size:11px; margin:1px 0;">Email: <?php echo $iden['email']; ?> | Website: <?php echo $iden['website']; ?></p>
                     <p style="font-size:11px; margin:1px 0;">NPSN: <?php echo $iden['npsn']; ?> | NSS: <?php echo $iden['nss']; ?></p>
@@ -43,12 +43,12 @@ $iden = mysql_fetch_array(mysql_query("SELECT * FROM rb_identitas_sekolah ORDER 
                 <tr>
                     <td style="width:200px;">Satuan Pendidikan</td>
                     <td style="width:10px;">:</td>
-                    <td>SMK Islam Diponegoro Losari</td>
+                    <td><?php echo $iden['nama_sekolah']; ?></td>
                 </tr>
                 <tr>
                     <td>Nomor Pokok Sekolah Nasional</td>
                     <td>:</td>
-                    <td>69968899</td>
+                    <td><?php echo $iden['npsn']; ?></td>
                 </tr>
                 <tr>
                     <td>Nama Lengkap</td>

@@ -2,6 +2,7 @@
 <html lang="id">
 
 <?php
+include "../../config/koneksi.php";
 $iden = mysql_fetch_array(mysql_query("SELECT * FROM rb_identitas_sekolah ORDER BY id_identitas_sekolah DESC LIMIT 1"));
 ?>
 
@@ -99,22 +100,25 @@ $iden = mysql_fetch_array(mysql_query("SELECT * FROM rb_identitas_sekolah ORDER 
 
         mysql_query("SET SESSION sql_mode = (SELECT REPLACE(@@sql_mode, 'ONLY_FULL_GROUP_BY', ''))");
 
-        $query = "
-SELECT 
-    s.*,
-    mp.kode_pelajaran,
-    mp.namamatapelajaran,
-    km.nama_kelompok_mata_pelajaran,
-    km.jenis_kelompok_mata_pelajaran,
-    ROUND(AVG(np.nilai_akhir), 0) AS nilai_rata
-FROM rb_nilai_pengetahuan AS np
-JOIN rb_jadwal_pelajaran AS jp ON np.kodejdwl = jp.kodejdwl
-JOIN rb_mata_pelajaran AS mp ON jp.kode_pelajaran = mp.kode_pelajaran
-JOIN rb_kelompok_mata_pelajaran AS km ON mp.id_kelompok_mata_pelajaran = km.id_kelompok_mata_pelajaran
-JOIN rb_siswa AS s ON np.nisn = s.nisn
-WHERE s.nisn = '$nisn'
-GROUP BY mp.kode_pelajaran
-ORDER BY km.jenis_kelompok_mata_pelajaran ASC, mp.namamatapelajaran ASC
+        $query = "SELECT 
+                s.*,
+                mp.kode_pelajaran,
+                mp.namamatapelajaran,
+                km.nama_kelompok_mata_pelajaran,
+                km.jenis_kelompok_mata_pelajaran,
+                ROUND(AVG(np.nilai_akhir), 0) AS nilai_rata
+            FROM rb_nilai_pengetahuan AS np
+            JOIN rb_jadwal_pelajaran AS jp ON np.kodejdwl = jp.kodejdwl
+            JOIN rb_mata_pelajaran AS mp ON jp.kode_pelajaran = mp.kode_pelajaran
+            JOIN rb_kelompok_mata_pelajaran AS km ON mp.id_kelompok_mata_pelajaran = km.id_kelompok_mata_pelajaran
+            JOIN rb_siswa AS s ON np.nisn = s.nisn
+            WHERE s.nisn = '$nisn'
+            GROUP BY mp.kode_pelajaran
+            -- paksa urutan: Kelompok Umum -> Muatan Lokal -> Kejuruan
+            ORDER BY 
+                FIELD(km.nama_kelompok_mata_pelajaran, 'Kelompok Umum', 'Muatan Lokal', 'Kejuruan'),
+                km.jenis_kelompok_mata_pelajaran ASC,
+                mp.namamatapelajaran ASC
 ";
 
         $result = mysql_query($query);
@@ -139,75 +143,80 @@ ORDER BY km.jenis_kelompok_mata_pelajaran ASC, mp.namamatapelajaran ASC
 </tr>";
 
         $no = 1;
-        $umum = [];
+        $current_kelompok = '';
+        $muatan_lokal = [];
         $kejuruan = [];
+        $umum = [];
 
-        // === Pisahkan data, tapi Muatan Lokal digabung ke Umum ===
-        while ($row = mysql_fetch_array($result)) {
-            if ($row['nama_kelompok_mata_pelajaran'] == 'Kejuruan') {
+        // Pisahkan kelompok data (tetap pakai sesuai logika kamu)
+        while ($row = mysql_fetch_assoc($result)) {
+            if (trim($row['nama_kelompok_mata_pelajaran']) == 'Kejuruan') {
                 $kejuruan[] = $row;
+            } elseif (trim($row['nama_kelompok_mata_pelajaran']) == 'Muatan Lokal') {
+                $muatan_lokal[] = $row;
             } else {
-                // Gabungkan "Muatan Lokal" ke Umum
                 $umum[] = $row;
             }
         }
 
         // =====================
-        // KELOMPOK UMUM (termasuk Muatan Lokal)
+        // TAMPILKAN KELOMPOK UMUM
         // =====================
         $current_kelompok = '';
         foreach ($umum as $row) {
-            // Tampilkan header kelompok hanya jika berubah
-            if (
-                $current_kelompok != $row['nama_kelompok_mata_pelajaran']
-                && $row['nama_kelompok_mata_pelajaran'] != 'Muatan Lokal'
-            ) {
+            if ($current_kelompok != $row['nama_kelompok_mata_pelajaran']) {
                 echo "<tr>
-            <td colspan='3' style='border:1px solid black; background:#eee; font-weight:bold;'>
-                {$row['jenis_kelompok_mata_pelajaran']}. {$row['nama_kelompok_mata_pelajaran']}
-            </td>
+            <td colspan='3' style='border:1px solid black; background:#eee; font-weight:bold; padding:6px;'>{$row['jenis_kelompok_mata_pelajaran']}. {$row['nama_kelompok_mata_pelajaran']}</td>
         </tr>";
                 $current_kelompok = $row['nama_kelompok_mata_pelajaran'];
             }
 
-            // Jika ini Muatan Lokal, beri label tambahan di bawah Umum
-            if ($row['nama_kelompok_mata_pelajaran'] == 'Muatan Lokal') {
-                // Header untuk sub-kelompok Muatan Lokal
-                echo "<tr>
-            <td colspan='3' style='border:1px solid black; font-weight:bold; padding-left:15px;'>
-                Muatan Lokal
-            </td>
-        </tr>";
-            }
-
             echo "<tr>
         <td style='border:1px solid black; text-align:center;'>{$no}</td>
-        <td style='border:1px solid black; padding-left:" .
-                ($row['nama_kelompok_mata_pelajaran'] == 'Muatan Lokal' ? '30px' : '5px') . ";'>
-            {$row['namamatapelajaran']}
-        </td>
+        <td style='border:1px solid black; padding-left:6px;'>{$row['namamatapelajaran']}</td>
         <td style='border:1px solid black; text-align:center;'>{$row['nilai_rata']}</td>
     </tr>";
             $no++;
         }
 
         // =====================
-        // KELOMPOK KEJURUAN
+        // MUATAN LOKAL SETELAH UMUM
+        // =====================
+        if (!empty($muatan_lokal)) {
+            // header Muatan Lokal tanpa nomor (kolom NO kosong)
+            echo "<tr>
+        <td style='border:1px solid black; text-align:center;'>&nbsp;</td>
+        <td colspan='2' style='border:1px solid black; font-weight:bold; padding-left:15px;'>Muatan Lokal</td>
+    </tr>";
+
+            $sub_no = 'a';
+            foreach ($muatan_lokal as $ml) {
+                echo "<tr>
+            <td style='border:1px solid black; text-align:center;'>&nbsp;</td>
+            <td style='border:1px solid black; padding-left:30px;'>{$sub_no}. {$ml['namamatapelajaran']}</td>
+            <td style='border:1px solid black; text-align:center;'>{$ml['nilai_rata']}</td>
+        </tr>";
+                // increment huruf (PHP bisa ++ pada string 'a' -> 'b')
+                $sub_no++;
+            }
+            // jangan ubah $no di sini; $no hanya untuk penomoran utama
+        }
+
+        // =====================
+        // KELOMPOK KEJURUAN DI BAWAHNYA
         // =====================
         $current_kelompok = '';
         foreach ($kejuruan as $kj) {
             if ($current_kelompok != $kj['nama_kelompok_mata_pelajaran']) {
                 echo "<tr>
-            <td colspan='3' style='border:1px solid black; background:#eee; font-weight:bold;'>
-                {$kj['jenis_kelompok_mata_pelajaran']}. {$kj['nama_kelompok_mata_pelajaran']}
-            </td>
+            <td colspan='3' style='border:1px solid black; background:#eee; font-weight:bold; padding:6px;'>{$kj['jenis_kelompok_mata_pelajaran']}. {$kj['nama_kelompok_mata_pelajaran']}</td>
         </tr>";
                 $current_kelompok = $kj['nama_kelompok_mata_pelajaran'];
             }
 
             echo "<tr>
         <td style='border:1px solid black; text-align:center;'>{$no}</td>
-        <td style='border:1px solid black;'>{$kj['namamatapelajaran']}</td>
+        <td style='border:1px solid black; padding-left:6px;'>{$kj['namamatapelajaran']}</td>
         <td style='border:1px solid black; text-align:center;'>{$kj['nilai_rata']}</td>
     </tr>";
             $no++;

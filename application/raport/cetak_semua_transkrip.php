@@ -39,10 +39,9 @@ $iden = $iden_q ? mysql_fetch_assoc($iden_q) : [];
 $siswa_q = "
 SELECT s.* 
 FROM rb_siswa s
-WHERE (s.kode_kelas = '$id' OR s. kode_kelas = '$id' OR s.kode_jurusan = '$id')
+WHERE (s.kode_kelas = '$id' OR s.kode_kelas = '$id' OR s.kode_jurusan = '$id')
   AND (
       s.angkatan = '$angkatan'
-      
   )
 ORDER BY s.nama ASC
 ";

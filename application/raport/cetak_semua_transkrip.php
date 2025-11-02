@@ -155,7 +155,7 @@ function render_transkrip_for($iden, $nisn)
     $current_kelompok = '';
     foreach ($umum as $row) {
         if ($current_kelompok != $row['nama_kelompok_mata_pelajaran']) {
-            echo "<tr><td colspan='3' style='border:1px solid black;background:#eee;font-weight:bold;text-align:center;'>{$row['jenis_kelompok_mata_pelajaran']}. {$row['nama_kelompok_mata_pelajaran']}</td></tr>";
+            echo "<tr><td colspan='3' style='border:1px solid black;background:#eee;font-weight:bold;text-align:left;'>{$row['jenis_kelompok_mata_pelajaran']}. {$row['nama_kelompok_mata_pelajaran']}</td></tr>";
             $current_kelompok = $row['nama_kelompok_mata_pelajaran'];
         }
         $nilai = floatval($row['nilai_rata']);
@@ -191,7 +191,7 @@ function render_transkrip_for($iden, $nisn)
 
     // === KELOMPOK KEJURUAN (termasuk mapel pilihan dirata-rata) ===
     if (!empty($kejuruan) || $pilihan_avg !== null) {
-        echo "<tr><td colspan='3' style='border:1px solid black;background:#eee;font-weight:bold;text-align:center;'>B. Kelompok Kejuruan</td></tr>";
+        echo "<tr><td colspan='3' style='border:1px solid black;background:#eee;font-weight:bold;text-align:left;'>B. Kelompok Kejuruan</td></tr>";
         foreach ($kejuruan as $kj) {
             $nilai_kj = floatval($kj['nilai_rata']);
             echo "<tr>

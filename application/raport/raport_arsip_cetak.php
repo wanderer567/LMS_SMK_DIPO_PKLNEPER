@@ -139,7 +139,7 @@ ORDER BY km.nama_kelompok_mata_pelajaran ASC, mp.namamatapelajaran ASC
 <tr>
     <th style='border:1px solid black; text-align:center;'>NO</th>
     <th style='border:1px solid black; text-align:center;'>MATA PELAJARAN</th>
-    <th style='border:1px solid black; text-align:center;'>RATA-RATA NILAI</th>
+    <th style='border:1px solid black; text-align:center;'>NILAI</th>
 </tr>";
 
         $no = 1;

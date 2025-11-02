@@ -86,14 +86,7 @@ LIMIT 1
     $siswa = mysql_fetch_assoc($siswa_query);
 
 
-    if (!$siswa) return "<p>Data siswa NISN $nisn tidak ditemukan.1111, SELECT
-    s.*,
-    j.nama_jurusan,
-    j.bidang_keahlian
-FROM rb_siswa s 
-LEFT JOIN rb_jurusan j ON s.kode_jurusan = j.kode_jurusan
-WHERE s.nisn = '{$id_safe}'
-LIMIT 1</p>";
+    if (!$siswa) return "<p>Data siswa NISN $nisn tidak ditemukan.</p>";
 
     // ambil nilai untuk siswa
     mysql_query("SET SESSION sql_mode = (SELECT REPLACE(@@sql_mode, 'ONLY_FULL_GROUP_BY', ''))");
@@ -104,7 +97,7 @@ LIMIT 1</p>";
         mp.namamatapelajaran,
         km.nama_kelompok_mata_pelajaran,
         km.jenis_kelompok_mata_pelajaran,
-        ROUND(AVG(np.nilai_akhir), 0) AS nilai_rata
+        ROUND(AVG(np.nilai_akhir), 2) AS nilai_rata
     FROM rb_nilai_pengetahuan AS np
     JOIN rb_jadwal_pelajaran AS jp ON np.kodejdwl = jp.kodejdwl
     JOIN rb_mata_pelajaran AS mp ON jp.kode_pelajaran = mp.kode_pelajaran
@@ -168,7 +161,7 @@ LIMIT 1</p>";
 
     // nilai table
     $html .= '<table style="width:100%; border-collapse:collapse; font-size:14px; margin-bottom:18px;">';
-    $html .= '<tr><th style="border:1px solid black; text-align:center;">NO</th><th style="border:1px solid black; text-align:center;">MATA PELAJARAN</th><th style="border:1px solid black; text-align:center;">RATA-RATA NILAI</th></tr>';
+    $html .= '<tr><th style="border:1px solid black; text-align:center;">NO</th><th style="border:1px solid black; text-align:center;">MATA PELAJARAN</th><th style="border:1px solid black; text-align:center;">NILAI</th></tr>';
 
     $no = 1;
     // umum

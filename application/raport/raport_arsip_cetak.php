@@ -4,6 +4,9 @@
 <?php
 include "../../config/koneksi.php";
 $iden = mysql_fetch_array(mysql_query("SELECT * FROM rb_identitas_sekolah ORDER BY id_identitas_sekolah DESC LIMIT 1"));
+$id = mysql_real_escape_string($_GET['id']);
+$siswa = mysql_fetch_array(mysql_query("SELECT * FROM rb_siswa WHERE nisn = '$id' LIMIT 1"));
+
 ?>
 
 <head>
@@ -53,17 +56,18 @@ $iden = mysql_fetch_array(mysql_query("SELECT * FROM rb_identitas_sekolah ORDER 
                 <tr>
                     <td>Nama Lengkap</td>
                     <td>:</td>
-                    <td>ABDUL RISKI</td>
+                    <td><?php echo $siswa['nama']; ?></td>
                 </tr>
                 <tr>
                     <td>Tempat, Tanggal Lahir</td>
                     <td>:</td>
-                    <td>Brebes, 27 Maret 2006</td>
+                    <td><?php echo $siswa['tempat_lahir']; ?>, <?php echo date('d F Y', strtotime($siswa['tanggal_lahir'])); ?>
+                    </td>
                 </tr>
                 <tr>
                     <td>Nomor Induk Siswa Nasional</td>
                     <td>:</td>
-                    <td>0067378030</td>
+                    <td><?php echo $siswa['nisn']; ?></td>
                 </tr>
                 <tr>
                     <td>Nomor Ijazah</td>

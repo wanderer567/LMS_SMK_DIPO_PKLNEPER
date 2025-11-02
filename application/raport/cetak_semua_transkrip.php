@@ -86,7 +86,14 @@ LIMIT 1
     $siswa = mysql_fetch_assoc($siswa_query);
 
 
-    if (!$siswa) return "<p>Data siswa NISN $nisn tidak ditemukan.</p>";
+    if (!$siswa) return "<p>Data siswa NISN $nisn tidak ditemukan.1111, SELECT
+    s.*,
+    j.nama_jurusan,
+    j.bidang_keahlian
+FROM rb_siswa s 
+LEFT JOIN rb_jurusan j ON s.kode_jurusan = j.kode_jurusan
+WHERE s.nisn = '{$id_safe}'
+LIMIT 1</p>";
 
     // ambil nilai untuk siswa
     mysql_query("SET SESSION sql_mode = (SELECT REPLACE(@@sql_mode, 'ONLY_FULL_GROUP_BY', ''))");

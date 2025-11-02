@@ -42,10 +42,7 @@ FROM rb_siswa s
 WHERE (s.kode_kelas = '$id' OR s. kode_kelas = '$id' OR s.kode_jurusan = '$id')
   AND (
       s.angkatan = '$angkatan'
-      OR s.tahun_angkatan = '$angkatan'
-      OR s.tahun_masuk = '$angkatan'
-      OR s.tahun = '$angkatan'
-      OR s.tahunajaran = '$angkatan'
+      
   )
 ORDER BY s.nama ASC
 ";

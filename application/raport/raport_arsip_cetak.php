@@ -90,8 +90,6 @@ $iden = mysql_fetch_array(mysql_query("SELECT * FROM rb_identitas_sekolah ORDER 
 
 
         <?php
-        
-
         $nisn = isset($_GET['id']) ? mysql_real_escape_string($_GET['id']) : '';
         if (empty($nisn)) {
             echo "<p style='color:red;'>NISN tidak ditemukan di URL.</p>";
@@ -141,28 +139,26 @@ ORDER BY km.jenis_kelompok_mata_pelajaran ASC, mp.namamatapelajaran ASC
 
         $no = 1;
         $umum = [];
+        $muatan_lokal = [];
         $kejuruan = [];
 
-        // === Pisahkan data, tapi Muatan Lokal digabung ke Umum ===
+        // === Pisahkan data berdasarkan kelompok ===
         while ($row = mysql_fetch_array($result)) {
             if ($row['nama_kelompok_mata_pelajaran'] == 'Kejuruan') {
                 $kejuruan[] = $row;
+            } elseif ($row['nama_kelompok_mata_pelajaran'] == 'Muatan Lokal') {
+                $muatan_lokal[] = $row;
             } else {
-                // Gabungkan "Muatan Lokal" ke Umum
                 $umum[] = $row;
             }
         }
 
         // =====================
-        // KELOMPOK UMUM (termasuk Muatan Lokal)
+        // KELOMPOK UMUM
         // =====================
         $current_kelompok = '';
         foreach ($umum as $row) {
-            // Tampilkan header kelompok hanya jika berubah
-            if (
-                $current_kelompok != $row['nama_kelompok_mata_pelajaran']
-                && $row['nama_kelompok_mata_pelajaran'] != 'Muatan Lokal'
-            ) {
+            if ($current_kelompok != $row['nama_kelompok_mata_pelajaran']) {
                 echo "<tr>
             <td colspan='3' style='border:1px solid black; background:#eee; font-weight:bold;'>
                 {$row['jenis_kelompok_mata_pelajaran']}. {$row['nama_kelompok_mata_pelajaran']}
@@ -171,29 +167,36 @@ ORDER BY km.jenis_kelompok_mata_pelajaran ASC, mp.namamatapelajaran ASC
                 $current_kelompok = $row['nama_kelompok_mata_pelajaran'];
             }
 
-            // Jika ini Muatan Lokal, beri label tambahan di bawah Umum
-            if ($row['nama_kelompok_mata_pelajaran'] == 'Muatan Lokal') {
-                // Header untuk sub-kelompok Muatan Lokal
-                echo "<tr>
-            <td colspan='3' style='border:1px solid black; font-weight:bold; padding-left:15px;'>
-                Muatan Lokal
-            </td>
-        </tr>";
-            }
-
             echo "<tr>
         <td style='border:1px solid black; text-align:center;'>{$no}</td>
-        <td style='border:1px solid black; padding-left:" .
-                ($row['nama_kelompok_mata_pelajaran'] == 'Muatan Lokal' ? '30px' : '5px') . ";'>
-            {$row['namamatapelajaran']}
-        </td>
+        <td style='border:1px solid black;'>{$row['namamatapelajaran']}</td>
         <td style='border:1px solid black; text-align:center;'>{$row['nilai_rata']}</td>
     </tr>";
             $no++;
         }
 
         // =====================
-        // KELOMPOK KEJURUAN
+        // MUATAN LOKAL (setelah Umum)
+        // =====================
+        if (!empty($muatan_lokal)) {
+            echo "<tr>
+        <td colspan='3' style='border:1px solid black; font-weight:bold; background:#f5f5f5;'>
+            Muatan Lokal
+        </td>
+    </tr>";
+
+            foreach ($muatan_lokal as $ml) {
+                echo "<tr>
+            <td style='border:1px solid black; text-align:center;'>{$no}</td>
+            <td style='border:1px solid black; padding-left:25px;'>{$ml['namamatapelajaran']}</td>
+            <td style='border:1px solid black; text-align:center;'>{$ml['nilai_rata']}</td>
+        </tr>";
+                $no++;
+            }
+        }
+
+        // =====================
+        // KELOMPOK KEJURUAN (terakhir)
         // =====================
         $current_kelompok = '';
         foreach ($kejuruan as $kj) {

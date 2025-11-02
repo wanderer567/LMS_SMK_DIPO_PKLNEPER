@@ -24,35 +24,50 @@
             }
             ?>
           </select> -->
-
-          <select name='id' style='padding:4px'>
-                    <?php if ($_SESSION['level'] == 'superuser' || $_SESSION['is_penjamin_mutu'] == true || $_SESSION['level'] == 'kepala' || $_SESSION['is_kurikulum'] == true || $_SESSION['is_kesiswaan'] == true) { ?>
-         
+          <?php
+          // Ambil angkatan dengan nilai terbesar
+          $angkatan_query = mysql_query("SELECT * FROM rb_angkatan");
+          $angkatan_data = mysql_fetch_array($angkatan_query);
+          ?>
+          <select name='angkatan' style='padding:4px'>
+            <option value=''>- Pilih Angkatan -</option>
             <?php
-            echo "<option value=''>- Filter Kelas -</option>";
-            $kelas = mysql_query("SELECT * FROM rb_kelas");
-            while ($k = mysql_fetch_array($kelas)) {
-              if ($_GET[id] == $k[kode_kelas]) {
-                echo "<option value='$k[kode_kelas]' selected>$k[nama_kelas]</option>";
-              } else {
-                echo "<option value='$k[kode_kelas]'>$k[nama_kelas]</option>";
-              }
+            // Menampilkan opsi angkatan dari database
+            $angkatan_query = mysql_query("SELECT * FROM rb_angkatan");
+            while ($angkatan = mysql_fetch_array($angkatan_query)) {
+              // Menambahkan logika untuk menjaga pilihan yang dipilih
+              $selected = ($_GET['angkatan'] == $angkatan['tahun_angkatan']) ? 'selected' : '';
+              echo "<option value='$angkatan[tahun_angkatan]' $selected>$angkatan[tahun_angkatan]</option>";
             }
             ?>
-            <?php }elseif ($_SESSION['walikelas'] == true) { ?>            
+            <select name='id' style='padding:4px'>
+              <?php if ($_SESSION['level'] == 'superuser' || $_SESSION['is_penjamin_mutu'] == true || $_SESSION['level'] == 'kepala' || $_SESSION['is_kurikulum'] == true || $_SESSION['is_kesiswaan'] == true) { ?>
+
                 <?php
-           echo "<option value=''>- Filter Kelas -</option>";
+                echo "<option value=''>- Filter Kelas -</option>";
+                $kelas = mysql_query("SELECT * FROM rb_kelas");
+                while ($k = mysql_fetch_array($kelas)) {
+                  if ($_GET[id] == $k[kode_kelas]) {
+                    echo "<option value='$k[kode_kelas]' selected>$k[nama_kelas]</option>";
+                  } else {
+                    echo "<option value='$k[kode_kelas]'>$k[nama_kelas]</option>";
+                  }
+                }
+                ?>
+              <?php } elseif ($_SESSION['walikelas'] == true) { ?>
+                <?php
+                echo "<option value=''>- Filter Kelas -</option>";
 
-$kelas = mysql_fetch_array(mysql_query("SELECT * FROM rb_kelas WHERE kode_kelas = '" . $_SESSION['kode_kelas_wali'] . "'"));
-if ($kelas) {
-    $selected = ($_GET['id'] == $kelas['kode_kelas']) ? 'selected' : '';
-    echo "<option value='{$kelas['kode_kelas']}' $selected>{$kelas['nama_kelas']}</option>";
-}
-            ?>
-              <?php }?>
+                $kelas = mysql_fetch_array(mysql_query("SELECT * FROM rb_kelas WHERE kode_kelas = '" . $_SESSION['kode_kelas_wali'] . "'"));
+                if ($kelas) {
+                  $selected = ($_GET['id'] == $kelas['kode_kelas']) ? 'selected' : '';
+                  echo "<option value='{$kelas['kode_kelas']}' $selected>{$kelas['nama_kelas']}</option>";
+                }
+                ?>
+              <?php } ?>
 
-          </select>
-          <input type="submit" style='margin-top:-4px' class='btn btn-success btn-sm' value='Lihat'>
+            </select>
+            <input type="submit" style='margin-top:-4px' class='btn btn-success btn-sm' value='Lihat'>
         </form>
       </div><!-- /.box-header -->
       <div class="box-body">

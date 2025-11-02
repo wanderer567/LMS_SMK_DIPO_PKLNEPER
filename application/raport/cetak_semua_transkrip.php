@@ -68,7 +68,7 @@ if (mysql_num_rows($students_q) == 0) {
 // fungsi render per-siswa (mirip layout transkrip tunggal)
 function render_transkrip_for($iden, $nisn)
 {
-    $id_safe = mysql_real_escape_string($id_safe); // pastikan sudah disanitasi
+    $id_safe = mysql_real_escape_string($nisn); // pastikan sudah disanitasi
 
     $sql = "SELECT
     s.*,

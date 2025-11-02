@@ -68,17 +68,25 @@ if (mysql_num_rows($students_q) == 0) {
 // fungsi render per-siswa (mirip layout transkrip tunggal)
 function render_transkrip_for($iden, $nisn)
 {
-    // ambil data siswa
-    $id_safe = mysql_real_escape_string($nisn);
-    $siswa_query = mysql_query("
-    SELECT s.*, j.*,
-    FROM rb_siswa s 
-    LEFT JOIN rb_jurusan j ON s.kode_jurusan = j.kode_jurusan 
-    WHERE s.nisn = '$id_safe' 
-    LIMIT 1
-") or die('Query Error (siswa): ' . mysql_error());
+    $id_safe = mysql_real_escape_string($id_safe); // pastikan sudah disanitasi
+
+    $sql = "
+SELECT
+    s.*,
+    j.nama_jurusan,
+    s.bidang_keahlian
+FROM rb_siswa s
+LEFT JOIN rb_jurusan j ON s.kode_jurusan = j.kode_jurusan
+WHERE s.nisn = '{$id_safe}'
+LIMIT 1
+";
+
+    // eksekusi dengan debug jika error
+    $siswa_query = mysql_query($sql) or die('Query Error (siswa): ' . mysql_error() . "\nSQL: " . $sql);
 
     $siswa = mysql_fetch_assoc($siswa_query);
+
+
     if (!$siswa) return "<p>Data siswa NISN $nisn tidak ditemukan.</p>";
 
     // ambil nilai untuk siswa

@@ -73,8 +73,7 @@ function render_transkrip_for($iden, $nisn)
     $sql = "
 SELECT
     s.*,
-    j.nama_jurusan,
-    s.bidang_keahlian
+    j.*,
 FROM rb_siswa s
 LEFT JOIN rb_jurusan j ON s.kode_jurusan = j.kode_jurusan
 WHERE s.nisn = '{$id_safe}'

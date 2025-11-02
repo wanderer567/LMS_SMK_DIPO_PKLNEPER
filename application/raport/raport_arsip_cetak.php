@@ -90,7 +90,6 @@ $iden = mysql_fetch_array(mysql_query("SELECT * FROM rb_identitas_sekolah ORDER 
 
 
         <?php
-        include "../../config/koneksi.php";
 
         $nisn = isset($_GET['id']) ? mysql_real_escape_string($_GET['id']) : '';
         if (empty($nisn)) {

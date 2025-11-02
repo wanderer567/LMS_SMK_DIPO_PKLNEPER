@@ -136,6 +136,7 @@ ORDER BY km.nama_kelompok_mata_pelajaran ASC, mp.namamatapelajaran ASC
         mysql_data_seek($result, 0);
 
 
+        // mulai tabel dan inisialisasi counter
         echo "<table style='width:100%; border-collapse:collapse; font-size:14px;'>
 <tr>
     <th style='border:1px solid black; text-align:center;'>NO</th>
@@ -147,29 +148,25 @@ ORDER BY km.nama_kelompok_mata_pelajaran ASC, mp.namamatapelajaran ASC
         $umum = [];
         $muatan_lokal = [];
         $kejuruan = [];
-        $pilihan = []; // untuk menampung mapel pilihan
+        $pilihan = []; // untuk mapel pilihan
 
-        // === Pisahkan kelompok (tanpa pusing variasi nama) ===
+        // === Pisahkan kelompok ===
         while ($row = mysql_fetch_assoc($result)) {
             $kel = strtolower(trim($row['nama_kelompok_mata_pelajaran']));
-
-            // jika mengandung kata 'pilihan' atau 'pilih' -> masuk ke pilihan (jangan ditampilkan per-mapel)
             if (strpos($kel, 'pilihan') !== false || strpos($kel, 'pilih') !== false) {
                 $pilihan[] = $row;
-            }
-            // jika kejuruan (tapi bukan 'pilihan') -> kejuruan
-            elseif (strpos($kel, 'kejuruan') !== false) {
+            } elseif (strpos($kel, 'kejuruan') !== false) {
                 $kejuruan[] = $row;
-            }
-            // muatan lokal
-            elseif (strpos($kel, 'muatan') !== false) {
+            } elseif (strpos($kel, 'muatan') !== false) {
                 $muatan_lokal[] = $row;
-            }
-            // sisanya dianggap umum
-            else {
+            } else {
                 $umum[] = $row;
             }
         }
+
+        // total counters
+        $sum_total = 0.0;
+        $count_total = 0;
 
         // =====================
         // KELOMPOK UMUM
@@ -185,11 +182,14 @@ ORDER BY km.nama_kelompok_mata_pelajaran ASC, mp.namamatapelajaran ASC
                 $current_kelompok = $row['nama_kelompok_mata_pelajaran'];
             }
 
+            $nilai = floatval($row['nilai_rata']);
             echo "<tr>
         <td style='border:1px solid black; text-align:center;'>{$no}</td>
         <td style='border:1px solid black;'>{$row['namamatapelajaran']}</td>
-        <td style='border:1px solid black; text-align:center;'>{$row['nilai_rata']}</td>
+        <td style='border:1px solid black; text-align:center;'>" . htmlspecialchars($row['nilai_rata']) . "</td>
     </tr>";
+            $sum_total += $nilai;
+            $count_total++;
             $no++;
         }
 
@@ -197,43 +197,45 @@ ORDER BY km.nama_kelompok_mata_pelajaran ASC, mp.namamatapelajaran ASC
         // MUATAN LOKAL (dipaksa muncul setelah umum)
         // =====================
         if (!empty($muatan_lokal)) {
-            // header Muatan Lokal tanpa nomor (kolom NO kosong)
             echo "<tr>
         <td colspan='3' style='border:1px solid black; font-weight:bold; background:#f5f5f5; padding:6px;'>Muatan Lokal</td>
     </tr>";
 
-            // penomoran sub a, b, c ... (NO utama dibiarkan kosong)
             $sub = 'a';
             foreach ($muatan_lokal as $ml) {
+                $nilai_ml = floatval($ml['nilai_rata']);
                 echo "<tr>
             <td style='border:1px solid black; text-align:center;'>&nbsp;</td>
             <td style='border:1px solid black; padding-left:25px;'>{$sub}. {$ml['namamatapelajaran']}</td>
-            <td style='border:1px solid black; text-align:center;'>{$ml['nilai_rata']}</td>
+            <td style='border:1px solid black; text-align:center;'>" . htmlspecialchars($ml['nilai_rata']) . "</td>
         </tr>";
+                // muatan masuk ke total juga
+                $sum_total += $nilai_ml;
+                $count_total++;
                 $sub++;
             }
-            // jangan ubah $no di sini; $no hanya untuk penomoran utama
+            // jangan ubah $no di sini
         }
 
         // =====================
-        // KELOMPOK KEJURUAN (terakhir) + tampilkan rata-rata pilihan jika ada
+        // KELOMPOK KEJURUAN (terakhir) + PILIHAN
         // =====================
 
         // Hitung rata-rata untuk kelompok PILIHAN (jika ada)
         $pilihan_avg = null;
         if (!empty($pilihan)) {
-            $sum = 0;
-            $cnt = 0;
+            $sum_p = 0;
+            $cnt_p = 0;
             foreach ($pilihan as $p) {
-                $sum += floatval($p['nilai_rata']);
-                $cnt++;
+                $sum_p += floatval($p['nilai_rata']);
+                $cnt_p++;
             }
-            if ($cnt > 0) $pilihan_avg = round($sum / $cnt, 2);
+            if ($cnt_p > 0) $pilihan_avg = round($sum_p / $cnt_p, 2);
         }
 
-        // Tampilkan header kejuruan sekali (jika ada data kejuruan atau pilihan)
+        // Tampilkan header kejuruan jika ada data
         if (!empty($kejuruan) || $pilihan_avg !== null) {
-            // tampilkan header kelompok kejuruan (pakai jenis dari first kejuruan jika ada, else default)
+            // gunakan header dari data kejuruan kalau tersedia; jika tidak, pakai teks default
             $header_text = 'B. Kelompok Kejuruan';
             if (!empty($kejuruan) && !empty($kejuruan[0]['jenis_kelompok_mata_pelajaran'])) {
                 $header_text = $kejuruan[0]['jenis_kelompok_mata_pelajaran'] . '. ' . $kejuruan[0]['nama_kelompok_mata_pelajaran'];
@@ -243,33 +245,49 @@ ORDER BY km.nama_kelompok_mata_pelajaran ASC, mp.namamatapelajaran ASC
     </tr>";
         }
 
-        // Tampilkan mapel kejuruan (yang bukan 'pilihan')
-        $current_kelompok = '';
+        // tampilkan mapel kejuruan biasa
         foreach ($kejuruan as $kj) {
-            if ($current_kelompok != $kj['nama_kelompok_mata_pelajaran']) {
-                // already displayed header_text above, so don't duplicate per-sub-kelompok header
-                $current_kelompok = $kj['nama_kelompok_mata_pelajaran'];
-            }
-
+            $nilai_kj = floatval($kj['nilai_rata']);
             echo "<tr>
         <td style='border:1px solid black; text-align:center;'>{$no}</td>
         <td style='border:1px solid black;'>{$kj['namamatapelajaran']}</td>
-        <td style='border:1px solid black; text-align:center;'>{$kj['nilai_rata']}</td>
+        <td style='border:1px solid black; text-align:center;'>" . htmlspecialchars($kj['nilai_rata']) . "</td>
     </tr>";
+            $sum_total += $nilai_kj;
+            $count_total++;
             $no++;
         }
 
-        // Tampilkan 1 baris gabungan untuk Mata Pelajaran Pilihan (jika ada)
+        // tampilkan 1 baris gabungan untuk Mata Pelajaran Pilihan (jika ada)
         if ($pilihan_avg !== null) {
             echo "<tr>
         <td style='border:1px solid black; text-align:center;'>{$no}</td>
         <td style='border:1px solid black;'><strong>Mata Pelajaran Pilihan</strong></td>
-        <td style='border:1px solid black; text-align:center;'><strong>" . number_format($pilihan_avg, 2) . "</strong></td>
+        <td style='border:1px solid black; text-align:center;'><strong>" . number_format($pilihan_avg, 2, '.', '') . "</strong></td>
     </tr>";
+            // masukkan pilihan_avg ke total sebagai 1 nilai
+            $sum_total += floatval($pilihan_avg);
+            $count_total++;
             $no++;
         }
 
+        // =====================
+        // Tambahkan baris Jumlah & Rata-rata di bagian paling bawah tabel
+        // =====================
+        $avg_total = $count_total > 0 ? $sum_total / $count_total : 0;
+
+        echo "<tr>
+    <td colspan='2' style='border:1px solid black; text-align:right; font-weight:bold; padding-right:8px;'>Jumlah</td>
+    <td style='border:1px solid black; text-align:center; font-weight:bold;'>" . number_format($sum_total, 2, '.', '') . "</td>
+</tr>";
+
+        echo "<tr>
+    <td colspan='2' style='border:1px solid black; text-align:right; font-weight:bold; padding-right:8px;'>Rata-rata</td>
+    <td style='border:1px solid black; text-align:center; font-weight:bold;'>" . number_format($avg_total, 2, '.', '') . "</td>
+</tr>";
+
         echo "</table>";
+
         ?>
 
 

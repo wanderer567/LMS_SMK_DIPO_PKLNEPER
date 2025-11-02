@@ -70,12 +70,11 @@ function render_transkrip_for($iden, $nisn)
 {
     $id_safe = mysql_real_escape_string($id_safe); // pastikan sudah disanitasi
 
-    $sql = "
-SELECT
+    $sql = "SELECT
     s.*,
     j.nama_jurusan,
-    j.bidang_keahlian,
-FROM rb_siswa s
+    j.bidang_keahlian
+FROM rb_siswa s 
 LEFT JOIN rb_jurusan j ON s.kode_jurusan = j.kode_jurusan
 WHERE s.nisn = '{$id_safe}'
 LIMIT 1

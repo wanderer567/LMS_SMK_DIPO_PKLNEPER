@@ -5,7 +5,7 @@
 include "../../config/koneksi.php";
 $iden = mysql_fetch_array(mysql_query("SELECT * FROM rb_identitas_sekolah ORDER BY id_identitas_sekolah DESC LIMIT 1"));
 $id = mysql_real_escape_string($_GET['id']);
-$siswa = mysql_fetch_array(mysql_query("SELECT * FROM rb_siswa WHERE nisn = '$id' LIMIT 1"));
+$siswa = mysql_fetch_array(mysql_query("SELECT * FROM rb_siswa siswa LEFT JOIN rb_jurusan jurusan ON siswa.kode_jurusan = jurusan.kode_jurusan WHERE nisn = '$id' LIMIT 1"));
 
 ?>
 
@@ -72,22 +72,22 @@ $siswa = mysql_fetch_array(mysql_query("SELECT * FROM rb_siswa WHERE nisn = '$id
                 <tr>
                     <td>Nomor Ijazah</td>
                     <td>:</td>
-                    <td>141202510459057</td>
+                    <td>0000000000000</td>
                 </tr>
                 <tr>
                     <td>Tanggal Kelulusan</td>
                     <td>:</td>
-                    <td>5 Mei 2025</td>
+                    <td>-</td>
                 </tr>
                 <tr>
                     <td>Program Keahlian</td>
                     <td>:</td>
-                    <td>Teknik Otomotif</td>
+                    <td><?php echo $siswa['nama_jurusan']; ?></td>
                 </tr>
                 <tr>
                     <td>Konsentrasi Keahlian</td>
                     <td>:</td>
-                    <td>Teknik Sepeda Motor</td>
+                    <td><?php echo $siswa['bidang_keahlian']; ?></td>
                 </tr>
             </table>
         </div>

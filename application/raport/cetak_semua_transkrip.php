@@ -172,7 +172,7 @@ function render_transkrip_for($iden, $nisn)
     // === MUATAN LOKAL (sub dari umum, seperti contoh kamu) ===
     if (!empty($muatan)) {
         echo "<tr>
-            <td colspan='3' style='border:1px solid black;font-weight:bold;background:#f5f5f5;text-align:center;padding:6px;'>Muatan Lokal</td>
+            <td colspan='3' style='border:1px solid black;font-weight:bold;background:#f5f5f5;text-align:left;padding:6px;'>Muatan Lokal</td>
         </tr>";
 
         $sub = 'a';

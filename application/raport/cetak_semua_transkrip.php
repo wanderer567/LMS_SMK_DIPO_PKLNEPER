@@ -71,7 +71,7 @@ function render_transkrip_for($iden, $nisn)
     // ambil data siswa
     $id_safe = mysql_real_escape_string($nisn);
     $siswa_query = mysql_query("
-    SELECT s.*, j.nama_jurusan, s.bidang_keahlian 
+    SELECT s.*, j.*,
     FROM rb_siswa s 
     LEFT JOIN rb_jurusan j ON s.kode_jurusan = j.kode_jurusan 
     WHERE s.nisn = '$id_safe' 

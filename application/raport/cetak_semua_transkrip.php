@@ -59,6 +59,8 @@ function render_transkrip_for($iden, $nisn) {
     // ambil data siswa
     $id_safe = mysql_real_escape_string($nisn);
     $siswa = mysql_fetch_assoc(mysql_query("SELECT s.*, j.nama_jurusan, s.bidang_keahlian FROM rb_siswa s LEFT JOIN rb_jurusan j ON s.kode_jurusan = j.kode_jurusan WHERE s.nisn = '$id_safe' LIMIT 1"));
+    var_dump($siswa);
+    exit;
     if (!$siswa) return "<p>Data siswa NISN $nisn tidak ditemukan.</p>";
 
     // ambil nilai untuk siswa

@@ -284,6 +284,9 @@ function render_transkrip_for($iden, $nisn)
         echo '</div>';
     }
     ?>
+    <script>
+        window.print();
+    </script>
 </body>
 
 </html>

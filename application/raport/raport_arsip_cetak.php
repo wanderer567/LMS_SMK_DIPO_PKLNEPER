@@ -23,10 +23,10 @@ $iden = mysql_fetch_array(mysql_query("SELECT * FROM rb_identitas_sekolah ORDER 
                 <img src="/logo-sekolah.jpg" alt="Logo Sekolah" style="width:75px; height:auto;">
                 <div>
                     <h2 style="font-size:17px; font-weight:bold; margin:1px 0;">YAYASAN WAKAF ISLAM DIPONEGORO</h2>
-                    <h3 style="font-size:15px; font-weight:bold; margin:1px 0;">SMK ISLAM DIPONEGORO LOSARI</h3>
-                    <p style="font-size:11px; margin:1px 0;">Jln. Jendral Sudirman No. 34 Telp. (0231) 8835558 Losari – Brebes 52255</p>
-                    <p style="font-size:11px; margin:1px 0;">Email: smki.diponegoro@gmail.com | Website: smkisdip.mysch.id</p>
-                    <p style="font-size:11px; margin:1px 0;">NPSN: 69968899 | NSS: 402032910097</p>
+                    <h3 style="font-size:15px; font-weight:bold; margin:1px 0;"><?php echo $iden['nama_sekolah']; ?></h3>
+                    <p style="font-size:11px; margin:1px 0;"><?php echo $iden['alamat_sekolah']; ?> Telp. <?php echo $iden['no_telpon']; ?> <?php echo $iden['kecamatan']; ?> – <?php echo $iden['kabupaten_kota']; ?> <?php echo $iden['kode_pos']; ?></p>
+                    <p style="font-size:11px; margin:1px 0;">Email: <?php echo $iden['email']; ?> | Website: <?php echo $iden['website']; ?></p>
+                    <p style="font-size:11px; margin:1px 0;">NPSN: <?php echo $iden['npsn']; ?> | NSS: <?php echo $iden['nss']; ?></p>
                 </div>
             </div>
         </div>

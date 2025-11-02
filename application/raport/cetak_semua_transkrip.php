@@ -47,6 +47,7 @@ if (mysql_num_rows($siswa_q) == 0) {
 }
 
 // === Fungsi render per siswa ===
+// === Fungsi render per siswa ===
 function render_transkrip_for($iden, $nisn)
 {
     $id_safe = mysql_real_escape_string($nisn);
@@ -107,6 +108,10 @@ function render_transkrip_for($iden, $nisn)
         if ($cnt > 0) $pilihan_avg = round($sum / $cnt, 2);
     }
 
+    // variabel total untuk seluruh nilai
+    $sum_total = 0.0;
+    $count_total = 0;
+
     // === MULAI HTML ===
     echo "
     <div style='max-width:210mm;margin:0 auto;background:white;padding:15px;'>
@@ -150,53 +155,77 @@ function render_transkrip_for($iden, $nisn)
     $current_kelompok = '';
     foreach ($umum as $row) {
         if ($current_kelompok != $row['nama_kelompok_mata_pelajaran']) {
-            echo "<tr><td colspan='3' style='border:1px solid black;background:#eee;font-weight:bold;'>{$row['jenis_kelompok_mata_pelajaran']}. {$row['nama_kelompok_mata_pelajaran']}</td></tr>";
+            echo "<tr><td colspan='3' style='border:1px solid black;background:#eee;font-weight:bold;text-align:center;'>{$row['jenis_kelompok_mata_pelajaran']}. {$row['nama_kelompok_mata_pelajaran']}</td></tr>";
             $current_kelompok = $row['nama_kelompok_mata_pelajaran'];
         }
+        $nilai = floatval($row['nilai_rata']);
         echo "<tr>
                 <td style='border:1px solid black;text-align:center;'>$no</td>
                 <td style='border:1px solid black;'>{$row['namamatapelajaran']}</td>
                 <td style='border:1px solid black;text-align:center;'>{$row['nilai_rata']}</td>
               </tr>";
+        $sum_total += $nilai;
+        $count_total++;
         $no++;
     }
 
     // === MUATAN LOKAL (sub dari umum, seperti contoh kamu) ===
     if (!empty($muatan)) {
         echo "<tr>
-            <td colspan='3' style='border:1px solid black;font-weight:bold;background:#f5f5f5;padding:6px;'>Muatan Lokal</td>
+            <td colspan='3' style='border:1px solid black;font-weight:bold;background:#f5f5f5;text-align:center;padding:6px;'>Muatan Lokal</td>
         </tr>";
 
         $sub = 'a';
         foreach ($muatan as $ml) {
+            $nilai_ml = floatval($ml['nilai_rata']);
             echo "<tr>
                 <td style='border:1px solid black;text-align:center;'>&nbsp;</td>
                 <td style='border:1px solid black;padding-left:25px;'>{$sub}. {$ml['namamatapelajaran']}</td>
                 <td style='border:1px solid black;text-align:center;'>{$ml['nilai_rata']}</td>
             </tr>";
+            $sum_total += $nilai_ml;
+            $count_total++;
             $sub++;
         }
     }
 
     // === KELOMPOK KEJURUAN (termasuk mapel pilihan dirata-rata) ===
     if (!empty($kejuruan) || $pilihan_avg !== null) {
-        echo "<tr><td colspan='3' style='border:1px solid black;background:#eee;font-weight:bold;'>B. Kelompok Kejuruan</td></tr>";
+        echo "<tr><td colspan='3' style='border:1px solid black;background:#eee;font-weight:bold;text-align:center;'>B. Kelompok Kejuruan</td></tr>";
         foreach ($kejuruan as $kj) {
+            $nilai_kj = floatval($kj['nilai_rata']);
             echo "<tr>
                     <td style='border:1px solid black;text-align:center;'>$no</td>
                     <td style='border:1px solid black;'>{$kj['namamatapelajaran']}</td>
                     <td style='border:1px solid black;text-align:center;'>{$kj['nilai_rata']}</td>
                   </tr>";
+            $sum_total += $nilai_kj;
+            $count_total++;
             $no++;
         }
         if ($pilihan_avg !== null) {
             echo "<tr>
                     <td style='border:1px solid black;text-align:center;'>$no</td>
-                    <td style='border:1px solid black;'><b>Mata Pelajaran Pilihan</b></td>
+                    <td style='border:1px solid black;text-align:left;'><b>Mata Pelajaran Pilihan</b></td>
                     <td style='border:1px solid black;text-align:center;'><b>" . number_format($pilihan_avg, 2) . "</b></td>
                   </tr>";
+            $sum_total += $pilihan_avg;
+            $count_total++;
         }
     }
+
+    // === JUMLAH & RATA-RATA (akhir tabel) ===
+    $avg_total = $count_total > 0 ? $sum_total / $count_total : 0;
+    echo "
+        <tr>
+            <td colspan='2' style='border:1px solid black;text-align:center;font-weight:bold;padding-right:10px;'>Jumlah</td>
+            <td style='border:1px solid black;text-align:center;font-weight:bold;'>" . number_format($sum_total, 2) . "</td>
+        </tr>
+        <tr>
+            <td colspan='2' style='border:1px solid black;text-align:center;font-weight:bold;padding-right:10px;'>Rata-rata</td>
+            <td style='border:1px solid black;text-align:center;font-weight:bold;'>" . number_format($avg_total, 2) . "</td>
+        </tr>
+    ";
 
     echo "</table>
         <div style='display:flex;justify-content:space-between;font-size:12px;margin-top:20px;'>
@@ -210,6 +239,7 @@ function render_transkrip_for($iden, $nisn)
         </div>
     </div>";
 }
+
 ?>
 <!DOCTYPE html>
 <html lang="id">

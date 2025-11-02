@@ -277,12 +277,12 @@ ORDER BY km.nama_kelompok_mata_pelajaran ASC, mp.namamatapelajaran ASC
         $avg_total = $count_total > 0 ? $sum_total / $count_total : 0;
 
         echo "<tr>
-    <td colspan='2' style='border:1px solid black; text-align:right; font-weight:bold; padding-right:8px;'>Jumlah</td>
+    <td colspan='2' style='border:1px solid black; text-align:center; font-weight:bold; padding-right:8px;'>Jumlah</td>
     <td style='border:1px solid black; text-align:center; font-weight:bold;'>" . number_format($sum_total, 2, '.', '') . "</td>
 </tr>";
 
         echo "<tr>
-    <td colspan='2' style='border:1px solid black; text-align:right; font-weight:bold; padding-right:8px;'>Rata-rata</td>
+    <td colspan='2' style='border:1px solid black; text-align:center; font-weight:bold; padding-right:8px;'>Rata-rata</td>
     <td style='border:1px solid black; text-align:center; font-weight:bold;'>" . number_format($avg_total, 2, '.', '') . "</td>
 </tr>";
 

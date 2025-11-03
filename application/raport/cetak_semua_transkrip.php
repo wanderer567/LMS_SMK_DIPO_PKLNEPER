@@ -57,7 +57,7 @@ if (mysql_num_rows($siswa_q) == 0) {
 
 // === Fungsi render per siswa ===
 // === Fungsi render per siswa ===
-function render_transkrip_for($iden, $nisn)
+function render_transkrip_for($iden, $nisn, $kepsek)
 {
     $id_safe = mysql_real_escape_string($nisn);
 
@@ -321,7 +321,7 @@ function render_transkrip_for($iden, $nisn)
     <?php
     while ($s = mysql_fetch_assoc($siswa_q)) {
         echo '<div class="sheet">';
-        render_transkrip_for($iden, $s['nisn']);
+        render_transkrip_for($iden, $s['nisn'],$kepsek);
         echo '</div>';
     }
     ?>

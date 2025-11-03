@@ -164,7 +164,7 @@
 
           <div class="form-group">
             <div class="col-sm-offset-2 col-sm-6">
-              <a href="/application/raport/raport_arsip.php" class="btn btn-default">
+              <a href="/index.php?view=raport_arsip" class="btn btn-default">
                 <i class="fa fa-arrow-left"></i> Kembali
               </a>
               <button type="submit" name="simpan" class="btn btn-success">

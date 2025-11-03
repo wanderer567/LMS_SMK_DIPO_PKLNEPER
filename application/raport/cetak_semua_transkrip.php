@@ -130,7 +130,7 @@ function render_transkrip_for($iden, $nisn)
 
         <div style='text-align:center;margin:18px 0;'>
             <h1 style='font-size:17px;font-weight:bold;text-decoration:underline;'>TRANSKRIP NILAI</h1>
-            <p style='font-size:12px;'>Nomor 400.3.14.5/125/SMKID/VI/" . date('Y') . "</p>
+            <p style='font-size:12px;'>Nomor {$iden['nomor_cetak']}</p>
         </div>
 
         <table style='width:100%;font-size:12px;margin-bottom:18px;'>

@@ -1461,7 +1461,11 @@ if ($_GET[act] == '') {
       var overlay = document.createElement('div');
       overlay.id = 'exam_start_overlay';
       Object.assign(overlay.style, {position:'fixed', inset:'0', background:'rgba(0,0,0,0.75)', display:'flex', alignItems:'center', justifyContent:'center', zIndex:9999, color:'#fff', flexDirection:'column', textAlign:'center', padding:'2rem'});
-      overlay.innerHTML = '<div style=\"max-width:600px\"><h2>Mulai Ujian</h2><p>Halaman ini akan meminta mode layar penuh dan memantau bila Anda berpindah tab atau aplikasi.</p><button id=\"exam_start_btn\" class=\" btn btn-primary \" style=\"padding:.6rem 1rem;border-radius:6px;font-size:1rem\">Mulai Ujian</button><p style=\"font-size:2rem;margin-top:10px;color:#ffdede\">⚠️ Jika Anda keluar dari tab / membuka aplikasi lain lebih dari 3 kali, ujian akan otomatis disimpan.</p></div>';
+      overlay.innerHTML = '<div style=\"max-width:600px\"><h2>Mulai Ujian</h2><p>Halaman ini akan meminta mode layar penuh dan memantau bila Anda berpindah tab atau aplikasi.</p> <a href="javascript:history.back()" 
+           class=\"btn btn-warning\" 
+           style=\"padding:.6rem 1rem;border-radius:6px;font-size:1rem\">
+           Kembali
+        </a><button id=\"exam_start_btn\" class=\" btn btn-primary \" style=\"padding:.6rem 1rem;border-radius:6px;font-size:1rem\">Mulai Ujian</button><p style=\"font-size:2rem;margin-top:10px;color:#ffdede\">⚠️ Jika Anda keluar dari tab / membuka aplikasi lain lebih dari 3 kali, ujian akan otomatis disimpan.</p></div>';
       document.body.appendChild(overlay);
       document.getElementById('exam_start_btn').addEventListener('click', function(){
         document.body.removeChild(overlay);

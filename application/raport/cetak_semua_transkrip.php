@@ -257,7 +257,7 @@ function render_transkrip_for($iden, $nisn, $kepsek)
     echo "
     <tr>
         <td colspan='2' style='border:1px solid black;text-align:center;font-weight:bold;padding-right:10px;'>Jumlah</td>
-        <td style='border:1px solid black;text-align:center;font-weight:bold;'>" . number_format($sum_total, 2) . "</td>
+        <td style='border:1px solid black;text-align:center;font-weight:bold;'>" . number_format($sum_total, 0) . "</td>
     </tr>
     <tr>
         <td colspan='2' style='border:1px solid black;text-align:center;font-weight:bold;padding-right:10px;'>Rata-rata</td>

@@ -341,7 +341,7 @@ $kepsek = mysql_fetch_array(mysql_query("SELECT * FROM rb_users where level!='su
             <p>Kabupaten Brebes, <?php echo tgl_indo(date('Y-m-d')); ?></p>
                 <p>Kepala Sekolah</p>
                 <div style="height:55px;"></div>
-                <p style="text-decoration:underline; font-weight:bold;"><?= echo $kepsek['nama_lengkap'] ?></p>
+                <p style="text-decoration:underline; font-weight:bold;"><?php echo $kepsek['nama_lengkap'] ?></p>
             </div>
         </div>
 

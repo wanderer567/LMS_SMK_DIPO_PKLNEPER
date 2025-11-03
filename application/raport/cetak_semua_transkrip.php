@@ -266,7 +266,7 @@ function render_transkrip_for($iden, $nisn)
             <p>Kabupaten Brebes, " . tgl_indo(date('Y-m-d')) . "</p>
             <p>Kepala Sekolah</p>
             <div style='height:55px;'></div>
-            <p style='text-decoration:underline;font-weight:bold;'>'$kepsek[nama_lengkap]'</p>
+            <p style='text-decoration:underline;font-weight:bold;'>{$kepsek['nama_lengkap']}</p>
         </div>
     </div>
 </div>";

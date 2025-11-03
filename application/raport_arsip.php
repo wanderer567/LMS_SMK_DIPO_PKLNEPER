@@ -144,7 +144,7 @@
   $data = mysql_fetch_assoc(mysql_query("SELECT nomor_cetak FROM rb_identitas_sekolah WHERE id_identitas_sekolah='$id'"));
   $current = isset($data['nomor_cetak']) ? $data['nomor_cetak'] : '';
 
-  var_dump($current, $data);
+  var_dump($current, $data, $id);
   exit;
   ?>
 

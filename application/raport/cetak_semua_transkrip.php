@@ -193,8 +193,11 @@ function render_transkrip_for($iden, $nisn)
     }
 
     // === KELOMPOK KEJURUAN (termasuk mapel pilihan dirata-rata) ===
+    // === KELOMPOK KEJURUAN (termasuk PKL dan mapel pilihan) ===
     if (!empty($kejuruan) || $pilihan_avg !== null) {
         echo "<tr><td colspan='3' style='border:1px solid black;background:#eee;font-weight:bold;text-align:left;'>B. Kelompok Kejuruan</td></tr>";
+
+        // --- tampilkan semua mapel kejuruan ---
         foreach ($kejuruan as $kj) {
             $nilai_kj = floatval($kj['nilai_rata']);
             echo "<tr>
@@ -207,6 +210,28 @@ function render_transkrip_for($iden, $nisn)
             $no++;
         }
 
+        // --- PKL (selalu muncul, walau nilai 0) ---
+        $q_pkl = mysql_query("SELECT AVG(nilai) as rata_pkl FROM raport_pkl WHERE nisn = '$nisn'");
+        $rata_pkl = 0; // default 0
+
+        if ($q_pkl && mysql_num_rows($q_pkl) > 0) {
+            $r_pkl = mysql_fetch_assoc($q_pkl);
+            if (!empty($r_pkl['rata_pkl'])) {
+                $rata_pkl = floatval($r_pkl['rata_pkl']);
+            }
+        }
+
+        echo "<tr>
+            <td style='border:1px solid black;text-align:center;'>$no</td>
+            <td style='border:1px solid black;text-align:left;'><b>Praktik Kerja Lapangan (PKL)</b></td>
+            <td style='border:1px solid black;text-align:center;'><b>" . number_format($rata_pkl, 2) . "</b></td>
+          </tr>";
+
+        $sum_total += $rata_pkl;
+        $count_total++;
+        $no++;
+
+        // --- Mata Pelajaran Pilihan (setelah PKL) ---
         if ($pilihan_avg !== null) {
             echo "<tr>
                 <td style='border:1px solid black;text-align:center;'>$no</td>
@@ -219,52 +244,31 @@ function render_transkrip_for($iden, $nisn)
         }
     }
 
-    // === NILAI PRAKTIK KERJA LAPANGAN (PKL) ===
-    $q_pkl = mysql_query("SELECT AVG(nilai) as rata_pkl FROM raport_pkl WHERE nisn = '$nisn'");
-    $rata_pkl = 0; // default
-
-    if ($q_pkl && mysql_num_rows($q_pkl) > 0) {
-        $r_pkl = mysql_fetch_assoc($q_pkl);
-        if (!empty($r_pkl['rata_pkl'])) {
-            $rata_pkl = floatval($r_pkl['rata_pkl']);
-        }
-    }
-
-    // tampilkan selalu baris PKL (meski 0)
-    echo "<tr>
-        <td style='border:1px solid black;text-align:center;'>$no</td>
-        <td style='border:1px solid black;text-align:left;'><b>Praktik Kerja Lapangan (PKL)</b></td>
-        <td style='border:1px solid black;text-align:center;'><b>" . number_format($rata_pkl, 2) . "</b></td>
-      </tr>";
-
-    $sum_total += $rata_pkl;
-    $count_total++;
-    $no++;
-
     // === JUMLAH & RATA-RATA (akhir tabel) ===
     $avg_total = $count_total > 0 ? $sum_total / $count_total : 0;
     echo "
-        <tr>
-            <td colspan='2' style='border:1px solid black;text-align:center;font-weight:bold;padding-right:10px;'>Jumlah</td>
-            <td style='border:1px solid black;text-align:center;font-weight:bold;'>" . number_format($sum_total, 2) . "</td>
-        </tr>
-        <tr>
-            <td colspan='2' style='border:1px solid black;text-align:center;font-weight:bold;padding-right:10px;'>Rata-rata</td>
-            <td style='border:1px solid black;text-align:center;font-weight:bold;'>" . number_format($avg_total, 2) . "</td>
-        </tr>
-    ";
+    <tr>
+        <td colspan='2' style='border:1px solid black;text-align:center;font-weight:bold;padding-right:10px;'>Jumlah</td>
+        <td style='border:1px solid black;text-align:center;font-weight:bold;'>" . number_format($sum_total, 2) . "</td>
+    </tr>
+    <tr>
+        <td colspan='2' style='border:1px solid black;text-align:center;font-weight:bold;padding-right:10px;'>Rata-rata</td>
+        <td style='border:1px solid black;text-align:center;font-weight:bold;'>" . number_format($avg_total, 2) . "</td>
+    </tr>
+";
 
     echo "</table>
-        <div style='display:flex;justify-content:space-between;font-size:12px;margin-top:20px;'>
-            <div style='text-align:center;width:45%;'></div>
-            <div style='text-align:center;width:45%;'>
-                <p>Kabupaten Brebes, " . tgl_indo(date('Y-m-d')) . "</p>
-                <p>Kepala Sekolah</p>
-                <div style='height:55px;'></div>
-                <p style='text-decoration:underline;font-weight:bold;'>Aida Mawaddah, S.Si., M.Sc.</p>
-            </div>
+    <div style='display:flex;justify-content:space-between;font-size:12px;margin-top:20px;'>
+        <div style='text-align:center;width:45%;'></div>
+        <div style='text-align:center;width:45%;'>
+            <p>Kabupaten Brebes, " . tgl_indo(date('Y-m-d')) . "</p>
+            <p>Kepala Sekolah</p>
+            <div style='height:55px;'></div>
+            <p style='text-decoration:underline;font-weight:bold;'>Aida Mawaddah, S.Si., M.Sc.</p>
         </div>
-    </div>";
+    </div>
+</div>";
+
 }
 
 ?>

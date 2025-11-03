@@ -4,7 +4,7 @@
   // if($k['nip'] != $_SESSION['id'] && $_SESSION['level'] == 'guru' && $_SESSION['is_penjamin_mutu'] != true){
   //   echo "<script>window.location='index.php';</script>";
   // }
-?>
+  ?>
   <div class="col-xs-12">
     <div class="box">
       <div class="box-header">
@@ -57,8 +57,12 @@
 
           <input type="submit" style="margin-top:-4px;" class="btn btn-success btn-sm" value="Lihat">
         </form>
+        <a href="/application/raport/cetak_semua_transkrip.php?act=setting; ?>" class="btn btn-success">
+          Setting Nomor Cetak
+        </a>
         <?php if (isset($_GET['angkatan']) && isset($_GET['id'])) { ?>
-          <a href="/application/raport/cetak_semua_transkrip.php?angkatan=<?php echo $_GET['angkatan']; ?>&id=<?php echo $_GET['id']; ?>" class="btn btn-success">
+          <a href="/application/raport/cetak_semua_transkrip.php?angkatan=<?php echo $_GET['angkatan']; ?>&id=<?php echo $_GET['id']; ?>"
+            class="btn btn-success">
             Cetak Semua
           </a>
         <?php } ?>
@@ -115,6 +119,63 @@
       ?>
     </div>
   </div>
+
+<?php } elseif ($_GET[act] == 'setting') { ?>
+  <?php
+  // ambil id_identitas_sekolah langsung dari database
+  $q = mysql_query("SELECT id_identitas_sekolah FROM rb_identitas_sekolah LIMIT 1");
+  $r = mysql_fetch_assoc($q);
+  $id = $r['id_identitas_sekolah']; // hasil id dari tabel
+
+  if (isset($_POST['simpan'])) {
+    $nomor_cetak = mysql_real_escape_string($_POST['nomor_cetak']);
+
+    mysql_query("UPDATE rb_identitas_sekolah 
+               SET nomor_cetak='$nomor_cetak' 
+               WHERE id_identitas_sekolah='$id'");
+
+    echo "<script>
+    alert('Nomor cetak berhasil diperbarui!');
+    window.location.href = window.location.href;
+  </script>";
+  }
+
+  // ambil nomor cetak saat ini untuk ditampilkan di form
+  $data = mysql_fetch_assoc(mysql_query("SELECT nomor_cetak FROM rb_identitas_sekolah WHERE id_identitas_sekolah='$id'"));
+  $current = isset($data['nomor_cetak']) ? $data['nomor_cetak'] : '';
+  ?>
+
+  <div class="col-xs-12">
+    <div class="box box-success">
+      <div class="box-header with-border">
+        <h3 class="box-title">Setting Nomor Cetak</h3>
+      </div>
+      <div class="box-body">
+        <form action="" method="POST" class="form-horizontal">
+          <div class="form-group">
+            <label for="nomor_cetak" class="col-sm-2 control-label">Nomor Cetak</label>
+            <div class="col-sm-6">
+              <input type="text" name="nomor_cetak" id="nomor_cetak" class="form-control"
+                placeholder="Masukkan nomor cetak..." value="<?php echo htmlentities($current); ?>" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="col-sm-offset-2 col-sm-6">
+              <a href="/application/raport/raport_arsip.php" class="btn btn-default">
+                <i class="fa fa-arrow-left"></i> Kembali
+              </a>
+              <button type="submit" name="simpan" class="btn btn-success">
+                <i class="fa fa-save"></i> Simpan
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+
 
 <?php } ?>
 

@@ -48,14 +48,18 @@ $siswa = mysql_fetch_array(mysql_query("SELECT * FROM rb_siswa siswa LEFT JOIN r
                 <div>
                     <h2 style="font-size:17px; font-weight:bold; margin:1px 0;">YAYASAN WAKAF ISLAM DIPONEGORO</h2>
                     <h3 style="font-size:15px; font-weight:bold; margin:1px 0;">
-                        <?php echo strtoupper($iden['nama_sekolah']); ?></h3>
+                        <?php echo strtoupper($iden['nama_sekolah']); ?>
+                    </h3>
                     <p style="font-size:11px; margin:1px 0;"><?php echo $iden['alamat_sekolah']; ?> Telp.
                         <?php echo $iden['no_telpon']; ?> <?php echo $iden['kecamatan']; ?> –
-                        <?php echo $iden['kabupaten_kota']; ?> <?php echo $iden['kode_pos']; ?></p>
+                        <?php echo $iden['kabupaten_kota']; ?> <?php echo $iden['kode_pos']; ?>
+                    </p>
                     <p style="font-size:11px; margin:1px 0;">Email: <?php echo $iden['email']; ?> | Website:
-                        <?php echo $iden['website']; ?></p>
+                        <?php echo $iden['website']; ?>
+                    </p>
                     <p style="font-size:11px; margin:1px 0;">NPSN: <?php echo $iden['npsn']; ?> | NSS:
-                        <?php echo $iden['nss']; ?></p>
+                        <?php echo $iden['nss']; ?>
+                    </p>
                 </div>
             </div>
         </div>
@@ -89,7 +93,7 @@ $siswa = mysql_fetch_array(mysql_query("SELECT * FROM rb_siswa siswa LEFT JOIN r
                     <td>Tempat, Tanggal Lahir</td>
                     <td>:</td>
                     <td><?php echo $siswa['tempat_lahir']; ?>,
-                    <?php echo tgl_indo($siswa['tanggal_lahir']); ?>
+                        <?php echo tgl_indo($siswa['tanggal_lahir']); ?>
 
                     </td>
                 </tr>
@@ -288,6 +292,27 @@ ORDER BY km.nama_kelompok_mata_pelajaran ASC, mp.namamatapelajaran ASC
             $no++;
         }
 
+        // --- PKL (selalu muncul, walau nilai 0) ---
+        $q_pkl = mysql_query("SELECT AVG(nilai) as rata_pkl FROM raport_pkl WHERE nisn = '$nisn'");
+        $rata_pkl = 0; // default 0
+        
+        if ($q_pkl && mysql_num_rows($q_pkl) > 0) {
+            $r_pkl = mysql_fetch_assoc($q_pkl);
+            if (!empty($r_pkl['rata_pkl'])) {
+                $rata_pkl = floatval($r_pkl['rata_pkl']);
+            }
+        }
+
+        echo "<tr>
+              <td style='border:1px solid black;text-align:center;'>$no</td>
+              <td style='border:1px solid black;text-align:left;'><b>Praktik Kerja Lapangan (PKL)</b></td>
+              <td style='border:1px solid black;text-align:center;'><b>" . number_format($rata_pkl, 2) . "</b></td>
+            </tr>";
+
+        $sum_total += $rata_pkl;
+        $count_total++;
+        $no++;
+
         // tampilkan 1 baris gabungan untuk Mata Pelajaran Pilihan (jika ada)
         if ($pilihan_avg !== null) {
             echo "<tr>
@@ -326,9 +351,9 @@ ORDER BY km.nama_kelompok_mata_pelajaran ASC, mp.namamatapelajaran ASC
 
 
 
-<?php
-$kepsek = mysql_fetch_array(mysql_query("SELECT * FROM rb_users where level!='superuser' AND jabatan='Kepala Sekolah' ORDER BY id_user DESC LIMIT 1"));
-?>
+        <?php
+        $kepsek = mysql_fetch_array(mysql_query("SELECT * FROM rb_users where level!='superuser' AND jabatan='Kepala Sekolah' ORDER BY id_user DESC LIMIT 1"));
+        ?>
         <!-- SIGNATURE -->
         <div style="display:flex; justify-content:space-between; font-size:12px;">
             <div style="text-align:center; width:45%;">
@@ -338,7 +363,7 @@ $kepsek = mysql_fetch_array(mysql_query("SELECT * FROM rb_users where level!='su
                 <p style="text-decoration:underline; font-weight:bold;">Teguh Priyanto, S.Pd.</p> -->
             </div>
             <div style="text-align:center; width:45%;">
-            <p>Kabupaten Brebes, <?php echo tgl_indo(date('Y-m-d')); ?></p>
+                <p>Kabupaten Brebes, <?php echo tgl_indo(date('Y-m-d')); ?></p>
                 <p>Kepala Sekolah</p>
                 <div style="height:55px;"></div>
                 <p style="text-decoration:underline; font-weight:bold;"><?php echo $kepsek['nama_lengkap'] ?></p>

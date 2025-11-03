@@ -231,7 +231,7 @@ ORDER BY km.nama_kelompok_mata_pelajaran ASC, mp.namamatapelajaran ASC
         // =====================
         if (!empty($muatan_lokal)) {
             echo "<tr>
-        <td colspan='3' style='border:1px solid black; font-weight:bold; background:#f5f5f5; padding:6px;'>Muatan Lokal</td>
+        <td colspan='3' style='border:1px solid black; font-weight:bold; background:#f5f5f5; padding:2px;'>Muatan Lokal</td>
     </tr>";
 
             $sub = 'a';
@@ -275,7 +275,7 @@ ORDER BY km.nama_kelompok_mata_pelajaran ASC, mp.namamatapelajaran ASC
                 $header_text = $kejuruan[0]['jenis_kelompok_mata_pelajaran'] . '. ' . $kejuruan[0]['nama_kelompok_mata_pelajaran'];
             }
             echo "<tr>
-        <td colspan='3' style='border:1px solid black; background:#eee; font-weight:bold; padding:6px;'>{$header_text}</td>
+        <td colspan='3' style='border:1px solid black; background:#eee; font-weight:bold; padding:2px;'>{$header_text}</td>
     </tr>";
         }
 

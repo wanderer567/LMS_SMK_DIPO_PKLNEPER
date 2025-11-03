@@ -57,7 +57,7 @@
 
           <input type="submit" style="margin-top:-4px;" class="btn btn-success btn-sm" value="Lihat">
         </form>
-        <a href="/application/raport/cetak_semua_transkrip.php?act=setting; ?>" class="btn btn-success">
+        <a href="/application/raport/cetak_semua_transkrip.php?act=setting" class="btn btn-success">
           Setting Nomor Cetak
         </a>
         <?php if (isset($_GET['angkatan']) && isset($_GET['id'])) { ?>

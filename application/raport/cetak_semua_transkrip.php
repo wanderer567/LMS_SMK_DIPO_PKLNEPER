@@ -39,6 +39,8 @@ $angkatan = mysql_real_escape_string($angkatan_raw);
 
 // === Identitas sekolah ===
 $iden = mysql_fetch_assoc(mysql_query("SELECT * FROM rb_identitas_sekolah ORDER BY id_identitas_sekolah DESC LIMIT 1"));
+$kepsek = mysql_fetch_array(mysql_query("SELECT * FROM rb_users where level!='superuser' AND jabatan='Kepala Sekolah' ORDER BY id_user DESC LIMIT 1"));
+
 
 // === Data siswa ===
 $siswa_q = mysql_query("SELECT * FROM rb_siswa WHERE kode_kelas='$id' AND angkatan='$angkatan' ORDER BY nama ASC") or die(mysql_error());
@@ -264,7 +266,7 @@ function render_transkrip_for($iden, $nisn)
             <p>Kabupaten Brebes, " . tgl_indo(date('Y-m-d')) . "</p>
             <p>Kepala Sekolah</p>
             <div style='height:55px;'></div>
-            <p style='text-decoration:underline;font-weight:bold;'>Aida Mawaddah, S.Si., M.Sc.</p>
+            <p style='text-decoration:underline;font-weight:bold;'>$kepsek['nama_lengkap']</p>
         </div>
     </div>
 </div>";

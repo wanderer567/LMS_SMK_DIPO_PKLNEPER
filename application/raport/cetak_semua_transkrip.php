@@ -212,7 +212,6 @@ function render_transkrip_for($iden, $nisn)
 }
 
         }
-    }
 
     // === JUMLAH & RATA-RATA (akhir tabel) ===
     $avg_total = $count_total > 0 ? $sum_total / $count_total : 0;

@@ -89,7 +89,8 @@ $siswa = mysql_fetch_array(mysql_query("SELECT * FROM rb_siswa siswa LEFT JOIN r
                     <td>Tempat, Tanggal Lahir</td>
                     <td>:</td>
                     <td><?php echo $siswa['tempat_lahir']; ?>,
-                        <?php echo tgl_indo(date('d F Y', strtotime($siswa['tanggal_lahir']))); ?>
+                    <?php echo tgl_indo($siswa['tanggal_lahir']); ?>
+
                     </td>
                 </tr>
                 <tr>
@@ -337,7 +338,7 @@ $kepsek = mysql_fetch_array(mysql_query("SELECT * FROM rb_users where level!='su
                 <p style="text-decoration:underline; font-weight:bold;">Teguh Priyanto, S.Pd.</p> -->
             </div>
             <div style="text-align:center; width:45%;">
-                <p>Kabupaten Brebes, <?php echo tgl_indo(now()) ?></p>
+            <p>Kabupaten Brebes, <?php echo tgl_indo(date('Y-m-d')); ?></p>
                 <p>Kepala Sekolah</p>
                 <div style="height:55px;"></div>
                 <p style="text-decoration:underline; font-weight:bold;"><?= echo $kepsek['nama_lengkap'] ?></p>

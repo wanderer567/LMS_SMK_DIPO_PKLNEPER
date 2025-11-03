@@ -2,69 +2,69 @@
 if ($_GET[act] == '') {
   cek_session_admin();
   ?>
- <div class="col-12">
-  <div class="box">
-    <div class="box-header">
-      <h3 class="box-title">
-        <?php if (isset($_GET[kelas]) and isset($_GET[tahun])) {
-          echo "Jadwal Pelajaran";
-        } else {
-          echo "Jadwal Pelajaran Pada Tahun " . date('Y');
-        } ?>
-      </h3>
-      <form style='margin-right:5px; margin-top:0px' class='pull-right' action='' method='GET'>
-        <input type="hidden" name='view' value='soal'>
-        <select name='tahun' class="form-select form-select-sm" style='padding:4px'>
-          <?php
-          echo "<option value=''>- Pilih Tahun Akademik -</option>";
-          $tahun = mysql_query("SELECT * FROM rb_tahun_akademik");
-          while ($k = mysql_fetch_array($tahun)) {
-            if ($_GET[tahun] == $k[id_tahun_akademik]) {
-              echo "<option value='$k[id_tahun_akademik]' selected>$k[nama_tahun]</option>";
-            } else {
-              echo "<option value='$k[id_tahun_akademik]'>$k[nama_tahun]</option>";
-            }
-          }
-          ?>
-        </select>
-        <select name='kelas' class="form-select form-select-sm" style='padding:4px'>
-          <?php
-          echo "<option value=''>- Pilih Kelas -</option>";
-          $kelas = mysql_query("SELECT * FROM rb_kelas");
-          while ($k = mysql_fetch_array($kelas)) {
-            if ($_GET[kelas] == $k[kode_kelas]) {
-              echo "<option value='$k[kode_kelas]' selected>$k[kode_kelas] - $k[nama_kelas]</option>";
-            } else {
-              echo "<option value='$k[kode_kelas]'>$k[kode_kelas] - $k[nama_kelas]</option>";
-            }
-          }
-          ?>
-        </select>
-        <input type="submit" class='btn btn-success btn-sm' value='Lihat'>
-      </form>
-    </div><!-- /.box-header -->
-
-    <div class="box-body">
-      <div class="table-responsive">
-        <table id="example" class="table table-bordered table-striped">
-          <thead>
-            <tr>
-              <th style='width:20px'>No</th>
-              <th>Jadwal Pelajaran</th>
-              <th>Kelas</th>
-              <th>Guru</th>
-              <th>Hari</th>
-              <th>Mulai</th>
-              <th>Selesai</th>
-              <th>Ruangan</th>
-              <th>Total</th>
-              <th>Action</th>
-            </tr>
-          </thead>
-          <tbody>
+  <div class="col-12">
+    <div class="box">
+      <div class="box-header">
+        <h3 class="box-title">
+          <?php if (isset($_GET[kelas]) and isset($_GET[tahun])) {
+            echo "Jadwal Pelajaran";
+          } else {
+            echo "Jadwal Pelajaran Pada Tahun " . date('Y');
+          } ?>
+        </h3>
+        <form style='margin-right:5px; margin-top:0px' class='pull-right' action='' method='GET'>
+          <input type="hidden" name='view' value='soal'>
+          <select name='tahun' class="form-select form-select-sm" style='padding:4px'>
             <?php
-            if (isset($_GET[kelas]) and isset($_GET[tahun])) {
-              $tampil = mysql_query("SELECT a.*, e.nama_kelas, b.namamatapelajaran, b.kode_pelajaran, b.kode_kurikulum, c.nama_guru, d.nama_ruangan FROM rb_jadwal_pelajaran a 
+            echo "<option value=''>- Pilih Tahun Akademik -</option>";
+            $tahun = mysql_query("SELECT * FROM rb_tahun_akademik");
+            while ($k = mysql_fetch_array($tahun)) {
+              if ($_GET[tahun] == $k[id_tahun_akademik]) {
+                echo "<option value='$k[id_tahun_akademik]' selected>$k[nama_tahun]</option>";
+              } else {
+                echo "<option value='$k[id_tahun_akademik]'>$k[nama_tahun]</option>";
+              }
+            }
+            ?>
+          </select>
+          <select name='kelas' class="form-select form-select-sm" style='padding:4px'>
+            <?php
+            echo "<option value=''>- Pilih Kelas -</option>";
+            $kelas = mysql_query("SELECT * FROM rb_kelas");
+            while ($k = mysql_fetch_array($kelas)) {
+              if ($_GET[kelas] == $k[kode_kelas]) {
+                echo "<option value='$k[kode_kelas]' selected>$k[kode_kelas] - $k[nama_kelas]</option>";
+              } else {
+                echo "<option value='$k[kode_kelas]'>$k[kode_kelas] - $k[nama_kelas]</option>";
+              }
+            }
+            ?>
+          </select>
+          <input type="submit" class='btn btn-success btn-sm' value='Lihat'>
+        </form>
+      </div><!-- /.box-header -->
+
+      <div class="box-body">
+        <div class="table-responsive">
+          <table id="example" class="table table-bordered table-striped">
+            <thead>
+              <tr>
+                <th style='width:20px'>No</th>
+                <th>Jadwal Pelajaran</th>
+                <th>Kelas</th>
+                <th>Guru</th>
+                <th>Hari</th>
+                <th>Mulai</th>
+                <th>Selesai</th>
+                <th>Ruangan</th>
+                <th>Total</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <?php
+              if (isset($_GET[kelas]) and isset($_GET[tahun])) {
+                $tampil = mysql_query("SELECT a.*, e.nama_kelas, b.namamatapelajaran, b.kode_pelajaran, b.kode_kurikulum, c.nama_guru, d.nama_ruangan FROM rb_jadwal_pelajaran a 
                                             JOIN rb_mata_pelajaran b ON a.kode_pelajaran=b.kode_pelajaran
                                               JOIN rb_guru c ON a.nip=c.nip 
                                                 JOIN rb_ruangan d ON a.kode_ruangan=d.kode_ruangan
@@ -72,11 +72,11 @@ if ($_GET[act] == '') {
                                                   where a.kode_kelas='$_GET[kelas]' 
                                                     AND a.id_tahun_akademik='$_GET[tahun]' 
                                                       AND b.kode_kurikulum='$kurikulum[kode_kurikulum]' ORDER BY a.hari DESC");
-            }
-            $no = 1;
-            while ($r = mysql_fetch_array($tampil)) {
-              $total = mysql_num_rows(mysql_query("SELECT * FROM rb_quiz_ujian where kodejdwl='$r[kodejdwl]'"));
-              echo "<tr><td>$no</td>
+              }
+              $no = 1;
+              while ($r = mysql_fetch_array($tampil)) {
+                $total = mysql_num_rows(mysql_query("SELECT * FROM rb_quiz_ujian where kodejdwl='$r[kodejdwl]'"));
+                echo "<tr><td>$no</td>
                               <td>$r[namamatapelajaran]</td>
                               <td>$r[nama_kelas]</td>
                               <td>$r[nama_guru]</td>
@@ -85,25 +85,25 @@ if ($_GET[act] == '') {
                               <td>$r[jam_selesai]</td>
                               <td>$r[nama_ruangan]</td>
                               <td style='color:red'>$total Record</td>";
-              echo "<td style='width:70px !important'><center>
+                echo "<td style='width:70px !important'><center>
                                   <a class='btn btn-success btn-xs' title='List Soal Quiz' href='index.php?view=soal&act=listsoal&jdwl=$r[kodejdwl]&kd=$r[kode_pelajaran]&id=$r[kode_kelas]'><span class='glyphicon glyphicon-th'></span> List Soal dan Jawaban</a>
                                 </center></td>";
-              echo "</tr>";
-              $no++;
-            }
-            ?>
-          </tbody>
-        </table>
-      </div>
-    </div><!-- /.box-body -->
+                echo "</tr>";
+                $no++;
+              }
+              ?>
+            </tbody>
+          </table>
+        </div>
+      </div><!-- /.box-body -->
 
-    <?php
-    if ($_GET[kelas] == '' and $_GET[tahun] == '') {
-      echo "<center style='padding:60px; color:red'>Silahkan Memilih Tahun akademik dan Kelas Terlebih dahulu...</center>";
-    }
-    ?>
+      <?php
+      if ($_GET[kelas] == '' and $_GET[tahun] == '') {
+        echo "<center style='padding:60px; color:red'>Silahkan Memilih Tahun akademik dan Kelas Terlebih dahulu...</center>";
+      }
+      ?>
+    </div>
   </div>
-</div>
 
   <?php
 } elseif ($_GET[act] == 'listsoal') {
@@ -117,9 +117,9 @@ if ($_GET[act] == '') {
   // if ($_SESSION[level] != 'siswa') {
   //   echo "<a class='pull-right btn btn-primary btn-sm' href='index.php?view=soal&act=tambah&jdwl=$_GET[jdwl]&kode_kelas=$_GET[kode_kelas]&kd=$_GET[kd]'>Tambahkan Data</a>";
   // }
- 
-    echo "<a class='pull-right btn btn-primary btn-sm' href='index.php?view=soal&act=tambah&jdwl=$_GET[jdwl]&kode_kelas=$_GET[kode_kelas]&kd=$_GET[kd]&tahun=$_GET[tahun]'>Tambahkan Data</a>";
-  
+
+  echo "<a class='pull-right btn btn-primary btn-sm' href='index.php?view=soal&act=tambah&jdwl=$_GET[jdwl]&kode_kelas=$_GET[kode_kelas]&kd=$_GET[kd]&tahun=$_GET[tahun]'>Tambahkan Data</a>";
+
   echo "</div>
               <div class='box-body'>
 
@@ -181,37 +181,37 @@ if ($_GET[act] == '') {
 
 } elseif ($_GET[act] == 'tambah') {
   cek_session_guru();
-  if(isset($_POST['tambah'])){
+  if (isset($_POST['tambah'])) {
 
- 
-  if (function_exists('date_default_timezone_set')) {
-    date_default_timezone_set('Asia/Jakarta');
-}
 
-$waktu = date("Y-m-d H:i:s");
-list($tanggal, $jam) = explode(' ', $waktu);
-list($tahun, $bulan, $hari) = explode('-', $tanggal);
-list($jam, $menit, $detik) = explode(':', $jam);
+    if (function_exists('date_default_timezone_set')) {
+      date_default_timezone_set('Asia/Jakarta');
+    }
 
-// Menambahkan waktu secara manual
-$menit += (int)$_POST['c'];
-while ($menit >= 60) {
-    $menit -= 60;
-    $jam++;
-}
-while ($jam >= 24) {
-    $jam -= 24;
-    $hari++;
-}
+    $waktu = date("Y-m-d H:i:s");
+    list($tanggal, $jam) = explode(' ', $waktu);
+    list($tahun, $bulan, $hari) = explode('-', $tanggal);
+    list($jam, $menit, $detik) = explode(':', $jam);
 
-// Format ulang tanggal dan waktu
-$bataswaktu = sprintf('%04d-%02d-%02d %02d:%02d:%02d', $tahun, $bulan, $hari, $jam, $menit, $detik);
+    // Menambahkan waktu secara manual
+    $menit += (int) $_POST['c'];
+    while ($menit >= 60) {
+      $menit -= 60;
+      $jam++;
+    }
+    while ($jam >= 24) {
+      $jam -= 24;
+      $hari++;
+    }
 
-// Menyimpan ke database
-mysql_query("INSERT INTO rb_quiz_ujian VALUES (NULL,'$_POST[a]','$_GET[jdwl]','$_POST[b]','$bataswaktu')") 
-    or die('Query gagal: ' . mysql_error());
+    // Format ulang tanggal dan waktu
+    $bataswaktu = sprintf('%04d-%02d-%02d %02d:%02d:%02d', $tahun, $bulan, $hari, $jam, $menit, $detik);
 
-// echo "INSERT INTO rb_quiz_ujian VALUES ('','$_POST[a]','$_GET[jdwl]','$_POST[b]','$bataswaktu')";
+    // Menyimpan ke database
+    mysql_query("INSERT INTO rb_quiz_ujian VALUES (NULL,'$_POST[a]','$_GET[jdwl]','$_POST[b]','$bataswaktu')")
+      or die('Query gagal: ' . mysql_error());
+
+    // echo "INSERT INTO rb_quiz_ujian VALUES ('','$_POST[a]','$_GET[jdwl]','$_POST[b]','$bataswaktu')";
     // var_dump($_POST['tambah']);
     echo "<script>document.location='index.php?view=soal&act=listsoal&jdwl=" . $_GET[jdwl] . "&kode_kelas=" . $_GET[kode_kelas] . "&kd=" . $_GET[kd] . "';</script>";
   }
@@ -248,8 +248,7 @@ mysql_query("INSERT INTO rb_quiz_ujian VALUES (NULL,'$_POST[a]','$_GET[jdwl]','$
                   </div>
               </form>
             </div>";
-} 
-elseif ($_GET[act] == 'update') {
+} elseif ($_GET[act] == 'update') {
   cek_session_guru();
   if (isset($_POST['update'])) {
     // echo "asdda";
@@ -282,11 +281,11 @@ elseif ($_GET[act] == 'update') {
     mysql_query("UPDATE rb_pertanyaan_objektif SET pertanyaan_objektif='$_POST[a]', jawab_a='$_POST[b]',jawab_b='$_POST[c]', jawab_c='$_POST[d]', jawab_d='$_POST[e]',jawab_e='$_POST[f]', kunci_jawaban='$_POST[g]' WHERE id_pertanyaan_objektif='$_POST[id_pertanyaan_objektif]'");
     // echo "UPDATE rb_quiz_ujian SET id_kategori_quiz_ujian='$_POST[a]', keterangan='$_POST[b]', batas_waktu='$bataswaktu' WHERE id_soal='$_GET[id_soal]';";
     // echo "<script>document.location='index.php?view=soal&act=semuasoal&jdwl=" . $_GET[jdwl] . "&kode_kelas=" . $_GET[id] . "&kd=" . $_GET[kd] . "';</script>";
-  } 
+  }
 
   $e = mysql_fetch_array(mysql_query("SELECT * FROM rb_quiz_ujian WHERE id_soal='$_GET[id_soal]'"));
 
-  
+
   echo "<div class='col-md-12'>
               <div class='box box-info'>
                 <div class='box-header with-border'>
@@ -318,9 +317,7 @@ elseif ($_GET[act] == 'update') {
                   </div>
               </form>
             </div>";
-}
-
-elseif ($_GET[act] == 'semuasoal') {
+} elseif ($_GET[act] == 'semuasoal') {
   cek_session_guru();
   $so = mysql_fetch_array(mysql_query("SELECT * FROM rb_quiz_ujian a 
                         JOIN rb_kategori_quiz_ujian b ON a.id_kategori_quiz_ujian=b.id_kategori_quiz_ujian 
@@ -328,14 +325,14 @@ elseif ($_GET[act] == 'semuasoal') {
                             JOIN rb_kelas d ON c.kode_kelas=d.kode_kelas where a.id_quiz_ujian='$_GET[idsoal]'"));
   $data[] = $so;
 
-                            
+
 
   if (isset($_POST[essai])) {
     mysql_query("INSERT INTO rb_pertanyaan_essai VALUES(NULL,'$_GET[idsoal]','$_POST[a]')");
     echo "<script>
   history.back();
   </script>";
-  // document.location='index.php?view=soal&act=semuasoal&jdwl=$_GET[jdwl]&idsoal=$_GET[idsoal]&kode_kelas=$_GET[kode_kelas]&kd=$_GET[kd]';
+    // document.location='index.php?view=soal&act=semuasoal&jdwl=$_GET[jdwl]&idsoal=$_GET[idsoal]&kode_kelas=$_GET[kode_kelas]&kd=$_GET[kd]';
   }
 
   if (isset($_POST[objektif])) {
@@ -352,7 +349,7 @@ elseif ($_GET[act] == 'semuasoal') {
       history.back();
     </script>";
   }
-  
+
   // echo "<script>document.location='index.php?view=soal&act=semuasoal&jdwl=$_GET[jdwl]&idsoal=$_GET[idsoal]&kode_kelas=$_GET[kode_kelas]&kd=$_GET[kd]';</script>";
 
   if (isset($_GET[deleteobjektif])) {
@@ -411,19 +408,19 @@ elseif ($_GET[act] == 'semuasoal') {
         <td>$noo</td>
         <td>$ko[pertanyaan_objektif] <br>";
     if (trim($ko['jawab_a']) != '') {
-        echo "<input type='radio' name='$noo'> a. $ko[jawab_a] <br>";
+      echo "<input type='radio' name='$noo'> a. $ko[jawab_a] <br>";
     }
     if (trim($ko['jawab_b']) != '') {
-        echo "<input type='radio' name='$noo'> b. $ko[jawab_b] <br>";
+      echo "<input type='radio' name='$noo'> b. $ko[jawab_b] <br>";
     }
     if (trim($ko['jawab_c']) != '') {
-        echo "<input type='radio' name='$noo'> c. $ko[jawab_c] <br>";
+      echo "<input type='radio' name='$noo'> c. $ko[jawab_c] <br>";
     }
     if (trim($ko['jawab_d']) != '') {
-        echo "<input type='radio' name='$noo'> d. $ko[jawab_d] <br>";
+      echo "<input type='radio' name='$noo'> d. $ko[jawab_d] <br>";
     }
     if (trim($ko['jawab_e']) != '') {
-        echo "<input type='radio' name='$noo'> e. $ko[jawab_e]";
+      echo "<input type='radio' name='$noo'> e. $ko[jawab_e]";
     }
     echo "<div class='btn btn-default btn-xs btn-block'>Kunci Jawaban : $ko[kunci_jawaban]</div>
         </td>
@@ -502,21 +499,21 @@ elseif ($_GET[act] == 'semuasoal') {
             </div>
         </div>";
     $noo++;
-    }
-    
-    // Proses update data
-    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-        $id = $_POST['id'];
-        $soal = $_POST['soal'];
-        $jawab_a = $_POST['jawab_a'];
-        $jawab_b = $_POST['jawab_b'];
-        $jawab_c = $_POST['jawab_c'];
-        $jawab_d = $_POST['jawab_d'];
-        $jawab_e = $_POST['jawab_e'];
-        $kunci = $_POST['kunci'];
-    
-        // Query update
-        $query = "UPDATE rb_pertanyaan_objektif 
+  }
+
+  // Proses update data
+  if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $id = $_POST['id'];
+    $soal = $_POST['soal'];
+    $jawab_a = $_POST['jawab_a'];
+    $jawab_b = $_POST['jawab_b'];
+    $jawab_c = $_POST['jawab_c'];
+    $jawab_d = $_POST['jawab_d'];
+    $jawab_e = $_POST['jawab_e'];
+    $kunci = $_POST['kunci'];
+
+    // Query update
+    $query = "UPDATE rb_pertanyaan_objektif 
                   SET pertanyaan_objektif='$soal', 
                       jawab_a='$jawab_a', 
                       jawab_b='$jawab_b', 
@@ -525,14 +522,14 @@ elseif ($_GET[act] == 'semuasoal') {
                       jawab_e='$jawab_e', 
                       kunci_jawaban='$kunci' 
                   WHERE id_pertanyaan_objektif='$id'";
-        $result = mysql_query($query);
+    $result = mysql_query($query);
 
-        if($result){
-          echo "";
-        }
+    if ($result) {
+      echo "";
     }
+  }
 
-    
+
   echo "</table>
                 </div>
               </div>
@@ -581,60 +578,60 @@ elseif ($_GET[act] == 'semuasoal') {
   $no = 1;
   $tampil = mysql_query("SELECT * FROM rb_siswa a JOIN rb_jenis_kelamin b ON a.id_jenis_kelamin=b.id_jenis_kelamin 
                                               where a.kode_kelas='$_GET[kode_kelas]' ORDER BY a.nama ASC");
-                                              // echo "SELECT * FROM rb_siswa a JOIN rb_jenis_kelamin b ON a.id_jenis_kelamin=b.id_jenis_kelamin 
-                                              // where a.kode_kelas='$_GET[kode_kelas]' ORDER BY a.nisn ASC";
-                                              // var_dump($tampil);
+  // echo "SELECT * FROM rb_siswa a JOIN rb_jenis_kelamin b ON a.id_jenis_kelamin=b.id_jenis_kelamin 
+  // where a.kode_kelas='$_GET[kode_kelas]' ORDER BY a.nisn ASC";
+  // var_dump($tampil);
   while ($r = mysql_fetch_array($tampil)) {
-  
+
 
     // $coba = mysql_fetch_array(mysql_query("SELECT * FROM rb_jawaban_objektif"));
-      // var_dump($coba);
+    // var_dump($coba);
 
-        // echo "SELECT count(*) as total FROM `rb_jawaban_objektif` a 
-  //                                     JOIN rb_pertanyaan_objektif b ON a.id_pertanyaan_objektif=b.id_pertanyaan_objektif 
-  //                                       where a.nisn='$r[nisn]' AND b.id_quiz_ujian='$_GET[idsoal]'";
+    // echo "SELECT count(*) as total FROM `rb_jawaban_objektif` a 
+    //                                     JOIN rb_pertanyaan_objektif b ON a.id_pertanyaan_objektif=b.id_pertanyaan_objektif 
+    //                                       where a.nisn='$r[nisn]' AND b.id_quiz_ujian='$_GET[idsoal]'";
 
 
-  // echo "SELECT count(*) as total FROM rb_jawaban_essai a JOIN rb_pertanyaan_essai b 
-  //                                             ON a.id_pertanyaan_essai=b.id_pertanyaan_essai where a.nisn='$r[nisn]' 
- 
-  //                                               AND b.id_quiz_ujian='$_GET[idsoal]'";
+    // echo "SELECT count(*) as total FROM rb_jawaban_essai a JOIN rb_pertanyaan_essai b 
+    //                                             ON a.id_pertanyaan_essai=b.id_pertanyaan_essai where a.nisn='$r[nisn]' 
 
-  $to = mysql_fetch_array(mysql_query("SELECT count(*) as total FROM `rb_jawaban_objektif` a 
+    //                                               AND b.id_quiz_ujian='$_GET[idsoal]'";
+
+    $to = mysql_fetch_array(mysql_query("SELECT count(*) as total FROM `rb_jawaban_objektif` a 
                                     JOIN rb_pertanyaan_objektif b ON a.id_pertanyaan_objektif=b.id_pertanyaan_objektif 
                                     WHERE a.nisn='$r[nisn]' AND b.id_quiz_ujian='$_GET[idsoal]'"));
 
-$es = mysql_fetch_array(mysql_query("SELECT count(*) as total FROM rb_jawaban_essai a 
+    $es = mysql_fetch_array(mysql_query("SELECT count(*) as total FROM rb_jawaban_essai a 
                                      JOIN rb_pertanyaan_essai b ON a.id_pertanyaan_essai=b.id_pertanyaan_essai 
                                      WHERE a.nisn='$r[nisn]' AND b.id_quiz_ujian='$_GET[idsoal]'"));
 
-// Mengecek apakah ada soal essai dan objektif dalam ujian
-$cek = mysql_query("SELECT * FROM rb_pertanyaan_essai sai 
+    // Mengecek apakah ada soal essai dan objektif dalam ujian
+    $cek = mysql_query("SELECT * FROM rb_pertanyaan_essai sai 
                     JOIN rb_pertanyaan_objektif obj ON sai.id_pertanyaan_essai=obj.id_pertanyaan_objektif 
                     WHERE id_quiz_ujian='$_GET[idsoal]'");
 
-// Logika untuk status
-if ($to['total'] > 0 && $es['total'] == 0) {
-    // Jika hanya ada soal objektif/pilgan dan sudah dijawab
-    $statusnilai = "<i style='color:green'>Sudah Dijawab</i>";
-} elseif ($to['total'] > 0 && $es['total'] > 0) {
-    // Jika ada soal objektif dan esai
-    if ($to['total'] > 0 && $es['total'] > 0) {
+    // Logika untuk status
+    if ($to['total'] > 0 && $es['total'] == 0) {
+      // Jika hanya ada soal objektif/pilgan dan sudah dijawab
+      $statusnilai = "<i style='color:green'>Sudah Dijawab</i>";
+    } elseif ($to['total'] > 0 && $es['total'] > 0) {
+      // Jika ada soal objektif dan esai
+      if ($to['total'] > 0 && $es['total'] > 0) {
         // Jika kedua soal sudah dijawab
         $statusnilai = "<i style='color:green'>Sudah Dijawab Semua</i>";
-    } else {
+      } else {
         // Jika salah satu soal belum dijawab
         $statusnilai = "<i style='color:red'>Belum Dijawab</i>";
+      }
+    } elseif ($to['total'] == 0 && mysql_num_rows($cek) == 0) {
+      // Jika tidak ada soal apapun (pilihan ganda dan esai)
+      $statusnilai = "<i style='color:red'>Belum Dijawab</i>";
+    } else {
+      // Kondisi default jika belum ada jawaban apapun
+      $statusnilai = "<i style='color:red'>Belum Dijawab</i>";
     }
-} elseif ($to['total'] == 0 && mysql_num_rows($cek) == 0) {
-    // Jika tidak ada soal apapun (pilihan ganda dan esai)
-    $statusnilai = "<i style='color:red'>Belum Dijawab</i>";
-} else {
-    // Kondisi default jika belum ada jawaban apapun
-    $statusnilai = "<i style='color:red'>Belum Dijawab</i>";
-}
 
-// echo $statusnilai;
+    // echo $statusnilai;
 
     echo "<tr bgcolor=$warna>
                             <td>$no</td>
@@ -675,40 +672,40 @@ if ($to['total'] > 0 && $es['total'] == 0) {
   JOIN rb_pertanyaan_objektif obj ON sai.id_pertanyaan_essai=obj.id_pertanyaan_objektif 
   WHERE id_quiz_ujian='$_GET[idsoal]'");
 
-// Rumus Menghitung Total Nilai
-$objek = mysql_query("SELECT * FROM `rb_pertanyaan_objektif` WHERE id_quiz_ujian='$_GET[idsoal]' ORDER BY id_pertanyaan_objektif DESC");
-$total = mysql_num_rows($objek);
-$nilai = 100 / $total;
+  // Rumus Menghitung Total Nilai
+  $objek = mysql_query("SELECT * FROM `rb_pertanyaan_objektif` WHERE id_quiz_ujian='$_GET[idsoal]' ORDER BY id_pertanyaan_objektif DESC");
+  $total = mysql_num_rows($objek);
+  $nilai = 100 / $total;
 
-// Menghitung nilai objektif yang benar
-$to = mysql_fetch_array(mysql_query("SELECT count(*) as total FROM `rb_jawaban_objektif` a 
+  // Menghitung nilai objektif yang benar
+  $to = mysql_fetch_array(mysql_query("SELECT count(*) as total FROM `rb_jawaban_objektif` a 
                    JOIN rb_pertanyaan_objektif b ON a.id_pertanyaan_objektif=b.id_pertanyaan_objektif 
                    WHERE a.jawaban=b.kunci_jawaban AND a.nisn='$_GET[noinduk]' 
                    AND b.id_quiz_ujian='$_GET[idsoal]'"));
-$hasil = $nilai * $to['total'];
+  $hasil = $nilai * $to['total'];
 
-// Mengecek nilai esai jika ada
-$nli = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_pertanyaan_essai 
+  // Mengecek nilai esai jika ada
+  $nli = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_pertanyaan_essai 
                     WHERE nisn='$_GET[noinduk]' AND id_quiz_ujian='$_GET[idsoal]'"));
 
-if (trim($nli['nilai_essai']) == '') {
-$nilaiessai = 0;
-} else {
-$nilaiessai = $nli['nilai_essai'];
-}
+  if (trim($nli['nilai_essai']) == '') {
+    $nilaiessai = 0;
+  } else {
+    $nilaiessai = $nli['nilai_essai'];
+  }
 
-$cek_essai = mysql_query("SELECT * FROM rb_pertanyaan_essai WHERE id_quiz_ujian='$_GET[idsoal]'");
-if (mysql_num_rows($cek_essai) > 0) {
-  $akhir = ($nilaiessai + $hasil) / 2;
-} else {
-// Jika tidak ada soal esai, hanya nilai objektif yang dihitung
-$akhir = $hasil;
-}
+  $cek_essai = mysql_query("SELECT * FROM rb_pertanyaan_essai WHERE id_quiz_ujian='$_GET[idsoal]'");
+  if (mysql_num_rows($cek_essai) > 0) {
+    $akhir = ($nilaiessai + $hasil) / 2;
+  } else {
+    // Jika tidak ada soal esai, hanya nilai objektif yang dihitung
+    $akhir = $hasil;
+  }
 
-if(isset($_GET['simpannilai'])){
-// Mengecek apakah ada soal esai atau tidak
-$cek_essai = mysql_query("SELECT * FROM rb_pertanyaan_essai WHERE id_quiz_ujian='$_GET[idsoal]'");
-$quiz = mysql_fetch_array(mysql_query("
+  if (isset($_GET['simpannilai'])) {
+    // Mengecek apakah ada soal esai atau tidak
+    $cek_essai = mysql_query("SELECT * FROM rb_pertanyaan_essai WHERE id_quiz_ujian='$_GET[idsoal]'");
+    $quiz = mysql_fetch_array(mysql_query("
     SELECT 
     rb_pertanyaan_objektif.*, 
     rb_pertanyaan_essai.* 
@@ -718,7 +715,7 @@ $quiz = mysql_fetch_array(mysql_query("
     WHERE rb_pertanyaan_objektif.id_quiz_ujian = '$_GET[idsoal]'
 "));
 
-// echo "
+    // echo "
 //     SELECT 
 //     rb_pertanyaan_objektif.*, 
 //     rb_pertanyaan_essai.* 
@@ -728,74 +725,74 @@ $quiz = mysql_fetch_array(mysql_query("
 //     WHERE rb_pertanyaan_objektif.id_quiz_ujian = '$_GET[idsoal]'
 // ";
 
-// var_dump($quiz);
+    // var_dump($quiz);
 // echo $_GET['jdwl'];
 // echo $_GET['simpannilai'];
 // exit;
 
-$data = mysql_query("SELECT * FROM rb_nilai_quiz WHERE nisn='$_GET[noinduk]' AND id_quiz = '$_GET[idsoal]'");
-// if($quiz && $hasil && $nilaiessai){
-  
+    $data = mysql_query("SELECT * FROM rb_nilai_quiz WHERE nisn='$_GET[noinduk]' AND id_quiz = '$_GET[idsoal]'");
+    // if($quiz && $hasil && $nilaiessai){
 
-//   $akhir = ($nilaiessai + $hasil) / 2 ;
-  
-//   if(mysql_num_rows($data) > 0){
+
+    //   $akhir = ($nilaiessai + $hasil) / 2 ;
+
+    //   if(mysql_num_rows($data) > 0){
 //     mysql_query("UPDATE rb_nilai_quiz SET nilai='$akhir' WHERE id_quiz = '$_GET[idsoal]'");
 //     // echo "<script>history.back()</script>";
 //     echo "kesini";
 //   }else{
 
-//     $nilai_akhir = mysql_query("INSERT INTO rb_nilai_quiz VALUES(NULL,'$_GET[idsoal]','$so[id_kategori_quiz_ujian]', '$_GET[noinduk]', '$akhir')");
+    //     $nilai_akhir = mysql_query("INSERT INTO rb_nilai_quiz VALUES(NULL,'$_GET[idsoal]','$so[id_kategori_quiz_ujian]', '$_GET[noinduk]', '$akhir')");
 //     echo "<script>history.back()</script>";
 //   }
 
-// }else{
-  if(!$nilaiessai && $hasil != 0 && !$quiz){
-    // echo "ceksasas";
-    // exit;
-    $akhir = $hasil;
-  if(mysql_num_rows($data) > 0){
-    mysql_query("UPDATE rb_nilai_quiz SET nilai='$akhir' WHERE id_quiz = '$_GET[idsoal]'");
-    echo "<script>history.back()</script>";
-  }else{
-    // echo "cel";
-    // echo "INSERT INTO rb_nilai_quiz VALUES(NULL,'$_GET[idsoal]','$_GET[jdwl]', '$so[id_kategori_quiz_ujian]','$_GET[noinduk]', '$akhir')";
-    // exit;
-    $nilai_akhir = mysql_query("INSERT INTO rb_nilai_quiz VALUES(NULL,'$_GET[idsoal]','$_GET[jdwl]', '$so[id_kategori_quiz_ujian]','$_GET[noinduk]', '$akhir')");
-    echo "<script>history.back()</script>";
+    // }else{
+    if (!$nilaiessai && $hasil != 0 && !$quiz) {
+      // echo "ceksasas";
+      // exit;
+      $akhir = $hasil;
+      if (mysql_num_rows($data) > 0) {
+        mysql_query("UPDATE rb_nilai_quiz SET nilai='$akhir' WHERE id_quiz = '$_GET[idsoal]'");
+        echo "<script>history.back()</script>";
+      } else {
+        // echo "cel";
+        // echo "INSERT INTO rb_nilai_quiz VALUES(NULL,'$_GET[idsoal]','$_GET[jdwl]', '$so[id_kategori_quiz_ujian]','$_GET[noinduk]', '$akhir')";
+        // exit;
+        $nilai_akhir = mysql_query("INSERT INTO rb_nilai_quiz VALUES(NULL,'$_GET[idsoal]','$_GET[jdwl]', '$so[id_kategori_quiz_ujian]','$_GET[noinduk]', '$akhir')");
+        echo "<script>history.back()</script>";
+      }
+    } elseif (!$hasil && $nilaiessai != 0 && !$quiz) {
+      $akhir = $nilaiessai;
+      if (mysql_num_rows($data) > 0) {
+        mysql_query("UPDATE rb_nilai_quiz SET nilai='$akhir' WHERE id_quiz = '$_GET[idsoal]'");
+        echo "<script>history.back()</script>";
+      } else {
+
+        $nilai_akhir = mysql_query("INSERT INTO rb_nilai_quiz VALUES(NULL,'$_GET[idsoal]','$_GET[jdwl]','$so[id_kategori_quiz_ujian]', '$_GET[noinduk]', '$akhir')");
+
+        echo "<script>history.back()</script>";
+      }
+    } else {
+      $akhir = ($nilaiessai + $hasil) / 2;
+
+      if (mysql_num_rows($data) > 0) {
+        mysql_query("UPDATE rb_nilai_quiz SET nilai='$akhir' WHERE id_quiz = '$_GET[idsoal]'");
+        echo "<script>history.back()</script>";
+        // echo "kesini";
+      } else {
+
+        $nilai_akhir = mysql_query("INSERT INTO rb_nilai_quiz VALUES(NULL,'$_GET[idsoal]','$_GET[jdwl]','$so[id_kategori_quiz_ujian]', '$_GET[noinduk]', '$akhir')");
+
+        echo "<script>history.back()</script>";
+      }
+    }
+
+    // }
+
+
   }
-} elseif(!$hasil && $nilaiessai != 0 && !$quiz){
-  $akhir = $nilaiessai;
-  if(mysql_num_rows($data) > 0){
-    mysql_query("UPDATE rb_nilai_quiz SET nilai='$akhir' WHERE id_quiz = '$_GET[idsoal]'");
-    echo "<script>history.back()</script>";
-  }else{
-  
-    $nilai_akhir = mysql_query("INSERT INTO rb_nilai_quiz VALUES(NULL,'$_GET[idsoal]','$_GET[jdwl]','$so[id_kategori_quiz_ujian]', '$_GET[noinduk]', '$akhir')");
 
-    echo "<script>history.back()</script>";
-  }
-} else {
-  $akhir = ($nilaiessai + $hasil) / 2 ;
-  
-  if(mysql_num_rows($data) > 0){
-    mysql_query("UPDATE rb_nilai_quiz SET nilai='$akhir' WHERE id_quiz = '$_GET[idsoal]'");
-    echo "<script>history.back()</script>";
-    // echo "kesini";
-  }else{
-
-    $nilai_akhir = mysql_query("INSERT INTO rb_nilai_quiz VALUES(NULL,'$_GET[idsoal]','$_GET[jdwl]','$so[id_kategori_quiz_ujian]', '$_GET[noinduk]', '$akhir')");
-
-    echo "<script>history.back()</script>";
-  }
-}
-
-// }
-
-
-}
-
-// echo "Nilai Akhir: " . $akhir;
+  // echo "Nilai Akhir: " . $akhir;
 
 
   echo "<div class='col-xs-12'>  
@@ -1032,7 +1029,8 @@ $data = mysql_query("SELECT * FROM rb_nilai_quiz WHERE nisn='$_GET[noinduk]' AND
             echo "Quiz dan Ujian Online123 " . date('Y');
           } ?>
         </h3>
-        <form style="margin-right:5px; margin-top:0px; display: flex; flex-wrap: wrap; justify-content: flex-end;" class="pull-right" action="" method="GET">
+        <form style="margin-right:5px; margin-top:0px; display: flex; flex-wrap: wrap; justify-content: flex-end;"
+          class="pull-right" action="" method="GET">
           <input type="hidden" name="view" value="soal">
           <input type="hidden" name="act" value="detailsiswa">
           <select name="tahun" style="padding:4px; font-size: 14px; width: auto;">
@@ -1048,7 +1046,8 @@ $data = mysql_query("SELECT * FROM rb_nilai_quiz WHERE nisn='$_GET[noinduk]' AND
             }
             ?>
           </select>
-          <input type="submit" style="margin-top:-4px; margin-left:5px; font-size: 14px;" class="btn btn-success btn-sm" value="Lihat">
+          <input type="submit" style="margin-top:-4px; margin-left:5px; font-size: 14px;" class="btn btn-success btn-sm"
+            value="Lihat">
         </form>
       </div><!-- /.box-header -->
       <div class="box-body">
@@ -1103,7 +1102,7 @@ $data = mysql_query("SELECT * FROM rb_nilai_quiz WHERE nisn='$_GET[noinduk]' AND
                                   <td><a class='btn btn-success btn-xs' title='List QUiz dan Ujian' href='index.php?view=soal&act=listsoalsiswa&jdwl=$r[kodejdwl]&kode_kelas=$r[kode_kelas]&kd=$r[kode_pelajaran]'><span class='glyphicon glyphicon-th'></span> Tampilkan</a></td>
                               </tr>";
 
-                if($jadwal_hari){
+                if ($jadwal_hari) {
                   while ($j = mysql_fetch_array($jadwal_hari)) {
                     echo "<tr><td>#</td>
                         <td>$j[hari]</td>
@@ -1137,12 +1136,12 @@ $data = mysql_query("SELECT * FROM rb_nilai_quiz WHERE nisn='$_GET[noinduk]' AND
       <div class='box-header with-border'>
           <h3 class='box-title'>Daftar Ujian dan Quiz Online</h3>";
 
-// Cek level pengguna
-if ($_SESSION['level'] != 'siswa') {
-echo "<a class='pull-right btn btn-primary btn-sm' href='index.php?view=soal&act=tambah&jdwl=$_GET[jdwl]&kode_kelas=$_GET[kode_kelas]&kd=$_GET[kd]'>Tambahkan Data</a>";
-}
+  // Cek level pengguna
+  if ($_SESSION['level'] != 'siswa') {
+    echo "<a class='pull-right btn btn-primary btn-sm' href='index.php?view=soal&act=tambah&jdwl=$_GET[jdwl]&kode_kelas=$_GET[kode_kelas]&kd=$_GET[kd]'>Tambahkan Data</a>";
+  }
 
-echo "      </div>
+  echo "      </div>
       <div class='box-body'>
           <div class='col-md-12'>
               <table class='table table-condensed table-hover'>
@@ -1212,7 +1211,7 @@ echo "      </div>
           if (!isset($alertShown)) {
             echo "<script>alert('Jawaban sudah ada')</script>";
             $alertShown = true; // Set flag untuk memastikan alert hanya muncul sekali
-        }
+          }
         } else {
           $waktuobjektif = date("Y-m-d H:i:s");
           mysql_query("INSERT INTO rb_jawaban_objektif (nisn, id_pertanyaan_objektif, jawaban, waktu_objektif) VALUES('$iden[nisn]','$pertanyaan','$jawab','$waktuobjektif')");
@@ -1338,6 +1337,146 @@ echo "      </div>
                 </div>
               </div>
             </div>";
+
+  // ===========================
+  // SCRIPT MONITORING (tanpa log ke server)
+  // ===========================
+  $nisn_js = isset($iden['nisn']) ? json_encode($iden['nisn']) : 'null';
+  echo "
+  <script>
+  (function(){
+    const nisn = $nisn_js;
+    const maxViolations = 3; // batas pelanggaran sebelum auto-submit
+    let violations = 0;
+    let started = false;
+    const form = document.querySelector(\"form[action='']\") || document.querySelector('form');
+    const submitBtn = document.querySelector(\"button[name='simpanobjektif']\");
+
+    function triggerSubmit() {
+      if (submitBtn) {
+        submitBtn.click();
+      } else if (form) {
+        form.submit();
+      } else {
+        console.warn('Form ujian tidak ditemukan!');
+      }
+    }
+
+    function violation(type) {
+      violations++;
+      console.warn('Pelanggaran:', type, 'total:', violations);
+
+      // tampilkan peringatan kecil di pojok
+      let warn = document.getElementById('examWarnBox');
+      if (!warn) {
+        warn = document.createElement('div');
+        warn.id = 'examWarnBox';
+        Object.assign(warn.style, {
+          position:'fixed',
+          right:'10px',
+          top:'10px',
+          zIndex:10000,
+          background:'#ffefef',
+          border:'1px solid #c33',
+          borderRadius:'6px',
+          padding:'8px',
+          color:'#000',
+          fontSize:'14px'
+        });
+        document.body.appendChild(warn);
+      }
+      warn.textContent = 'Peringatan: pelanggaran ke-' + violations + ' dari ' + maxViolations;
+
+      if (violations >= maxViolations) {
+        warn.textContent = '⚠️ Terlalu banyak pelanggaran! Jawaban akan disimpan otomatis.';
+        setTimeout(function(){ triggerSubmit(); }, 1000);
+      }
+    }
+
+    function requestFullscreen() {
+      var el = document.documentElement;
+      var r = el.requestFullscreen || el.webkitRequestFullscreen || el.mozRequestFullScreen || el.msRequestFullscreen;
+      if (r) { try { r.call(el); } catch(e) {} }
+    }
+
+    function startExam() {
+      if (started) return;
+      started = true;
+
+      // deteksi pindah tab / minimize
+      document.addEventListener('visibilitychange', function() {
+        if (document.visibilityState !== 'visible') {
+          violation('Pindah tab / minimize');
+        }
+      });
+
+      // deteksi blur (keluar aplikasi)
+      window.addEventListener('blur', function() {
+        violation('Keluar dari jendela');
+      });
+
+      // larang klik kanan
+      document.addEventListener('contextmenu', function(e){ e.preventDefault(); violation('Klik kanan'); });
+
+      // larang copy/cut/paste
+      ['copy','cut','paste'].forEach(function(ev){
+        document.addEventListener(ev, function(e){ e.preventDefault(); violation(ev); });
+      });
+
+      // cegah shortcut umum (Ctrl/Cmd+T, N, W ; F11 ; F12 ; Ctrl+Shift+I)
+      window.addEventListener('keydown', function(e){
+        var key = e.key;
+        var ctrlOrCmd = e.ctrlKey || e.metaKey;
+        if (ctrlOrCmd && (key === 't' || key === 'T' || key === 'n' || key === 'N' || key === 'w' || key === 'W')) {
+          e.preventDefault(); e.stopPropagation(); violation('Shortcut tab/jendela');
+        }
+        if (key === 'F11' || key === 'F12') {
+          e.preventDefault(); violation('Tombol fungsi: ' + key);
+        }
+        if (ctrlOrCmd && e.shiftKey && (key === 'I' || key === 'i')) {
+          e.preventDefault(); violation('Buka devtools');
+        }
+      });
+
+      // peringatan sebelum unload (tutup/refresh)
+      window.addEventListener('beforeunload', function(e) {
+        var confirmationMessage = 'Anda akan meninggalkan halaman ujian — jawaban mungkin tidak tersimpan.';
+        (e || window.event).returnValue = confirmationMessage;
+        return confirmationMessage;
+      });
+
+      // deteksi devtools (heuristik)
+      setInterval(function(){
+        var widthDiff = window.outerWidth - window.innerWidth;
+        var heightDiff = window.outerHeight - window.innerHeight;
+        if (widthDiff > 160 || heightDiff > 160) {
+          violation('Buka developer tools (heuristik)');
+        }
+      }, 2000);
+    }
+
+    // tampilkan overlay start untuk mendapatkan user gesture (fullscreen)
+    function showStartOverlay() {
+      var overlay = document.createElement('div');
+      overlay.id = 'exam_start_overlay';
+      Object.assign(overlay.style, {position:'fixed', inset:'0', background:'rgba(0,0,0,0.75)', display:'flex', alignItems:'center', justifyContent:'center', zIndex:9999, color:'#fff', flexDirection:'column', textAlign:'center', padding:'2rem'});
+      overlay.innerHTML = '<div style=\"max-width:600px\"><h2>Mulai Ujian</h2><p>Halaman ini akan meminta mode layar penuh dan memantau bila Anda berpindah tab atau aplikasi.</p><button id=\"exam_start_btn\" style=\"padding:.6rem 1rem;border-radius:6px;font-size:1rem\">Mulai Ujian</button><p style=\"font-size:.85rem;margin-top:10px;color:#ffdede\">⚠️ Jika Anda keluar dari tab / membuka aplikasi lain lebih dari 3 kali, ujian akan otomatis disimpan.</p></div>';
+      document.body.appendChild(overlay);
+      document.getElementById('exam_start_btn').addEventListener('click', function(){
+        document.body.removeChild(overlay);
+        startExam();
+        requestFullscreen();
+      });
+    }
+
+    // jangan mulai otomatis tanpa gesture; tampilkan overlay
+    showStartOverlay();
+
+  })();
+  </script>
+  ";
+  // =====================================================================
+
 } elseif ($_GET[act] == 'jawabsoalessai') {
   cek_session_siswa();
   if (isset($_POST[simpan])) {
@@ -1392,26 +1531,25 @@ echo "      </div>
 
     // Kirim data ke PHP dengan AJAX
     $.ajax({
-        url: '', // Path file PHP
-        type: 'POST',
-        data: { 
-            id: id,
-            soal: soal,
-            jawab_a: jawab_a,
-            jawab_b: jawab_b,
-            jawab_c: jawab_c,
-            jawab_d: jawab_d,
-            jawab_e: jawab_e,
-            kunci: kunci
-        },
-        success: function (response) {
-            window.location.reload();
-        },
-        error: function (xhr, status, error) {
-            console.error('AJAX error:', error);
-        }
+      url: '', // Path file PHP
+      type: 'POST',
+      data: {
+        id: id,
+        soal: soal,
+        jawab_a: jawab_a,
+        jawab_b: jawab_b,
+        jawab_c: jawab_c,
+        jawab_d: jawab_d,
+        jawab_e: jawab_e,
+        kunci: kunci
+      },
+      success: function (response) {
+        window.location.reload();
+      },
+      error: function (xhr, status, error) {
+        console.error('AJAX error:', error);
+      }
     });
-});
+  });
 
 </script>
-

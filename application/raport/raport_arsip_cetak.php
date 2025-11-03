@@ -165,7 +165,6 @@ ORDER BY km.nama_kelompok_mata_pelajaran ASC, mp.namamatapelajaran ASC
         }
 
         $first_row = mysql_fetch_assoc($result);
-        echo "<h3>Nama: {$first_row['nama_lengkap']} (NISN: {$first_row['nisn']})</h3>";
         mysql_data_seek($result, 0);
 
 

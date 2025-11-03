@@ -349,7 +349,7 @@
                         JOIN rb_jenis_kelamin b ON a.id_jenis_kelamin=b.id_jenis_kelamin 
                         WHERE a.kode_kelas='$_GET[id]' 
                         AND status_siswa='Aktif' 
-                        ORDER BY a.id_siswa");
+                        ORDER BY a.nama ASC");
 
   while ($r = mysql_fetch_array($tampil)) {
 

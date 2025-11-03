@@ -5,7 +5,8 @@ include "../../config/koneksi.php";
 // === Helper tanggal Indonesia ===
 function tgl_indo($tanggal)
 {
-    if (empty($tanggal) || $tanggal == '0000-00-00') return '-';
+    if (empty($tanggal) || $tanggal == '0000-00-00')
+        return '-';
     $bulan = [
         1 => 'Januari',
         'Februari',
@@ -59,7 +60,8 @@ function render_transkrip_for($iden, $nisn)
         WHERE s.nisn='$id_safe' LIMIT 1
     "));
 
-    if (!$siswa) return "<p>Data siswa tidak ditemukan.</p>";
+    if (!$siswa)
+        return "<p>Data siswa tidak ditemukan.</p>";
 
     mysql_query("SET SESSION sql_mode = (SELECT REPLACE(@@sql_mode, 'ONLY_FULL_GROUP_BY', ''))");
     $q = mysql_query("
@@ -105,7 +107,8 @@ function render_transkrip_for($iden, $nisn)
             $sum += floatval($p['nilai_rata']);
             $cnt++;
         }
-        if ($cnt > 0) $pilihan_avg = round($sum / $cnt, 2);
+        if ($cnt > 0)
+            $pilihan_avg = round($sum / $cnt, 2);
     }
 
     // variabel total untuk seluruh nilai
@@ -191,27 +194,53 @@ function render_transkrip_for($iden, $nisn)
 
     // === KELOMPOK KEJURUAN (termasuk mapel pilihan dirata-rata) ===
     if (!empty($kejuruan) || $pilihan_avg !== null) {
-        // === NILAI PRAKTIK KERJA LAPANGAN (PKL) ===
-            $nisn = mysql_real_escape_string($_GET['id']);
-            $q_pkl = mysql_query("SELECT AVG(nilai) as rata_pkl FROM raport_pkl WHERE nisn = '$nisn'");
-
-            if ($q_pkl && mysql_num_rows($q_pkl) > 0) {
-                $r_pkl = mysql_fetch_assoc($q_pkl);
-                $rata_pkl = floatval($r_pkl['rata_pkl']);
-
-                if ($rata_pkl > 0) {
-                    echo "<tr>
-                            <td style='border:1px solid black;text-align:center;'>$no</td>
-                            <td style='border:1px solid black;text-align:left;'><b>Praktik Kerja Lapangan (PKL)</b></td>
-                            <td style='border:1px solid black;text-align:center;'><b>" . number_format($rata_pkl, 2) . "</b></td>
-                        </tr>";
-                    $sum_total += $rata_pkl;
-                    $count_total++;
-                    $no++;
-                }
-}
-
+        echo "<tr><td colspan='3' style='border:1px solid black;background:#eee;font-weight:bold;text-align:left;'>B. Kelompok Kejuruan</td></tr>";
+        foreach ($kejuruan as $kj) {
+            $nilai_kj = floatval($kj['nilai_rata']);
+            echo "<tr>
+                <td style='border:1px solid black;text-align:center;'>$no</td>
+                <td style='border:1px solid black;'>{$kj['namamatapelajaran']}</td>
+                <td style='border:1px solid black;text-align:center;'>{$kj['nilai_rata']}</td>
+              </tr>";
+            $sum_total += $nilai_kj;
+            $count_total++;
+            $no++;
         }
+
+        if ($pilihan_avg !== null) {
+            echo "<tr>
+                <td style='border:1px solid black;text-align:center;'>$no</td>
+                <td style='border:1px solid black;text-align:left;'><b>Mata Pelajaran Pilihan</b></td>
+                <td style='border:1px solid black;text-align:center;'><b>" . number_format($pilihan_avg, 2) . "</b></td>
+              </tr>";
+            $sum_total += $pilihan_avg;
+            $count_total++;
+            $no++;
+        }
+    }
+
+    // === NILAI PRAKTIK KERJA LAPANGAN (PKL) ===
+    $nisn = mysql_real_escape_string($_GET['id']);
+    $q_pkl = mysql_query("SELECT AVG(nilai) as rata_pkl FROM raport_pkl WHERE nisn = '$nisn'");
+    $rata_pkl = 0; // default
+
+    if ($q_pkl && mysql_num_rows($q_pkl) > 0) {
+        $r_pkl = mysql_fetch_assoc($q_pkl);
+        if (!empty($r_pkl['rata_pkl'])) {
+            $rata_pkl = floatval($r_pkl['rata_pkl']);
+        }
+    }
+
+    // tampilkan selalu baris PKL (meski 0)
+    echo "<tr>
+        <td style='border:1px solid black;text-align:center;'>$no</td>
+        <td style='border:1px solid black;text-align:left;'><b>Praktik Kerja Lapangan (PKL)</b></td>
+        <td style='border:1px solid black;text-align:center;'><b>" . number_format($rata_pkl, 2) . "</b></td>
+      </tr>";
+
+    $sum_total += $rata_pkl;
+    $count_total++;
+    $no++;
 
     // === JUMLAH & RATA-RATA (akhir tabel) ===
     $avg_total = $count_total > 0 ? $sum_total / $count_total : 0;
@@ -274,7 +303,8 @@ function render_transkrip_for($iden, $nisn)
 <body>
     <div class="no-print" style="margin-bottom:12px;">
         <button onclick="window.print()">Print</button>
-        <span style="margin-left:12px;">Cetak Transkrip Kelas <b><?php echo htmlspecialchars($id_raw); ?></b> — Angkatan <b><?php echo htmlspecialchars($angkatan_raw); ?></b></span>
+        <span style="margin-left:12px;">Cetak Transkrip Kelas <b><?php echo htmlspecialchars($id_raw); ?></b> — Angkatan
+            <b><?php echo htmlspecialchars($angkatan_raw); ?></b></span>
     </div>
     <?php
     while ($s = mysql_fetch_assoc($siswa_q)) {

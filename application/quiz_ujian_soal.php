@@ -1206,7 +1206,7 @@ echo "      </div>
         $jawab = $_POST['a' . $i];
         $pertanyaan = $_POST['b' . $i];
         $cek = mysql_fetch_array(mysql_query("SELECT count(*) as tot FROM rb_jawaban_objektif where nisn='$iden[nisn]' AND id_pertanyaan_objektif='$pertanyaan'"));
-        var_dump($cek);
+        // var_dump($cek);
         // exit;
         if ($cek[tot] > 0) {
           if (!isset($alertShown)) {

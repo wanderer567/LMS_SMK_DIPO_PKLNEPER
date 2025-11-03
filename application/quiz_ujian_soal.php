@@ -1345,6 +1345,7 @@ if ($_GET[act] == '') {
   echo "
   <script>
   (function(){
+  console.log('halo');
     const nisn = $nisn_js;
     const maxViolations = 3; // batas pelanggaran sebelum auto-submit
     let violations = 0;

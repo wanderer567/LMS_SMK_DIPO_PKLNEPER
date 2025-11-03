@@ -220,7 +220,6 @@ function render_transkrip_for($iden, $nisn)
     }
 
     // === NILAI PRAKTIK KERJA LAPANGAN (PKL) ===
-    $nisn = mysql_real_escape_string($_GET['id']);
     $q_pkl = mysql_query("SELECT AVG(nilai) as rata_pkl FROM raport_pkl WHERE nisn = '$nisn'");
     $rata_pkl = 0; // default
 

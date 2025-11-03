@@ -39,7 +39,13 @@ $angkatan = mysql_real_escape_string($angkatan_raw);
 
 // === Identitas sekolah ===
 $iden = mysql_fetch_assoc(mysql_query("SELECT * FROM rb_identitas_sekolah ORDER BY id_identitas_sekolah DESC LIMIT 1"));
-$kepsek = mysql_fetch_array(mysql_query("SELECT * FROM rb_users where level!='superuser' AND jabatan='Kepala Sekolah' ORDER BY id_user DESC LIMIT 1"));
+$kepsek = mysql_fetch_array(mysql_query("SELECT * FROM rb_users 
+    WHERE level!='superuser' 
+      AND jabatan='Kepala Sekolah' 
+    ORDER BY id_user DESC 
+    LIMIT 1
+"));
+
 
 
 // === Data siswa ===
@@ -263,11 +269,12 @@ function render_transkrip_for($iden, $nisn)
     <div style='display:flex;justify-content:space-between;font-size:12px;margin-top:20px;'>
         <div style='text-align:center;width:45%;'></div>
         <div style='text-align:center;width:45%;'>
-            <p>Kabupaten Brebes, " . tgl_indo(date('Y-m-d')) . "</p>
-            <p>Kepala Sekolah</p>
-            <div style='height:55px;'></div>
-            <p style='text-decoration:underline;font-weight:bold;'>{$kepsek['nama_lengkap']}</p>
-        </div>
+    <p>Kabupaten Brebes, " . tgl_indo(date('Y-m-d')) . "</p>
+    <p>Kepala Sekolah</p>
+    <div style='height:55px;'></div>
+    <p style='text-decoration:underline;font-weight:bold;'>{$kepsek['nama_lengkap']}</p>
+</div>
+
     </div>
 </div>";
 

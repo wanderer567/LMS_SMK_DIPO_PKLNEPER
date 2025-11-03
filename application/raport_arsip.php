@@ -141,11 +141,10 @@
   }
 
   // ambil nomor cetak saat ini untuk ditampilkan di form
-  $data = mysql_fetch_assoc(mysql_query("SELECT * FROM rb_identitas_sekolah WHERE id_identitas_sekolah='$id'"));
+  $data = mysql_fetch_assoc(mysql_query("SELECT nomor_cetak FROM rb_identitas_sekolah WHERE id_identitas_sekolah='$id'"));
   $current = isset($data['nomor_cetak']) ? $data['nomor_cetak'] : '';
 
-  var_dump($current, $data, $id);
-  exit;
+
   ?>
 
   <div class="col-xs-12">

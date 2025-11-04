@@ -1371,8 +1371,13 @@ if ($_GET[act] == '') {
   $returnUrl = "index.php?view=soal&act=listsoalsiswa&jdwl=" . $_GET['jdwl'] . "&kode_kelas=" . $_GET['kode_kelas'] . "&kd=" . $_GET['kd'];
   $return_js = json_encode($returnUrl);
 
-  // === OUTPUT HTML + JS TERINTEGRASI ===
-  echo <<<HTML
+ // pastikan cek session/variabel $iden sudah dilakukan sebelum bagian ini
+$nisn_js = isset($iden['nisn']) ? json_encode($iden['nisn']) : 'null';
+$returnUrl = "index.php?view=soal&act=listsoalsiswa&jdwl=" . $_GET['jdwl'] . "&kode_kelas=" . $_GET['kode_kelas'] . "&kd=" . $_GET['kd'];
+$return_js = json_encode($returnUrl);
+
+// === OUTPUT HTML + JS TERINTEGRASI ===
+echo <<<HTML
 </table>
   <div class='box-footer'>
         <button type='submit' name='simpanobjektif' class='btn btn-info btn-sm pull-right'>Simpan Jawaban</button>
@@ -1522,6 +1527,7 @@ if ($_GET[act] == '') {
 })();
 </script>
 HTML;
+
 
 
   // === SELANJUTNYA: kode PHP yang tadi kamu punya tetap dilanjutkan di sini ===

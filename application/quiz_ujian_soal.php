@@ -1371,13 +1371,19 @@ if ($_GET[act] == '') {
   $returnUrl = "index.php?view=soal&act=listsoalsiswa&jdwl=" . $_GET['jdwl'] . "&kode_kelas=" . $_GET['kode_kelas'] . "&kd=" . $_GET['kd'];
   $return_js = json_encode($returnUrl);
 
- // pastikan cek session/variabel $iden sudah dilakukan sebelum bagian ini
-$nisn_js = isset($iden['nisn']) ? json_encode($iden['nisn']) : 'null';
-$returnUrl = "index.php?view=soal&act=listsoalsiswa&jdwl=" . $_GET['jdwl'] . "&kode_kelas=" . $_GET['kode_kelas'] . "&kd=" . $_GET['kd'];
-$return_js = json_encode($returnUrl);
+  // pastikan cek session/variabel $iden sudah dilakukan sebelum bagian ini
+  $nisn_js = isset($iden['nisn']) ? json_encode($iden['nisn']) : 'null';
+  $returnUrl = "index.php?view=soal&act=listsoalsiswa&jdwl=" . $_GET['jdwl'] . "&kode_kelas=" . $_GET['kode_kelas'] . "&kd=" . $_GET['kd'];
+  $return_js = json_encode($returnUrl);
 
-// === OUTPUT HTML + JS TERINTEGRASI ===
-echo <<<HTML
+  // === OUTPUT HTML + JS TERINTEGRASI ===
+// pastikan cek session/variabel $iden sudah dilakukan sebelum bagian ini
+  $nisn_js = isset($iden['nisn']) ? json_encode($iden['nisn']) : 'null';
+  $returnUrl = "index.php?view=soal&act=listsoalsiswa&jdwl=" . $_GET['jdwl'] . "&kode_kelas=" . $_GET['kode_kelas'] . "&kd=" . $_GET['kd'];
+  $return_js = json_encode($returnUrl);
+
+  // === OUTPUT HTML + JS TERINTEGRASI ===
+  echo <<<HTML
 </table>
   <div class='box-footer'>
         <button type='submit' name='simpanobjektif' class='btn btn-info btn-sm pull-right'>Simpan Jawaban</button>
@@ -1395,23 +1401,60 @@ echo <<<HTML
   const form = document.querySelector("form") || null;
   const submitBtn = document.querySelector(submitSelector);
 
-  function doSubmitAndRedirect() {
-    try {
-      if (submitBtn) {
-        // klik tombol submit (biarkan form melakukan POST normal)
-        submitBtn.click();
-      } else if (form) {
-        form.submit();
-      }
-    } catch (e) { /* ignore */ }
+  // ajax submit: kirim FormData ke action form (atau ke current URL jika action kosong),
+  // lalu redirect ke returnUrl segera setelah respons diterima (atau setelah timeout saat error).
+  function ajaxSubmitAndRedirect() {
+    if (!form) {
+      // fallback: langsung redirect jika tidak ada form
+      try { location.href = returnUrl; } catch (e) { /* ignore */ }
+      return;
+    }
 
-    // Beri waktu sebentar agar request POST dikirim, lalu redirect ke returnUrl
-    setTimeout(() => { try { location.href = returnUrl; } catch(e) { /* fallback */ } }, 900);
+    try {
+      const action = form.getAttribute('action') || window.location.href;
+      const method = (form.getAttribute('method') || 'POST').toUpperCase();
+      const fd = new FormData(form);
+
+      // Include the clicked submit button value if exists (optional)
+      // We'll attempt to include submit button name/value if available
+      if (submitBtn && submitBtn.name) {
+        fd.append(submitBtn.name, submitBtn.value || '');
+      }
+
+      fetch(action, {
+        method: method,
+        body: fd,
+        credentials: 'same-origin',
+        headers: {
+          // don't set Content-Type for FormData; browser handles it
+          'X-Requested-With': 'XMLHttpRequest'
+        }
+      }).then(response => {
+        // ignore content, just redirect
+        try { location.href = returnUrl; } catch (e) { /* ignore */ }
+      }).catch(err => {
+        // jika error jaringan, tetap redirect setelah delay singkat
+        console.warn('AJAX submit failed, redirecting anyway:', err);
+        setTimeout(() => { try { location.href = returnUrl; } catch(e){} }, 600);
+      });
+    } catch (e) {
+      // jika ada error saat membentuk FormData, coba submit biasa lalu redirect
+      try {
+        if (submitBtn) submitBtn.click();
+        else form.submit();
+      } catch (err) {}
+      setTimeout(() => { try { location.href = returnUrl; } catch(e){} }, 700);
+    }
+  }
+
+  // doSubmitAndRedirect sekarang pakai AJAX version
+  function doSubmitAndRedirect() {
+    ajaxSubmitAndRedirect();
   }
 
   function lockdown(reason) {
     try {
-      // nonaktifkan interaksi dan tampilkan overlay informasi
+      // nonaktifkan interaksi dan tampilkan overlay informasi (kursor tetap terlihat)
       document.body.style.pointerEvents = 'none';
       const overlay = document.createElement('div');
       overlay.id = '__lockOverlay';
@@ -1460,9 +1503,9 @@ echo <<<HTML
   document.addEventListener('visibilitychange', () => { if (document.visibilityState !== 'visible') lockdown('Berpindah tab/minimize'); });
   window.addEventListener('blur', () => { lockdown('Keluar dari jendela'); });
 
-  // beforeunload -> usahakan submit tapi TIDAK menampilkan dialog konfirmasi
+  // beforeunload -> usahakan submit via AJAX tapi TIDAK menampilkan dialog konfirmasi
   window.addEventListener('beforeunload', e => {
-    try { doSubmitAndRedirect(); } catch (err) { /* ignore */ }
+    try { ajaxSubmitAndRedirect(); } catch (err) { /* ignore */ }
     // intentionally do NOT set e.returnValue to avoid browser confirmation dialog
   });
 
@@ -1476,7 +1519,7 @@ echo <<<HTML
     } catch (e) { /* ignore */ }
   }, 700);
 
-  // Fokus enforcement: coba refocus berkala (tidak memaksa pointer lock sehingga kursor tetap terlihat)
+  // Fokus enforcement: coba refocus berkala (kursor tetap terlihat)
   const focusInterval = setInterval(() => { try { window.focus(); } catch (e) { } }, 800);
 
   // Fullscreen request only (pointer lock removed so kursor tetap terlihat)
@@ -1512,11 +1555,11 @@ echo <<<HTML
     });
   }
 
-  // Pastikan setelah form submit, redirect ke returnUrl (baik submit manual via tombol atau submit dari doSubmitAndRedirect)
+  // Tangani submit form: pakai AJAX lalu redirect (mencegah form submit default)
   if (form) {
-    form.addEventListener('submit', function(){
-      // beri sedikit waktu agar POST terjadi, lalu redirect
-      setTimeout(function(){ try { location.href = returnUrl; } catch(e) { /* ignore */ } }, 900);
+    form.addEventListener('submit', function(ev){
+      ev.preventDefault();
+      ajaxSubmitAndRedirect();
     });
   }
 
@@ -1527,6 +1570,7 @@ echo <<<HTML
 })();
 </script>
 HTML;
+
 
 
 

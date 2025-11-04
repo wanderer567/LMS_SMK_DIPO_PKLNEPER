@@ -1373,18 +1373,21 @@ echo "</table>
     const nisn = $nisn_js;
     const returnUrl = $return_js;
     const maxViolations = 3;
-    const GRACE_WINDOW = 2500; // ms: abaikan blur/visibility dalam 2.5s setelah action fullscreen
+    const GRACE_WINDOW = 2500; // ms: abaikan transisi singkat
     let violations = 0;
     let started = false;
     let isFullscreen = false;
-    let lastFullscreenAction = 0; // timestamp terakhir ketika fullscreen di-request / F11 ditekan
+  
+    // timestamps untuk deteksi durasi hilang/fokus
+    let hiddenSince = null;
+    let blurSince = null;
   
     const form = document.querySelector(\"form[action='']\") || document.querySelector('form');
     const submitBtn = document.querySelector(\"button[name='simpanobjektif']\");
   
-    function now() { return (new Date()).getTime(); }
+    function now(){ return (new Date()).getTime(); }
   
-    function doSubmitAndRedirect() {
+    function doSubmitAndRedirect(){
       if (submitBtn) {
         try { submitBtn.click(); } catch(e) {}
       } else if (form) {
@@ -1394,34 +1397,13 @@ echo "</table>
         window.location.href = returnUrl;
         return;
       }
-      setTimeout(function(){ window.location.href = returnUrl; }, 1500);
+      // beri waktu agar request pengiriman sempat dikirim
+      setTimeout(function(){ window.location.href = returnUrl; }, 1200);
     }
   
-    function triggerSubmit() { doSubmitAndRedirect(); }
+    function triggerSubmit(){ doSubmitAndRedirect(); }
   
-    // apakah event blur/visibility boleh diabaikan? (jika terjadi segera setelah action fullscreen)
-    function withinGrace() {
-      return (now() - lastFullscreenAction) <= GRACE_WINDOW;
-    }
-  
-    function violation(type) {
-      const low = (''+type).toLowerCase();
-  
-      // Abaikan blur/visibility/tipikal transisi jika masih dalam grace window
-      if (withinGrace() && (low.includes('tab') || low.includes('minimi') || low.includes('visibility') || low.includes('keluar'))) {
-        console.debug('Ignored event during grace window:', type);
-        return;
-      }
-  
-      // Jika sedang fullscreen dan event adalah blur/visibility, abaikan (safety)
-      if (isFullscreen && (low.includes('tab') || low.includes('minimi') || low.includes('visibility') || low.includes('keluar'))) {
-        console.debug('Ignored event while fullscreen:', type);
-        return;
-      }
-  
-      violations++;
-      console.warn('Pelanggaran:', type, 'total:', violations);
-  
+    function addWarn(type){
       let warn = document.getElementById('examWarnBox');
       if (!warn) {
         warn = document.createElement('div');
@@ -1431,130 +1413,120 @@ echo "</table>
           right:'10px',
           top:'10px',
           zIndex:10000,
-          background:'#ffefef',
-          border:'1px solid #c33',
+          background:'#fff4e6',
+          border:'1px solid #c66',
           borderRadius:'6px',
           padding:'8px',
           color:'#000',
-          fontSize:'14px'
+          fontSize:'13px',
+          boxShadow:'0 2px 6px rgba(0,0,0,0.15)'
         });
         document.body.appendChild(warn);
       }
-      warn.textContent = 'Peringatan: pelanggaran ke-' + violations + ' dari ' + maxViolations;
+      warn.textContent = 'Peringatan: ' + type + ' — pelanggaran ke-' + violations + ' dari ' + maxViolations;
+    }
+  
+    function violation(type){
+      violations++;
+      console.warn('Pelanggaran:', type, 'total:', violations);
+      addWarn(type);
   
       if (violations >= maxViolations) {
-        warn.textContent = '⚠️ Terlalu banyak pelanggaran! Jawaban akan disimpan otomatis.';
+        const warn = document.getElementById('examWarnBox');
+        if (warn) warn.textContent = '⚠️ Terlalu banyak pelanggaran! Jawaban akan disimpan otomatis.';
         setTimeout(function(){ triggerSubmit(); }, 1000);
       }
     }
   
-    // Request fullscreen modern + fallback
-    function requestFullscreenPromise() {
-      const el = document.documentElement;
-      const r = el.requestFullscreen || el.webkitRequestFullscreen || el.mozRequestFullScreen || el.msRequestFullscreen;
-      if (!r) return Promise.reject('No requestFullscreen API');
-      try {
-        const p = r.call(el);
-        if (p && typeof p.then === 'function') return p;
-        // fallback: resolve after short delay (fullscreenchange handler akan men-set isFullscreen)
-        return new Promise(function(res){ setTimeout(res, 1000); });
-      } catch(err) {
-        return Promise.reject(err);
+    // Handler visibilitychange: tandai waktu saat jadi hidden; saat kembali visible hitung durasi
+    document.addEventListener('visibilitychange', function(){
+      if (document.visibilityState === 'hidden') {
+        hiddenSince = now();
+      } else {
+        if (hiddenSince) {
+          const dur = now() - hiddenSince;
+          // hanya hitung pelanggaran jika durasi > GRACE_WINDOW
+          if (dur > GRACE_WINDOW) violation('Pindah tab / minimize (visibility ' + Math.round(dur) + 'ms)');
+          hiddenSince = null;
+        }
       }
+    }, true);
+  
+    // Handler blur/focus: sama logika, gunakan timer untuk memastikan bukan transisi singkat
+    window.addEventListener('blur', function(){
+      blurSince = now();
+    }, true);
+  
+    window.addEventListener('focus', function(){
+      if (blurSince) {
+        const dur = now() - blurSince;
+        if (dur > GRACE_WINDOW) violation('Keluar dari jendela (blur ' + Math.round(dur) + 'ms)');
+        blurSince = null;
+      }
+    }, true);
+  
+    // Jika window tetap hidden/blur lebih lama (mis. pengguna beralih & tidak kembali), kita juga cek secara periodik
+    setInterval(function(){
+      // jika hiddenSince aktif dan sudah lebih dari limit, hitung pelanggaran
+      if (hiddenSince && (now() - hiddenSince) > (GRACE_WINDOW + 100)) {
+        // mencegah double counting: set null setelah men-trigger
+        violation('Pindah tab / minimize (timeout)');
+        hiddenSince = null;
+      }
+      if (blurSince && (now() - blurSince) > (GRACE_WINDOW + 100)) {
+        violation('Keluar dari jendela (timeout)');
+        blurSince = null;
+      }
+    }, 800);
+  
+    // Prevent common cheats but do not count them as immediate violations if user interacts legitimately
+    document.addEventListener('contextmenu', function(e){ e.preventDefault(); violation('Klik kanan'); }, true);
+  
+    ['copy','cut','paste'].forEach(function(ev){
+      document.addEventListener(ev, function(e){ e.preventDefault(); violation(ev); }, true);
+    });
+  
+    // Keydown: block common shortcuts; untuk F11 dan beberapa kasus, kita tidak langsung penalize
+    window.addEventListener('keydown', function(e){
+      var key = e.key || '';
+      var ctrlOrCmd = e.ctrlKey || e.metaKey;
+      // jika F11 (fullscreen manual) atau alt-tab-like keys, kita set timestamps instead of immediate violation:
+      if (key === 'F11' || key === 'f11') {
+        // set hiddenSince briefly to ignore immediate transients (user doing fullscreen)
+        hiddenSince = now();
+        return;
+      }
+      // cegah membuka tab baru / window
+      if (ctrlOrCmd && (key.toLowerCase() === 't' || key.toLowerCase() === 'n' || key.toLowerCase() === 'w')) {
+        e.preventDefault(); e.stopPropagation(); violation('Shortcut tab/jendela');
+      }
+      if (key === 'F12') {
+        e.preventDefault(); violation('Tombol fungsi: ' + key);
+      }
+      if (ctrlOrCmd && e.shiftKey && (key === 'I' || key === 'i')) {
+        e.preventDefault(); violation('Buka devtools');
+      }
+    }, true);
+  
+    // heuristic devtools detection (tetap)
+    setInterval(function(){
+      var widthDiff = window.outerWidth - window.innerWidth;
+      var heightDiff = window.outerHeight - window.innerHeight;
+      if (widthDiff > 160 || heightDiff > 160) {
+        violation('Buka developer tools (heuristik)');
+      }
+    }, 2000);
+  
+    // Pasang listener submit agar redirect setelah submit
+    if (form) {
+      form.addEventListener('submit', function(){
+        setTimeout(function(){ window.location.href = returnUrl; }, 1200);
+      }, true);
     }
   
-    function startExam() {
-      if (started) return;
-      started = true;
-  
-      // visibilitychange
-      document.addEventListener('visibilitychange', function() {
-        if (document.visibilityState !== 'visible') {
-          violation('Pindah tab / minimize (visibilitychange)');
-        }
-      }, true);
-  
-      // blur
-      window.addEventListener('blur', function() {
-        violation('Keluar dari jendela (blur)');
-      }, true);
-  
-      // fullscreen change
-      ['fullscreenchange','webkitfullscreenchange','mozfullscreenchange','MSFullscreenChange'].forEach(ev=>{
-        document.addEventListener(ev, function(){
-          const fs = document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement || document.msFullscreenElement;
-          if (fs) {
-            isFullscreen = true;
-            console.debug('Masuk fullscreen - isFullscreen set true');
-            // hapus overlay jika masih ada
-            const ov = document.getElementById('exam_start_overlay');
-            if (ov) ov.remove();
-          } else {
-            // keluar fullscreen -> batalkan ujian
-            isFullscreen = false;
-            alert('Anda keluar dari mode layar penuh. Ujian dibatalkan.');
-            window.location.href = returnUrl;
-          }
-        }, true);
-      });
-  
-      // context menu / copy paste
-      document.addEventListener('contextmenu', function(e){ e.preventDefault(); violation('Klik kanan'); }, true);
-      ['copy','cut','paste'].forEach(function(ev){
-        document.addEventListener(ev, function(e){ e.preventDefault(); violation(ev); }, true);
-      });
-  
-      // keydown: tangani shortcut, dan deteksi F11 (manual fullscreen) -> set grace
-      window.addEventListener('keydown', function(e){
-        var key = e.key || e.keyIdentifier || '';
-        var ctrlOrCmd = e.ctrlKey || e.metaKey;
-  
-        // jika user tekan F11, anggap user mencoba fullscreen manual — set lastFullscreenAction untuk grace
-        if (key === 'F11' || key === 'f11') {
-          lastFullscreenAction = now();
-          // jangan set violation; izinkan F11 untuk melanjutkan
-          console.debug('F11 pressed -> set grace window');
-          return;
-        }
-  
-        // cegah shortcut yang jelas untuk membuka tab/devtools
-        if (ctrlOrCmd && (key === 't' || key === 'T' || key === 'n' || key === 'N' || key === 'w' || key === 'W')) {
-          e.preventDefault(); e.stopPropagation(); violation('Shortcut tab/jendela');
-        }
-        if (key === 'F12') {
-          e.preventDefault(); violation('Tombol fungsi: ' + key);
-        }
-        if (ctrlOrCmd && e.shiftKey && (key === 'I' || key === 'i')) {
-          e.preventDefault(); violation('Buka devtools');
-        }
-      }, true);
-  
-      // beforeunload
-      window.addEventListener('beforeunload', function(e) {
-        var confirmationMessage = 'Anda akan meninggalkan halaman ujian — jawaban mungkin tidak tersimpan.';
-        (e || window.event).returnValue = confirmationMessage;
-        return confirmationMessage;
-      }, true);
-  
-      // devtools heuristic
-      setInterval(function(){
-        var widthDiff = window.outerWidth - window.innerWidth;
-        var heightDiff = window.outerHeight - window.innerHeight;
-        if (widthDiff > 160 || heightDiff > 160) {
-          violation('Buka developer tools (heuristik)');
-        }
-      }, 2000);
-  
-      // pasang listener submit agar redirect setelah submit
-      if (form) {
-        form.addEventListener('submit', function(){
-          setTimeout(function(){ window.location.href = returnUrl; }, 1500);
-        }, true);
-      }
-    }
-  
-    // overlay + tombol Mulai Ujian
-    function showStartOverlay() {
+    // Fungsi start overlay (opsional) - jika kamu tetap pakai overlay Mulai Ujian
+    function showStartOverlay(){
+      if (document.getElementById('exam_start_overlay')) return;
       var overlay = document.createElement('div');
       overlay.id = 'exam_start_overlay';
       Object.assign(overlay.style, {
@@ -1565,41 +1537,31 @@ echo "</table>
       });
       overlay.innerHTML = '<div style=\"max-width:600px;text-align:center\">' +
         '<h2>Mulai Ujian</h2>' +
-        '<p>Halaman ini akan meminta mode layar penuh dan memantau bila Anda berpindah tab atau aplikasi.</p>' +
+        '<p>Halaman ini akan memblok navigasi & shortcut. Jika Anda keluar dari halaman terlalu lama, jawaban akan disimpan otomatis.</p>' +
         '<div style=\"margin-top:12px\">' +
         '<a href=\"javascript:history.back()\" class=\"btn btn-warning\" style=\"padding:.6rem 1rem;border-radius:6px;font-size:1rem;margin-right:8px;\">Kembali</a>' +
         '<button id=\"exam_start_btn\" class=\"btn btn-primary\" style=\"padding:.6rem 1rem;border-radius:6px;font-size:1rem;\">Mulai Ujian</button>' +
         '</div>' +
-        '<p style=\"font-size:1rem;margin-top:16px;color:#ffdede;\">⚠️ Jika Anda keluar dari tab / membuka aplikasi lain lebih dari 3 kali, ujian akan otomatis disimpan.</p>' +
+        '<p style=\"font-size:1rem;margin-top:16px;color:#ffdede;\">⚠️ Jika Anda keluar dari tab / membuka aplikasi lain lebih dari beberapa detik, ujian bisa otomatis tersimpan.</p>' +
         '</div>';
-  
       document.body.appendChild(overlay);
   
       document.getElementById('exam_start_btn').addEventListener('click', function(){
-        // set timestamp segera agar blur/visibility setelah klik diabaikan
-        lastFullscreenAction = now();
-  
-        // attach listeners
-        startExam();
-  
-        // inisiasi fullscreen (jangan hapus overlay di sini, fullscreenchange akan menghapusnya)
-        requestFullscreenPromise().then(function(){
-          // jika request resolved, fullscreenchange handler akan set isFullscreen = true
-          // sebagai safety, kita set lastFullscreenAction lagi sehingga event setelahnya juga diabaikan sebentar
-          lastFullscreenAction = now();
-        }).catch(function(err){
-          // gagal fullscreen: beri tahu user dan biarkan mereka coba lagi
-          alert('Tidak dapat masuk mode layar penuh. Silakan cek izin/setting browser, lalu coba lagi.');
-        });
+        // mulai exam: pasang listeners (sudah terpasang di atas) dan hapus overlay
+        started = true;
+        var ov = document.getElementById('exam_start_overlay');
+        if (ov) ov.remove();
+        // beri grace singkat agar transisi tidak terhitung
+        hiddenSince = now();
       }, false);
     }
   
-    // start everything
+    // Jika ingin tampilkan overlay, panggil showStartOverlay(); jika tidak, cukup set started=true
     showStartOverlay();
   
   })();
   </script>
-  ";
+  ";  
 
   
   

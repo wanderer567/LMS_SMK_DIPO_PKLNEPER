@@ -1363,193 +1363,221 @@ echo "</table>
   // ===========================
   // SCRIPT MONITORING (tanpa log ke server)
   // ===========================
-$nisn_js = isset($iden['nisn']) ? json_encode($iden['nisn']) : 'null';
-$url = "index.php?view=soal&act=listsoalsiswa&jdwl=" . $_GET['jdwl'] . "&kode_kelas=" . $_GET['kode_kelas'] . "&kd=" . $_GET['kd'];
-$return_js = json_encode($url);
-
-echo "
-<script>
-(function(){
-  const nisn = $nisn_js;
-  const returnUrl = $return_js;
-
-  // FLAGS
-  let locked = true; // true = user tidak boleh meninggalkan sampai klik simpan
-  const form = document.querySelector(\"form[action='']\") || document.querySelector('form');
-  const submitBtn = document.querySelector(\"button[name='simpanobjektif']\");
-
-  // UTILS
-  function now(){ return (new Date()).getTime(); }
-
-  // HAPUS semua blok (dipanggil sebelum submit agar submit berjalan lancar)
-  function allowExit() {
-    locked = false;
-    // restore default behaviours
-    window.onbeforeunload = null;
-    document.removeEventListener('contextmenu', preventContext, true);
-    ['copy','cut','paste'].forEach(ev => document.removeEventListener(ev, preventCopy, true));
-    window.removeEventListener('keydown', keydownHandler, true);
-    document.removeEventListener('visibilitychange', visibilityHandler, true);
-    window.removeEventListener('blur', blurHandler, true);
-    window.removeEventListener('focus', focusHandler, true);
-    // restore anchors and window.open
-    document.querySelectorAll('a').forEach(a => { if (a._savedHref) { a.href = a._savedHref; } a.removeEventListener('click', anchorBlocker); });
-    try { window.open = window._saved_open || window.open; } catch(e){/*ignore*/}
-
-    removeLockOverlay();
-  }
-
-  // PREVENT helpers
-  function preventContext(e){ e.preventDefault(); return false; }
-  function preventCopy(e){ e.preventDefault(); violationSilent('copycutpaste blocked'); return false; }
-  function anchorBlocker(e){ e.preventDefault(); e.stopImmediatePropagation(); return false; }
-
-  function violationSilent(msg){
-    // small visual toast
-    let w = document.getElementById('examWarnBox');
-    if(!w){
-      w = document.createElement('div'); w.id='examWarnBox';
-      Object.assign(w.style, {position:'fixed', right:'10px', top:'10px', zIndex:999999, background:'#fff4e6', border:'1px solid #c66', padding:'8px', borderRadius:'6px'});
-      document.body.appendChild(w);
+  // pastikan $nisn_js dan $return_js sudah di-set seperti di file kamu
+  $nisn_js = isset($iden['nisn']) ? json_encode($iden['nisn']) : 'null';
+  $url = "index.php?view=soal&act=listsoalsiswa&jdwl=" . $_GET['jdwl'] . "&kode_kelas=" . $_GET['kode_kelas'] . "&kd=" . $_GET['kd'];
+  $return_js = json_encode($url);
+  
+  echo "
+  <script>
+  (function(){
+    const nisn = $nisn_js;
+    const returnUrl = $return_js;
+  
+    // CONFIG
+    let locked = true;                 // kunci aktif sampai simpan berhasil
+    const AWAY_TIMEOUT = 5000;         // jika hilang > 5s => auto-save + redirect (ubah sesuai kebijakan)
+    const SAVE_ENDPOINT = '';          // kosong = kirim ke form.action (default)
+    const form = document.querySelector(\"form[action='']\") || document.querySelector('form');
+    const submitBtn = document.querySelector(\"button[name='simpanobjektif']\");
+  
+    // internal
+    let awaySince = null;
+    let awayTimer = null;
+    let autoSaving = false;
+  
+    function now(){ return (new Date()).getTime(); }
+  
+    /* ======= LOCK/UNLOCK HELPERS ======= */
+    function preventContext(e){ e.preventDefault(); return false; }
+    function preventCopy(e){ e.preventDefault(); smallToast('Copy/Cut/Paste diblokir'); return false; }
+    function anchorBlocker(e){ e.preventDefault(); e.stopImmediatePropagation(); smallToast('Navigasi diblokir'); return false; }
+  
+    function smallToast(msg){
+      let w = document.getElementById('examWarnBox');
+      if(!w){
+        w = document.createElement('div'); w.id='examWarnBox';
+        Object.assign(w.style, {position:'fixed', right:'10px', top:'10px', zIndex:999999, background:'#fff4e6', border:'1px solid #c66', padding:'8px', borderRadius:'6px', fontSize:'13px'});
+        document.body.appendChild(w);
+      }
+      w.textContent = msg;
+      setTimeout(()=>{ if(w) w.remove(); }, 1600);
     }
-    w.textContent = msg;
-    setTimeout(()=>{ if(w) w.remove(); }, 1600);
-  }
-
-  // KEYDOWN handler: blokir shortcut membuka tab/window/devtools
-  function keydownHandler(e){
-    const key = e.key || '';
-    const ctrlOrCmd = e.ctrlKey || e.metaKey;
-    // common blocked combos
-    if (ctrlOrCmd && (key.toLowerCase() === 't' || key.toLowerCase() === 'n' || key.toLowerCase() === 'w')) {
-      e.preventDefault(); e.stopPropagation(); violationSilent('Shortcut diblokir');
-      return false;
+  
+    function keydownHandler(e){
+      const key = e.key || '';
+      const ctrl = e.ctrlKey || e.metaKey;
+      // block: new tab/window, refresh, devtools, function keys
+      if (ctrl && (key.toLowerCase() === 't' || key.toLowerCase() === 'n' || key.toLowerCase() === 'w')) { e.preventDefault(); e.stopPropagation(); smallToast('Shortcut diblokir'); return false; }
+      if (ctrl && key.toLowerCase() === 'r') { e.preventDefault(); smallToast('Refresh diblokir'); return false; }
+      if (key === 'F5' || key === 'F12' || key === 'F11') { e.preventDefault(); smallToast('Fungsi diblokir'); return false; }
+      if (ctrl && e.shiftKey && (key === 'I' || key === 'i')) { e.preventDefault(); smallToast('Devtools diblokir'); return false; }
+      // block Ctrl+P (print)
+      if (ctrl && key.toLowerCase() === 'p') { e.preventDefault(); smallToast('Print diblokir'); return false; }
     }
-    if (ctrlOrCmd && e.shiftKey && (key === 'I' || key === 'i')) {
-      e.preventDefault(); violationSilent('Devtools diblokir');
-      return false;
+  
+    function blockAnchorsAndWindowOpen(){
+      document.querySelectorAll('a').forEach(a=>{
+        if (!a) return;
+        if (!a._savedHref) a._savedHref = a.href;
+        a.addEventListener('click', anchorBlocker, true);
+        try{ a.target = '_self'; }catch(e){}
+        // block middle click
+        a.addEventListener('auxclick', function(ev){ ev.preventDefault(); smallToast('Navigasi diblokir'); }, true);
+      });
+      try{
+        if (!window._saved_open) window._saved_open = window.open;
+        window.open = function(){ smallToast('Membuka jendela baru diblokir'); return null; };
+      }catch(e){}
     }
-    if (key === 'F12' || key === 'F11') {
-      e.preventDefault(); violationSilent('Fungsi diblokir');
-      return false;
+  
+    function installBlockers(){
+      // beforeunload - prevent leaving (dialog)
+      window.onbeforeunload = function(e){ if (!locked) return; var msg='Anda belum menyimpan jawaban.'; (e||window.event).returnValue = msg; return msg; };
+  
+      document.addEventListener('contextmenu', preventContext, true);
+      ['copy','cut','paste'].forEach(ev => document.addEventListener(ev, preventCopy, true));
+      // selection & dragging
+      document.addEventListener('selectstart', function(e){ if (locked) e.preventDefault(); }, true);
+      document.addEventListener('dragstart', function(e){ if (locked) e.preventDefault(); }, true);
+  
+      window.addEventListener('keydown', keydownHandler, true);
+      document.addEventListener('visibilitychange', visibilityHandler, true);
+      window.addEventListener('blur', blurHandler, true);
+      window.addEventListener('focus', focusHandler, true);
+  
+      blockAnchorsAndWindowOpen();
     }
-    // block Ctrl+R / F5 (refresh)
-    if (ctrlOrCmd && key.toLowerCase() === 'r') { e.preventDefault(); violationSilent('Refresh diblokir'); return false; }
-    if (key === 'F5') { e.preventDefault(); violationSilent('Refresh diblokir'); return false; }
-  }
-
-  // VISIBILITY / BLUR handlers: tampilkan overlay pengunci saat tidak fokus
-  function visibilityHandler(){
-    if (document.visibilityState !== 'visible' && locked) {
-      showLockOverlay('Anda meninggalkan halaman ujian. Kembalilah ke tab ini untuk melanjutkan.');
-      // try to regain focus (may be blocked)
-      try{ window.focus(); }catch(e){}
-    } else {
-      // ketika kembali visible, hilangkan overlay (tetap locked sampai submit)
+  
+    function allowExit(){ // lepas semua blok
+      locked = false;
+      try{ window.onbeforeunload = null; }catch(e){}
+      document.removeEventListener('contextmenu', preventContext, true);
+      ['copy','cut','paste'].forEach(ev => document.removeEventListener(ev, preventCopy, true));
+      document.removeEventListener('selectstart', function(e){ if (locked) e.preventDefault(); }, true);
+      document.removeEventListener('dragstart', function(e){ if (locked) e.preventDefault(); }, true);
+      window.removeEventListener('keydown', keydownHandler, true);
+      document.removeEventListener('visibilitychange', visibilityHandler, true);
+      window.removeEventListener('blur', blurHandler, true);
+      window.removeEventListener('focus', focusHandler, true);
+      document.querySelectorAll('a').forEach(a=>{ if (a._savedHref) a.href = a._savedHref; a.removeEventListener('click', anchorBlocker, true); });
+      try{ window.open = window._saved_open || window.open; }catch(e){}
       removeLockOverlay();
     }
-  }
-  function blurHandler(){ if (locked) { showLockOverlay('Anda meninggalkan halaman ujian. Kembalilah untuk melanjutkan.'); try{ window.focus(); }catch(e){} } }
-  function focusHandler(){ if (locked) removeLockOverlay(); }
-
-  // LOCK OVERLAY (modal yang menutupi semua interaksi)
-  function showLockOverlay(message){
-    if (document.getElementById('exam_lock_overlay')) return;
-    const ov = document.createElement('div');
-    ov.id = 'exam_lock_overlay';
-    Object.assign(ov.style, {
-      position:'fixed', inset:0, background:'rgba(0,0,0,0.85)', zIndex:2147483646,
-      display:'flex', alignItems:'center', justifyContent:'center', color:'#fff', padding:'20px'
-    });
-    ov.innerHTML = '<div style=\"max-width:720px;text-align:center;padding:24px;border-radius:8px;background:rgba(0,0,0,0.6)\">' +
-      '<h2 style=\"margin-bottom:8px\">Halaman terkunci</h2>' +
-      '<p id=\"exam_lock_msg\" style=\"margin-bottom:12px\">'+ (message||'Anda tidak boleh meninggalkan halaman ujian.') +'</p>' +
-      '<button id=\"exam_lock_continue\" style=\"padding:.5rem 1rem;border-radius:6px;border:0;background:#28a745;color:#fff;font-size:1rem;\">Kembali ke Ujian</button>' +
-      '</div>';
-    document.body.appendChild(ov);
-
-    const btn = document.getElementById('exam_lock_continue');
-    btn.addEventListener('click', function(){
-      try{ window.focus(); }catch(e){}
-      removeLockOverlay();
-    }, false);
-  }
-
-  function removeLockOverlay(){
-    const ov = document.getElementById('exam_lock_overlay');
-    if (ov) ov.remove();
-  }
-
-  // ANCHOR / window.open blockade
-  function blockAnchorsAndWindowOpen(){
-    // block typical anchor navigations
-    document.querySelectorAll('a').forEach(a => {
-      if (!a) return;
-      // save original href in case we need to restore
-      if (!a._savedHref) a._savedHref = a.href;
-      a.addEventListener('click', anchorBlocker);
-      // also remove target to avoid _blank from opening new tab via middle-click
-      try { a.target = '_self'; } catch(e){}
-    });
-    // override window.open
-    try {
-      if (!window._saved_open) window._saved_open = window.open;
-      window.open = function(){ violationSilent('Membuka jendela baru diblokir'); return null; };
-    } catch(e){ /* ignore */ }
-  }
-
-  // INSTALL blockers
-  function installBlockers(){
-    // beforeunload - prevent leaving
-    window.onbeforeunload = function(e){
-      if (!locked) return;
-      var msg = 'Anda yakin ingin meninggalkan halaman ujian? Semua jawaban belum disimpan.';
-      (e || window.event).returnValue = msg;
-      return msg;
-    };
-    document.addEventListener('contextmenu', preventContext, true);
-    ['copy','cut','paste'].forEach(ev => document.addEventListener(ev, preventCopy, true));
-    window.addEventListener('keydown', keydownHandler, true);
-    document.addEventListener('visibilitychange', visibilityHandler, true);
-    window.addEventListener('blur', blurHandler, true);
-    window.addEventListener('focus', focusHandler, true);
-
-    blockAnchorsAndWindowOpen();
-  }
-
-  // UNINSTALL blockers (alias of allowExit)
-  function uninstallBlockers(){ allowExit(); }
-
-  /* === When the student clicks the real submit button, remove blockers and allow submission === */
-  if (submitBtn && form) {
-    // intercept submit button click to remove blockers first, then allow form to submit
-    submitBtn.addEventListener('click', function onSubmitClick(e){
-      // remove blockers so submission / redirect can proceed clean
-      uninstallBlockers();
-
-      // let the default click/submit occur
-      // remove listener so it doesn't run twice
-      submitBtn.removeEventListener('click', onSubmitClick);
-      return true;
-    }, false);
-
-    // also handle form submit directly (e.g. enter key)
-    form.addEventListener('submit', function onFormSubmit(e){
-      // ensure blockers removed if form submitted programmatically
-      uninstallBlockers();
-      // no preventDefault here; allow form to submit
-      form.removeEventListener('submit', onFormSubmit);
-      return true;
-    }, false);
-  }
-
-  // init
-  installBlockers();
-  // show initial overlay (optional) — comment out removeLockOverlay() if you want overlay only when user leaves
-  // removeLockOverlay(); // uncomment kalau nggak mau overlay awal
-})();
-</script>
-";
+  
+    /* ===== UI LOCK OVERLAY ===== */
+    function showLockOverlay(msg){
+      if (document.getElementById('exam_lock_overlay')) return;
+      const ov = document.createElement('div');
+      ov.id = 'exam_lock_overlay';
+      Object.assign(ov.style, {position:'fixed', inset:0, background:'rgba(0,0,0,0.9)', zIndex:2147483646, display:'flex', alignItems:'center', justifyContent:'center', color:'#fff', padding:'20px'});
+      ov.innerHTML = '<div style=\"max-width:720px;text-align:center;padding:24px;border-radius:8px;background:rgba(0,0,0,0.6)\">\
+        <h2 style=\"margin-bottom:8px\">Halaman terkunci</h2>\
+        <p id=\"exam_lock_msg\" style=\"margin-bottom:12px\">'+ (msg||'Anda meninggalkan halaman ujian. Kembalilah ke tab ini untuk melanjutkan.') +'</p>\
+        <button id=\"exam_lock_continue\" style=\"padding:.5rem 1rem;border-radius:6px;border:0;background:#28a745;color:#fff;font-size:1rem;\">Kembali ke Ujian</button>\
+      </div>';
+      document.body.appendChild(ov);
+      document.getElementById('exam_lock_continue').addEventListener('click', function(){ try{ window.focus(); }catch(e){} removeLockOverlay(); }, false);
+    }
+    function removeLockOverlay(){ const ov=document.getElementById('exam_lock_overlay'); if(ov) ov.remove(); }
+  
+    /* ===== Visibility / Blur handling ===== */
+    function visibilityHandler(){
+      if (document.visibilityState !== 'visible' && locked) {
+        awaySince = now();
+        showLockOverlay('Anda meninggalkan halaman ujian. Jika tidak kembali dalam beberapa detik, jawaban akan disimpan otomatis.');
+        startAwayTimer();
+        try{ window.focus(); }catch(e){}
+      } else {
+        awaySince = null;
+        clearAwayTimer();
+        removeLockOverlay();
+      }
+    }
+    function blurHandler(){ if (locked) { awaySince = now(); showLockOverlay('Anda meninggalkan halaman ujian. Kembalilah ke tab ini.'); startAwayTimer(); try{ window.focus(); }catch(e){} } }
+    function focusHandler(){ awaySince = null; clearAwayTimer(); removeLockOverlay(); }
+  
+    function startAwayTimer(){
+      clearAwayTimer();
+      awayTimer = setInterval(function(){
+        if (!awaySince) return;
+        if (now() - awaySince >= AWAY_TIMEOUT && locked && !autoSaving) {
+          // user away terlalu lama -> auto-save then redirect
+          autoSaving = true;
+          autoSaveAndExit('Auto-save karena meninggalkan halaman.');
+        }
+      }, 700);
+    }
+    function clearAwayTimer(){ if (awayTimer) { clearInterval(awayTimer); awayTimer=null; } }
+  
+    /* ===== Save via fetch (ajax) then allowExit + redirect =====
+       - Kita akan submit FormData ke form.action (POST).
+       - Jika server perlu JSON, sesuaikan. */
+    async function saveFormDataAndExit(msgForUser){
+      if (!form) { window.location.href = returnUrl; return; }
+      try {
+        // show saving overlay
+        showLockOverlay(msgForUser || 'Menyimpan jawaban... Mohon tunggu.');
+        const endpoint = SAVE_ENDPOINT || (form.getAttribute('action') || window.location.href);
+        const method = (form.getAttribute('method') || 'POST').toUpperCase();
+  
+        const formData = new FormData(form);
+        // add marker so server can detect ajax (optional)
+        formData.append('__ajax_save', '1');
+        formData.append('__nisn', nisn);
+  
+        const res = await fetch(endpoint, { method: method, body: formData, credentials: 'same-origin' });
+        // server should return success status (200..299)
+        if (!res.ok) throw new Error('Server respon: '+res.status);
+        // optional: parse json response and check status
+        try{ let j = await res.json(); if (j && j.status && j.status !== 'ok') { /* handle if needed */ } }catch(e){ /* ignore non-json */ }
+  
+        // success -> allow exit and redirect
+        allowExit();
+        // redirect to returnUrl
+        window.location.href = returnUrl;
+      } catch(err){
+        console.error('Save failed', err);
+        smallToast('Gagal menyimpan otomatis. Silakan klik Simpan lagi.');
+        removeLockOverlay();
+        autoSaving = false;
+      }
+    }
+  
+    // variant used by away-timer
+    function autoSaveAndExit(msg){ saveFormDataAndExit(msg || 'Menyimpan otomatis karena meninggalkan halaman...'); }
+  
+    /* ===== Hook form submit: intercept and use fetch to ensure saved before unlock ===== */
+    if (form && submitBtn) {
+      form.addEventListener('submit', function(e){
+        // prevent normal submit; we will handle via fetch
+        e.preventDefault();
+        if (autoSaving) return;
+        autoSaving = true;
+        // disable submit button to prevent double click
+        try{ submitBtn.disabled = true; }catch(e){}
+        saveFormDataAndExit('Menyimpan jawaban... jangan tutup browser.');
+      }, true);
+    }
+  
+    /* ===== init ===== */
+    installBlockers();
+    // Optionally show a small notice that exam is locked (non-dismissible until saved)
+    smallToast('Ujian dimulai: navigasi & shortcut diblokir sampai Anda menyimpan jawaban.');
+  
+    // Safety: if form not found, release blockers after short timeout
+    if (!form) {
+      console.warn('Form not found: releasing blockers in 3s');
+      setTimeout(()=>{ allowExit(); }, 3000);
+    }
+  
+    // expose helpers for debugging (optional)
+    window.__exam_allowExit = allowExit;
+    window.__exam_forceSave = ()=> saveFormDataAndExit('Menyimpan jawaban (manual)');
+  
+  })();
+  </script>
+  ";  
     
 
   

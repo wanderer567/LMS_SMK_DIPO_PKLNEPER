@@ -1367,11 +1367,11 @@ echo "</table>
   $url = "index.php?view=soal&act=listsoalsiswa&jdwl=" . $_GET['jdwl'] . "&kode_kelas=" . $_GET['kode_kelas'] . "&kd=" . $_GET['kd'];
   $return_js = json_encode($url);
   
-  echo "
+  echo <<<'JS'
   <script>
   (function(){
-    const nisn = $nisn_js;
-    const returnUrl = $return_js;
+    const nisn = JS_NISN_PLACEHOLDER;
+    const returnUrl = JS_RETURN_PLACEHOLDER;
     const maxViolations = 3;
     const GRACE_WINDOW = 2500; // ms: abaikan transisi singkat
     let violations = 0;
@@ -1382,8 +1382,8 @@ echo "</table>
     let hiddenSince = null;
     let blurSince = null;
   
-    const form = document.querySelector(\"form[action='']\") || document.querySelector('form');
-    const submitBtn = document.querySelector(\"button[name='simpanobjektif']\");
+    const form = document.querySelector("form[action='']") || document.querySelector('form');
+    const submitBtn = document.querySelector("button[name='simpanobjektif']");
   
     function now(){ return (new Date()).getTime(); }
   
@@ -1535,14 +1535,14 @@ echo "</table>
         zIndex:9999, color:'#fff', flexDirection:'column',
         textAlign:'center', padding:'2rem'
       });
-      overlay.innerHTML = '<div style=\"max-width:600px;text-align:center\">' +
+      overlay.innerHTML = '<div style="max-width:600px;text-align:center">' +
         '<h2>Mulai Ujian</h2>' +
         '<p>Halaman ini akan memblok navigasi & shortcut. Jika Anda keluar dari halaman terlalu lama, jawaban akan disimpan otomatis.</p>' +
-        '<div style=\"margin-top:12px\">' +
-        '<a href=\"javascript:history.back()\" class=\"btn btn-warning\" style=\"padding:.6rem 1rem;border-radius:6px;font-size:1rem;margin-right:8px;\">Kembali</a>' +
-        '<button id=\"exam_start_btn\" class=\"btn btn-primary\" style=\"padding:.6rem 1rem;border-radius:6px;font-size:1rem;\">Mulai Ujian</button>' +
+        '<div style="margin-top:12px">' +
+        '<a href="javascript:history.back()" class="btn btn-warning" style="padding:.6rem 1rem;border-radius:6px;font-size:1rem;margin-right:8px;">Kembali</a>' +
+        '<button id="exam_start_btn" class="btn btn-primary" style="padding:.6rem 1rem;border-radius:6px;font-size:1rem;">Mulai Ujian</button>' +
         '</div>' +
-        '<p style=\"font-size:1rem;margin-top:16px;color:#ffdede;\">⚠️ Jika Anda keluar dari tab / membuka aplikasi lain lebih dari beberapa detik, ujian bisa otomatis tersimpan.</p>' +
+        '<p style="font-size:1rem;margin-top:16px;color:#ffdede;">⚠️ Jika Anda keluar dari tab / membuka aplikasi lain lebih dari beberapa detik, ujian bisa otomatis tersimpan.</p>' +
         '</div>';
       document.body.appendChild(overlay);
   
@@ -1561,7 +1561,13 @@ echo "</table>
   
   })();
   </script>
-  ";  
+  JS;
+  
+  // replace placeholders (do not alter quoting)
+  $script = str_replace('JS_NISN_PLACEHOLDER', $nisn_js, ob_get_clean() ?? '');
+  $script = str_replace('JS_RETURN_PLACEHOLDER', $return_js, $script);
+  // echo the final script (we used heredoc with placeholders to safely inject JSON for nisn and returnUrl)
+  echo $script;  
 
   
   

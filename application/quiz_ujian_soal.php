@@ -1226,7 +1226,25 @@ if ($_GET[act] == '') {
                           JOIN rb_jadwal_pelajaran c ON a.kodejdwl=c.kodejdwl 
                             JOIN rb_kelas d ON c.kode_kelas=d.kode_kelas where a.id_quiz_ujian='$_GET[idsoal]'"));
 
-  echo "<div class='col-xs-12'>  
+
+// --- cek jumlah soal essai dan objektif terlebih dulu
+$essai_q = mysql_query("SELECT * FROM `rb_pertanyaan_essai` WHERE id_quiz_ujian='$_GET[idsoal]'");
+$objektif_q = mysql_query("SELECT * FROM `rb_pertanyaan_objektif` WHERE id_quiz_ujian='$_GET[idsoal]'");
+
+$essai_count = mysql_num_rows($essai_q);
+$objektif_count = mysql_num_rows($objektif_q);
+
+// jika keduanya kosong, tampilkan alert dan kembali ke halaman sebelumnya
+if ($essai_count == 0 && $objektif_count == 0) {
+    echo "<script>
+            alert('Belum ada pertanyaan');
+            window.history.back();
+          </script>";
+    exit;
+}
+
+// --- lanjutkan ke tampilan (gunakan resource query yang sudah ada)
+echo "<div class='col-xs-12'>  
               <div class='box'>
                 <div class='box-header'>
                   <h3 class='box-title'>Jawab Soal Essai '<span class='text-info'>$so[kategori_quiz_ujian]</span>' 
@@ -1239,19 +1257,21 @@ if ($_GET[act] == '') {
                           <th>Pertanyaan Essai</th>
                           <th>Point</th>
                         </tr>";
-  $essai = mysql_query("SELECT * FROM `rb_pertanyaan_essai` where id_quiz_ujian='$_GET[idsoal]' ORDER BY id_pertanyaan_essai DESC");
-  $no = 1;
-  while ($k = mysql_fetch_array($essai)) {
+
+// gunakan $essai_q sebagai sumber data essai
+$no = 1;
+while ($k = mysql_fetch_array($essai_q)) {
     $je = mysql_fetch_array(mysql_query("SELECT * FROM rb_jawaban_essai where id_pertanyaan_essai='$k[id_pertanyaan_essai]' AND nisn='$iden[nisn]'"));
     echo "<tr>
-                            <td>$no</td>
-                            <td>$k[pertanyaan_essai] <br>
-                                <b>Jabawan</b> : <pre>$je[jawaban_essai]</pre></td>
-                            <td style='width:70px'><a  class='btn btn-success btn-xs' href='index.php?view=soal&act=jawabsoalessai&jdwl=$_GET[jdwl]&idsoal=$_GET[idsoal]&kode_kelas=$_GET[kode_kelas]&kd=$_GET[kd]&idp=$k[id_pertanyaan_essai]'><span class='glyphicon glyphicon-pencil'></span> Jawab</a></td>
-                            </tr>";
+            <td>$no</td>
+            <td>$k[pertanyaan_essai] <br>
+                <b>Jabawan</b> : <pre>$je[jawaban_essai]</pre></td>
+            <td style='width:70px'><a  class='btn btn-success btn-xs' href='index.php?view=soal&act=jawabsoalessai&jdwl=$_GET[jdwl]&idsoal=$_GET[idsoal]&kode_kelas=$_GET[kode_kelas]&kd=$_GET[kd]&idp=$k[id_pertanyaan_essai]'><span class='glyphicon glyphicon-pencil'></span> Jawab</a></td>
+          </tr>";
     $no++;
-  }
-  echo "</table>
+}
+
+echo "</table>
                 </div>
               </div>
 
@@ -1267,15 +1287,16 @@ if ($_GET[act] == '') {
                       <th style='width:40px'>No</th>
                       <th>Pertanyaan Objektif</th>
                     </tr>";
-  $objektif = mysql_query("SELECT * FROM `rb_pertanyaan_objektif` where id_quiz_ujian='$_GET[idsoal]' ORDER BY id_pertanyaan_objektif DESC");
-  $noo = 1;
-  while ($ko = mysql_fetch_array($objektif)) {
+
+// gunakan $objektif_q sebagai sumber data objektif
+$noo = 1;
+while ($ko = mysql_fetch_array($objektif_q)) {
 
     $ce = mysql_fetch_array(mysql_query("SELECT * FROM rb_jawaban_objektif where id_pertanyaan_objektif='$ko[id_pertanyaan_objektif]' AND nisn='$iden[nisn]'"));
     echo "<tr>
-                            <td>$noo</td>
-                            <td>$ko[pertanyaan_objektif] <br>
-                                <input type='hidden' value='$ko[id_pertanyaan_objektif]' name='b" . $noo . "'>";
+            <td>$noo</td>
+            <td>$ko[pertanyaan_objektif] <br>
+                <input type='hidden' value='$ko[id_pertanyaan_objektif]' name='b" . $noo . "'>";
     if ($ce[jawaban] == 'a') {
       if (trim($ko[jawab_a]) != '') {
         echo "<input type='radio' name='a" . $noo . "' value='a' checked> a. $ko[jawab_a] <br>";
@@ -1326,17 +1347,18 @@ if ($_GET[act] == '') {
       }
     }
     echo "</td>
-                            </tr>";
+          </tr>";
     $noo++;
-  }
-  echo "</table>
-              <div class='box-footer'>
-                    <button type='submit' name='simpanobjektif' class='btn btn-info btn-sm pull-right'>Simpan Jawaban</button>
-              </div>
-              </form>
-                </div>
-              </div>
-            </div>";
+}
+
+echo "</table>
+      <div class='box-footer'>
+            <button type='submit' name='simpanobjektif' class='btn btn-info btn-sm pull-right'>Simpan Jawaban</button>
+      </div>
+      </form>
+        </div>
+      </div>
+    </div>";
 
   // ===========================
   // SCRIPT MONITORING (tanpa log ke server)

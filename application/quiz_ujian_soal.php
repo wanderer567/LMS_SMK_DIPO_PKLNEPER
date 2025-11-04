@@ -1237,7 +1237,7 @@ $objektif_count = mysql_num_rows($objektif_q);
 // jika keduanya kosong, tampilkan alert dan kembali ke halaman sebelumnya
 if ($essai_count == 0 && $objektif_count == 0) {
     echo "<script>
-            alert('Belum ada pertanyaan');
+            alert('Soal Belum Ada');
             window.history.back();
           </script>";
     exit;

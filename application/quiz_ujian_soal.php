@@ -1539,8 +1539,8 @@ if ($_GET[act] == '') {
         <h2>Mulai Ujian</h2>
         <p>Halaman ini akan meminta layar penuh dan memblokir berpindah tab / membuka jendela baru. Jika anda mencoba pindah, ujian akan dihentikan dan jawaban disimpan.</p>
         <div style="margin-top:16px">
-          <button id="startExamBtn" style="padding:.6rem 1rem;margin-right:8px">Mulai Ujian</button>
-          <button id="backExamBtn" style="padding:.6rem 1rem">Kembali</button>
+          <button id="startExamBtn" class="btn btn-primary" style="padding:.6rem 1rem;margin-right:8px">Mulai Ujian</button>
+          <button id="backExamBtn" class="btn btn-warning" style="padding:.6rem 1rem">Kembali</button>
         </div>
       </div>`;
     document.documentElement.appendChild(ov);
@@ -1556,10 +1556,16 @@ if ($_GET[act] == '') {
   }
 
   // Tangani submit form: pakai AJAX lalu redirect (mencegah form submit default)
-  if (form) {
-    form.addEventListener('submit', function(ev){
+  if(form && submitBtn){
+    submitBtn.addEventListener('click', function(ev){
       ev.preventDefault();
-      ajaxSubmitAndRedirect();
+      const confirmEnd = confirm('Apakah Anda yakin ingin menyelesaikan ujian ini?');
+      if(confirmEnd){
+        ajaxSubmitAndRedirect(); // kirim dan redirect
+      } else {
+        // batal menyimpan
+        return false;
+      }
     });
   }
 

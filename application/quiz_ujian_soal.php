@@ -1363,225 +1363,198 @@ echo "</table>
   // ===========================
   // SCRIPT MONITORING (tanpa log ke server)
   // ===========================
-  // pastikan $nisn_js dan $return_js sudah di-set seperti di file kamu
-  $nisn_js = isset($iden['nisn']) ? json_encode($iden['nisn']) : 'null';
-  $url = "index.php?view=soal&act=listsoalsiswa&jdwl=" . $_GET['jdwl'] . "&kode_kelas=" . $_GET['kode_kelas'] . "&kd=" . $_GET['kd'];
-  $return_js = json_encode($url);
-  
-  echo "
-  <script>
-  (function(){
-    const nisn = $nisn_js;
-    const returnUrl = $return_js;
-  
-    // CONFIG
-    let locked = true;                 // kunci aktif sampai simpan berhasil
-    const AWAY_TIMEOUT = 5000;         // jika hilang > 5s => auto-save + redirect (ubah sesuai kebijakan)
-    const SAVE_ENDPOINT = '';          // kosong = kirim ke form.action (default)
-    const form = document.querySelector(\"form[action='']\") || document.querySelector('form');
-    const submitBtn = document.querySelector(\"button[name='simpanobjektif']\");
-  
-    // internal
-    let awaySince = null;
-    let awayTimer = null;
-    let autoSaving = false;
-  
-    function now(){ return (new Date()).getTime(); }
-  
-    /* ======= LOCK/UNLOCK HELPERS ======= */
-    function preventContext(e){ e.preventDefault(); return false; }
-    function preventCopy(e){ e.preventDefault(); smallToast('Copy/Cut/Paste diblokir'); return false; }
-    function anchorBlocker(e){ e.preventDefault(); e.stopImmediatePropagation(); smallToast('Navigasi diblokir'); return false; }
-  
-    function smallToast(msg){
-      let w = document.getElementById('examWarnBox');
-      if(!w){
-        w = document.createElement('div'); w.id='examWarnBox';
-        Object.assign(w.style, {position:'fixed', right:'10px', top:'10px', zIndex:999999, background:'#fff4e6', border:'1px solid #c66', padding:'8px', borderRadius:'6px', fontSize:'13px'});
-        document.body.appendChild(w);
-      }
-      w.textContent = msg;
-      setTimeout(()=>{ if(w) w.remove(); }, 1600);
-    }
-  
-    function keydownHandler(e){
-      const key = e.key || '';
-      const ctrl = e.ctrlKey || e.metaKey;
-      // block: new tab/window, refresh, devtools, function keys
-      if (ctrl && (key.toLowerCase() === 't' || key.toLowerCase() === 'n' || key.toLowerCase() === 'w')) { e.preventDefault(); e.stopPropagation(); smallToast('Shortcut diblokir'); return false; }
-      if (ctrl && key.toLowerCase() === 'r') { e.preventDefault(); smallToast('Refresh diblokir'); return false; }
-      if (key === 'F5' || key === 'F12' || key === 'F11') { e.preventDefault(); smallToast('Fungsi diblokir'); return false; }
-      if (ctrl && e.shiftKey && (key === 'I' || key === 'i')) { e.preventDefault(); smallToast('Devtools diblokir'); return false; }
-      // block Ctrl+P (print)
-      if (ctrl && key.toLowerCase() === 'p') { e.preventDefault(); smallToast('Print diblokir'); return false; }
-    }
-  
-    function blockAnchorsAndWindowOpen(){
-      document.querySelectorAll('a').forEach(a=>{
-        if (!a) return;
-        if (!a._savedHref) a._savedHref = a.href;
-        a.addEventListener('click', anchorBlocker, true);
-        try{ a.target = '_self'; }catch(e){}
-        // block middle click
-        a.addEventListener('auxclick', function(ev){ ev.preventDefault(); smallToast('Navigasi diblokir'); }, true);
-      });
-      try{
-        if (!window._saved_open) window._saved_open = window.open;
-        window.open = function(){ smallToast('Membuka jendela baru diblokir'); return null; };
-      }catch(e){}
-    }
-  
-    function installBlockers(){
-      // beforeunload - prevent leaving (dialog)
-      window.onbeforeunload = function(e){ if (!locked) return; var msg='Anda belum menyimpan jawaban.'; (e||window.event).returnValue = msg; return msg; };
-  
-      document.addEventListener('contextmenu', preventContext, true);
-      ['copy','cut','paste'].forEach(ev => document.addEventListener(ev, preventCopy, true));
-      // selection & dragging
-      document.addEventListener('selectstart', function(e){ if (locked) e.preventDefault(); }, true);
-      document.addEventListener('dragstart', function(e){ if (locked) e.preventDefault(); }, true);
-  
-      window.addEventListener('keydown', keydownHandler, true);
-      document.addEventListener('visibilitychange', visibilityHandler, true);
-      window.addEventListener('blur', blurHandler, true);
-      window.addEventListener('focus', focusHandler, true);
-  
-      blockAnchorsAndWindowOpen();
-    }
-  
-    function allowExit(){ // lepas semua blok
-      locked = false;
-      try{ window.onbeforeunload = null; }catch(e){}
-      document.removeEventListener('contextmenu', preventContext, true);
-      ['copy','cut','paste'].forEach(ev => document.removeEventListener(ev, preventCopy, true));
-      document.removeEventListener('selectstart', function(e){ if (locked) e.preventDefault(); }, true);
-      document.removeEventListener('dragstart', function(e){ if (locked) e.preventDefault(); }, true);
-      window.removeEventListener('keydown', keydownHandler, true);
-      document.removeEventListener('visibilitychange', visibilityHandler, true);
-      window.removeEventListener('blur', blurHandler, true);
-      window.removeEventListener('focus', focusHandler, true);
-      document.querySelectorAll('a').forEach(a=>{ if (a._savedHref) a.href = a._savedHref; a.removeEventListener('click', anchorBlocker, true); });
-      try{ window.open = window._saved_open || window.open; }catch(e){}
-      removeLockOverlay();
-    }
-  
-    /* ===== UI LOCK OVERLAY ===== */
-    function showLockOverlay(msg){
-      if (document.getElementById('exam_lock_overlay')) return;
-      const ov = document.createElement('div');
-      ov.id = 'exam_lock_overlay';
-      Object.assign(ov.style, {position:'fixed', inset:0, background:'rgba(0,0,0,0.9)', zIndex:2147483646, display:'flex', alignItems:'center', justifyContent:'center', color:'#fff', padding:'20px'});
-      ov.innerHTML = '<div style=\"max-width:720px;text-align:center;padding:24px;border-radius:8px;background:rgba(0,0,0,0.6)\">\
-        <h2 style=\"margin-bottom:8px\">Halaman terkunci</h2>\
-        <p id=\"exam_lock_msg\" style=\"margin-bottom:12px\">'+ (msg||'Anda meninggalkan halaman ujian. Kembalilah ke tab ini untuk melanjutkan.') +'</p>\
-        <button id=\"exam_lock_continue\" style=\"padding:.5rem 1rem;border-radius:6px;border:0;background:#28a745;color:#fff;font-size:1rem;\">Kembali ke Ujian</button>\
-      </div>';
-      document.body.appendChild(ov);
-      document.getElementById('exam_lock_continue').addEventListener('click', function(){ try{ window.focus(); }catch(e){} removeLockOverlay(); }, false);
-    }
-    function removeLockOverlay(){ const ov=document.getElementById('exam_lock_overlay'); if(ov) ov.remove(); }
-  
-    /* ===== Visibility / Blur handling ===== */
-    function visibilityHandler(){
-      if (document.visibilityState !== 'visible' && locked) {
-        awaySince = now();
-        showLockOverlay('Anda meninggalkan halaman ujian. Jika tidak kembali dalam beberapa detik, jawaban akan disimpan otomatis.');
-        startAwayTimer();
-        try{ window.focus(); }catch(e){}
-      } else {
-        awaySince = null;
-        clearAwayTimer();
-        removeLockOverlay();
-      }
-    }
-    function blurHandler(){ if (locked) { awaySince = now(); showLockOverlay('Anda meninggalkan halaman ujian. Kembalilah ke tab ini.'); startAwayTimer(); try{ window.focus(); }catch(e){} } }
-    function focusHandler(){ awaySince = null; clearAwayTimer(); removeLockOverlay(); }
-  
-    function startAwayTimer(){
-      clearAwayTimer();
-      awayTimer = setInterval(function(){
-        if (!awaySince) return;
-        if (now() - awaySince >= AWAY_TIMEOUT && locked && !autoSaving) {
-          // user away terlalu lama -> auto-save then redirect
-          autoSaving = true;
-          autoSaveAndExit('Auto-save karena meninggalkan halaman.');
-        }
-      }, 700);
-    }
-    function clearAwayTimer(){ if (awayTimer) { clearInterval(awayTimer); awayTimer=null; } }
-  
-    /* ===== Save via fetch (ajax) then allowExit + redirect =====
-       - Kita akan submit FormData ke form.action (POST).
-       - Jika server perlu JSON, sesuaikan. */
-    async function saveFormDataAndExit(msgForUser){
-      if (!form) { window.location.href = returnUrl; return; }
-      try {
-        // show saving overlay
-        showLockOverlay(msgForUser || 'Menyimpan jawaban... Mohon tunggu.');
-        const endpoint = SAVE_ENDPOINT || (form.getAttribute('action') || window.location.href);
-        const method = (form.getAttribute('method') || 'POST').toUpperCase();
-  
-        const formData = new FormData(form);
-        // add marker so server can detect ajax (optional)
-        formData.append('__ajax_save', '1');
-        formData.append('__nisn', nisn);
-  
-        const res = await fetch(endpoint, { method: method, body: formData, credentials: 'same-origin' });
-        // server should return success status (200..299)
-        if (!res.ok) throw new Error('Server respon: '+res.status);
-        // optional: parse json response and check status
-        try{ let j = await res.json(); if (j && j.status && j.status !== 'ok') { /* handle if needed */ } }catch(e){ /* ignore non-json */ }
-  
-        // success -> allow exit and redirect
-        allowExit();
-        // redirect to returnUrl
-        window.location.href = returnUrl;
-      } catch(err){
-        console.error('Save failed', err);
-        smallToast('Gagal menyimpan otomatis. Silakan klik Simpan lagi.');
-        removeLockOverlay();
-        autoSaving = false;
-      }
-    }
-  
-    // variant used by away-timer
-    function autoSaveAndExit(msg){ saveFormDataAndExit(msg || 'Menyimpan otomatis karena meninggalkan halaman...'); }
-  
-    /* ===== Hook form submit: intercept and use fetch to ensure saved before unlock ===== */
-    if (form && submitBtn) {
-      form.addEventListener('submit', function(e){
-        // prevent normal submit; we will handle via fetch
-        e.preventDefault();
-        if (autoSaving) return;
-        autoSaving = true;
-        // disable submit button to prevent double click
-        try{ submitBtn.disabled = true; }catch(e){}
-        saveFormDataAndExit('Menyimpan jawaban... jangan tutup browser.');
-      }, true);
-    }
-  
-    /* ===== init ===== */
-    installBlockers();
-    // Optionally show a small notice that exam is locked (non-dismissible until saved)
-    smallToast('Ujian dimulai: navigasi & shortcut diblokir sampai Anda menyimpan jawaban.');
-  
-    // Safety: if form not found, release blockers after short timeout
-    if (!form) {
-      console.warn('Form not found: releasing blockers in 3s');
-      setTimeout(()=>{ allowExit(); }, 3000);
-    }
-  
-    // expose helpers for debugging (optional)
-    window.__exam_allowExit = allowExit;
-    window.__exam_forceSave = ()=> saveFormDataAndExit('Menyimpan jawaban (manual)');
-  
-  })();
-  </script>
-  ";  
-    
+$nisn_js = isset($iden['nisn']) ? json_encode($iden['nisn']) : 'null';
+$url = "index.php?view=soal&act=listsoalsiswa&jdwl=" . $_GET['jdwl'] . "&kode_kelas=" . $_GET['kode_kelas'] . "&kd=" . $_GET['kd'];
+$return_js = json_encode($url);
 
-  
-  
+echo "
+<script>
+(function(){
+  const nisn = $nisn_js;
+  const returnUrl = $return_js;
+  const maxViolations = 3;
+  let violations = 0;
+  let started = false;
+  let isFullscreen = false;
+
+  const form = document.querySelector(\"form[action='']\") || document.querySelector('form');
+  const submitBtn = document.querySelector(\"button[name='simpanobjektif']\");
+
+  // helper: submit + redirect (beri jeda agar request sempat terkirim)
+  function doSubmitAndRedirect() {
+    if (submitBtn) {
+      try { submitBtn.click(); } catch(e) { /* ignore */ }
+    } else if (form) {
+      try { form.submit(); } catch(e) { /* ignore */ }
+    } else {
+      console.warn('Form ujian tidak ditemukan!');
+      // langsung redirect kalau tidak ada form
+      window.location.href = returnUrl;
+      return;
+    }
+    // beri waktu 1.5 detik agar request submit/spinner jalan, lalu redirect
+    setTimeout(function(){ window.location.href = returnUrl; }, 1500);
+  }
+
+  function triggerSubmit() {
+    doSubmitAndRedirect();
+  }
+
+  function violation(type) {
+    // Jika fullscreen sedang aktif, abaikan pelanggaran blur/visibility
+    if (isFullscreen && (type.toLowerCase().includes('tab') || type.includes('Keluar'))) return;
+
+    violations++;
+    console.warn('Pelanggaran:', type, 'total:', violations);
+
+    let warn = document.getElementById('examWarnBox');
+    if (!warn) {
+      warn = document.createElement('div');
+      warn.id = 'examWarnBox';
+      Object.assign(warn.style, {
+        position:'fixed',
+        right:'10px',
+        top:'10px',
+        zIndex:10000,
+        background:'#ffefef',
+        border:'1px solid #c33',
+        borderRadius:'6px',
+        padding:'8px',
+        color:'#000',
+        fontSize:'14px'
+      });
+      document.body.appendChild(warn);
+    }
+    warn.textContent = 'Peringatan: pelanggaran ke-' + violations + ' dari ' + maxViolations;
+
+    if (violations >= maxViolations) {
+      warn.textContent = '⚠️ Terlalu banyak pelanggaran! Jawaban akan disimpan otomatis.';
+      // simpan dan setelah itu redirect ke returnUrl
+      setTimeout(function(){ triggerSubmit(); }, 1000);
+    }
+  }
+
+  function requestFullscreen() {
+    const el = document.documentElement;
+    const r = el.requestFullscreen || el.webkitRequestFullscreen || el.mozRequestFullScreen || el.msRequestFullscreen;
+    if (r) { 
+      try { r.call(el); } catch(e) {} 
+    }
+  }
+
+  function startExam() {
+    if (started) return;
+    started = true;
+
+    // deteksi pindah tab / minimize
+    document.addEventListener('visibilitychange', function() {
+      if (document.visibilityState !== 'visible') {
+        violation('Pindah tab / minimize');
+      }
+    });
+
+    // deteksi blur (keluar aplikasi)
+    window.addEventListener('blur', function() {
+      violation('Keluar dari jendela');
+    });
+
+    // deteksi perubahan fullscreen
+    ['fullscreenchange','webkitfullscreenchange','mozfullscreenchange','MSFullscreenChange'].forEach(ev=>{
+      document.addEventListener(ev, function(){
+        const fs = document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement || document.msFullscreenElement;
+        if (fs) {
+          isFullscreen = true; // masuk fullscreen
+        } else {
+          isFullscreen = false; // keluar fullscreen -> anggap batal & kembali ke daftar soal
+          alert('Anda keluar dari mode layar penuh. Ujian dibatalkan.');
+          // redirect ke returnUrl
+          window.location.href = returnUrl;
+        }
+      });
+    });
+
+    // larang klik kanan
+    document.addEventListener('contextmenu', function(e){ e.preventDefault(); violation('Klik kanan'); });
+
+    // larang copy/cut/paste
+    ['copy','cut','paste'].forEach(function(ev){
+      document.addEventListener(ev, function(e){ e.preventDefault(); violation(ev); });
+    });
+
+    // cegah shortcut umum (Ctrl/Cmd+T, N, W ; F11 ; F12 ; Ctrl+Shift+I)
+    window.addEventListener('keydown', function(e){
+      var key = e.key;
+      var ctrlOrCmd = e.ctrlKey || e.metaKey;
+      if (ctrlOrCmd && (key === 't' || key === 'T' || key === 'n' || key === 'N' || key === 'w' || key === 'W')) {
+        e.preventDefault(); e.stopPropagation(); violation('Shortcut tab/jendela');
+      }
+      if (key === 'F11' || key === 'F12') {
+        e.preventDefault(); violation('Tombol fungsi: ' + key);
+      }
+      if (ctrlOrCmd && e.shiftKey && (key === 'I' || key === 'i')) {
+        e.preventDefault(); violation('Buka devtools');
+      }
+    });
+
+    // peringatan sebelum unload (tutup/refresh)
+    window.addEventListener('beforeunload', function(e) {
+      var confirmationMessage = 'Anda akan meninggalkan halaman ujian — jawaban mungkin tidak tersimpan.';
+      (e || window.event).returnValue = confirmationMessage;
+      return confirmationMessage;
+    });
+
+    // deteksi devtools (heuristik)
+    setInterval(function(){
+      var widthDiff = window.outerWidth - window.innerWidth;
+      var heightDiff = window.outerHeight - window.innerHeight;
+      if (widthDiff > 160 || heightDiff > 160) {
+        violation('Buka developer tools (heuristik)');
+      }
+    }, 2000);
+  }
+
+  // jika form ada, pasang listener submit agar setelah submit diarahkan ke returnUrl
+  if (form) {
+    form.addEventListener('submit', function(){
+      // beri jeda agar submit diproses, lalu redirect ke returnUrl
+      setTimeout(function(){ window.location.href = returnUrl; }, 1500);
+    });
+  }
+
+  // tampilkan overlay start untuk mendapatkan user gesture (fullscreen)
+  function showStartOverlay() {
+    var overlay = document.createElement('div');
+    overlay.id = 'exam_start_overlay';
+    Object.assign(overlay.style, {
+      position:'fixed', inset:'0', background:'rgba(0,0,0,0.75)',
+      display:'flex', alignItems:'center', justifyContent:'center',
+      zIndex:9999, color:'#fff', flexDirection:'column',
+      textAlign:'center', padding:'2rem'
+    });
+    overlay.innerHTML = '<div style=\"max-width:600px;text-align:center\">' +
+      '<h2>Mulai Ujian</h2>' +
+      '<p>Halaman ini akan meminta mode layar penuh dan memantau bila Anda berpindah tab atau aplikasi.</p>' +
+      '<div style=\"margin-top:12px\">' +
+      '<a href=\"javascript:history.back()\" class=\"btn btn-warning\" style=\"padding:.6rem 1rem;border-radius:6px;font-size:1rem;margin-right:8px;\">Kembali</a>' +
+      '<button id=\"exam_start_btn\" class=\"btn btn-primary\" style=\"padding:.6rem 1rem;border-radius:6px;font-size:1rem;\">Mulai Ujian</button>' +
+      '</div>' +
+      '<p style=\"font-size:1rem;margin-top:16px;color:#ffdede;\">⚠️ Jika Anda keluar dari tab / membuka aplikasi lain lebih dari 3 kali, ujian akan otomatis disimpan.</p>' +
+      '</div>';
+
+    document.body.appendChild(overlay);
+    document.getElementById('exam_start_btn').addEventListener('click', function(){
+      document.body.removeChild(overlay);
+      startExam();
+      requestFullscreen();
+    });
+  }
+
+  showStartOverlay();
+
+})();
+</script>
+";
+
   
   // =====================================================================
 

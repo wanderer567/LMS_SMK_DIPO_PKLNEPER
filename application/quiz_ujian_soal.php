@@ -1153,7 +1153,7 @@ if ($_GET[act] == '') {
               </table>
           </div>
           <div class='col-md-12'>
-              <table id='example1' class='table table-condensed table-bordered table-striped'>
+              <table id='example1' class='table table-condensed table-bordered table-striped' style='overflow-x: auto; display: block;'>
                   <thead>
                       <tr>
                           <th style='width:40px'>No</th>

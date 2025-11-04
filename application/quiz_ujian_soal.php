@@ -1592,7 +1592,7 @@ HTML;
 </script>
 
 <!-- letakkan sebelum </body> -->
-<script>
+<!-- <script>
   (function () {
     const returnUrl = "index.php?view=soal&act=listsoalsiswa&jdwl=<?= $_GET['jdwl'] ?>&kode_kelas=<?= $_GET['kode_kelas'] ?>&kd=<?= $_GET['kd'] ?>";
     const submitSelector = "button[name='simpanobjektif']";
@@ -1714,4 +1714,4 @@ HTML;
     else showStart();
 
   })();
-</script>
+</script> -->

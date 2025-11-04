@@ -1397,17 +1397,6 @@ if ($_GET[act] == '') {
   $returnUrl = "index.php?view=soal&act=listsoalsiswa&jdwl=" . $_GET['jdwl'] . "&kode_kelas=" . $_GET['kode_kelas'] . "&kd=" . $_GET['kd'];
   $return_js = json_encode($returnUrl);
 
-  // pastikan cek session/variabel $iden sudah dilakukan sebelum bagian ini
-  $nisn_js = isset($iden['nisn']) ? json_encode($iden['nisn']) : 'null';
-  $returnUrl = "index.php?view=soal&act=listsoalsiswa&jdwl=" . $_GET['jdwl'] . "&kode_kelas=" . $_GET['kode_kelas'] . "&kd=" . $_GET['kd'];
-  $return_js = json_encode($returnUrl);
-
-  // === OUTPUT HTML + JS TERINTEGRASI ===
-// pastikan cek session/variabel $iden sudah dilakukan sebelum bagian ini
-  $nisn_js = isset($iden['nisn']) ? json_encode($iden['nisn']) : 'null';
-  $returnUrl = "index.php?view=soal&act=listsoalsiswa&jdwl=" . $_GET['jdwl'] . "&kode_kelas=" . $_GET['kode_kelas'] . "&kd=" . $_GET['kd'];
-  $return_js = json_encode($returnUrl);
-
   // === OUTPUT HTML + JS TERINTEGRASI ===
   echo <<<HTML
 </table>
@@ -1426,182 +1415,156 @@ if ($_GET[act] == '') {
   const submitSelector = "button[name='simpanobjektif']";
   const form = document.querySelector("form") || null;
   const submitBtn = document.querySelector(submitSelector);
+  let examStarted = false; // 🔹 status ujian dimulai
 
-  // ajax submit: kirim FormData ke action form (atau ke current URL jika action kosong),
-  // lalu redirect ke returnUrl segera setelah respons diterima (atau setelah timeout saat error).
   function ajaxSubmitAndRedirect() {
     if (!form) {
-      // fallback: langsung redirect jika tidak ada form
-      try { location.href = returnUrl; } catch (e) { /* ignore */ }
+      try { location.href = returnUrl; } catch (e) {}
       return;
     }
-
     try {
       const action = form.getAttribute('action') || window.location.href;
       const method = (form.getAttribute('method') || 'POST').toUpperCase();
       const fd = new FormData(form);
-
-      // Include the clicked submit button value if exists (optional)
-      // We'll attempt to include submit button name/value if available
-      if (submitBtn && submitBtn.name) {
-        fd.append(submitBtn.name, submitBtn.value || '');
-      }
-
+      if (submitBtn && submitBtn.name) fd.append(submitBtn.name, submitBtn.value || '');
       fetch(action, {
-        method: method,
-        body: fd,
-        credentials: 'same-origin',
-        headers: {
-          // don't set Content-Type for FormData; browser handles it
-          'X-Requested-With': 'XMLHttpRequest'
-        }
-      }).then(response => {
-        // ignore content, just redirect
-        try { location.href = returnUrl; } catch (e) { /* ignore */ }
-      }).catch(err => {
-        // jika error jaringan, tetap redirect setelah delay singkat
-        console.warn('AJAX submit failed, redirecting anyway:', err);
-        setTimeout(() => { try { location.href = returnUrl; } catch(e){} }, 600);
-      });
+        method, body: fd, credentials: 'same-origin',
+        headers: { 'X-Requested-With': 'XMLHttpRequest' }
+      }).then(() => { location.href = returnUrl; })
+        .catch(() => setTimeout(() => { location.href = returnUrl; }, 600));
     } catch (e) {
-      // jika ada error saat membentuk FormData, coba submit biasa lalu redirect
-      try {
-        if (submitBtn) submitBtn.click();
-        else form.submit();
-      } catch (err) {}
-      setTimeout(() => { try { location.href = returnUrl; } catch(e){} }, 700);
+      try { form.submit(); } catch (err) {}
+      setTimeout(() => { location.href = returnUrl; }, 700);
     }
   }
 
-  // doSubmitAndRedirect sekarang pakai AJAX version
-  function doSubmitAndRedirect() {
-    ajaxSubmitAndRedirect();
-  }
-
   function lockdown(reason) {
+    if (!examStarted) return; // 🔹 abaikan jika belum mulai
     try {
-      // nonaktifkan interaksi dan tampilkan overlay informasi (kursor tetap terlihat)
       document.body.style.pointerEvents = 'none';
       const overlay = document.createElement('div');
       overlay.id = '__lockOverlay';
       Object.assign(overlay.style, {
         position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.85)',
-        color: '#fff', zIndex: 999999, display: 'flex', alignItems: 'center', justifyContent: 'center',
+        color: '#fff', zIndex: 999999, display: 'flex',
+        alignItems: 'center', justifyContent: 'center',
         fontSize: '20px', textAlign: 'center', padding: '1rem'
       });
       overlay.innerHTML = `<div><h2>Ujian dihentikan</h2><p>\${reason || 'Perilaku tidak diizinkan terdeteksi'}</p><p>Jawaban sedang disimpan...</p></div>`;
       document.documentElement.appendChild(overlay);
-    } catch (e) { /* ignore */ }
-    doSubmitAndRedirect();
+    } catch (e) {}
+    ajaxSubmitAndRedirect();
   }
 
-  // Override window.open agar tidak membuka tab baru
-  try { window.open = () => { lockdown('Mencoba membuka jendela baru'); return null; }; } catch (e) { }
+  // === Semua event hanya aktif setelah ujian dimulai ===
+  function enableLockdownEvents() {
+    // Override window.open
+    try { window.open = () => { lockdown('Mencoba membuka jendela baru'); return null; }; } catch (e) {}
 
-  // Intercept link clicks (target blank / external)
-  document.addEventListener('click', e => {
-    try {
+    // Link intercept
+    document.addEventListener('click', e => {
+      if (!examStarted) return;
       const a = e.target.closest && e.target.closest('a');
       if (!a) return;
       const tgt = a.getAttribute('target') || '';
-      if (tgt && tgt.toLowerCase() !== '_self') { e.preventDefault(); lockdown('Mencoba membuka link di tab baru'); return; }
+      if (tgt && tgt.toLowerCase() !== '_self') { e.preventDefault(); lockdown('Membuka link di tab baru'); return; }
       const href = a.href || '';
       if (href && (href.startsWith('http://') || href.startsWith('https://')) && new URL(href, location.href).origin !== location.origin) {
-        e.preventDefault(); lockdown('Mencoba membuka link eksternal');
+        e.preventDefault(); lockdown('Membuka link eksternal');
       }
-    } catch (e) { /* ignore */ }
-  }, true);
+    }, true);
 
-  // Block context menu, copy/paste, selection, drag
-  document.addEventListener('contextmenu', e => { e.preventDefault(); lockdown('Klik kanan'); }, true);
-  ['copy', 'cut', 'paste', 'selectstart', 'dragstart'].forEach(ev => document.addEventListener(ev, e => { e.preventDefault(); lockdown(ev); }, true));
+    // Context menu & clipboard
+    ['contextmenu','copy','cut','paste','selectstart','dragstart'].forEach(ev => {
+      document.addEventListener(ev, e => { e.preventDefault(); lockdown(ev); }, true);
+    });
 
-  // Key handling: blok banyak shortcut
-  window.addEventListener('keydown', e => {
-    const key = e.key;
-    const ctrl = e.ctrlKey || e.metaKey;
-    if (ctrl && /[twnr]/i.test(key)) { e.preventDefault(); e.stopPropagation(); lockdown('Shortcut tab/jendela'); }
-    if ((key === 'F11' || key === 'F12') || (ctrl && e.shiftKey && /[IJCj]/.test(key))) { e.preventDefault(); e.stopPropagation(); lockdown('Tombol fungsi / devtools'); }
-    if (ctrl && key.toLowerCase() === 'r') { e.preventDefault(); e.stopPropagation(); lockdown('Refresh'); }
-  }, true);
+    // Keyboard
+    window.addEventListener('keydown', e => {
+      if (!examStarted) return;
+      const key = e.key;
+      const ctrl = e.ctrlKey || e.metaKey;
+      if (ctrl && /[twnr]/i.test(key)) { e.preventDefault(); lockdown('Shortcut tab/jendela'); }
+      if ((key === 'F11' || key === 'F12') || (ctrl && e.shiftKey && /[IJCj]/.test(key))) { e.preventDefault(); lockdown('DevTools'); }
+      if (ctrl && key.toLowerCase() === 'r') { e.preventDefault(); lockdown('Refresh'); }
+    }, true);
 
-  // visibilitychange & blur -> langsung lockdown
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState !== 'visible') lockdown('Berpindah tab/minimize'); });
-  window.addEventListener('blur', () => { lockdown('Keluar dari jendela'); });
+    // Tab/blur
+    document.addEventListener('visibilitychange', () => {
+      if (examStarted && document.visibilityState !== 'visible') lockdown('Berpindah tab/minimize');
+    });
+    window.addEventListener('blur', () => { if (examStarted) lockdown('Keluar dari jendela'); });
 
-  // beforeunload -> usahakan submit via AJAX tapi TIDAK menampilkan dialog konfirmasi
-  window.addEventListener('beforeunload', e => {
-    try { ajaxSubmitAndRedirect(); } catch (err) { /* ignore */ }
-    // intentionally do NOT set e.returnValue to avoid browser confirmation dialog
-  });
-
-  // Heuristik devtools: cek perbedaan outer/inner
-  const devCheck = setInterval(() => {
-    try {
+    // Devtools detection
+    const devCheck = setInterval(() => {
+      if (!examStarted) return;
       if (Math.abs(window.outerWidth - window.innerWidth) > 160 || Math.abs(window.outerHeight - window.innerHeight) > 160) {
         clearInterval(devCheck);
-        lockdown('Membuka developer tools (heuristik)');
+        lockdown('Membuka developer tools');
       }
-    } catch (e) { /* ignore */ }
-  }, 700);
+    }, 700);
 
-  // Fokus enforcement: coba refocus berkala (kursor tetap terlihat)
-  const focusInterval = setInterval(() => { try { window.focus(); } catch (e) { } }, 800);
+    // Fokus enforcement
+    setInterval(() => { if (examStarted) window.focus(); }, 800);
+  }
 
-  // Fullscreen request only (pointer lock removed so kursor tetap terlihat)
+  // Fullscreen
   function requestFullscreenOnly() {
     const el = document.documentElement;
     const reqFS = el.requestFullscreen || el.webkitRequestFullscreen || el.mozRequestFullScreen || el.msRequestFullscreen;
-    if (reqFS) try { reqFS.call(el); } catch (e) { /* ignore */ }
+    if (reqFS) try { reqFS.call(el); } catch (e) {}
   }
 
-  // Overlay start: harus klik untuk memulai
+  // Overlay mulai ujian
   function showStart() {
     const ov = document.createElement('div');
     ov.id = '__startExam';
-    Object.assign(ov.style, { position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.8)', color: '#fff', zIndex: 99999, display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: '2rem' });
+    Object.assign(ov.style, {
+      position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.8)',
+      color: '#fff', zIndex: 99999, display: 'flex', alignItems: 'center',
+      justifyContent: 'center', textAlign: 'center', padding: '2rem'
+    });
     ov.innerHTML = `
       <div style="max-width:720px">
         <h2>Mulai Ujian</h2>
-        <p>Halaman ini akan meminta layar penuh dan memblokir berpindah tab / membuka jendela baru. Jika anda mencoba pindah, ujian akan dihentikan dan jawaban disimpan.</p>
+        <p>Setelah Anda menekan "Mulai Ujian", layar akan dikunci. Jika Anda berpindah tab, ujian otomatis dihentikan dan jawaban disimpan.</p>
         <div style="margin-top:16px">
           <button id="startExamBtn" class="btn btn-primary" style="padding:.6rem 1rem;margin-right:8px">Mulai Ujian</button>
           <button id="backExamBtn" class="btn btn-warning" style="padding:.6rem 1rem">Kembali</button>
         </div>
       </div>`;
     document.documentElement.appendChild(ov);
+
+    // tombol MULAI
     document.getElementById('startExamBtn').addEventListener('click', () => {
-      try { document.getElementById('__startExam').remove(); } catch (e) { }
-      requestFullscreenOnly(); // minta fullscreen saja
-      setTimeout(() => { try { window.focus(); } catch (e) { } }, 200);
+      examStarted = true; // 🔹 aktifkan proteksi
+      try { ov.remove(); } catch (e) {}
+      requestFullscreenOnly();
+      enableLockdownEvents(); // 🔹 baru aktifkan semua event
+      setTimeout(() => { try { window.focus(); } catch (e) {} }, 200);
     });
-    // tombol Kembali sekarang langsung ke returnUrl
+
+    // tombol KEMBALI
     document.getElementById('backExamBtn').addEventListener('click', () => {
       try { location.href = returnUrl; } catch (e) { history.back(); }
     });
   }
 
-  // Tangani submit form: pakai AJAX lalu redirect (mencegah form submit default)
-  if(form && submitBtn){
-    submitBtn.addEventListener('click', function(ev){
+  // Submit ujian
+  if (form && submitBtn) {
+    submitBtn.addEventListener('click', ev => {
       ev.preventDefault();
       const confirmEnd = confirm('Apakah Anda yakin ingin menyelesaikan ujian ini?');
-      if(confirmEnd){
-        ajaxSubmitAndRedirect(); // kirim dan redirect
-      } else {
-        // batal menyimpan
-        return false;
-      }
+      if (confirmEnd) ajaxSubmitAndRedirect();
     });
   }
 
-  // Start overlay saat DOM ready
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', showStart);
   else showStart();
-
 })();
 </script>
 HTML;
+
 
 
 

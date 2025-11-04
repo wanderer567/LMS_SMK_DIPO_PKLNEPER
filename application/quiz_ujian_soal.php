@@ -1360,10 +1360,156 @@ if ($_GET[act] == '') {
       </div>
     </div>";
 
+
+
   // ===========================
   // SCRIPT MONITORING (tanpa log ke server)
   // ===========================
  
+// pastikan cek session/variabel $iden sudah dilakukan sebelum bagian ini
+$nisn_js = isset($iden['nisn']) ? json_encode($iden['nisn']) : 'null';
+$returnUrl = "index.php?view=soal&act=listsoalsiswa&jdwl=" . $_GET['jdwl'] . "&kode_kelas=" . $_GET['kode_kelas'] . "&kd=" . $_GET['kd'];
+$return_js = json_encode($returnUrl);
+
+// === OUTPUT HTML + JS TERINTEGRASI ===
+echo <<<HTML
+</table>
+  <div class='box-footer'>
+        <button type='submit' name='simpanobjektif' class='btn btn-info btn-sm pull-right'>Simpan Jawaban</button>
+  </div>
+  </form>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const nisn = {$nisn_js};
+  const returnUrl = {$return_js};
+  const submitSelector = "button[name='simpanobjektif']";
+  const form = document.querySelector("form") || null;
+  const submitBtn = document.querySelector(submitSelector);
+
+  function doSubmitAndRedirect() {
+    try { if (submitBtn) submitBtn.click(); else if (form) form.submit(); } catch (e) { }
+    setTimeout(() => location.href = returnUrl, 1000);
+  }
+
+  function lockdown(reason) {
+    try {
+      document.body.style.pointerEvents = 'none';
+      const overlay = document.createElement('div');
+      overlay.id = '__lockOverlay';
+      Object.assign(overlay.style, {
+        position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.9)',
+        color: '#fff', zIndex: 999999, display: 'flex', alignItems: 'center', justifyContent: 'center',
+        fontSize: '20px', textAlign: 'center', padding: '1rem'
+      });
+      overlay.innerHTML = `<div><h2>Ujian dihentikan</h2><p>\${reason || 'Perilaku tidak diizinkan terdeteksi'}</p><p>Jawaban sedang disimpan...</p></div>`;
+      document.documentElement.appendChild(overlay);
+    } catch (e) { }
+    doSubmitAndRedirect();
+  }
+
+  // Override window.open
+  try { window.open = () => { lockdown('Mencoba membuka jendela baru'); return null; }; } catch (e) { }
+
+  // Intercept link clicks (target blank / external)
+  document.addEventListener('click', e => {
+    try {
+      const a = e.target.closest && e.target.closest('a');
+      if (!a) return;
+      const tgt = a.getAttribute('target') || '';
+      if (tgt && tgt.toLowerCase() !== '_self') { e.preventDefault(); lockdown('Mencoba membuka link di tab baru'); return; }
+      const href = a.href || '';
+      if (href && (href.startsWith('http://') || href.startsWith('https://')) && new URL(href, location.href).origin !== location.origin) {
+        e.preventDefault(); lockdown('Mencoba membuka link eksternal');
+      }
+    } catch (e) { }
+  }, true);
+
+  // Block context menu, copy/paste, selection, drag
+  document.addEventListener('contextmenu', e => { e.preventDefault(); lockdown('Klik kanan'); }, true);
+  ['copy', 'cut', 'paste', 'selectstart', 'dragstart'].forEach(ev => document.addEventListener(ev, e => { e.preventDefault(); lockdown(ev); }, true));
+
+  // Key handling: blok banyak shortcut
+  window.addEventListener('keydown', e => {
+    const key = e.key;
+    const ctrl = e.ctrlKey || e.metaKey;
+    if (ctrl && /[twnr]/i.test(key)) { e.preventDefault(); e.stopPropagation(); lockdown('Shortcut tab/jendela'); }
+    if ((key === 'F11' || key === 'F12') || (ctrl && e.shiftKey && /[IJCj]/.test(key))) { e.preventDefault(); e.stopPropagation(); lockdown('Tombol fungsi / devtools'); }
+    if (ctrl && key.toLowerCase() === 'r') { e.preventDefault(); e.stopPropagation(); lockdown('Refresh'); }
+  }, true);
+
+  // visibilitychange & blur -> langsung lockdown
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState !== 'visible') lockdown('Berpindah tab/minimize'); });
+  window.addEventListener('blur', () => { lockdown('Keluar dari jendela'); });
+
+  // beforeunload -> submit
+  window.addEventListener('beforeunload', e => {
+    try { doSubmitAndRedirect(); } catch (e) { }
+    const msg = 'Anda akan meninggalkan halaman ujian. Jawaban akan disimpan.';
+    (e || window.event).returnValue = msg;
+    return msg;
+  });
+
+  // Heuristik devtools: cek perbedaan outer/inner
+  const devCheck = setInterval(() => {
+    try {
+      if (Math.abs(window.outerWidth - window.innerWidth) > 160 || Math.abs(window.outerHeight - window.innerHeight) > 160) {
+        clearInterval(devCheck);
+        lockdown('Membuka developer tools (heuristik)');
+      }
+    } catch (e) { }
+  }, 700);
+
+  // Fokus enforcement: coba refocus berkala
+  const focusInterval = setInterval(() => { try { window.focus(); } catch (e) { } }, 800);
+
+  // Fullscreen + Pointer Lock request (but must be user gesture)
+  function requestFullAndPointer() {
+    const el = document.documentElement;
+    const reqFS = el.requestFullscreen || el.webkitRequestFullscreen || el.mozRequestFullScreen || el.msRequestFullscreen;
+    if (reqFS) try { reqFS.call(el); } catch (e) { }
+    // pointer lock on body
+    const reqPL = document.body.requestPointerLock || document.body.mozRequestPointerLock || document.body.webkitRequestPointerLock;
+    if (reqPL) try { reqPL.call(document.body); } catch (e) { }
+  }
+
+  // Overlay start: harus klik untuk memulai
+  function showStart() {
+    const ov = document.createElement('div');
+    ov.id = '__startExam';
+    Object.assign(ov.style, { position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.8)', color: '#fff', zIndex: 99999, display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: '2rem' });
+    ov.innerHTML = `
+      <div style="max-width:720px">
+        <h2>Mulai Ujian</h2>
+        <p>Halaman ini akan meminta layar penuh dan memblokir berpindah tab / membuka jendela baru. Jika anda mencoba pindah, ujian akan dihentikan dan jawaban disimpan.</p>
+        <div style="margin-top:16px">
+          <button id="startExamBtn" style="padding:.6rem 1rem;margin-right:8px">Mulai Ujian</button>
+          <button id="backExamBtn" style="padding:.6rem 1rem">Kembali</button>
+        </div>
+      </div>`;
+    document.documentElement.appendChild(ov);
+    document.getElementById('startExamBtn').addEventListener('click', () => {
+      try { document.getElementById('__startExam').remove(); } catch (e) { }
+      requestFullAndPointer(); // minta fullscreen & pointer lock
+      setTimeout(() => { try { window.focus(); } catch (e) { } }, 200);
+    });
+    document.getElementById('backExamBtn').addEventListener('click', () => history.back());
+  }
+
+  // Start overlay saat DOM ready
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', showStart);
+  else showStart();
+
+})();
+</script>
+HTML;
+
+// === SELANJUTNYA: kode PHP yang tadi kamu punya tetap dilanjutkan di sini ===
+// contoh: kondisi act == 'jawabsemuasoal' dan seterusnya
+// (jika bagian setelah ini sudah ada dalam file mu, tidak perlu mengganti; pastikan tidak duplikat)
 
 
   // =====================================================================

@@ -1129,18 +1129,18 @@ if ($_GET[act] == '') {
   <?php
 } elseif ($_GET[act] == 'listsoalsiswa') {
   // cek_session_siswa();
-$d = mysql_fetch_array(mysql_query("SELECT * FROM rb_kelas where kode_kelas='$_GET[kode_kelas]'"));
-$m = mysql_fetch_array(mysql_query("SELECT * FROM rb_mata_pelajaran where kode_pelajaran='$_GET[kd]'"));
-echo "<div class='col-md-12'>
+  $d = mysql_fetch_array(mysql_query("SELECT * FROM rb_kelas where kode_kelas='$_GET[kode_kelas]'"));
+  $m = mysql_fetch_array(mysql_query("SELECT * FROM rb_mata_pelajaran where kode_pelajaran='$_GET[kd]'"));
+  echo "<div class='col-md-12'>
   <div class='box box-info'>
       <div class='box-header with-border'>
           <h3 class='box-title'>Daftar Ujian dan Quiz Online</h3>";
 
-if ($_SESSION['level'] != 'siswa') {
-  echo "<a class='pull-right btn btn-primary btn-sm' href='index.php?view=soal&act=tambah&jdwl=$_GET[jdwl]&kode_kelas=$_GET[kode_kelas]&kd=$_GET[kd]'>Tambahkan Data</a>";
-}
+  if ($_SESSION['level'] != 'siswa') {
+    echo "<a class='pull-right btn btn-primary btn-sm' href='index.php?view=soal&act=tambah&jdwl=$_GET[jdwl]&kode_kelas=$_GET[kode_kelas]&kd=$_GET[kd]'>Tambahkan Data</a>";
+  }
 
-echo "</div>
+  echo "</div>
       <div class='box-body'>
           <div class='col-md-12'>
               <table class='table table-condensed table-hover'>
@@ -1165,56 +1165,56 @@ echo "</div>
                   </thead>
                   <tbody>";
 
-$no = 1;
-$tampil = mysql_query("SELECT * FROM rb_quiz_ujian a 
+  $no = 1;
+  $tampil = mysql_query("SELECT * FROM rb_quiz_ujian a 
                         JOIN rb_kategori_quiz_ujian b ON a.id_kategori_quiz_ujian=b.id_kategori_quiz_ujian 
                         WHERE a.kodejdwl='$_GET[jdwl]' 
                         ORDER BY a.id_quiz_ujian");
 
-while ($r = mysql_fetch_array($tampil)) {
-  $id_quiz = $r['id_quiz_ujian'];
+  while ($r = mysql_fetch_array($tampil)) {
+    $id_quiz = $r['id_quiz_ujian'];
 
-  // Ambil jumlah total soal essai dan objektif
-  $total_essai = mysql_num_rows(mysql_query("SELECT id_pertanyaan_essai FROM rb_pertanyaan_essai WHERE id_quiz_ujian='$id_quiz'"));
-  $total_objektif = mysql_num_rows(mysql_query("SELECT id_pertanyaan_objektif FROM rb_pertanyaan_objektif WHERE id_quiz_ujian='$id_quiz'"));
-  $total_soal = $total_essai + $total_objektif;
+    // Ambil jumlah total soal essai dan objektif
+    $total_essai = mysql_num_rows(mysql_query("SELECT id_pertanyaan_essai FROM rb_pertanyaan_essai WHERE id_quiz_ujian='$id_quiz'"));
+    $total_objektif = mysql_num_rows(mysql_query("SELECT id_pertanyaan_objektif FROM rb_pertanyaan_objektif WHERE id_quiz_ujian='$id_quiz'"));
+    $total_soal = $total_essai + $total_objektif;
 
-  // Hitung jumlah jawaban siswa
-  $jawab_essai = mysql_num_rows(mysql_query("SELECT id_jawaban_essai FROM rb_jawaban_essai 
+    // Hitung jumlah jawaban siswa
+    $jawab_essai = mysql_num_rows(mysql_query("SELECT id_jawaban_essai FROM rb_jawaban_essai 
                                               WHERE nisn='$iden[nisn]' 
                                               AND id_pertanyaan_essai IN (SELECT id_pertanyaan_essai FROM rb_pertanyaan_essai WHERE id_quiz_ujian='$id_quiz')"));
-  $jawab_objektif = mysql_num_rows(mysql_query("SELECT id_jawaban_objektif FROM rb_jawaban_objektif 
+    $jawab_objektif = mysql_num_rows(mysql_query("SELECT id_jawaban_objektif FROM rb_jawaban_objektif 
                                                  WHERE nisn='$iden[nisn]' 
                                                  AND id_pertanyaan_objektif IN (SELECT id_pertanyaan_objektif FROM rb_pertanyaan_objektif WHERE id_quiz_ujian='$id_quiz')"));
-  $jawab_total = $jawab_essai + $jawab_objektif;
+    $jawab_total = $jawab_essai + $jawab_objektif;
 
-  // Cek apakah sudah semua dijawab
-  $sudahSelesai = ($total_soal > 0 && $jawab_total >= $total_soal);
+    // Cek apakah sudah semua dijawab
+    $sudahSelesai = ($total_soal > 0 && $jawab_total >= $total_soal);
 
-  echo "<tr>
+    echo "<tr>
           <td>$no</td>
           <td style='color:red'>$r[kategori_quiz_ujian]</td>
           <td>$r[keterangan]</td>
           <td>$r[batas_waktu] WIB</td>";
 
-  $sekarangwaktu = date("YmdHis");
-  $bataswaktu3 = str_replace(['-', ':', ' '], '', $r['batas_waktu']);
+    $sekarangwaktu = date("YmdHis");
+    $bataswaktu3 = str_replace(['-', ':', ' '], '', $r['batas_waktu']);
 
-  if ($sekarangwaktu > $bataswaktu3) {
-    echo "<td><button class='btn btn-danger btn-xs' style='width:120px;' disabled><span class='glyphicon glyphicon-time'></span> Waktu Habis</button></td>";
-  } elseif ($sudahSelesai) {
-    echo "<td><button class='btn btn-success btn-xs' style='width:120px;' disabled><span class='glyphicon glyphicon-ok'></span> Sudah Mengerjakan</button></td>";
-  } else {
-    echo "<td><a class='btn btn-primary btn-xs' style='width:120px;' 
+    if ($sekarangwaktu > $bataswaktu3) {
+      echo "<td><button class='btn btn-danger btn-xs' style='width:120px;' disabled><span class='glyphicon glyphicon-time'></span> Waktu Habis</button></td>";
+    } elseif ($sudahSelesai) {
+      echo "<td><button class='btn btn-success btn-xs' style='width:120px;' disabled><span class='glyphicon glyphicon-ok'></span> Sudah Mengerjakan</button></td>";
+    } else {
+      echo "<td><a class='btn btn-primary btn-xs' style='width:120px;' 
               href='index.php?view=soal&act=jawabsemuasoal&jdwl=$_GET[jdwl]&idsoal=$r[id_quiz_ujian]&kode_kelas=$_GET[kode_kelas]&kd=$_GET[kd]'>
               <span class='glyphicon glyphicon-pencil'></span> Jawab Soal</a></td>";
+    }
+
+    echo "</tr>";
+    $no++;
   }
 
-  echo "</tr>";
-  $no++;
-}
-
-echo "</tbody>
+  echo "</tbody>
       </table>
     </div>
   </div>

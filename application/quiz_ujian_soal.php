@@ -1391,27 +1391,37 @@ if ($_GET[act] == '') {
   const submitBtn = document.querySelector(submitSelector);
 
   function doSubmitAndRedirect() {
-    try { if (submitBtn) submitBtn.click(); else if (form) form.submit(); } catch (e) { }
-    setTimeout(() => location.href = returnUrl, 1000);
+    try {
+      if (submitBtn) {
+        // klik tombol submit (biarkan form melakukan POST normal)
+        submitBtn.click();
+      } else if (form) {
+        form.submit();
+      }
+    } catch (e) { /* ignore */ }
+
+    // Beri waktu sebentar agar request POST dikirim, lalu redirect ke returnUrl
+    setTimeout(() => { try { location.href = returnUrl; } catch(e) { /* fallback */ } }, 900);
   }
 
   function lockdown(reason) {
     try {
+      // nonaktifkan interaksi dan tampilkan overlay informasi
       document.body.style.pointerEvents = 'none';
       const overlay = document.createElement('div');
       overlay.id = '__lockOverlay';
       Object.assign(overlay.style, {
-        position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.9)',
+        position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.85)',
         color: '#fff', zIndex: 999999, display: 'flex', alignItems: 'center', justifyContent: 'center',
         fontSize: '20px', textAlign: 'center', padding: '1rem'
       });
       overlay.innerHTML = `<div><h2>Ujian dihentikan</h2><p>\${reason || 'Perilaku tidak diizinkan terdeteksi'}</p><p>Jawaban sedang disimpan...</p></div>`;
       document.documentElement.appendChild(overlay);
-    } catch (e) { }
+    } catch (e) { /* ignore */ }
     doSubmitAndRedirect();
   }
 
-  // Override window.open
+  // Override window.open agar tidak membuka tab baru
   try { window.open = () => { lockdown('Mencoba membuka jendela baru'); return null; }; } catch (e) { }
 
   // Intercept link clicks (target blank / external)
@@ -1425,7 +1435,7 @@ if ($_GET[act] == '') {
       if (href && (href.startsWith('http://') || href.startsWith('https://')) && new URL(href, location.href).origin !== location.origin) {
         e.preventDefault(); lockdown('Mencoba membuka link eksternal');
       }
-    } catch (e) { }
+    } catch (e) { /* ignore */ }
   }, true);
 
   // Block context menu, copy/paste, selection, drag
@@ -1448,8 +1458,7 @@ if ($_GET[act] == '') {
   // beforeunload -> usahakan submit tapi TIDAK menampilkan dialog konfirmasi
   window.addEventListener('beforeunload', e => {
     try { doSubmitAndRedirect(); } catch (err) { /* ignore */ }
-    // NOTE: kita sengaja **tidak** mengatur e.returnValue agar browser tidak menampilkan prompt.
-    // Jangan return value di sini.
+    // intentionally do NOT set e.returnValue to avoid browser confirmation dialog
   });
 
   // Heuristik devtools: cek perbedaan outer/inner
@@ -1459,20 +1468,17 @@ if ($_GET[act] == '') {
         clearInterval(devCheck);
         lockdown('Membuka developer tools (heuristik)');
       }
-    } catch (e) { }
+    } catch (e) { /* ignore */ }
   }, 700);
 
-  // Fokus enforcement: coba refocus berkala
+  // Fokus enforcement: coba refocus berkala (tidak memaksa pointer lock sehingga kursor tetap terlihat)
   const focusInterval = setInterval(() => { try { window.focus(); } catch (e) { } }, 800);
 
-  // Fullscreen + Pointer Lock request (but must be user gesture)
-  function requestFullAndPointer() {
+  // Fullscreen request only (pointer lock removed so kursor tetap terlihat)
+  function requestFullscreenOnly() {
     const el = document.documentElement;
     const reqFS = el.requestFullscreen || el.webkitRequestFullscreen || el.mozRequestFullScreen || el.msRequestFullscreen;
-    if (reqFS) try { reqFS.call(el); } catch (e) { }
-    // pointer lock on body
-    const reqPL = document.body.requestPointerLock || document.body.mozRequestPointerLock || document.body.webkitRequestPointerLock;
-    if (reqPL) try { reqPL.call(document.body); } catch (e) { }
+    if (reqFS) try { reqFS.call(el); } catch (e) { /* ignore */ }
   }
 
   // Overlay start: harus klik untuk memulai
@@ -1492,12 +1498,20 @@ if ($_GET[act] == '') {
     document.documentElement.appendChild(ov);
     document.getElementById('startExamBtn').addEventListener('click', () => {
       try { document.getElementById('__startExam').remove(); } catch (e) { }
-      requestFullAndPointer(); // minta fullscreen & pointer lock
+      requestFullscreenOnly(); // minta fullscreen saja
       setTimeout(() => { try { window.focus(); } catch (e) { } }, 200);
     });
     // tombol Kembali sekarang langsung ke returnUrl
     document.getElementById('backExamBtn').addEventListener('click', () => {
       try { location.href = returnUrl; } catch (e) { history.back(); }
+    });
+  }
+
+  // Pastikan setelah form submit, redirect ke returnUrl (baik submit manual via tombol atau submit dari doSubmitAndRedirect)
+  if (form) {
+    form.addEventListener('submit', function(){
+      // beri sedikit waktu agar POST terjadi, lalu redirect
+      setTimeout(function(){ try { location.href = returnUrl; } catch(e) { /* ignore */ } }, 900);
     });
   }
 
@@ -1508,6 +1522,7 @@ if ($_GET[act] == '') {
 })();
 </script>
 HTML;
+
 
   // === SELANJUTNYA: kode PHP yang tadi kamu punya tetap dilanjutkan di sini ===
 // contoh: kondisi act == 'jawabsemuasoal' dan seterusnya

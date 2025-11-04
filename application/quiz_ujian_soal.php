@@ -1365,14 +1365,14 @@ if ($_GET[act] == '') {
   // ===========================
   // SCRIPT MONITORING (tanpa log ke server)
   // ===========================
- 
-// pastikan cek session/variabel $iden sudah dilakukan sebelum bagian ini
-$nisn_js = isset($iden['nisn']) ? json_encode($iden['nisn']) : 'null';
-$returnUrl = "index.php?view=soal&act=listsoalsiswa&jdwl=" . $_GET['jdwl'] . "&kode_kelas=" . $_GET['kode_kelas'] . "&kd=" . $_GET['kd'];
-$return_js = json_encode($returnUrl);
 
-// === OUTPUT HTML + JS TERINTEGRASI ===
-echo <<<HTML
+  // pastikan cek session/variabel $iden sudah dilakukan sebelum bagian ini
+  $nisn_js = isset($iden['nisn']) ? json_encode($iden['nisn']) : 'null';
+  $returnUrl = "index.php?view=soal&act=listsoalsiswa&jdwl=" . $_GET['jdwl'] . "&kode_kelas=" . $_GET['kode_kelas'] . "&kd=" . $_GET['kd'];
+  $return_js = json_encode($returnUrl);
+
+  // === OUTPUT HTML + JS TERINTEGRASI ===
+  echo <<<HTML
 </table>
   <div class='box-footer'>
         <button type='submit' name='simpanobjektif' class='btn btn-info btn-sm pull-right'>Simpan Jawaban</button>
@@ -1445,12 +1445,11 @@ echo <<<HTML
   document.addEventListener('visibilitychange', () => { if (document.visibilityState !== 'visible') lockdown('Berpindah tab/minimize'); });
   window.addEventListener('blur', () => { lockdown('Keluar dari jendela'); });
 
-  // beforeunload -> submit
+  // beforeunload -> usahakan submit tapi TIDAK menampilkan dialog konfirmasi
   window.addEventListener('beforeunload', e => {
-    try { doSubmitAndRedirect(); } catch (e) { }
-    const msg = 'Anda akan meninggalkan halaman ujian. Jawaban akan disimpan.';
-    (e || window.event).returnValue = msg;
-    return msg;
+    try { doSubmitAndRedirect(); } catch (err) { /* ignore */ }
+    // NOTE: kita sengaja **tidak** mengatur e.returnValue agar browser tidak menampilkan prompt.
+    // Jangan return value di sini.
   });
 
   // Heuristik devtools: cek perbedaan outer/inner
@@ -1496,7 +1495,10 @@ echo <<<HTML
       requestFullAndPointer(); // minta fullscreen & pointer lock
       setTimeout(() => { try { window.focus(); } catch (e) { } }, 200);
     });
-    document.getElementById('backExamBtn').addEventListener('click', () => history.back());
+    // tombol Kembali sekarang langsung ke returnUrl
+    document.getElementById('backExamBtn').addEventListener('click', () => {
+      try { location.href = returnUrl; } catch (e) { history.back(); }
+    });
   }
 
   // Start overlay saat DOM ready
@@ -1507,7 +1509,7 @@ echo <<<HTML
 </script>
 HTML;
 
-// === SELANJUTNYA: kode PHP yang tadi kamu punya tetap dilanjutkan di sini ===
+  // === SELANJUTNYA: kode PHP yang tadi kamu punya tetap dilanjutkan di sini ===
 // contoh: kondisi act == 'jawabsemuasoal' dan seterusnya
 // (jika bagian setelah ini sudah ada dalam file mu, tidak perlu mengganti; pastikan tidak duplikat)
 

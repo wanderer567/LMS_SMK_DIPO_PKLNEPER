@@ -172,14 +172,14 @@ if ($_GET[act] == '') {
   // Periksa level user
   if ($_SESSION['level'] == 'siswa') {
     $tampil = mysql_query("SELECT * FROM rb_elearning a 
-                            JOIN rb_kategori_elearning b ON a.id_kategori_elearning=b.id_kategori_elearning 
+                            LEFT JOIN rb_kategori_elearning b ON a.id_kategori_elearning=b.id_kategori_elearning 
                             WHERE kodejdwl='$_GET[jdwl]' AND a.status='active' 
                             ORDER BY a.id_elearning");
   } else {
     // Tampilkan semua tugas untuk user selain siswa
     $tampil = mysql_query("SELECT * FROM rb_elearning a 
-                              JOIN rb_kategori_elearning b ON a.id_kategori_elearning=b.id_kategori_elearning 
-                              WHERE kodejdwl='$_GET[jdwl]' 
+                              LEFT JOIN rb_kategori_elearning b ON a.id_kategori_elearning=b.id_kategori_elearning 
+                              WHERE kodejdwl='$_GET[jdwl]'
                               ORDER BY a.id_elearning");
   }
 
@@ -906,18 +906,7 @@ if ($_GET[act] == '') {
                                 WHERE a.id_elearning = '$id_tugas' 
                                 AND status_siswa='Aktif'
                                 AND c.kodejdwl = '$_GET[jdwl]' 
-                                AND DATE(a.waktu) = CURDATE() 
                                 ORDER BY a.id_elearning_jawab DESC");
-echo "SELECT a.*, b.* 
-                                FROM rb_elearning_jawab a 
-                                JOIN rb_siswa b ON a.nisn = b.nisn 
-                                JOIN rb_elearning c ON a.id_elearning = c.id_elearning 
-                                WHERE a.id_elearning = '$id_tugas' 
-                                AND status_siswa='Aktif'
-                                AND c.kodejdwl = '$_GET[jdwl]' 
-                                AND DATE(a.waktu) = CURDATE() 
-                                ORDER BY a.id_elearning_jawab DESC";
-                                var_dump($tampil);
 
 
   // Periksa apakah query berhasil

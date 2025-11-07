@@ -133,21 +133,21 @@
                         //  <a class='btn btn-primary btn-xs' href='index.php?view=rekap_absen_siswa_pertemuan&act=tampilabsen&id=$r[kodejdwl]&tahun=$r[id_tahun_akademik]&kode_kelas=$r[kode_kelas]&kd=$r[kode_pelajaran]'>
                         //      Rekap Absen
                         //  </a>";
-
+                    
                         echo "
                         <td>
                             <a class='btn btn-success btn-xs' href='index.php?view=journalguru&act=lihat&id=$r[kodejdwl]&tahun=$r[id_tahun_akademik]&kode_kelas=$r[kode_kelas]'>
                             Agenda Mengajar
                             </a>
                            ";
-                           $bulanNow = date('m');
-                    $tahunNow = date('Y');
-                    echo "<a class='btn btn-success btn-xs' href='index.php?view=rekapabsensiswa_hari_mengajar&act=tampilabsen&id={$r['kode_kelas']}&jdwl={$r['kodejdwl']}&tahun={$r['id_tahun_akademik']}&kode_kelas={$r['kode_kelas']}&kd={$r['kode_pelajaran']}&bulan=$bulanNow&tahun=$tahunNow'>
+                        $bulanNow = date('m');
+                        $tahunNow = date('Y');
+                        echo "<a class='btn btn-success btn-xs' href='index.php?view=rekapabsensiswa_hari_mengajar&act=tampilabsen&id={$r['kode_kelas']}&jdwl={$r['kodejdwl']}&tahun={$r['id_tahun_akademik']}&kode_kelas={$r['kode_kelas']}&kd={$r['kode_pelajaran']}&bulan=$bulanNow&tahun=$tahunNow'>
                             Rekap Sesuai Jam Mengajar
                         </a>";
 
 
-                            echo"<a class='btn btn-primary btn-xs' href='index.php?view=raport&act=siswa&jdwl=$r[kodejdwl]&kd=$r[kode_pelajaran]&id=$r[kode_kelas]&tahun=$r[id_tahun_akademik]'>
+                        echo "<a class='btn btn-primary btn-xs' href='index.php?view=raport&act=siswa&jdwl=$r[kodejdwl]&kd=$r[kode_pelajaran]&id=$r[kode_kelas]&tahun=$r[id_tahun_akademik]'>
                             Nilai Raport
                             </a>
 
@@ -255,7 +255,14 @@
                     <tbody>
                         <?php
 
-                        $tampil = mysql_query("SELECT * FROM rb_jadwal_guru_piket a JOIN rb_guru b ON a.nip=b.nip WHERE a.tanggal = CURDATE() AND a.nip = '$_SESSION[id]'");
+                        $hariMap = [1 => 'Senin', 2 => 'Selasa', 3 => 'Rabu', 4 => 'Kamis', 5 => 'Jumat', 6 => 'Sabtu', 7 => 'Minggu'];
+                        $hariIni = strtolower($hariMap[date('N')]);
+
+                        // Filter by day using lowercase comparison
+                        $tampil = mysql_query("SELECT * FROM rb_jadwal_guru_piket a 
+                       JOIN rb_guru b ON a.nip=b.nip 
+                       WHERE LOWER(a.hari) = '$hariIni' 
+                         AND a.nip = '$_SESSION[id]'");
 
 
                         $no = 1;

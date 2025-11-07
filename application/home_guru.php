@@ -249,7 +249,6 @@
                             <th>Nip</th>
                             <th>Hari</th>
                             <th>Guru</th>
-                            <th>Tanggal</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -271,8 +270,7 @@
                                 echo "<tr><td>$no</td>
                                 <td>$r[nip]</td>
                                 <td>$r[hari]</td>
-                                <td>$r[nama_guru]</td>
-                                <td>" . tgl_indo($r['tanggal']) . "</td>";
+                                <td>$r[nama_guru]</td>";
                                 echo "</tr>";
                                 $no++;
                             }

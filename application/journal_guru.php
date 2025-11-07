@@ -131,7 +131,7 @@ $tampilInput = mysql_query("SELECT jl.*, g.nama_guru
   JOIN rb_guru d ON a.nip=d.nip 
   WHERE a.kodejdwl='$_GET[id]'"));
 
-$journal_list = mysql_fetch_array(mysql_query("SELECT * FROM rb_journal_list WHERE users=$d[nip]"));
+$journal_list = mysql_fetch_array(mysql_query("SELECT * FROM rb_journal_list WHERE kodejdwl=$_GET[id] users=$d[nip]"));
 var_dump($journal_list, $d['nip']);
   if ($_SESSION['id'] != $d['nip']) {
     echo "<script>

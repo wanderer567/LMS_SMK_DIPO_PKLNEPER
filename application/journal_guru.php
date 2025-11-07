@@ -131,9 +131,9 @@ $tampilInput = mysql_query("SELECT jl.*, g.nama_guru
   JOIN rb_guru d ON a.nip=d.nip 
   WHERE a.kodejdwl='$_GET[id]'"));
 
-$journal_list = mysql_fetch_array(mysql_query("SELECT * FROM rb_journal_list WHERE kodejdwl='$_GET[id]' AND users='$d[nip]'"));
-var_dump($journal_list, $d['nip']);
-  if ($_SESSION['id'] != $d['nip']) {
+$journal_list = mysql_fetch_array(mysql_query("SELECT * FROM rb_journal_list WHERE kodejdwl='$_GET[id]' AND users='$d[nip]' AND pengganti IS NOT NULL"));
+// var_dump($journal_list, $d['nip']);
+  if ($_SESSION['id'] != $d['nip'] && !$journal_list) {
     echo "<script>
             alert('Anda tidak memiliki akses ke jadwal ini.');
             history.back();

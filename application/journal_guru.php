@@ -123,8 +123,8 @@ $tampilInput = mysql_query("SELECT jl.*, g.nama_guru
 
   <?php
 } elseif ($_GET['act'] == 'lihat') {
-  
-  $d = mysql_fetch_array(mysql_query("SELECT a.kode_kelas, b.nama_kelas, c.namamatapelajaran, c.kode_pelajaran, d.nama_guru 
+
+  $d = mysql_fetch_array(mysql_query("SELECT a.kode_kelas, b.nama_kelas, c.namamatapelajaran, c.kode_pelajaran, d.nama_guru, d.nip
   FROM `rb_jadwal_pelajaran` a 
   JOIN rb_kelas b ON a.kode_kelas=b.kode_kelas 
   JOIN rb_mata_pelajaran c ON a.kode_pelajaran=c.kode_pelajaran 
@@ -132,6 +132,14 @@ $tampilInput = mysql_query("SELECT jl.*, g.nama_guru
   WHERE a.kodejdwl='$_GET[id]'"));
 
   var_dump($d);
+
+  if ($_SESSION['id'] != $d['nip']) {
+    echo "<script>
+            alert('Anda tidak memiliki akses ke jadwal ini.');
+            history.back();
+          </script>";
+    exit;
+  }
 
   echo "<div class='col-xs-12 col-md-12'>  
               <div class='box'>
@@ -365,13 +373,13 @@ $tampilInput = mysql_query("SELECT jl.*, g.nama_guru
   $no = 1;
   $Pertemuan = 1; // ⬅️ Pindahkan ke luar loop utama
   $today = date('Y-m-d');
-  
+
   if (mysql_num_rows($tampil) == 0) {
     echo "<tr><td colspan='9' style='text-align:center;'>Tidak ada data</td></tr>";
   } else {
-  
+
     while ($r = mysql_fetch_array($tampil)) {
-  
+
       if ($r['id_parent_journal'] == NULL || $r['id_parent_journal'] == '') {
         // Data utama
         echo "<tr>
@@ -384,7 +392,7 @@ $tampilInput = mysql_query("SELECT jl.*, g.nama_guru
             <td>{$r['tujuan_pembelajaran']}</td>
             <td>{$Pertemuan}</td>
             <td>{$r['materi']}</td>";
-  
+
         if ($_SESSION['level'] != 'kepala') {
           $absenLink = "index.php?view=absensiswa&act=tampilabsen&id=$d[kode_kelas]&kd=$d[kode_pelajaran]&idjr={$_GET['id']}&tgl={$r['tanggal']}&jam={$r['jam_ke']}&id_journal={$r['id_journal']}&tahun={$_GET['tahun']}";
           echo "<td style='width: 200px; !important'><center>
@@ -395,15 +403,15 @@ $tampilInput = mysql_query("SELECT jl.*, g.nama_guru
                 </center></td>";
         }
         echo "</tr>";
-  
+
         $Pertemuan++; // ⬅️ Increment setelah data utama ditampilkan
-  
+
         // Sub-data
         $tampilSub = mysql_query("SELECT jl.*, g.nama_guru 
           FROM rb_journal_list jl 
           LEFT JOIN rb_guru g ON jl.users = g.nip 
           WHERE id_parent_journal = '{$r['id_journal']}'");
-  
+
         while ($sub = mysql_fetch_array($tampilSub)) {
           echo "<tr style='background-color: #f9f9f9;'>
                 <td></td>
@@ -415,7 +423,7 @@ $tampilInput = mysql_query("SELECT jl.*, g.nama_guru
                 <td>{$sub['tujuan_pembelajaran']}</td>
                 <td>{$Pertemuan}</td>
                 <td>{$sub['materi']}</td>";
-  
+
           if ($_SESSION['level'] != 'kepala') {
             echo "<td style='width: 200px; !important'><center>
                       <a class='btn btn-success btn-xs' title='Absen' href='index.php?view=absensiswa&act=tampilabsen&id={$d['kode_kelas']}&kd={$d['kode_pelajaran']}&idjr={$_GET['id']}&tgl={$sub['tanggal']}&jam={$sub['jam_ke']}&id_journal={$sub['id_journal']}&tahun={$_GET['tahun']}'><span class='glyphicon glyphicon-edit'>Absen</span></a>
@@ -425,15 +433,15 @@ $tampilInput = mysql_query("SELECT jl.*, g.nama_guru
                   </center></td>";
           }
           echo "</tr>";
-  
+
           $Pertemuan++; // ⬅️ Increment setiap sub-data juga
         }
-  
+
         $no++;
       }
     }
   }
-  
+
   if (isset($_GET['hapus'])) {
     // $tahun_akademik = mysql_fetch_array("SELECT * FROM rb_absensi_siswa WHERE kodejdwl = '$_GET[jdwl]' AND tanggal = '$_GET[tgl]'");
     // echo "SELECT * FROM rb_absensi_siswa WHERE kodejdwl = '$_GET[jdwl]' AND tanggal = '$_GET[tgl]'";
@@ -589,45 +597,45 @@ $tampilInput = mysql_query("SELECT jl.*, g.nama_guru
 
     // Cek apakah ada file baru diunggah
     if ($_FILES['file']['size'] > 0) {
-        $new_file_name = basename($_FILES['file']['name']);
-        $target_file = $target_dir . $new_file_name;
+      $new_file_name = basename($_FILES['file']['name']);
+      $target_file = $target_dir . $new_file_name;
 
-        // Pastikan direktori ada
-        if (!file_exists($target_dir)) {
-            mkdir($target_dir, 0777, true);
-        }
+      // Pastikan direktori ada
+      if (!file_exists($target_dir)) {
+        mkdir($target_dir, 0777, true);
+      }
 
-        // 🔒 Validasi MIME file
-        $allowed_mimes = ['image/jpeg', 'image/jpg', 'image/png'];
-        $file_mime = mime_content_type($_FILES['file']['tmp_name']);
+      // 🔒 Validasi MIME file
+      $allowed_mimes = ['image/jpeg', 'image/jpg', 'image/png'];
+      $file_mime = mime_content_type($_FILES['file']['tmp_name']);
 
-        if (!in_array($file_mime, $allowed_mimes)) {
-            echo "<script>alert('Tipe file tidak diizinkan! Hanya JPG, JPEG, atau PNG.'); window.history.back();</script>";
-            exit;
-        }
+      if (!in_array($file_mime, $allowed_mimes)) {
+        echo "<script>alert('Tipe file tidak diizinkan! Hanya JPG, JPEG, atau PNG.'); window.history.back();</script>";
+        exit;
+      }
 
-        // 🔒 Batasi ukuran file (maksimal 2MB)
-        if ($_FILES['file']['size'] > 2 * 1024 * 1024) {
-            echo "<script>alert('Ukuran file maksimal 2MB!'); window.history.back();</script>";
-            exit;
-        }
+      // 🔒 Batasi ukuran file (maksimal 2MB)
+      if ($_FILES['file']['size'] > 2 * 1024 * 1024) {
+        echo "<script>alert('Ukuran file maksimal 2MB!'); window.history.back();</script>";
+        exit;
+      }
 
-        // Hapus file lama jika ada
-        if (!empty($old_file) && file_exists($old_file)) {
-            unlink($old_file);
-        }
+      // Hapus file lama jika ada
+      if (!empty($old_file) && file_exists($old_file)) {
+        unlink($old_file);
+      }
 
-        // Pindahkan file baru ke direktori tujuan
-        if (move_uploaded_file($_FILES['file']['tmp_name'], $target_file)) {
-            echo "File berhasil diunggah ke: $target_file<br>";
-        } else {
-            echo "<script>alert('Gagal mengunggah file baru.'); window.history.back();</script>";
-            exit;
-        }
+      // Pindahkan file baru ke direktori tujuan
+      if (move_uploaded_file($_FILES['file']['tmp_name'], $target_file)) {
+        echo "File berhasil diunggah ke: $target_file<br>";
+      } else {
+        echo "<script>alert('Gagal mengunggah file baru.'); window.history.back();</script>";
+        exit;
+      }
 
     } else {
-        // Jika tidak ada file baru, tetap pakai file lama
-        $target_file = $old_file;
+      // Jika tidak ada file baru, tetap pakai file lama
+      $target_file = $old_file;
     }
 
     // Query update
@@ -647,12 +655,12 @@ $tampilInput = mysql_query("SELECT jl.*, g.nama_guru
 
     // Eksekusi query
     if (mysql_query($query)) {
-        echo "<script>alert('Data berhasil diperbarui!');</script>";
-        echo "<script>document.location='index.php?view=journalguru&act=lihat&id=$_POST[jdwl]';</script>";
+      echo "<script>alert('Data berhasil diperbarui!');</script>";
+      echo "<script>document.location='index.php?view=journalguru&act=lihat&id=$_POST[jdwl]';</script>";
     } else {
-        echo "<script>alert('Gagal memperbarui data: " . mysql_error() . "');</script>";
+      echo "<script>alert('Gagal memperbarui data: " . mysql_error() . "');</script>";
     }
-}
+  }
 
 
   $e = mysql_fetch_array(mysql_query("SELECT a.*, b.kode_pelajaran, b.kode_kelas FROM rb_journal_list a JOIN rb_jadwal_pelajaran b ON a.kodejdwl=b.kodejdwl where a.id_journal='$_GET[id]'"));

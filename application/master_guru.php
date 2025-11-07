@@ -809,11 +809,11 @@ WHERE nip = '$nip' AND status = 1") or die("Query Error: " . mysql_error());
   <form method='POST' class='form-horizontal' action='' enctype='multipart/form-data'>
     <div class='col-md-12'>";
 
-  $guru = mysql_fetch_array(mysql_query('SELECT * FROM rb_guru where nip = $_SESSION[id] '));
+  $guru = mysql_fetch_array(mysql_query("SELECT * FROM rb_guru where nip = '$_SESSION[id]'"));
 
   echo "<table class='table table-condensed table-bordered'>
       <tbody>
-      <tr><th scope='row'>Nama<th> <input type='hidden' name='nip' value='$_SESSION[id]' disabled /></tr>
+      <input type='hidden' name='nip' value='$_SESSION[id]' disabled />
       <tr><th scope='row'>Nama<th> <input type='text' name='nip' value='$guru[nama_guru]' disabled /></tr>
       <tr><th scope='row'>Kode Kehadiran</th>
           <td>

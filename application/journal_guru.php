@@ -132,7 +132,7 @@ $tampilInput = mysql_query("SELECT jl.*, g.nama_guru
   WHERE a.kodejdwl='$_GET[id]'"));
 
 $journal_list = mysql_fetch_array(mysql_query("SELECT * FROM rb_journal_list WHERE pengganti != NULL AND users=$d[nip]"));
-var_dump($journal_list);
+var_dump($journal_list, $d['nip']);
   if ($_SESSION['id'] != $d['nip']) {
     echo "<script>
             alert('Anda tidak memiliki akses ke jadwal ini.');

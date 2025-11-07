@@ -550,7 +550,7 @@ $tampilInput = mysql_query("SELECT jl.*, g.nama_guru
                     <tr><th scope='row'>Sampai Jam Ke-</th>  <td><input type='number' class='form-control' value='$sampai_jam_ke' name='ee'></td></tr>
                     <tr><th scope='row'>Materi</th>  <td><textarea style='height:80px' class='form-control' name='f'></textarea></td></tr>
                     <tr>
-                        <th scope='row'>Tujuan Pembelajaran111</th>
+                        <th scope='row'>Tujuan Pembelajaran</th>
                         
                     </tr>
                   </tbody>

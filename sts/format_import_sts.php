@@ -14,11 +14,11 @@ if (!$kode_kelas || !$kodejdwl) {
 }
 
 // Cek koneksi MySQL
-if (!$conn) { // $conn harus di-definisi di koneksi.php
-    die('Koneksi gagal: ' . mysql_error());
-} else {
-    echo "<p>Koneksi MySQL berhasil!</p>";
-}
+// if (!$conn) { // $conn harus di-definisi di koneksi.php
+//     die('Koneksi gagal: ' . mysql_error());
+// } else {
+//     echo "<p>Koneksi MySQL berhasil!</p>";
+// }
 
 // Jalankan query
 $query = "SELECT * FROM rb_siswa WHERE kode_kelas='$kode_kelas' ORDER BY nama ASC";

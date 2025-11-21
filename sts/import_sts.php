@@ -40,10 +40,14 @@ foreach ($sheet->getRowIterator(2) as $i => $row) {
 
     $kodejdwl  = isset($cells[0]) ? mysql_real_escape_string($cells[0]) : '';
     $nisn      = isset($cells[1]) ? mysql_real_escape_string($cells[1]) : '';
-    $nilai     = isset($cells[3]) ? mysql_real_escape_string($cells[3]) : '';
+    $nilai     = isset($cells[3]) ? trim($cells[3]) : '';
     $deskripsi = isset($cells[4]) ? mysql_real_escape_string($cells[4]) : '';
 
-    if (empty($kodejdwl) || empty($nisn)) continue; // skip jika kosong
+    // Skip jika kodejdwl atau nisn kosong
+    if (empty($kodejdwl) || empty($nisn)) continue;
+
+    // Skip jika nilai kosong
+    if ($nilai === '') continue;
 
     // Cek apakah data sudah ada
     $cek = mysql_query("SELECT * FROM rb_nilai_uts WHERE kodejdwl='$kodejdwl' AND nisn='$nisn'");

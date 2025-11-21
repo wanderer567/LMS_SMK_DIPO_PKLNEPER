@@ -1,5 +1,11 @@
 <?php
 require_once '../Classes/PHPExcel.php';
+require_once '../config/koneksi.php'; // koneksi MySQL
+
+if (!isset($_GET['kodejdwl']) || !isset($_GET['kode_kelas'])) {
+    echo "<script>document.location='index.php';</script>";
+    exit;
+}
 
 if (!isset($_FILES['excel_file'])) {
     die("Tidak ada file diupload.");
@@ -22,16 +28,44 @@ if (!$reader->canRead($file)) {
 $excel = $reader->load($file);
 $sheet = $excel->getActiveSheet();
 
-echo "<h3>Isi Excel:</h3>";
-echo "<table border='1' cellpadding='5'>";
-foreach ($sheet->getRowIterator() as $i => $row) {
-    echo "<tr>";
+// Loop setiap baris mulai dari baris 2 (lewati header)
+foreach ($sheet->getRowIterator(2) as $i => $row) {
     $cellIterator = $row->getCellIterator();
     $cellIterator->setIterateOnlyExistingCells(false);
+
+    $cells = [];
     foreach ($cellIterator as $cell) {
-        $value = $cell->getValue();
-        echo "<td>" . htmlspecialchars($value) . "</td>";
+        $cells[] = trim($cell->getValue());
     }
-    echo "</tr>";
+
+    // Ambil kolom sesuai format
+    $kodejdwl  = isset($cells[0]) ? mysql_real_escape_string($cells[0]) : '';
+    $nisn      = isset($cells[1]) ? mysql_real_escape_string($cells[1]) : '';
+    $nilai     = isset($cells[3]) ? mysql_real_escape_string($cells[3]) : '';
+    $deskripsi = isset($cells[4]) ? mysql_real_escape_string($cells[4]) : '';
+
+    if (empty($kodejdwl) || empty($nisn)) continue; // skip jika kosong
+
+    // Cek apakah data sudah ada
+    $cek = mysql_query("SELECT * FROM rb_nilai_uts WHERE kodejdwl='$kodejdwl' AND nisn='$nisn'");
+    if (!$cek) { die("Query cek gagal: " . mysql_error()); }
+
+    if (mysql_num_rows($cek) > 0) {
+        // Update
+        $query = "UPDATE rb_nilai_uts SET 
+                    angka_pengetahuan='$nilai', 
+                    deskripsi='$deskripsi', 
+                    waktu_input_uts=NOW()
+                  WHERE kodejdwl='$kodejdwl' AND nisn='$nisn'";
+    } else {
+        // Insert
+        $query = "INSERT INTO rb_nilai_uts (kodejdwl, nisn, nilai, deskripsi, waktu_input_uts)
+                  VALUES ('$kodejdwl', '$nisn', '$nilai', '$deskripsi', NOW())";
+    }
+
+    if (!mysql_query($query)) {
+        echo "Gagal menyimpan data baris ke-$i: " . mysql_error() . "<br>";
+    }
 }
-echo "</table>";
+
+echo "<script>alert('Import berhasil!'); history.back();</script>";

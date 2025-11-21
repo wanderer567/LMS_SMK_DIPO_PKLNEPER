@@ -56,7 +56,7 @@ if ($debug) {
         echo "\n";
     }
     echo "</pre>";
-    exit;
+    // exit;
 }
 
 // Bersihkan buffer sebelum header

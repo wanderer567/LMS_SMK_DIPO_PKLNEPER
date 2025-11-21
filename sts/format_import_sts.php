@@ -1,20 +1,13 @@
 <?php
-ob_start();
-
-// coba cek apakah ada output sebelum header
-echo "DEBUG_START\n";
-
-// Nonaktif error
 error_reporting(E_ALL);
+ini_set('display_errors', 1);
 
-// load PHPExcel
-require_once '../Classes/PHPExcel.php';
+echo "debug start<br>";
 
-// Cek apakah ada output yang keluar
-$buffer = ob_get_contents();
-file_put_contents("debug_output.txt", $buffer);
+require_once "../Classes/PHPExcel.php";
 
-while (ob_get_level()) ob_end_clean();
+echo "debug after load<br>";
 
-echo "CEK debug_output.txt di folder yang sama";
-exit;
+$obj = new PHPExcel();
+
+echo "debug object created<br>";

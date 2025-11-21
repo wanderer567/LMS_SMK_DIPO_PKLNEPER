@@ -1,9 +1,9 @@
 <?php
 // Aktifkan error reporting
-error_reporting(E_ALL);
-ini_set('display_errors', 1);
-ini_set('log_errors', 1);
-ini_set('error_log', __DIR__ . '/excel_error.log');
+// error_reporting(E_ALL);
+// ini_set('display_errors', 1);
+// ini_set('log_errors', 1);
+// ini_set('error_log', __DIR__ . '/excel_error.log');
 
 if (!isset($_GET['kodejdwl']) || !isset($_GET['kode_kelas'])) {
     echo "<script>document.location='index.php';</script>";

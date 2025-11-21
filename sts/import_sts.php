@@ -43,17 +43,7 @@ foreach ($sheet->getRowIterator(2) as $i => $row) {
     $nilai     = isset($cells[3]) && $cells[3] !== '' ? mysql_real_escape_string($cells[3]) : '0';
     $deskripsi = isset($cells[4]) && $cells[4] !== '' ? mysql_real_escape_string($cells[4]) : '-';
 
-    // Debug: tampilkan tiap variabel
-    echo "<pre>";
-    var_dump([
-        'baris' => $i,
-        'kodejdwl' => $kodejdwl,
-        'nisn' => $nisn,
-        'nilai' => $nilai,
-        'deskripsi' => $deskripsi
-    ]);
-    echo "</pre>";
-
+    
     // Skip jika kodejdwl atau nisn kosong
     if (empty($kodejdwl) || empty($nisn)) continue;
 
@@ -72,7 +62,7 @@ foreach ($sheet->getRowIterator(2) as $i => $row) {
                   WHERE kodejdwl='$kodejdwl' AND nisn='$nisn'";
     } else {
         // Insert
-        $query = "INSERT INTO rb_nilai_uts (kodejdwl, nisn, nilai, deskripsi, waktu_input_uts)
+        $query = "INSERT INTO rb_nilai_uts (kodejdwl, nisn, angka_pengetahuan, deskripsi, waktu_input_uts)
                   VALUES ('$kodejdwl', '$nisn', '$nilai', '$deskripsi', NOW())";
     }
 

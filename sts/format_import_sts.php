@@ -5,7 +5,7 @@ ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 
 // Include koneksi
-include "../config/koneksi.php"; // uncomment dulu untuk koneksi
+require_once "../config/koneksi.php"; // uncomment dulu untuk koneksi
 
 // Ambil parameter GET
 $kode_kelas = isset($_GET['kode_kelas']) ? $_GET['kode_kelas'] : '';

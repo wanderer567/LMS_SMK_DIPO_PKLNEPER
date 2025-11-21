@@ -1,4 +1,10 @@
 <?php
+
+require_once '../Classes/PHPExcel.php';
+if (!file_exists('../Classes/PHPExcel.php')) {
+    die('File PHPExcel.php tidak ditemukan!');
+}
+
 // Bersihkan output buffer untuk mencegah error headers
 while (ob_get_level()) {
     ob_end_clean();

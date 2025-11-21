@@ -1,5 +1,6 @@
 <?php
 require_once '../Classes/PHPExcel.php';
+include "../config/koneksi.php";
 
 // Cek apakah file PHPExcel ada
 if (!file_exists('../Classes/PHPExcel.php')) {

@@ -1,10 +1,16 @@
 <?php
+// Bersihkan semua buffer sebelum apa pun terjadi
+while (ob_get_level()) ob_end_clean();
+
+// Aktifkan error log, matikan tampilan error (agar tidak merusak file Excel)
 error_reporting(E_ALL);
-ini_set('display_errors', 1);
+ini_set('display_errors', 0);
+ini_set('log_errors', 1);
+ini_set('error_log', __DIR__ . '/error.log'); // file log dibuat di folder ini
 
-
+// Validasi parameter
 if (!isset($_GET['kodejdwl']) || !isset($_GET['kode_kelas'])) {
-    echo "<script>document.location='index.php';</script>";
+    header("Location: index.php");
     exit;
 }
 
@@ -38,20 +44,16 @@ while ($data = mysql_fetch_assoc($result)) {
     $row++;
 }
 
-// Bersihkan output buffer (hindari error header)
-while (ob_get_level()) {
-    ob_end_clean();
-}
-
+// Nama file
 $nama_kelas = str_replace(' ', '_', $_GET['kelas']);
 $filename   = 'format_nilai_STS_' . $nama_kelas . '.xlsx';
 
-// Header download
+// Header untuk download file Excel
 header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
 header('Content-Disposition: attachment; filename="' . $filename . '"');
 header('Cache-Control: max-age=0');
 
-// Output file
+// Generate file
 $objWriter = PHPExcel_IOFactory::createWriter($objPHPExcel, 'Excel2007');
 $objWriter->save('php://output');
 exit;

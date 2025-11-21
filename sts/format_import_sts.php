@@ -1,52 +1,31 @@
 <?php
-// Tampilkan semua error PHP untuk debugging
-// ini_set('display_errors', 1);
-// ini_set('display_startup_errors', 1);
-// error_reporting(E_ALL);
-
-// Load PHPExcel
 require_once '../Classes/PHPExcel.php';
+
+// Cek apakah file PHPExcel ada
 if (!file_exists('../Classes/PHPExcel.php')) {
     die('File PHPExcel.php tidak ditemukan!');
 }
 
-// Database
-$server2   = "127.0.0.1";
-$username2 = "diponegoro_db";
-$password2 = "diponegoro@123smk";
-$database2 = "diponegoro_db";
-
-// Koneksi MySQL
-$conn = mysql_connect($server2, $username2, $password2);
-if (!$conn) {
-    die('Koneksi gagal: ' . mysql_error());
-}
-
-// Pilih database
-$db = mysql_select_db($database2, $conn);
-if (!$db) {
-    die('Gagal memilih database: ' . mysql_error());
-}
-
-// Bersihkan output buffer sebelum mengirim header
+// Bersihkan output buffer untuk mencegah error headers
 while (ob_get_level()) {
     ob_end_clean();
 }
 
-// Ambil parameter GET
+// Debug awal: pastikan variabel penting ada
 $kode_kelas = isset($_GET['kode_kelas']) ? $_GET['kode_kelas'] : '';
-$kodejdwl   = isset($_GET['kodejdwl']) ? $_GET['kodejdwl'] : '';
-$kelas      = isset($_GET['kelas']) ? $_GET['kelas'] : $kode_kelas; // fallback
+$kodejdwl  = isset($_GET['kodejdwl']) ? $_GET['kodejdwl'] : '';
+$kelas     = isset($_GET['kelas']) ? $_GET['kelas'] : $kode_kelas; // fallback
 
 if (empty($kode_kelas) || empty($kodejdwl)) {
     die('Parameter kode_kelas atau kodejdwl tidak ditemukan!');
 }
 
-// Buat objek PHPExcel
+// Buat objek PHPExcel dengan try/catch
 try {
     $objPHPExcel = new PHPExcel();
 } catch (Exception $e) {
-    die('Terjadi kesalahan saat membuat file Excel: ' . $e->getMessage());
+    error_log('Gagal membuat objek PHPExcel: ' . $e->getMessage());
+    die('Terjadi kesalahan saat membuat file Excel.');
 }
 
 // Set active sheet
@@ -59,7 +38,7 @@ $sheet->setCellValue('C1', 'Nama');
 $sheet->setCellValue('D1', 'Nilai STS');
 $sheet->setCellValue('E1', 'Deskripsi');
 
-// Ambil data siswa
+// Ambil data siswa dari database
 $query = "SELECT * FROM rb_siswa WHERE kode_kelas = '$kode_kelas' ORDER BY nama ASC";
 $result = mysql_query($query);
 if (!$result) {
@@ -91,7 +70,9 @@ try {
     $objWriter->save('php://output');
     error_log('File Excel berhasil dikirim ke browser.');
 } catch (Exception $e) {
-    die('Terjadi kesalahan saat menulis file Excel: ' . $e->getMessage());
+    error_log('Error PHPExcel: ' . $e->getMessage());
+    die('Terjadi kesalahan saat menulis file Excel.');
 }
 
 exit;
+?>

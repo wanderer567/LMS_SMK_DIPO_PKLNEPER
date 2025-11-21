@@ -6,7 +6,7 @@ require_once '../Classes/PHPExcel.php';
 if (!file_exists('../Classes/PHPExcel.php')) {
     die('File PHPExcel.php tidak ditemukan!');
 }
-if (!file_exists('../config/koneksi.php')) {
+if (file_exists('../config/koneksi.php')) {
     die('File koneksi.php tidak ditemukan!');
 }
 

@@ -38,7 +38,6 @@ foreach ($sheet->getRowIterator(2) as $i => $row) {
         $cells[] = trim($cell->getValue());
     }
 
-    // Ambil kolom sesuai format
     $kodejdwl  = isset($cells[0]) ? mysql_real_escape_string($cells[0]) : '';
     $nisn      = isset($cells[1]) ? mysql_real_escape_string($cells[1]) : '';
     $nilai     = isset($cells[3]) ? mysql_real_escape_string($cells[3]) : '';
@@ -48,7 +47,9 @@ foreach ($sheet->getRowIterator(2) as $i => $row) {
 
     // Cek apakah data sudah ada
     $cek = mysql_query("SELECT * FROM rb_nilai_uts WHERE kodejdwl='$kodejdwl' AND nisn='$nisn'");
-    if (!$cek) { die("Query cek gagal: " . mysql_error()); }
+    if (!$cek) { 
+        die("Query cek gagal: " . mysql_error() . "\nProses dihentikan."); 
+    }
 
     if (mysql_num_rows($cek) > 0) {
         // Update
@@ -64,7 +65,7 @@ foreach ($sheet->getRowIterator(2) as $i => $row) {
     }
 
     if (!mysql_query($query)) {
-        echo "Gagal menyimpan data baris ke-$i: " . mysql_error() . "<br>";
+        die("Gagal menyimpan data baris ke-$i: " . mysql_error() . "\nProses dihentikan.");
     }
 }
 

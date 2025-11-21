@@ -1,8 +1,8 @@
 <?php
-if (!isset($_GET['kodejdwl']) || !isset($_GET['kode_kelas'])) {
-    echo "<script>document.location='index.php';</script>";
-    exit;
-}
+// if (!isset($_GET['kodejdwl']) || !isset($_GET['kode_kelas'])) {
+//     echo "<script>document.location='index.php';</script>";
+//     exit;
+// }
 
 require_once '../Classes/PHPExcel.php';
 require_once '../config/koneksi.php';

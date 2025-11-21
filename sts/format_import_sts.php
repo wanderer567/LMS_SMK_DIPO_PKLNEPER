@@ -1,53 +1,32 @@
 <?php
-// if (!isset($_GET['kodejdwl']) || !isset($_GET['kode_kelas'])) {
-//     echo "<script>document.location='index.php';</script>";
-//     exit;
-// }
-require_once '../Classes/PHPExcel.php';
-require_once '../config/koneksi.php'; // koneksi ke MySQL
-// cek_session_guru();
-
-$kode_kelas = $_GET['kode_kelas'];
-$kodejdwl = $_GET['kodejdwl'];
-
-
-// Ambil data siswa dari database
-$query = "SELECT * FROM rb_siswa WHERE kode_kelas = '$kode_kelas' ORDER BY nama ASC";
-$result = mysql_query($query);
-
-// Buat objek PHPExcel
-$objPHPExcel = new PHPExcel();
-$sheet = $objPHPExcel->setActiveSheetIndex(0);
-
-// Header kolom
-$sheet->setCellValue('A1', 'kodejdwl');
-$sheet->setCellValue('B1', 'NISN');
-$sheet->setCellValue('C1', 'Nama');
-$sheet->setCellValue('D1', 'Nilai STS');
-$sheet->setCellValue('E1', 'Deskripsi');
-
-// Tulis data ke baris berikutnya
-$row = 2;
-while ($data = mysql_fetch_assoc($result)) {
-    $sheet->setCellValue('A' . $row, $kodejdwl);
-    $sheet->setCellValue('B' . $row, $data['nisn']);
-    $sheet->setCellValue('C' . $row, $data['nama']);
-    $row++;
-}
-
-// Bersihkan buffer
+// Bersihkan output buffer untuk mencegah error headers
 while (ob_get_level()) {
     ob_end_clean();
 }
 
-$nama_kelas = str_replace(' ', '_', $_GET['kelas']);
-$filename = 'format_nilai_STS_' . $nama_kelas;
+// Debug info sebelum download
+error_log('Jumlah siswa: ' . ($row - 2)); // baris - 2 karena baris pertama header
+error_log('Nama file Excel: ' . $filename);
 
-// Download file Excel
+// Pastikan objek PHPExcel ada
+if (!isset($objPHPExcel)) {
+    error_log('Error: Objek PHPExcel tidak dibuat!');
+    die('Terjadi kesalahan saat membuat file Excel.');
+}
+
+// Header untuk download Excel
 header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
-header('Content-Disposition: attachment;filename="' . $filename . '.xlsx');
+header('Content-Disposition: attachment;filename="' . $filename . '"');
 header('Cache-Control: max-age=0');
 
-$objWriter = PHPExcel_IOFactory::createWriter($objPHPExcel, 'Excel2007');
-$objWriter->save('php://output');
+// Coba tulis file Excel ke output dengan try/catch
+try {
+    $objWriter = PHPExcel_IOFactory::createWriter($objPHPExcel, 'Excel2007');
+    $objWriter->save('php://output');
+    error_log('File Excel berhasil dikirim ke browser.');
+} catch (Exception $e) {
+    error_log('Error PHPExcel: ' . $e->getMessage());
+    die('Terjadi kesalahan saat menulis file Excel.');
+}
+
 exit;

@@ -1,38 +1,38 @@
 <?php
-// Nonaktifkan Deprecated warning agar tidak ganggu output Excel
-error_reporting(E_ALL & ~E_DEPRECATED);
+// Nonaktifkan error supaya tidak ganggu file excel
+error_reporting(0);
 
-// Include koneksi
-include "../config/koneksi.php"; // pakai mysql_connect
+// Load PHPExcel
+require_once '../Classes/PHPExcel.php';
 
-// Ambil parameter GET
-$kode_kelas = isset($_GET['kode_kelas']) ? $_GET['kode_kelas'] : '';
-$kodejdwl   = isset($_GET['kodejdwl']) ? $_GET['kodejdwl'] : '';
+// Buat objek Excel
+$objPHPExcel = new PHPExcel();
+$sheet = $objPHPExcel->setActiveSheetIndex(0);
 
-if (!$kode_kelas || !$kodejdwl) {
-    die('Parameter kode_kelas atau kodejdwl tidak ditemukan!');
+// Isi header
+$sheet->setCellValue('A1', 'Kolom 1');
+$sheet->setCellValue('B1', 'Kolom 2');
+$sheet->setCellValue('C1', 'Kolom 3');
+
+// Isi baris
+$sheet->setCellValue('A2', 'Data 1');
+$sheet->setCellValue('B2', 'Data 2');
+$sheet->setCellValue('C2', 'Data 3');
+
+// Pastikan tidak ada output sebelum header
+while (ob_get_level()) {
+    ob_end_clean();
 }
 
+// Nama file
+$filename = "test_static.xlsx";
 
-// Jalankan query
-$query = "SELECT * FROM rb_siswa WHERE kode_kelas='$kode_kelas' ORDER BY nama ASC";
-$result = mysql_query($query);
+// Header untuk download
+header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+header('Content-Disposition: attachment; filename="'.$filename.'"');
+header('Cache-Control: max-age=0');
 
-if (!$result) {
-    die('Query error: ' . mysql_error());
-}
-
-// Tampilkan data di browser
-echo "<h3>Data Siswa Kelas $kode_kelas</h3>";
-echo "<table border='1'><tr><th>No</th><th>NISN</th><th>Nama</th></tr>";
-$no = 1;
-while ($data = mysql_fetch_assoc($result)) {
-    echo "<tr>";
-    echo "<td>" . $no++ . "</td>";
-    echo "<td>" . $data['nisn'] . "</td>";
-    echo "<td>" . $data['nama'] . "</td>";
-    echo "</tr>";
-}
-echo "</table>";
-
+// Output file
+$writer = PHPExcel_IOFactory::createWriter($objPHPExcel, 'Excel2007');
+$writer->save('php://output');
 exit;

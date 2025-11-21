@@ -1,51 +1,53 @@
 <?php
-// Tampilkan semua error PHP agar terlihat di browser
-ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
-error_reporting(E_ALL);
-
-// Include koneksi
-include "../config/koneksi.php"; // uncomment dulu untuk koneksi
-
-// Ambil parameter GET
-$kode_kelas = isset($_GET['kode_kelas']) ? $_GET['kode_kelas'] : '';
-$kodejdwl   = isset($_GET['kodejdwl']) ? $_GET['kodejdwl'] : '';
-$kelas      = isset($_GET['kelas']) ? $_GET['kelas'] : $kode_kelas;
-
-// Cek parameter
-if (empty($kode_kelas) || empty($kodejdwl)) {
-    die('Parameter kode_kelas atau kodejdwl tidak ditemukan!');
+if (!isset($_GET['kodejdwl']) || !isset($_GET['kode_kelas'])) {
+    echo "<script>document.location='index.php';</script>";
+    exit;
 }
 
-// Debug koneksi
-if (!$conn) {
-    die('Koneksi gagal: ' . mysql_error());
-} else {
-    echo "<p>Koneksi MySQL sukses!</p>";
-}
+require_once '../Classes/PHPExcel.php';
+require_once '../config/koneksi.php';
 
-// Jalankan query
-$query = "SELECT * FROM rb_siswa WHERE kode_kelas = '$kode_kelas' ORDER BY nama ASC";
+$kode_kelas = $_GET['kode_kelas'];
+$kodejdwl   = $_GET['kodejdwl'];
+
+// Ambil data siswa
+$query  = "SELECT * FROM rb_siswa WHERE kode_kelas = '$kode_kelas' ORDER BY nama ASC";
 $result = mysql_query($query);
 
-// Cek query
-if (!$result) {
-    die('Query error: ' . mysql_error());
-}
+// Buat file Excel
+$objPHPExcel = new PHPExcel();
+$sheet = $objPHPExcel->setActiveSheetIndex(0);
 
-// Tampilkan data di browser
-echo "<h3>Data Siswa Kelas $kode_kelas</h3>";
-echo "<table border='1' cellpadding='5'>";
-echo "<tr><th>No</th><th>NISN</th><th>Nama</th></tr>";
+// Header kolom
+$sheet->setCellValue('A1', 'kodejdwl');
+$sheet->setCellValue('B1', 'NISN');
+$sheet->setCellValue('C1', 'Nama');
+$sheet->setCellValue('D1', 'Nilai STS');
+$sheet->setCellValue('E1', 'Deskripsi');
 
-$no = 1;
+// Isi data siswa
+$row = 2;
 while ($data = mysql_fetch_assoc($result)) {
-    echo "<tr>";
-    echo "<td>" . $no++ . "</td>";
-    echo "<td>" . $data['nisn'] . "</td>";
-    echo "<td>" . $data['nama'] . "</td>";
-    echo "</tr>";
+    $sheet->setCellValue('A' . $row, $kodejdwl);
+    $sheet->setCellValue('B' . $row, $data['nisn']);
+    $sheet->setCellValue('C' . $row, $data['nama']);
+    $row++;
 }
-echo "</table>";
 
-exit; // hentikan script di sini, jangan lanjut ke Excel
+// Bersihkan output buffer (hindari error header)
+while (ob_get_level()) {
+    ob_end_clean();
+}
+
+$nama_kelas = str_replace(' ', '_', $_GET['kelas']);
+$filename   = 'format_nilai_STS_' . $nama_kelas . '.xlsx';
+
+// Header download
+header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+header('Content-Disposition: attachment; filename="' . $filename . '"');
+header('Cache-Control: max-age=0');
+
+// Output file
+$objWriter = PHPExcel_IOFactory::createWriter($objPHPExcel, 'Excel2007');
+$objWriter->save('php://output');
+exit;

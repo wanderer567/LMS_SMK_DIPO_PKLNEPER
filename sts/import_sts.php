@@ -1,11 +1,10 @@
 <?php
-// Aktifkan error reporting untuk debug
+// Aktifkan error reporting
 error_reporting(E_ALL);
 ini_set('display_errors', 1);
 ini_set('log_errors', 1);
 ini_set('error_log', __DIR__ . '/excel_error.log');
 
-// Validasi parameter
 if (!isset($_GET['kodejdwl']) || !isset($_GET['kode_kelas'])) {
     echo "<script>document.location='index.php';</script>";
     exit;
@@ -14,7 +13,7 @@ if (!isset($_GET['kodejdwl']) || !isset($_GET['kode_kelas'])) {
 require_once '../Classes/PHPExcel.php';
 require_once '../config/koneksi.php';
 
-// Cek koneksi MySQL
+// Cek koneksi database
 if (!mysql_ping()) {
     die("Koneksi database gagal.");
 }
@@ -24,7 +23,7 @@ if (isset($_FILES['excel_file']) && $_FILES['excel_file']['error'] == 0) {
     $file = $_FILES['excel_file']['tmp_name'];
 
     try {
-        $excel = PHPExcel_IOFactory::load($file);
+        $excel = PHPExcel_IOFactory::load($file); // otomatis deteksi .xls atau .xlsx
     } catch (Exception $e) {
         die("Gagal membaca file Excel: " . $e->getMessage());
     }
@@ -39,7 +38,6 @@ if (isset($_FILES['excel_file']) && $_FILES['excel_file']['error'] == 0) {
         $nilai     = trim($sheet->getCell("D$i")->getValue());
         $deskripsi = trim($sheet->getCell("E$i")->getValue());
 
-        // Validasi data
         if (empty($kodejdwl) || empty($nisn)) {
             error_log("Baris $i dilewati: kodejdwl atau nisn kosong");
             continue;

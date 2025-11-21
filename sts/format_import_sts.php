@@ -1,6 +1,24 @@
 <?php
 require_once '../Classes/PHPExcel.php';
-require_once '../config/koneksi.php';
+// require_once '../config/koneksi.php';
+
+
+$server2   = "127.0.0.1";
+$username2 = "diponegoro_db";
+$password2 = "diponegoro@123smk";
+$database2 = "diponegoro_db";
+
+// Koneksi ke MySQL
+$conn = mysql_connect($server2, $username2, $password2);
+if (!$conn) {
+    die('Koneksi gagal: ' . mysql_error());
+}
+
+// Pilih database
+$db = mysql_select_db($database2, $conn);
+if (!$db) {
+    die('Gagal memilih database: ' . mysql_error());
+}
 
 // Cek apakah file PHPExcel ada
 if (!file_exists('../Classes/PHPExcel.php')) {
@@ -76,4 +94,3 @@ try {
 }
 
 exit;
-?>

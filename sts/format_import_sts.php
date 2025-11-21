@@ -1,10 +1,13 @@
 <?php
 require_once '../Classes/PHPExcel.php';
-include "../config/koneksi.php";
+// include "../config/koneksi.php";
 
 // Cek apakah file PHPExcel ada
 if (!file_exists('../Classes/PHPExcel.php')) {
     die('File PHPExcel.php tidak ditemukan!');
+}
+if (!file_exists('../config/koneksi.php')) {
+    die('File koneksi.php tidak ditemukan!');
 }
 
 // Bersihkan output buffer untuk mencegah error headers

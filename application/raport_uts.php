@@ -133,9 +133,10 @@ if ($_GET[act] == '') {
         } else {
           // var_dump($POST['simpan']);
           // echo "INSERT INTO rb_nilai_uts VALUES(NULL,'$_POST[jdwl]','$nisn','$a','$b','','','".date('Y-m-d H:i:s')."')";
-          $result = mysql_query("INSERT INTO rb_nilai_uts VALUES(NULL,'$_POST[jdwl]','$nisn','$a','$b,'" . date('Y-m-d H:i:s') . "')");
+          $result = mysql_query("INSERT INTO rb_nilai_uts VALUES(NULL,'$_POST[jdwl]','$nisn','$a','$b','" . date('Y-m-d H:i:s') . "')");
           if (!$result) {
-            echo "<script>alert('Data tidak tersimpan!'); window.history.back();</script>";
+            $error = mysql_error();
+            echo "<script>alert('Data tidak tersimpan! \\nMySQL Error: $error'); window.history.back();</script>";
             exit;
           }
 

@@ -59,17 +59,17 @@ while (ob_get_level()) {
 
 // Nama file
 $nama_kelas = isset($_GET['kelas']) ? str_replace(' ', '_', $_GET['kelas']) : 'KELAS';
-$filename   = 'format_nilai_STS_' . $nama_kelas . '.xlsx';
+$filename   = 'format_nilai_STS_' . $nama_kelas . '.xls'; // <--- ganti ekstensi
 
 // Header download
-header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+header('Content-Type: application/vnd.ms-excel'); // <--- untuk .xls
 header('Content-Disposition: attachment; filename="' . $filename . '"');
 header('Cache-Control: max-age=0');
 
 // Generate file
-$objWriter = PHPExcel_IOFactory::createWriter($objPHPExcel, 'Excel2007');
+$objWriter = PHPExcel_IOFactory::createWriter($objPHPExcel, 'Excel5'); // <--- Excel5 (.xls)
 
-// Coba tangkap error save()
+// Tangkap error save()
 try {
     $objWriter->save('php://output');
 } catch (Exception $e) {

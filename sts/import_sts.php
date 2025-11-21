@@ -38,4 +38,8 @@ foreach ($sheet->getRowIterator() as $i => $row) {
     $cellIterator->setIterateOnlyExistingCells(false);
     foreach ($cellIterator as $cell) {
         $value = $cell->getValue();
-        echo "<td>" . h
+        echo "<td>" . htmlspecialchars($value) . "</td>";
+    }
+    echo "</tr>";
+}
+echo "</table>";

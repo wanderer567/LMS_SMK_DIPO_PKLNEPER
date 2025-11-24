@@ -717,14 +717,9 @@
     // $kd = $_POST['kelas']; // Jika $_GET['tahun'] ada, gunakan itu; jika tidak, ambil tahun akademik terbaru dari DB
     if (isset($_GET['tahun']) && !empty($_GET['tahun'])) {
       $tahun_akademik = $_GET['tahun'];
-      var_dump($tahun_akademik);
-      exit;
-
     } else {
-      $tahun_akademik_fetch = mysql_fetch_array(mysql_query("SELECT * FROM rb_tahun_akademik ORDER BY id_tahun_akademik DESC LIMIT 1"))['tahun_akademik'];
-      $tahun_akademik = $tahun_akademik_fetch['id_tahun_akademik'];
-       var_dump('dsdd',$tahun_akademik);
-      exit;
+      $tahun_akademik_row = mysql_fetch_array(mysql_query("SELECT * FROM rb_tahun_akademik ORDER BY id_tahun_akademik DESC LIMIT 1"));
+      $tahun_akademik = $tahun_akademik_row['id_tahun_akademik'];
     }
     var_dump($tahun_akademik);
     echo "index.php?view=rekapsrl&id=" . $_POST['kelas'] . "&kd=" . $_POST['pelajaran'] . "&idjr=" . $_POST['jdwl'] . "&tgl=" . $_GET['tgl'] . "&jam=" . $_GET['jam'] . "&tahun=" . $tahun_akademik . "&id_journal=" . $_GET['id_journal'] . "&absen=" . 'true' . "'";

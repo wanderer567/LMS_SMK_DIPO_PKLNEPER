@@ -451,13 +451,9 @@
 
     } else {
         $tahun_akademik = mysql_fetch_array(mysql_query("SELECT * FROM rb_tahun_akademik ORDER BY id_tahun_akademik DESC LIMIT 1"))['tahun_akademik'];
-        var_dump('test', $tahun_akademik['id_tahun_akademik']);
+        var_dump('test1', $tahun_akademik['id_tahun_akademik']);
     exit;
     }
-
-    $guruInserted = false;  
-
-    
     
     $guruInserted = false;
 

@@ -241,6 +241,9 @@
     $sikap_set = true;
   }
 
+  var_dump($keterampilan_set, $pengetahuan_set, $sikap_set, $j['id_parent_journal']);
+  exit;
+
 
   echo "
 <div class='col-md-12'>

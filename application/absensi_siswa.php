@@ -1103,7 +1103,7 @@
     $kdhadir = 'Hadir';
     $jam_ke = $_GET['jam'];
     $tahun_akademik = $_GET['tahun'];
-    $guruInserted = false;
+    $guruInserted = false;  
 
     var_dump('test', $tahun_akademik);
     exit;

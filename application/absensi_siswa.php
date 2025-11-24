@@ -723,7 +723,7 @@
     } else {
       $tahun_akademik_fetch = mysql_fetch_array(mysql_query("SELECT * FROM rb_tahun_akademik ORDER BY id_tahun_akademik DESC LIMIT 1"))['tahun_akademik'];
       $tahun_akademik = $tahun_akademik_fetch['id_tahun_akademik'];
-       var_dump($tahun_akademik);
+       var_dump('dsdd',$tahun_akademik);
       exit;
     }
     var_dump($tahun_akademik);

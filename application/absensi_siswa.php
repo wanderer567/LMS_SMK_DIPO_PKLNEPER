@@ -1102,7 +1102,11 @@
     $kodejdwl = $_POST['jdwl'];
     $kdhadir = 'Hadir';
     $jam_ke = $_GET['jam'];
-    $tahun_akademik = $_GET['tahun'];
+    
+    $tahun_akademik = mysql_fetch_array(mysql_query("SELECT * FROM rb_tahun_akademik ORDER BY id_tahun_akademik DESC LIMIT 1"))['tahun_akademik'];
+
+
+    // $tahun_akademik = $_GET['tahun'];
     $guruInserted = false;  
 
     var_dump('test', $tahun_akademik);

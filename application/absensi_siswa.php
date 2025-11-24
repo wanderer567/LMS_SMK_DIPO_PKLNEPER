@@ -1105,8 +1105,8 @@
     $tahun_akademik = $_GET['tahun'];
     $guruInserted = false;
 
-    // var_dump('test', $_POST);
-    // exit;
+    var_dump('test', $tahun_akademik);
+    exit;
     if ($j['id_parent_journal']) {
       $dataParentQuery = mysql_query("SELECT * FROM rb_journal_list WHERE id_journal='$j[id_parent_journal]'");
       // echo "SELECT * FROM rb_journal_list WHERE id_journal='$j[id_parent_journal]";

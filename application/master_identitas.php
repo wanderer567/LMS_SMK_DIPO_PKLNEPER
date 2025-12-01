@@ -17,7 +17,7 @@ if (!isset($_GET['act']) || $_GET['act'] == '') {
             // Auto rename file
             $logo_name = "logo_" . time() . "_" . rand(1000, 9999) . "." . $ext;
 
-            $upload_dir = realpath(__DIR__ . '/../images/logo/') . '/';
+            $upload_dir = dirname(__DIR__) . '/images/logo/';
             
             // Debug: Tampilkan info path
             echo "<div style='background:#f8f9fa; padding:10px; margin:10px 0; border:1px solid #ddd'>";
@@ -26,7 +26,6 @@ if (!isset($_GET['act']) || $_GET['act'] == '') {
             echo "Directory exists: " . (is_dir($upload_dir) ? 'YES' : 'NO') . "<br>";
             echo "Writable: " . (is_writable($upload_dir) ? 'YES' : 'NO') . "<br>";
             echo "</div>";
-            exit;
 
             if (!is_dir($upload_dir)) {
                 echo "<div style='background:#e3f2fd; padding:10px; margin:10px 0; border:1px solid #2196f3'>";
@@ -52,6 +51,7 @@ if (!isset($_GET['act']) || $_GET['act'] == '') {
                     ERROR: Format file tidak diizinkan (hanya JPG/PNG/GIF)
                   </div>";
         }
+        
         }
 
         $logo_update = (!empty($logo_name)) ? ", logo = '$logo_name'" : "";

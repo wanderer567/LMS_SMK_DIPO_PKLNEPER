@@ -1,32 +1,54 @@
 <?php 
 if (!isset($_GET['act']) || $_GET['act'] == '') {
 
+    // ===========================
+    //   UPDATE DATA + UPLOAD LOGO
+    // ===========================
     if (isset($_POST['update'])) {
 
-        // Handle logo upload
         $logo_name = '';
+
+        // Jika ada file yang diupload
         if (!empty($_FILES['logo']['name'])) {
-            $logo_name = $_FILES['logo']['name'];
-            $logo_tmp = $_FILES['logo']['tmp_name'];
-            $logo_ext = strtolower(pathinfo($logo_name, PATHINFO_EXTENSION));
-            $allowed_ext = array('jpg', 'jpeg', 'png', 'gif');
-            
-            if (in_array($logo_ext, $allowed_ext)) {
-                $upload_dir = '../images/logo/';
+
+            $tmp_name = $_FILES['logo']['tmp_name'];
+            $orig_name = $_FILES['logo']['name'];
+            $ext = strtolower(pathinfo($orig_name, PATHINFO_EXTENSION));
+            $allowed = array('jpg', 'jpeg', 'png', 'gif');
+
+            if (in_array($ext, $allowed)) {
+
+                // AUTO RENAME FILE
+                $logo_name = "logo_" . time() . "_" . rand(1000, 9999) . "." . $ext;
+
+                $upload_dir = "../images/logo/";
+
+                // Buat folder jika belum ada
                 if (!is_dir($upload_dir)) {
                     mkdir($upload_dir, 0777, true);
                 }
-                move_uploaded_file($logo_tmp, $upload_dir . $logo_name);
+
+                // Upload file
+                if (!move_uploaded_file($tmp_name, $upload_dir . $logo_name)) {
+                    echo "<div style='color:red;font-weight:bold'>
+                            ERROR: Gagal upload file ke folder $upload_dir
+                          </div>";
+                    $logo_name = '';
+                }
+
+            } else {
+                echo "<div style='color:red;font-weight:bold'>
+                        ERROR: Format file tidak diizinkan (hanya JPG/PNG/GIF)
+                      </div>";
             }
         }
-        
-        $logo_update = '';
-        if (!empty($logo_name)) {
-            $logo_update = ", logo = '$logo_name'";
-        }
 
+        // Tambahkan ke SQL jika ada logo baru
+        $logo_update = (!empty($logo_name)) ? ", logo = '$logo_name'" : "";
+
+        // Update data
         $query = "UPDATE rb_identitas_sekolah SET 
-                nama_sekolah   = '$_POST[a]',
+                nama_sekolah = '$_POST[a]',
                 npsn = '$_POST[b]',
                 nss = '$_POST[c]',
                 alamat_sekolah = '$_POST[d]',
@@ -37,9 +59,9 @@ if (!isset($_GET['act']) || $_GET['act'] == '') {
                 kabupaten_kota = '$_POST[i]',
                 provinsi = '$_POST[j]',
                 website = '$_POST[k]',
-                email = '$_POST[l]' 
-                $logo_update 
-                WHERE id_identitas_sekolah='$_POST[id]'";
+                email = '$_POST[l]'
+                $logo_update
+                WHERE id_identitas_sekolah = '$_POST[id]'";
 
         $result = mysql_query($query);
 
@@ -51,6 +73,10 @@ if (!isset($_GET['act']) || $_GET['act'] == '') {
             echo "<script>document.location='index.php?view=identitas';</script>";
         }
     }
+
+    // ===========================
+    //      TAMPILKAN FORM
+    // ===========================
 
     $edit = mysql_query("SELECT * FROM rb_identitas_sekolah ORDER BY id_identitas_sekolah DESC LIMIT 1");
     $s = mysql_fetch_array($edit);
@@ -92,7 +118,7 @@ if (!isset($_GET['act']) || $_GET['act'] == '') {
         echo "
             <div style='margin-bottom:15px;'>
               <label>Logo saat ini:</label><br>
-              <img src='../images/logo/$s[logo]' height='90' 
+              <img src='../images/logo/$s[logo]' height='90'
                    style='border:1px solid #ccc; padding:5px; background:#fff'>
             </div>";
     }

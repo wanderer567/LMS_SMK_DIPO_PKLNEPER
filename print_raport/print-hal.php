@@ -7,7 +7,7 @@ $s = mysql_fetch_array(mysql_query("SELECT * FROM rb_siswa where nisn='$_GET[id]
 
 // Ambil data identitas sekolah
 $identitas = mysql_fetch_array(mysql_query("SELECT * FROM rb_identitas_sekolah ORDER BY id_identitas_sekolah DESC LIMIT 1"));
-$logo_path = !empty($identitas['logo']) ? "../logo/" . $identitas['logo'] : "logo.png";
+$logo_path = !empty($identitas['logo']) ? "../images/logo/" . $identitas['logo'] : "logo.png";
 ?>
 <html>
 <head>

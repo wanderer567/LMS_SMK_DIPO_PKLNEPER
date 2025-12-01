@@ -25,7 +25,7 @@ if (!isset($_GET['act']) || $_GET['act'] == '') {
             $logo_update = ", logo = '$logo_name'";
         }
 
-        mysql_query("UPDATE rb_identitas_sekolah SET 
+        $query = "UPDATE rb_identitas_sekolah SET 
                 nama_sekolah   = '$_POST[a]',
                 npsn = '$_POST[b]',
                 nss = '$_POST[c]',
@@ -39,9 +39,17 @@ if (!isset($_GET['act']) || $_GET['act'] == '') {
                 website = '$_POST[k]',
                 email = '$_POST[l]' 
                 $logo_update 
-                WHERE id_identitas_sekolah='$_POST[id]'");
+                WHERE id_identitas_sekolah='$_POST[id]'";
 
-        echo "<script>document.location='index.php?view=identitas';</script>";
+        $result = mysql_query($query);
+
+        if (!$result) {
+            echo "<div style='color:red; font-weight:bold;'>
+                    MySQL ERROR: " . mysql_error() . "
+                  </div>";
+        } else {
+            echo "<script>document.location='index.php?view=identitas';</script>";
+        }
     }
 
     $edit = mysql_query("SELECT * FROM rb_identitas_sekolah ORDER BY id_identitas_sekolah DESC LIMIT 1");
@@ -77,9 +85,20 @@ if (!isset($_GET['act']) || $_GET['act'] == '') {
 
                 <tr>
                   <th>Logo Sekolah</th>
-                  <td>
+                  <td>";
+
+    // PREVIEW LOGO SEBELUM UPLOAD
+    if (!empty($s['logo'])) {
+        echo "
+            <div style='margin-bottom:15px;'>
+              <label>Logo saat ini:</label><br>
+              <img src='../images/logo/$s[logo]' height='90' 
+                   style='border:1px solid #ccc; padding:5px; background:#fff'>
+            </div>";
+    }
+
+    echo "
                     <input type='file' class='form-control' name='logo' accept='image/*'>
-                    " . (!empty($s['logo']) ? "<div style='margin-top:10px'><img src='../images/logo/$s[logo]' height='50' style='border:1px solid #ddd; padding:5px'></div>" : "") . "
                   </td>
                 </tr>
 

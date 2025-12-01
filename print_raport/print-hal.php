@@ -35,8 +35,9 @@ $logo_path = !empty($identitas['logo']) ? "../images/logo/" . $identitas['logo']
         NIS / NISN<br>
         <h3 style='border:1px solid #000; width:82%; padding:3px'><?php echo "$s[nipd] / $s[nisn]"; ?></h3><br><br><br><br><br><br>
 
-        <p style='font-size:32px; font-weight:bold;'>YAYASAN WAKAF ISLAM DIPONEGORO
-             <br style='font-size:22px; font-weight:bold;'><?php echo strtoupper($identitas['nama_sekolah']); ?></p>  
+        <p style='font-size:28px; font-weight:bold;'>YAYASAN WAKAF ISLAM DIPONEGORO
+             <br style='font-size:20px; font-weight:bold;'><?php echo strtoupper($identitas['nama_sekolah']); ?></p> 
+             <p style='font-size:12; font-style: italic;'>Alamat : <?php echo $identitas['alamat_sekolah']; ?></p>
     </center>
 </body>
 </html>

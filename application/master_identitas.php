@@ -1,5 +1,27 @@
 <?php if ($_GET[act]==''){
     if (isset($_POST[update])){
+        // Handle logo upload
+        $logo_name = '';
+        if (!empty($_FILES['logo']['name'])) {
+            $logo_name = $_FILES['logo']['name'];
+            $logo_tmp = $_FILES['logo']['tmp_name'];
+            $logo_ext = strtolower(pathinfo($logo_name, PATHINFO_EXTENSION));
+            $allowed_ext = array('jpg', 'jpeg', 'png');
+            
+            if (in_array($logo_ext, $allowed_ext)) {
+                $upload_dir = '../logo/';
+                if (!is_dir($upload_dir)) {
+                    mkdir($upload_dir, 0777, true);
+                }
+                move_uploaded_file($logo_tmp, $upload_dir . $logo_name);
+            }
+        }
+        
+        $logo_update = '';
+        if (!empty($logo_name)) {
+            $logo_update = ", logo = '$logo_name'";
+        }
+        
         mysql_query("UPDATE rb_identitas_sekolah SET nama_sekolah   = '$_POST[a]',
                                          npsn = '$_POST[b]',
                                          nss = '$_POST[c]',
@@ -11,7 +33,7 @@
                                          kabupaten_kota = '$_POST[i]',
                                          provinsi = '$_POST[j]',
                                          website = '$_POST[k]',
-                                         email = '$_POST[l]' where id_identitas_sekolah='$_POST[id]'");
+                                         email = '$_POST[l]'$logo_update where id_identitas_sekolah='$_POST[id]'");
       echo "<script>document.location='index.php?view=identitas';</script>";
     }
     $edit = mysql_query("SELECT * FROM rb_identitas_sekolah ORDER BY id_identitas_sekolah DESC LIMIT 1");
@@ -39,9 +61,9 @@
                     <tr><th scope='row'>Provinsi</th>                     <td><input type='text' class='form-control' name='j' value='$s[provinsi]'></td></tr>
                     <tr><th scope='row'>Website</th>                      <td><input type='text' class='form-control' name='k' value='$s[website]'></td></tr>
                     <tr><th scope='row'>Email</th>                        <td><input type='text' class='form-control' name='l' value='$s[email]'></td></tr>
-                  </tbody>
-                  </table>
-                </div>
+                    <tr><th scope='row'>Logo Sekolah</th>                  <td>
+                        <input type='file' class='form-control' name='logo' accept='image/*'>
+                        ".(!empty($s['logo']) ? "<div style='margin-top:10px'><img src='../images/logo/$s[logo]' height='50' style='border:1px solid #ddd; padding:5px'></div>"
               </div>
               <div class='box-footer'>
                     <button type='submit' name='update' class='btn btn-info'>Update</button>

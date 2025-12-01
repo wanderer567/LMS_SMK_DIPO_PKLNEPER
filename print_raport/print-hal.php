@@ -46,6 +46,7 @@ $logo_path = !empty($identitas['logo']) ? "../images/logo/" . $identitas['logo']
         </div>
     </div>
 
+    <center>
         <p style='font-size:28px; font-weight:bold;'>YAYASAN WAKAF ISLAM DIPONEGORO
             <br style='font-size:20px; font-weight:bold;'><?php echo strtoupper($identitas['nama_sekolah']); ?>
             <br>

@@ -1,8 +1,8 @@
-<?php 
+<?php
 session_start();
 error_reporting(0);
-include "../config/koneksi.php"; 
-include "../config/fungsi_indotgl.php"; 
+include "../config/koneksi.php";
+include "../config/fungsi_indotgl.php";
 $s = mysql_fetch_array(mysql_query("SELECT * FROM rb_siswa where nisn='$_GET[id]'"));
 
 // Ambil data identitas sekolah
@@ -10,21 +10,23 @@ $identitas = mysql_fetch_array(mysql_query("SELECT * FROM rb_identitas_sekolah O
 $logo_path = !empty($identitas['logo']) ? "../images/logo/" . $identitas['logo'] : "logo.png";
 ?>
 <html>
+
 <head>
-<title>Cover Raport Siswa</title>
-<script>
+    <title>Cover Raport Siswa</title>
+    <script>
         function handlePrint() {
             // Membuka dialog cetak
             window.print();
-            
+
             // Setelah dialog cetak ditutup, kembali ke halaman sebelumnya
             setTimeout(() => {
                 window.close();
             }, 500); // Tambahkan sedikit jeda untuk memastikan dialog selesai ditutup
         }
     </script>
-<link rel="stylesheet" href="../bootstrap/css/printer.css">
+    <link rel="stylesheet" href="../bootstrap/css/printer.css">
 </head>
+
 <body onload="handlePrint()">
     <h1 align=center>LAPORAN <br>HASIL BELAJAR PESERTA DIDIK <br> SEKOLAH MENENGAH KEJURUAN (SMK)</h1>
     <center>
@@ -36,8 +38,11 @@ $logo_path = !empty($identitas['logo']) ? "../images/logo/" . $identitas['logo']
         <h3 style='border:1px solid #000; width:82%; padding:3px'><?php echo "$s[nipd] / $s[nisn]"; ?></h3><br><br><br><br><br><br>
 
         <p style='font-size:28px; font-weight:bold;'>YAYASAN WAKAF ISLAM DIPONEGORO
-             <br style='font-size:20px; font-weight:bold;'><?php echo strtoupper($identitas['nama_sekolah']); ?></p> 
-             <p style='font-size:12; font-style: italic;'>Alamat : <?php echo $identitas['alamat_sekolah']; ?></p>
+            <br style='font-size:20px; font-weight:bold;'><?php echo strtoupper($identitas['nama_sekolah']); ?>
+            <br style='font-size:12px; font-weight:bold;'>
+            Alamat : <?php echo $identitas['alamat_sekolah']; ?>
+        </p>
     </center>
 </body>
+
 </html>

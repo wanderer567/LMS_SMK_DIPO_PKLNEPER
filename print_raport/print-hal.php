@@ -27,15 +27,24 @@ $logo_path = !empty($identitas['logo']) ? "../images/logo/" . $identitas['logo']
     <link rel="stylesheet" href="../bootstrap/css/printer.css">
 </head>
 
-<body onload="handlePrint()">
-    <h1 align=center>LAPORAN <br>HASIL BELAJAR PESERTA DIDIK <br> SEKOLAH MENENGAH KEJURUAN (SMK)</h1>
-    <center>
-        <img width='170px' src='<?php echo $logo_path; ?>'><br><br><br><br><br><br><br><br>
-        Nama Siswa :<br>
-        <h3 style='border:1px solid #000; width:82%; padding:6px'><?php echo $s['nama']; ?></h3><br><br>
+<body onload="handlePrint()" style="margin: 0; padding: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+    <h1 align=center style="margin-top: 0;">LAPORAN <br>HASIL BELAJAR PESERTA DIDIK <br> SEKOLAH MENENGAH KEJURUAN (SMK)</h1>
+    
+    <div style="text-align: center; margin: 20px 0;">
+        <img width='170px' src='<?php echo $logo_path; ?>' style="display: block; margin: 0 auto;">
+    </div>
+    
+    <div style="text-align: center; margin: 30px 0;">
+        <div style="margin-bottom: 20px;">
+            <span style="font-size: 16px; display: block; margin-bottom: 5px;">Nama Siswa :</span>
+            <h3 style='border:1px solid #000; width:400px; padding:10px; margin: 0 auto;'><?php echo $s['nama']; ?></h3>
+        </div>
 
-        NIS / NISN<br>
-        <h3 style='border:1px solid #000; width:82%; padding:3px'><?php echo "$s[nipd] / $s[nisn]"; ?></h3><br><br><br><br><br><br>
+        <div>
+            <span style="font-size: 16px; display: block; margin-bottom: 5px;">NIS / NISN</span>
+            <h3 style='border:1px solid #000; width:400px; padding:8px; margin: 0 auto;'><?php echo "$s[nipd] / $s[nisn]"; ?></h3>
+        </div>
+    </div>
 
         <p style='font-size:28px; font-weight:bold;'>YAYASAN WAKAF ISLAM DIPONEGORO
             <br style='font-size:20px; font-weight:bold;'><?php echo strtoupper($identitas['nama_sekolah']); ?>

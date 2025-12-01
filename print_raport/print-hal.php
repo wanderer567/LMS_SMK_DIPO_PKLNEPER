@@ -41,7 +41,7 @@ $logo_path = !empty($identitas['logo']) ? "../images/logo/" . $identitas['logo']
             <br style='font-size:20px; font-weight:bold;'><?php echo strtoupper($identitas['nama_sekolah']); ?>
             <br style='font-size:11px; font-style: italic;'>
             Alamat : <?php echo $identitas['alamat_sekolah']; ?> Telp . <?php echo $identitas['no_telpon']; ?>
-            <br>
+            <br style="font-size:11px; font-weight:normal; font-style: italic;">
             Kecamatan : <?php echo $identitas['kecamatan']; ?> Kabupaten : <?php echo $identitas['kabupaten']; ?> Kodepos : <?php echo $identitas['kodepos']; ?> Email : <?php echo $identitas['email']; ?>
         </p>
     </center>

@@ -26,6 +26,7 @@ if (!isset($_GET['act']) || $_GET['act'] == '') {
             echo "Directory exists: " . (is_dir($upload_dir) ? 'YES' : 'NO') . "<br>";
             echo "Writable: " . (is_writable($upload_dir) ? 'YES' : 'NO') . "<br>";
             echo "</div>";
+            exit;
 
             if (!is_dir($upload_dir)) {
                 echo "<div style='background:#e3f2fd; padding:10px; margin:10px 0; border:1px solid #2196f3'>";

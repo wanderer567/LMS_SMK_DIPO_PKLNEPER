@@ -53,11 +53,9 @@ $frt = mysql_fetch_array(mysql_query("SELECT * FROM rb_header_print ORDER BY id_
       continue;
     }
 
-    if ($s[fase] == 'F' && strtolower($k['nama_kelompok_mata_pelajaran']) == 'muatan lokal') {
-
-      continue;
-
-    }
+    // if ($s[fase] == 'F' && strtolower($k['nama_kelompok_mata_pelajaran']) == 'muatan lokal') {
+    //   continue;
+    // }
 
 
 

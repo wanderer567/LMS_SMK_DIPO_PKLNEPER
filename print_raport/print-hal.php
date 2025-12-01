@@ -39,8 +39,10 @@ $logo_path = !empty($identitas['logo']) ? "../images/logo/" . $identitas['logo']
 
         <p style='font-size:28px; font-weight:bold;'>YAYASAN WAKAF ISLAM DIPONEGORO
             <br style='font-size:20px; font-weight:bold;'><?php echo strtoupper($identitas['nama_sekolah']); ?>
-            <br style='font-size:12px; font-weight:bold;'>
-            Alamat : <?php echo $identitas['alamat_sekolah']; ?>
+            <br style='font-size:11px; font-style: italic;'>
+            Alamat : <?php echo $identitas['alamat_sekolah']; ?> Telp . <?php echo $identitas['no_telpon']; ?>
+            <br>
+            Kecamatan : <?php echo $identitas['kecamatan']; ?> Kabupaten : <?php echo $identitas['kabupaten']; ?> Kodepos : <?php echo $identitas['kodepos']; ?> Email : <?php echo $identitas['email']; ?>
         </p>
     </center>
 </body>

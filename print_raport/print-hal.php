@@ -102,7 +102,7 @@ $logo_path = !empty($identitas['logo']) ? "../images/logo/" . $identitas['logo']
             <?= strtoupper($identitas['nama_sekolah']); ?>
         </p>
 
-        <p style="font-size: 14px; font-style: italic; margin-top: 0;">
+        <p style="font-size: 20px; font-style: italic; margin-top: 0;">
             Alamat : <?= $identitas['alamat_sekolah']; ?> Telp. <?= $identitas['no_telpon']; ?> <br>
             <?= $identitas['kecamatan']; ?> - <?= $identitas['kabupaten_kota']; ?> <?= $identitas['kode_pos']; ?> |
             Email : <?= $identitas['email']; ?>

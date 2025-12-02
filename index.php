@@ -53,11 +53,21 @@ if (isset($_SESSION['id'])) {
     }
 
     // Cek guru BK
+    $nip_bk = $_SESSION['id'] + '12';
     $is_bk = mysql_fetch_array(mysql_query("SELECT * FROM rb_guru WHERE nip='$_SESSION[id]' AND id_jenis_ptk=3"));
+
+    // Cek guru BK yang Login sebagai Mapel
+    $bk = mysql_fetch_array(mysql_query("SELECT * FROM rb_guru WHERE nip='$nip' AND id_jenis_ptk=3"));
+
     if ($is_bk) {
       $_SESSION['is_bk'] = true;
       $level = 'Guru BK';
+    } elseif ($bk) {
+      $_SESSION['bk'] = $bk;
     }
+
+    var_dump($_SESSION['bk']);
+    exit;
 
     // ✅ Tambahan: Cek apakah guru adalah wali kelas
     $cek_wali = mysql_query("SELECT * FROM rb_kelas WHERE nip='$_SESSION[id]'");

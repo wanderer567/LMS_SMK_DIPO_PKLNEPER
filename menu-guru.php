@@ -21,27 +21,29 @@
     $query = mysql_query("SELECT * FROM rb_kelompok_pkl WHERE nip_guru_pembimbing='$_SESSION[id]'");
 
     $isPembimbing = mysql_num_rows($query) > 0 ? true : false;
-    $guruMapelIsBk =  $_SESSION['bk'];
 
     if ($isPembimbing) {
       echo "<li>
-                <a href='https://pkl.smki-diponegoro.com/pembimbing/login'>
-                    <i class='fa fa-user'></i> <span>Halaman Pembimbing PKL</span>
-                </a>
-            </li>";
+      <a href='https://pkl.smki-diponegoro.com/pembimbing/login'>
+      <i class='fa fa-user'></i> <span>Halaman Pembimbing PKL</span>
+      </a>
+      </li>";
     }
-    
+
+    $guruMapelIsBk = $_SESSION['bk'];
+    $idGuru = $_SESSION['id'];
+
     if ($guruMapelIsBk) {
-var_dump($guruMapelIsBk, $_SESSION);
-      exit;
       echo "<li>
-                <a href='https://bk.smki-diponegoro.com/bk/login'>
-                    <i class='fa fa-user'></i> <span>Halaman Bimbingan Konseling (BK)</span>
-                </a>
-            </li>";
+            <a href='https://bk.smki-diponegoro.com/bk/login?nip=" . $idGuru . "'>
+                <i class='fa fa-user'></i> <span>Halaman Bimbingan Konseling (BK)</span>
+            </a>
+          </li>";
     }
     ?>
     <?php
+
+
 
     $query = mysql_query("SELECT * 
     FROM rb_pembina_ekstrakulikuler pe
@@ -52,11 +54,11 @@ var_dump($guruMapelIsBk, $_SESSION);
 
     $isPembina = mysql_num_rows($query) > 0 ? true : false;
     // var_dump($isPembina);
-// exit;
-        
+    // exit;
+
     if ($isPembina) {
 
-      echo "<li class='treeview " . ( $_GET['view'] == 'extrakulikuler' ? 'active' : '') . "'>
+      echo "<li class='treeview " . ($_GET['view'] == 'extrakulikuler' ? 'active' : '') . "'>
       <a href='#'><i class='fa fa-user'></i> <span>Menu Pembina Ekskul</span><i class='fa fa-angle-left pull-right'></i></a>
       <ul class='treeview-menu'>
              <li><a href='index.php?view=master_anggota_ekstrakulikuler'><i class='fa fa-circle-o'></i>Master Anggota Ekstrakulikuler</a></li>
@@ -114,7 +116,7 @@ var_dump($guruMapelIsBk, $_SESSION);
       ($_GET['view'] == 'journalguru' || $_GET['view'] == 'soal' || $_GET['view'] == 'raportuts' || $_GET['view'] == 'raportsas' || $_GET['view'] == 'raport')
     ) {
       // $idjr = $mapel['kodejdwl'];
-    
+
       echo "
       <li><a class=' " . ($_GET['view'] === 'raportuts' ? 'active' : '') . "' href='index.php?view=raportuts&act=listsiswa&jdwl={$idjr}&kd={$mapel[kode_pelajaran]}&kode_kelas={$mapel[kode_kelas]}&tahun={$_GET['tahun']}'>Nilai STS</a></li>
       <li><a class= '" . ($_GET['view'] === 'raportsas' ? 'active' : '') . "' href='index.php?view=raportsas&act=listsiswa&jdwl={$idjr}&kd={$mapel[kode_pelajaran]}&kode_kelas={$mapel[kode_kelas]}&tahun={$_GET['tahun']}'>Nilai SAS</a></li>
@@ -125,7 +127,7 @@ var_dump($guruMapelIsBk, $_SESSION);
     echo "</ul>
     </li>";
     // <li><a href='index.php?view=raport&act=listsiswasikap&jdwl={$_GET['id']}&kd={$mapel[kode_pelajaran]}&id={$mapel[kode_kelas]}&tahun={$_GET['tahun']}'>Nilai Raport</a></li>
-    
+
 
     // Menu Guru Piket
     $tampilPiket = mysql_query("SELECT * FROM rb_jadwal_guru_piket a JOIN rb_guru b ON a.nip=b.nip WHERE a.hari = '$hari_ini' AND a.nip = '$_SESSION[id]'");
@@ -145,3 +147,9 @@ var_dump($guruMapelIsBk, $_SESSION);
     ?>
   </ul>
 </section>
+
+<script>
+  // Simpan session ke localStorage
+  localStorage.setItem("bk_status", "<?php echo $_SESSION['bk']; ?>");
+  localStorage.setItem("bk_nip", "<?php echo $_SESSION['id']; ?>");
+</script>

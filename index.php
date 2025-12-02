@@ -57,7 +57,7 @@ if (isset($_SESSION['id'])) {
     $is_bk = mysql_fetch_array(mysql_query("SELECT * FROM rb_guru WHERE nip='$_SESSION[id]' AND id_jenis_ptk=3"));
 
     // Cek guru BK yang Login sebagai Mapel
-    $bk = mysql_fetch_array(mysql_query("SELECT * FROM rb_guru WHERE nip='$nip' AND id_jenis_ptk=3"));
+    $bk = mysql_fetch_array(mysql_query("SELECT * FROM rb_guru WHERE nip='$nip_bk' AND id_jenis_ptk=3"));
 
     if ($is_bk) {
       $_SESSION['is_bk'] = true;

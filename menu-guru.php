@@ -32,7 +32,7 @@
     }
     
     if ($guruMapelIsBk) {
-      var_dump($guruMapelIsBk);
+      var_dump($guruMapelIsBk, $_SESSION['guru']);
       exit;
       echo "<li>
                 <a href='https://bk.smki-diponegoro.com/bk/login'>

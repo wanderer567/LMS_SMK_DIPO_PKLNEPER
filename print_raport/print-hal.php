@@ -25,6 +25,17 @@ $logo_path = !empty($identitas['logo']) ? "../images/logo/" . $identitas['logo']
         }
     </script>
     <link rel="stylesheet" href="../bootstrap/css/printer.css">
+    <style>
+        @media print {
+            @page {
+                margin: 3cm;
+            }
+            body {
+                margin: 0;
+                padding: 0;
+            }
+        }
+    </style>
 </head>
 
 <body onload="handlePrint()" style="margin: 0; padding: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center;">

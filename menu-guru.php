@@ -21,17 +21,22 @@
     $query = mysql_query("SELECT * FROM rb_kelompok_pkl WHERE nip_guru_pembimbing='$_SESSION[id]'");
 
     $isPembimbing = mysql_num_rows($query) > 0 ? true : false;
-
+    $guruMapelIsBk =  $_SESSION['bk'];
 
     if ($isPembimbing) {
-      // var_dump($_SESSION);
-      // exit;
       echo "<li>
-      <a href='https://pkl.smki-diponegoro.com/pembimbing/login'>
-          <i class='fa fa-user'></i> <span>Halaman Pembimbing PKL</span>
-      </a>
-  </li>";
-
+                <a href='https://pkl.smki-diponegoro.com/pembimbing/login'>
+                    <i class='fa fa-user'></i> <span>Halaman Pembimbing PKL</span>
+                </a>
+            </li>";
+    }
+    
+    if ($guruMapelIsBk) {
+      echo "<li>
+                <a href='https://bk.smki-diponegoro.com/bk/login'>
+                    <i class='fa fa-user'></i> <span>Halaman Bimbingan Konseling (BK)</span>
+                </a>
+            </li>";
     }
     ?>
     <?php

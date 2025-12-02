@@ -70,9 +70,6 @@ if (isset($_SESSION['id'])) {
       ];
     }
 
-    var_dump($_SESSION['bk']);
-    exit;
-
 
     // ✅ Tambahan: Cek apakah guru adalah wali kelas
     $cek_wali = mysql_query("SELECT * FROM rb_kelas WHERE nip='$_SESSION[id]'");

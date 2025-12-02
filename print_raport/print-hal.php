@@ -15,33 +15,27 @@ $logo_path = !empty($identitas['logo']) ? "../images/logo/" . $identitas['logo']
 <head>
     <title>Cover Raport Siswa</title>
 
-    <script>
-        function handlePrint() {
-            window.print();
-            setTimeout(() => window.close(), 500);
-        }
-    </script>
-
     <style>
         body {
             margin: 0;
             padding: 0;
-            height: 100vh;
+        }
+
+        /* HEADER naik ke atas */
+        header {
+            text-align: center;
+            margin-top: 0;
+            padding-top: 10px;
+        }
+
+        /* Konten utama tetap center */
+        .content-wrapper {
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
-        }
-
-        header {
-            top: 0;
-            margin-top: 0;
+            min-height: calc(100vh - 150px); /* supaya footer tidak ketiban */
             text-align: center;
-        }
-
-        main {
-            text-align: center;
-            margin: 20px 0;
         }
 
         footer {
@@ -62,32 +56,27 @@ $logo_path = !empty($identitas['logo']) ? "../images/logo/" . $identitas['logo']
                 padding: 0;
             }
 
-            header {
-                margin-top: 0;
-            }
-
             footer {
                 bottom: 0;
-                position: fixed;
-                margin-bottom: 0;
             }
         }
     </style>
 </head>
-<!-- onload="handlePrint()" -->
-<body >
+
+<body>
 
     <!-- HEADER -->
-    <div style="margin-top: 0;">
+    <header>
         <h1>
             LAPORAN <br>
             HASIL BELAJAR PESERTA DIDIK <br>
             SEKOLAH MENENGAH KEJURUAN (SMK)
         </h1>
-    </div>
+    </header>
 
     <!-- KONTEN UTAMA -->
-    <main>
+    <div class="content-wrapper">
+
         <img src="<?php echo $logo_path; ?>" width="170" style="margin:20px 0;">
 
         <div style="margin: 20px 0;">
@@ -103,7 +92,8 @@ $logo_path = !empty($identitas['logo']) ? "../images/logo/" . $identitas['logo']
                 <?= $s['nipd'] . ' / ' . $s['nisn']; ?>
             </h3>
         </div>
-    </main>
+
+    </div>
 
     <!-- FOOTER -->
     <footer>

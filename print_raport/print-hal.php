@@ -45,11 +45,9 @@ $logo_path = !empty($identitas['logo']) ? "../images/logo/" . $identitas['logo']
         body {
             margin: 0;
             padding: 0;
-            height: 100vh;
+            min-height: 100vh;
             display: flex;
             flex-direction: column;
-            justify-content: center;
-            align-items: center;
             text-align: center;
         }
 

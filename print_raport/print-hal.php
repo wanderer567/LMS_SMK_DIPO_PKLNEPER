@@ -21,29 +21,35 @@ $logo_path = !empty($identitas['logo']) ? "../images/logo/" . $identitas['logo']
             padding: 0;
         }
 
-        /* HEADER naik ke atas */
         header {
             text-align: center;
             margin-top: 0;
             padding-top: 10px;
         }
 
-        /* Konten utama tetap center */
         .content-wrapper {
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            min-height: calc(100vh - 150px); /* supaya footer tidak ketiban */
+            min-height: calc(100vh - 150px);
             text-align: center;
         }
 
+        /* FOOTER UTAMA (untuk screen) */
         footer {
             text-align: center;
-            position: fixed;
-            bottom: 0;
             width: 100%;
             margin-bottom: 0;
+        }
+
+        /* FOOTER PRINT (khusus saat print) */
+        .footer-print {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            text-align: center;
+            width: 100%;
         }
 
         @media print {
@@ -56,8 +62,14 @@ $logo_path = !empty($identitas['logo']) ? "../images/logo/" . $identitas['logo']
                 padding: 0;
             }
 
+            /* SEMBUNYIKAN FOOTER SCREEN */
             footer {
-                bottom: 0;
+                display: none !important;
+            }
+
+            /* TAMPILKAN FOOTER KHUSUS PRINT */
+            .footer-print {
+                display: block !important;
             }
         }
     </style>
@@ -65,7 +77,6 @@ $logo_path = !empty($identitas['logo']) ? "../images/logo/" . $identitas['logo']
 
 <body>
 
-    <!-- HEADER -->
     <header>
         <h1>
             LAPORAN <br>
@@ -74,9 +85,7 @@ $logo_path = !empty($identitas['logo']) ? "../images/logo/" . $identitas['logo']
         </h1>
     </header>
 
-    <!-- KONTEN UTAMA -->
     <div class="content-wrapper">
-
         <img src="<?php echo $logo_path; ?>" width="170" style="margin:20px 0;">
 
         <div style="margin: 20px 0;">
@@ -92,10 +101,9 @@ $logo_path = !empty($identitas['logo']) ? "../images/logo/" . $identitas['logo']
                 <?= $s['nipd'] . ' / ' . $s['nisn']; ?>
             </h3>
         </div>
-
     </div>
 
-    <!-- FOOTER -->
+    <!-- FOOTER UNTUK SCREEN -->
     <footer>
         <p style="font-size: 20px; font-weight: bold; margin-bottom: 5px;">
             YAYASAN WAKAF ISLAM DIPONEGORO <br>
@@ -108,6 +116,20 @@ $logo_path = !empty($identitas['logo']) ? "../images/logo/" . $identitas['logo']
             Email : <?= $identitas['email']; ?>
         </p>
     </footer>
+
+    <!-- FOOTER KHUSUS PRINT -->
+    <div class="footer-print">
+        <p style="font-size: 20px; font-weight: bold; margin-bottom: 5px;">
+            YAYASAN WAKAF ISLAM DIPONEGORO <br>
+            <?= strtoupper($identitas['nama_sekolah']); ?>
+        </p>
+
+        <p style="font-size: 20px; font-style: italic; margin-top: 0;">
+            Alamat : <?= $identitas['alamat_sekolah']; ?> Telp. <?= $identitas['no_telpon']; ?> <br>
+            <?= $identitas['kecamatan']; ?> - <?= $identitas['kabupaten_kota']; ?> <?= $identitas['kode_pos']; ?> |
+            Email : <?= $identitas['email']; ?>
+        </p>
+    </div>
 
 </body>
 

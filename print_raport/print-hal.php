@@ -60,8 +60,8 @@ $logo_path = !empty($identitas['logo']) ? "../images/logo/" . $identitas['logo']
         }
     </style>
 </head>
-
-<body onload="handlePrint()">
+<!-- onload="handlePrint()" -->
+<body >
 
     <!-- Header Judul -->
     <h1 style="margin-top: 0;">

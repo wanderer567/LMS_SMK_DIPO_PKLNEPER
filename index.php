@@ -22,7 +22,6 @@ if (isset($_SESSION['id'])) {
     $nama = $iden['nama_lengkap'];
     $level = 'Kepala Sekolah';
     $foto = (trim($gu['foto']) == '') ? 'foto_siswa/no-image.jpg' : 'foto_pegawai/' . $gu['foto'];
-
   } elseif ($_SESSION['level'] == 'guru') {
     $iden = mysql_fetch_array(mysql_query("SELECT * FROM rb_guru WHERE nip='$_SESSION[id]'"));
     $nama = $iden['nama_guru'];
@@ -62,13 +61,18 @@ if (isset($_SESSION['id'])) {
     if ($is_bk) {
       $_SESSION['is_bk'] = true;
       $level = 'Guru BK';
-      $_SESSION['bk'] = $bk;
+      $_SESSION['bk'] = [
+        'nip' => $bk['nip']
+      ];
     } elseif ($bk) {
-      $_SESSION['bk'] = $bk;
+      $_SESSION['bk'] = [
+        'nip' => $bk['nip']
+      ];
     }
 
     var_dump($_SESSION['bk']);
     exit;
+
 
     // ✅ Tambahan: Cek apakah guru adalah wali kelas
     $cek_wali = mysql_query("SELECT * FROM rb_kelas WHERE nip='$_SESSION[id]'");
@@ -81,25 +85,18 @@ if (isset($_SESSION['id'])) {
       unset($_SESSION['walikelas']);
       unset($_SESSION['kode_kelas_wali']); // ✅ pastikan juga unset jika bukan wali
     }
-
-
-
   } elseif ($_SESSION['is_kurikulum'] == true) {
     // Jika guru juga kurikulum, kita bisa beri label tambahan
     $iden = mysql_fetch_array(mysql_query("SELECT * FROM rb_guru WHERE nip='$_SESSION[id]' AND id_jenis_ptk=6"));
     $nama = $iden['nama_guru'];
     $level = 'Guru / Waka Kurikulum'; // Gabungkan role guru dan kurikulum
     $foto = (trim($iden['foto']) == '') ? 'foto_siswa/no-image.jpg' : 'foto_pegawai/' . $iden['foto'];
-
   } elseif ($_SESSION['is_kesiswaan'] == true) {
     // Jika guru juga kesiswaan, kita bisa beri label tambahan
     $iden = mysql_fetch_array(mysql_query("SELECT * FROM rb_guru WHERE nip='$_SESSION[id]' AND id_jenis_ptk=6"));
     $nama = $iden['nama_guru'];
     $level = 'Waka kesiswaan'; // Gabungkan role guru dan kurikulum
     $foto = (trim($iden['foto']) == '') ? 'foto_siswa/no-image.jpg' : 'foto_pegawai/' . $iden['foto'];
-
-
-
   } elseif ($_SESSION['is_penjamin_mutu'] == true) {
 
     // Jika guru juga kesiswaan, kita bisa beri label tambahan
@@ -116,7 +113,6 @@ if (isset($_SESSION['id'])) {
     $nama = $iden['nama_guru'];
     $level = 'Guru BK'; // Gabungkan role guru dan kurikulum
     $foto = (trim($iden['foto']) == '') ? 'foto_siswa/no-image.jpg' : 'foto_pegawai/' . $iden['foto'];
-
   } elseif ($_SESSION['level'] == 'siswa') {
     $iden = mysql_fetch_array(mysql_query("SELECT * FROM rb_siswa where nisn='$_SESSION[id]' AND status_siswa='Aktif'"));
     $nama = $iden['nama'];
@@ -126,7 +122,7 @@ if (isset($_SESSION['id'])) {
 
   // Ambil data kurikulum aktif
   $kurikulum = mysql_fetch_array(mysql_query("SELECT * FROM rb_kurikulum WHERE status_kurikulum='Ya'"));
-  ?>
+?>
 
 
   <html>
@@ -207,7 +203,7 @@ if (isset($_SESSION['id'])) {
           // Jika guru juga merangkap kurikulum, tampilkan menu kurikulum
           if (isset($_SESSION['is_kurikulum']) && $_SESSION['is_kurikulum'] == true) {
             include "menu-kurikulum.php"; // Menu untuk Waka Kurikulum
-      
+
           } elseif (isset($_SESSION['is_kesiswaan']) && $_SESSION['is_kesiswaan'] == true) {
             include "menu-kesiswaan.php";
           } elseif (isset($_SESSION['is_penjamin_mutu']) && $_SESSION['is_penjamin_mutu'] == true) {
@@ -371,7 +367,7 @@ if (isset($_SESSION['id'])) {
             if ($_SESSION['level'] == 'admin') {
               // Fungsi untuk validasi session admin
               // cek_session_admin();
-        
+
               // Render halaman untuk admin atau kurikulum
               echo "<div class='row'>";
               include "application/master_nilai.php";
@@ -406,7 +402,6 @@ if (isset($_SESSION['id'])) {
               include "application/master_jadwalpelajaran.php";
               echo "</div>";
             } else {
-
             }
             // } elseif ($_GET[view] == 'jadwalpelajaran') {
             //   cek_session_guru();
@@ -746,7 +741,7 @@ if (isset($_SESSION['id'])) {
     <script src="dist/js/app.min.js"></script>
 
     <script>
-      $(function () {
+      $(function() {
         $("#example1").DataTable();
         $('#example2').DataTable({
           "paging": true,
@@ -909,7 +904,7 @@ if (isset($_SESSION['id'])) {
 
   </html>
 
-  <?php
+<?php
 } else {
   include "login.php";
 }

@@ -34,6 +34,7 @@ $logo_path = !empty($identitas['logo']) ? "../images/logo/" . $identitas['logo']
         }
 
         header {
+            top: 0;
             margin-top: 0;
             text-align: center;
         }

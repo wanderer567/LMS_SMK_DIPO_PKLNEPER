@@ -25,9 +25,10 @@ $logo_path = !empty($identitas['logo']) ? "../images/logo/" . $identitas['logo']
         }
     </script>
     <link rel="stylesheet" href="../bootstrap/css/printer.css">
+   
 </head>
 
-<body onload="handlePrint()" style="margin: 0; padding: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center;">
+<body onload="handlePrint()" style="margin: 0; padding: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center;">
     <h1 align=center style="margin-top: 0;">LAPORAN <br>HASIL BELAJAR PESERTA DIDIK <br> SEKOLAH MENENGAH KEJURUAN (SMK)</h1>
     
     <div style="text-align: center; margin: 20px 0;">

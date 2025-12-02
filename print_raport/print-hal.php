@@ -116,21 +116,6 @@ $logo_path = !empty($identitas['logo']) ? "../images/logo/" . $identitas['logo']
             Email : <?= $identitas['email']; ?>
         </p>
     </footer>
-
-    <!-- FOOTER KHUSUS PRINT -->
-    <div class="footer-print">
-        <p style="font-size: 20px; font-weight: bold; margin-bottom: 5px;">
-            YAYASAN WAKAF ISLAM DIPONEGORO <br>
-            <?= strtoupper($identitas['nama_sekolah']); ?>
-        </p>
-
-        <p style="font-size: 20px; font-style: italic; margin-top: 0;">
-            Alamat : <?= $identitas['alamat_sekolah']; ?> Telp. <?= $identitas['no_telpon']; ?> <br>
-            <?= $identitas['kecamatan']; ?> - <?= $identitas['kabupaten_kota']; ?> <?= $identitas['kode_pos']; ?> |
-            Email : <?= $identitas['email']; ?>
-        </p>
-    </div>
-
 </body>
 
 </html>

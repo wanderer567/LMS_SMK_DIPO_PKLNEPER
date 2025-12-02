@@ -78,13 +78,13 @@ $logo_path = !empty($identitas['logo']) ? "../images/logo/" . $identitas['logo']
 <body >
 
     <!-- HEADER -->
-    <header>
+    <div style="margin-top: 0;">
         <h1>
             LAPORAN <br>
             HASIL BELAJAR PESERTA DIDIK <br>
             SEKOLAH MENENGAH KEJURUAN (SMK)
         </h1>
-    </header>
+    </div>
 
     <!-- KONTEN UTAMA -->
     <main>

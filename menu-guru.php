@@ -32,6 +32,7 @@
     }
     
     if ($guruMapelIsBk) {
+      var_dump($guruMapelIsBk);
       echo "<li>
                 <a href='https://bk.smki-diponegoro.com/bk/login'>
                     <i class='fa fa-user'></i> <span>Halaman Bimbingan Konseling (BK)</span>

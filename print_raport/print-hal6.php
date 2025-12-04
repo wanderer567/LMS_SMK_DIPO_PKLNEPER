@@ -48,14 +48,18 @@ echo "<b>C. Ektrakulikuler</b>
           </tr>";
 
           $extra = mysql_query("SELECT * FROM rb_nilai_extrakulikuler where id_tahun_akademik='$_GET[tahun]' AND nisn='$_GET[id]' AND kode_kelas='$_GET[kelas]'");
-          $no = 1;
-          while ($ex = mysql_fetch_array($extra)){
-            echo "<tr>
-                    <td>$no</td>
-                    <td>$ex[kegiatan]</td>
-                    <td align='center'>$ex[deskripsi]</td>
-                  </tr>";
-              $no++;
+          if (mysql_num_rows($extra) > 0) {
+            $no = 1;
+            while ($ex = mysql_fetch_array($extra)){
+              echo "<tr>
+                      <td>$no</td>
+                      <td>$ex[kegiatan]</td>
+                      <td align='center'>$ex[deskripsi]</td>
+                    </tr>";
+                $no++;
+            }
+          } else {
+            echo "<tr><td colspan='3' align='center'>-</td></tr>";
           }
       echo "</table>";
 

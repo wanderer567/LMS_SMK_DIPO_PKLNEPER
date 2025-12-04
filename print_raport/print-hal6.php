@@ -59,7 +59,11 @@ echo "<b>C. Ektrakulikuler</b>
                 $no++;
             }
           } else {
-            echo "<tr><td colspan='3' align='center'>-</td></tr>";
+            echo "<tr>
+            <td  align='center'>-</td>
+            <td  align='center'>-</td>
+            <td  align='center'>-</td>
+            </tr>";
           }
       echo "</table>";
 

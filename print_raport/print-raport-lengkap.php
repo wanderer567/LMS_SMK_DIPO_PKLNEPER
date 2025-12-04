@@ -7,6 +7,7 @@ include "../config/fungsi_indotgl.php";
 $s = mysql_fetch_array(mysql_query("SELECT * FROM rb_siswa where nisn='$_GET[id]'"));
 $identitas = mysql_fetch_array(mysql_query("SELECT * FROM rb_identitas_sekolah ORDER BY id_identitas_sekolah DESC LIMIT 1"));
 
+$logo_path = !empty($identitas['logo']) ? "../images/logo/" . $identitas['logo'] : "logo.png";
 ?>
 
 <!DOCTYPE html>
@@ -266,15 +267,26 @@ $identitas = mysql_fetch_array(mysql_query("SELECT * FROM rb_identitas_sekolah O
 
   $extra = mysql_query("SELECT * FROM rb_nilai_extrakulikuler where id_tahun_akademik='$_GET[tahun]' AND nisn='$_GET[id]' AND kode_kelas='$_GET[kelas]'");
   $no = 1;
-  while ($ex = mysql_fetch_array($extra)) {
+  if (mysql_num_rows($extra) > 0) {
+    $no = 1;
+    while ($ex = mysql_fetch_array($extra)) {
+      echo "<tr>
+                      <td>$no</td>
+                      <td>$ex[kegiatan]</td>
+                      <td align='center'>$ex[deskripsi]</td>
+                    </tr>";
+      $no++;
+    }
+  } else {
     echo "<tr>
-                    <td>$no</td>
-                    <td>$ex[kegiatan]</td>
-                    <td align='center'>$ex[deskripsi]</td>
-                  </tr>";
-    $no++;
+            <td  align='center'>-</td>
+            <td  align='center'>-</td>
+            <td  align='center'>-</td>
+            </tr>";
   }
   echo "</table>";
+
+
 
   // echo "<b>D. Prestasi</b>
   //       <table id='tablemodul1' width=100% border=1>

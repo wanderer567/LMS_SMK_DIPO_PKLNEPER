@@ -35,46 +35,49 @@ $identitas = mysql_fetch_array(mysql_query("SELECT * FROM rb_identitas_sekolah O
 <body onload="handlePrint()">
 
   <!-- Cover -->
-  <header>
-    <h1>
+  <!-- Cover -->
+  <header style="text-align:center; margin-top:30px;">
+    <h1 style="margin:0; padding:0; line-height:1.4;">
       LAPORAN <br>
       HASIL BELAJAR PESERTA DIDIK <br>
       SEKOLAH MENENGAH KEJURUAN (SMK)
     </h1>
   </header>
 
-  <div class="content-wrapper">
+  <div style="display:flex; flex-direction:column; justify-content:center; align-items:center; min-height:60vh; text-align:center;">
+
     <img src="<?php echo $logo_path; ?>" width="170" style="margin:20px 0;">
 
-    <div style="margin: 20px 0;">
-      <span style="font-size: 16px; display: block;">Nama Siswa :</span>
+    <div style="margin:20px 0;">
+      <span style="font-size:16px; display:block;">Nama Siswa :</span>
       <h3 style="border:1px solid #000; width:400px; padding:10px; margin:10px auto;">
         <?= $s['nama']; ?>
       </h3>
     </div>
 
     <div>
-      <span style="font-size: 16px; display: block;">NIS / NISN :</span>
+      <span style="font-size:16px; display:block;">NIS / NISN :</span>
       <h3 style="border:1px solid #000; width:400px; padding:8px; margin:10px auto;">
         <?= $s['nipd'] . ' / ' . $s['nisn']; ?>
       </h3>
     </div>
   </div>
 
-  <footer>
-    <p style="font-size: 20px; font-weight: bold; margin-bottom: 5px;">
+  <footer style="text-align:center; margin-top:40px; font-size:18px;">
+    <p style="font-size:20px; font-weight:bold; margin-bottom:5px; line-height:1.4;">
       YAYASAN WAKAF ISLAM DIPONEGORO <br>
       <?= strtoupper($identitas['nama_sekolah']); ?>
     </p>
 
-    <p style="font-style: italic; font-size: 18px; margin-top: 0;">
+    <p style="font-style:italic; font-size:18px; margin-top:0; line-height:1.4;">
       Alamat : <?= $identitas['alamat_sekolah']; ?> Telp. <?= $identitas['no_telpon']; ?> <br>
       <?= $identitas['kecamatan']; ?> - <?= $identitas['kabupaten_kota']; ?> <?= $identitas['kode_pos']; ?> |
       Email : <?= $identitas['email']; ?>
     </p>
-  </footer>F
+  </footer>
 
   <div class="page-break"></div>
+
 
   <!-- Halaman 1 -->
   <h1 align=center>RAPORT <br>SEKOLAH MENENGAH KEJURUAN <br> (SMK)</h1><br>

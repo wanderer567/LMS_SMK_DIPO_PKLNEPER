@@ -1,7 +1,20 @@
 <?php
-// Aktifkan log error
+// Set folder log ke root project
+$logFolder = $_SERVER['DOCUMENT_ROOT'] . '/log';
+
+// Kalau folder belum ada → buat
+if (!file_exists($logFolder)) {
+    mkdir($logFolder, 0777, true);
+}
+
+// File log
+$logFile = $logFolder . '/export_sas.log';
+
+// Aktifkan error log
 ini_set('log_errors', 1);
-ini_set('error_log', __DIR__ . '/log_export.txt');
+ini_set('error_log', $logFile);
+
+// Tambah log
 error_log("=== EXPORT STARTED ===");
 
 // Cek parameter
@@ -18,7 +31,6 @@ require_once 'config/koneksi.php';
 $kode_kelas = $_GET['kode_kelas'];
 $kodejdwl   = $_GET['kodejdwl'];
 
-// Log GET
 error_log("GET: kodejdwl=$kodejdwl, kode_kelas=$kode_kelas");
 
 // Query siswa
@@ -29,7 +41,6 @@ if (!$result) {
     error_log("MySQL ERROR: " . mysql_error());
 }
 
-// Buat Excel
 $objPHPExcel = new PHPExcel();
 $sheet = $objPHPExcel->setActiveSheetIndex(0);
 
@@ -41,6 +52,7 @@ $sheet->setCellValue('D1', 'Nilai SAS');
 $sheet->setCellValue('E1', 'Deskripsi_tertinggi');
 $sheet->setCellValue('F1', 'Deskripsi_terendah');
 
+// Isi data
 $row = 2;
 while ($data = mysql_fetch_assoc($result)) {
     $sheet->setCellValue('A' . $row, $kodejdwl);
@@ -49,11 +61,12 @@ while ($data = mysql_fetch_assoc($result)) {
     $row++;
 }
 
-// Bersihkan buffer output
+// Bersihkan buffer
 while (ob_get_level()) {
     ob_end_clean();
 }
 
+// Nama file
 if (!isset($_GET['kelas'])) {
     error_log("Warning: parameter 'kelas' tidak ditemukan");
     $nama_kelas = "KELAS_TIDAK_DITEMUKAN";
@@ -62,7 +75,6 @@ if (!isset($_GET['kelas'])) {
 }
 
 $filename = 'format_nilai_STS_' . $nama_kelas;
-
 error_log("Mengirim file: $filename.xlsx");
 
 // Header download
@@ -70,7 +82,7 @@ header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetm
 header("Content-Disposition: attachment; filename=\"$filename.xlsx\"");
 header('Cache-Control: max-age=0');
 
-// Tulis file
+// Tulis Excel
 $objWriter = PHPExcel_IOFactory::createWriter($objPHPExcel, 'Excel2007');
 $objWriter->save('php://output');
 

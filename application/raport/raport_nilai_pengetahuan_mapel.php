@@ -41,7 +41,7 @@ if (isset($_POST['simpan-pengetahuan'])) {
       var_dump($data_select);
       echo "</pre>";
 
-      exit; // STOP di sini agar kamu bisa lihat hasilnya
+      // exit; // STOP di sini agar kamu bisa lihat hasilnya
       // -----------------------------------------------
 
       if ($data_select) {

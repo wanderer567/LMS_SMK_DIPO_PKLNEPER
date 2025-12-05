@@ -64,7 +64,7 @@ if (isset($_POST['simpan-pengetahuan'])) {
         // DEBUG UPDATE QUERY
         echo "<h3>DEBUG UPDATE QUERY:</h3>";
         echo "<pre>$update_query</pre>";
-        exit;
+        // exit;
 
         $result = mysql_query($update_query);
         if (!$result) {

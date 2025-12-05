@@ -67,7 +67,7 @@ if (isset($_POST['simpan-pengetahuan'])) {
     }
 
     if ($error) {
-        echo "<script>alert('Data gagal disimpan, pastikan semua field yang wajib diisi sudah lengkap.'); window.history.back();</script>";
+        echo "<script>alert('Data sudah disimpan sebagian, pastikan semua input yang wajib diisi sudah lengkap.'); window.history.back();</script>";
         exit;
     } else {
         echo "<script>document.location='index.php?view=raport&act=listsiswa&jdwl=$kode_jdwl&id=" . mysql_real_escape_string($_GET['id']) . "&tahun=" . mysql_real_escape_string($_GET['tahun']) . "';</script>";

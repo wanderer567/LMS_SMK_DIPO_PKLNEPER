@@ -143,7 +143,7 @@ echo "<div class='col-md-12'>
                               $bobotSAS    = mysql_fetch_array(mysql_query("SELECT * FROM rb_bobot_raport WHERE id=3"));
                               
                               // --- Buka form sekali saja ---
-                              echo "<form action='index.php?view=raport&act=listsiswa&jdwl=".$_GET['jdwl']."&kd=".$_GET['kd']."&id=".$_GET['id']."&tahun=".$_GET['tahun']."' method='POST'>
+                              echo "<form action='index.php?view=raport&act=siswa&jdwl=".$_GET['jdwl']."&kd=".$_GET['kd']."&id=".$_GET['id']."&tahun=".$_GET['tahun']."' method='POST'>
                                       <tbody>";
                               
                               while ($r = mysql_fetch_array($tampil)) {

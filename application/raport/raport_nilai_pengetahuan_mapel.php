@@ -198,10 +198,10 @@ echo "<div class='col-md-12'>
                                           <input type='hidden' name='status' value='$name'>
                               
                                           <td align=center><input type='number' value='".(!empty($nilaiUH['nilai']) ? $nilaiUH['nilai'] : '')."' style='width:35px; text-align:center; padding:0px' disabled>
-                                          <input type='hidden' name='nilai_uh".$no."' value='".(!empty($nilaiUH['nilai']) ? $nilaiUH['nilai'] : '')."'></td>
+                                          <input type='hidden' name='nilai_uh".$no."' value='".(!empty($nilaiUH['nilai']) ? $nilaiUH['nilai'] : 0)."'></td>
                               
                                           <td align=center><input type='number' value='".(!empty($nilaiSTS['angka_pengetahuan']) ? $nilaiSTS['angka_pengetahuan'] : '')."' style='width:35px; text-align:center; padding:0px' disabled>
-                                          <input type='hidden' name='sts".$no."' value='".(!empty($nilaiSTS['angka_pengetahuan']) ? $nilaiSTS['angka_pengetahuan'] : '')."'></td>
+                                          <input type='hidden' name='sts".$no."' value='".(!empty($nilaiSTS['angka_pengetahuan']) ? $nilaiSTS['angka_pengetahuan'] : 0)."'></td>
                                           
                                           <td align=center><input type='number' value='".(!empty($nilaiSAS['nilai']) ? $nilaiSAS['nilai'] : '')."' style='width:35px; text-align:center; padding:0px' disabled>
                                           <input type='hidden' name='sas".$no."' value='".(!empty($nilaiSAS['nilai']) ? $nilaiSAS['nilai'] : 0)."'></td>
@@ -210,7 +210,7 @@ echo "<div class='col-md-12'>
                                           <input type='hidden' name='nilai_akhir".$no."' value='".round($nilaiAkhir,2)."'></td>
                               
                                           <td align=center><input type='number' value='".(!empty($nilaiUH['nilai_tertinggi']) ? $nilaiUH['nilai_tertinggi'] : '')."' style='width:35px; text-align:center; background:#e3e3e3; border:1px solid #e3e3e3;' disabled>
-                                          <input type='hidden' name='nilai_tertinggi".$no."' value='".(!empty($nilaiUH['nilai_tertinggi']) ? $nilaiUH['nilai_tertinggi'] : '')."'></td>
+                                          <input type='hidden' name='nilai_tertinggi".$no."' value='".(!empty($nilaiUH['nilai_tertinggi']) ? $nilaiUH['nilai_tertinggi'] : 0)."'></td>
                               
                                           <td align=center><input type='text' name='deskripsi_tertinggi".$no."' value='".(!empty($nilaiSAS['deskripsi']) ? $nilaiSAS['deskripsi'] : '')."' style='width:100%; padding:0px'></td>
                               

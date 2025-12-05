@@ -74,7 +74,12 @@ if (isset($_POST['simpan-pengetahuan'])) {
 
         $result = mysql_query($insert_query);
         if (!$result) {
-          echo "<script>alert('Data gagal disimpan');</script>";
+          echo "<script>
+          alert('Data gagal disimpan');
+          alert('Data gagal disimpan');
+          window.history.back();
+          </script>";
+
         }
       }
     }

@@ -33,14 +33,19 @@ if (isset($_POST['simpan-pengetahuan'])) {
       $query = mysql_query("SELECT * FROM rb_nilai_pengetahuan 
                           WHERE kodejdwl='$kode_jdwl' AND nisn='$nisn'");
 
-      // Ambil data hasil SELECT
-      $data = mysql_fetch_array($query);
+      // DEBUG isi data dari SELECT
+      $data_select = mysql_fetch_assoc($query);
 
-      // Ambil ID dari database jika ada
-      $id_pengetahuan_db = isset($data['id_nilai_pengetahuan']) ? $data['id_nilai_pengetahuan'] : null;
+      echo "<h3>DEBUG SELECT untuk NISN: $nisn</h3>";
+      echo "<pre>";
+      var_dump($data_select);
+      echo "</pre>";
 
-      if ($id_pengetahuan_db) {
-        // UPDATE data
+      exit; // STOP di sini agar kamu bisa lihat hasilnya
+      // -----------------------------------------------
+
+      if ($data_select) {
+        // Update data yang ada
         $update_query = "UPDATE rb_nilai_pengetahuan 
                          SET nilai_ulangan_harian='$nilai_uh', 
                              nilai_sts='$sts', 
@@ -52,16 +57,21 @@ if (isset($_POST['simpan-pengetahuan'])) {
                              deskripsi_terendah='$deskripsi_terendah', 
                              user_akses='$user_akses', 
                              waktu='$waktu'
-                         WHERE id_nilai_pengetahuan='$id_pengetahuan_db'";
+                         WHERE id_nilai_pengetahuan = '" . $data_select['id_nilai_pengetahuan'] . "'
+                         AND kodejdwl='$kode_jdwl'
+                         AND nisn='$nisn'";
+
+        // DEBUG UPDATE QUERY
+        echo "<h3>DEBUG UPDATE QUERY:</h3>";
+        echo "<pre>$update_query</pre>";
+        exit;
 
         $result = mysql_query($update_query);
-
         if (!$result) {
           die('Query Error update: ' . mysql_error() . '<br>Query: ' . htmlspecialchars($update_query));
         }
       } else {
-
-        // INSERT data baru
+        // Insert data baru
         $insert_query = "INSERT INTO rb_nilai_pengetahuan 
                          (kodejdwl, nisn, nilai_ulangan_harian, nilai_sts, nilai_sas, nilai_akhir, 
                           nilai_tertinggi, nilai_terendah, deskripsi_tertinggi, deskripsi_terendah, 
@@ -80,8 +90,12 @@ if (isset($_POST['simpan-pengetahuan'])) {
                           '$user_akses', 
                           '$waktu')";
 
-        $result = mysql_query($insert_query);
+        // DEBUG INSERT
+        echo "<h3>DEBUG INSERT QUERY:</h3>";
+        echo "<pre>$insert_query</pre>";
+        exit;
 
+        $result = mysql_query($insert_query);
         if (!$result) {
           die('Query Error insert: ' . mysql_error() . '<br>Query: ' . htmlspecialchars($insert_query));
         }

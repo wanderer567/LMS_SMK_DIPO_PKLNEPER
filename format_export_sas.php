@@ -1,12 +1,12 @@
 <?php
-error_reporting(E_ALL);
-ini_set('display_errors', 1);
+ob_clean(); // hapus output buffer
+error_reporting(0); // jangan tampilkan warning/error apapun
 
 require_once 'Classes/xlsxwriter.class.php';
 require_once 'config/koneksi.php';
 
 if (!isset($_GET['kodejdwl']) || !isset($_GET['kode_kelas']) || !isset($_GET['kelas'])) {
-    die("Parameter GET tidak lengkap!");
+    exit("Parameter tidak lengkap");
 }
 
 $kode_kelas = mysql_real_escape_string($_GET['kode_kelas']);
@@ -14,10 +14,10 @@ $kodejdwl   = mysql_real_escape_string($_GET['kodejdwl']);
 $kelas      = mysql_real_escape_string($_GET['kelas']);
 
 $query = mysql_query("SELECT * FROM rb_siswa WHERE kode_kelas='$kode_kelas' ORDER BY nama ASC");
-if (!$query) die(mysql_error());
 
-$rows = [];
-$rows[] = ['kodejdwl','NISN','Nama','Nilai SAS','Deskripsi Tertinggi','Deskripsi Terendah'];
+$rows = [
+    ['kodejdwl','NISN','Nama','Nilai SAS','Deskripsi Tertinggi','Deskripsi Terendah']
+];
 
 while ($d = mysql_fetch_assoc($query)) {
     $rows[] = [
@@ -32,10 +32,11 @@ while ($d = mysql_fetch_assoc($query)) {
 
 $filename = "format_nilai_STS_" . str_replace(' ', '_', $kelas) . ".xlsx";
 
-$writer = new XLSXWriter();
-$writer->writeSheet($rows, 'Data');
-
 header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
 header("Content-Disposition: attachment; filename=\"$filename\"");
+header('Cache-Control: max-age=0');
+
+$writer = new XLSXWriter();
+$writer->writeSheet($rows, 'Data');
 $writer->writeToStdOut();
 exit;

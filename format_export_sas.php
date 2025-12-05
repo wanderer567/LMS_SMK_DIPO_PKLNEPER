@@ -1,41 +1,42 @@
 <?php
-// Aktifkan error untuk debugging
 error_reporting(E_ALL);
 ini_set('display_errors', 1);
 
+require_once 'Classes/SimpleXLSXGen.php';
+require_once 'config/koneksi.php';
+
 // Cek parameter
 if (!isset($_GET['kodejdwl']) || !isset($_GET['kode_kelas'])) {
-    echo "Parameter kurang! (kodejdwl / kode_kelas)";
+    echo "Parameter kurang!";
     exit;
 }
-
-require_once 'Classes/PHPExcel.php';
-require_once 'config/koneksi.php'; // koneksi ke MySQL
 
 $kode_kelas = $_GET['kode_kelas'];
 $kodejdwl   = $_GET['kodejdwl'];
 
-// Ambil data siswa dari database
-$query = "SELECT * FROM rb_siswa WHERE kode_kelas = '$kode_kelas' ORDER BY nama ASC";
-$result = mysql_query($query);
+// Ambil data siswa
+$query = mysql_query("SELECT * FROM rb_siswa WHERE kode_kelas='$kode_kelas' ORDER BY nama ASC");
 
-if (!$result) {
-    die("MYSQL ERROR: " . mysql_error());
+// Siapkan data array untuk Excel
+$data = [];
+$data[] = ['kodejdwl','NISN','Nama','Nilai SAS', 'Deskripsi Tertinggi','Deskripsi Terendah']; // Header
+
+while ($d = mysql_fetch_assoc($query)) {
+    $data[] = [
+        $kodejdwl,
+        $d['nisn'],
+        $d['nama'],
+        '',
+        '',
+        ''
+    ];
 }
 
-// Debug: tampilkan jumlah data
-echo "<h3>DEBUG MODE - Tidak Mengunduh File Excel</h3>";
-echo "<p>Kode Kelas: $kode_kelas</p>";
-echo "<p>Kode Jadwal: $kodejdwl</p>";
-echo "<p>Jumlah siswa: " . mysql_num_rows($result) . "</p>";
-echo "<hr>";
+// Nama file
+$nama_kelas = isset($_GET['kelas']) ? str_replace(' ', '_', $_GET['kelas']) : 'KELAS';
+$filename = "format_nilai_STS_$nama_kelas.xlsx";
 
-// Debug: tampilkan data siswa
-while ($data = mysql_fetch_assoc($result)) {
-    echo $data['nisn'] . " - " . $data['nama'] . "<br>";
-}
-
-echo "<hr>";
-echo "Jika ini tampil normal, berarti masalah terjadi pada bagian EXPORT EXCEL (header/output).";
-
+// Generate & download Excel
+$xlsx = SimpleXLSXGen::fromArray($data);
+$xlsx->downloadAs($filename);
 exit;

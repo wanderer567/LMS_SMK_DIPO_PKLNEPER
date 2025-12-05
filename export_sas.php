@@ -1,58 +1,64 @@
 <?php
-if (!isset($_GET['kodejdwl']) || !isset($_GET['kode_kelas'])) {
+if (!isset($_GET['kodejdwl']) || !isset($_GET['kode_kelas']) || !isset($_GET['kelas'])) {
     echo "<script>document.location='index.php';</script>";
     exit;
 }
-require_once 'Classes/PHPExcel.php';
+
+require_once 'Classes/xlsxwriter.class.php';
 include "config/koneksi.php";
 cek_session_guru();
 
-$kode_kelas = $_GET['kode_kelas'];
-$kodejdwl = $_GET['kodejdwl'];
-// $nama_kelas = ;
+$kode_kelas = mysql_real_escape_string($_GET['kode_kelas']);
+$kodejdwl   = mysql_real_escape_string($_GET['kodejdwl']);
+$kelas      = mysql_real_escape_string($_GET['kelas']);
 
-
-
-// Ambil data siswa dari database
-$query = "SELECT * FROM rb_nilai_sas sa LEFT JOIN rb_siswa si ON sa.nisn= si.nisn WHERE sa.kodejdwl = '$kodejdwl' ORDER BY si.nama ASC";
+$query = "SELECT * FROM rb_nilai_sas sa 
+          LEFT JOIN rb_siswa si ON sa.nisn=si.nisn 
+          WHERE sa.kodejdwl = '$kodejdwl'
+          ORDER BY si.nama ASC";
 $result = mysql_query($query);
 
-// Buat objek PHPExcel
-$objPHPExcel = new PHPExcel();
-$sheet = $objPHPExcel->setActiveSheetIndex(0);
+// Siapkan XLSX
+$writer = new XLSXWriter();
+$writer->setAuthor('Sistem Akademik');
 
 // Header kolom
-$sheet->setCellValue('A1', 'kodejdwl');
-$sheet->setCellValue('B1', 'NISN');
-$sheet->setCellValue('C1', 'Nama');
-$sheet->setCellValue('D1', 'Nilai SAS');
-$sheet->setCellValue('E1', 'Deskripsi_tertinggi');
-$sheet->setCellValue('F1', 'Deskripsi_terendah');
+$header = [
+    'kodejdwl'            => 'string',
+    'NISN'                => 'string',
+    'Nama'                => 'string',
+    'Nilai SAS'           => 'string',
+    'Deskripsi Tertinggi' => 'string',
+    'Deskripsi Terendah'  => 'string'
+];
 
-// Tulis data ke baris berikutnya
-$row = 2;
+$writer->writeSheetHeader('Data', $header);
+
+// Isi data
 while ($data = mysql_fetch_assoc($result)) {
-    $sheet->setCellValue('A' . $row, $kodejdwl);
-    $sheet->setCellValue('B' . $row, $data['nisn']);
-    $sheet->setCellValue('C' . $row, $data['nama']);
-    $sheet->setCellValue('D' . $row, $data['nilai']);
-    $sheet->setCellValue('E' . $row, $data['deskripsi']);
-    $sheet->setCellValue('F' . $row, $data['deskripsi_terendah']);
-    $row++;
+    $writer->writeSheetRow('Data', [
+        $kodejdwl,
+        $data['nisn'],
+        $data['nama'],
+        $data['nilai'],
+        $data['deskripsi'],
+        $data['deskripsi_terendah']
+    ]);
 }
+
+// Nama file
+$nama_kelas = str_replace(' ', '_', $kelas);
+$filename = "nilai_sas_" . $nama_kelas . ".xlsx";
 
 // Bersihkan buffer
 while (ob_get_level()) {
     ob_end_clean();
 }
-$nama_kelas = str_replace(' ', '_', $_GET['kelas']);
-$filename = 'nilai_sas_' . $nama_kelas;
 
-// Download file Excel
+// Header download
 header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
-header('Content-Disposition: attachment;filename=' . $filename . '.xlsx');
+header("Content-Disposition: attachment; filename=\"$filename\"");
 header('Cache-Control: max-age=0');
 
-$objWriter = PHPExcel_IOFactory::createWriter($objPHPExcel, 'Excel2007');
-$objWriter->save('php://output');
+$writer->writeToStdOut();
 exit;

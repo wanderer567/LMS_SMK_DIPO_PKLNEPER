@@ -16,6 +16,35 @@ $jumls = mysql_num_rows(
   $waktu = date('Y-m-d H:i:s');
 
   for ($ia = 1; $ia <= $jumls; $ia++) {
+
+    $id_pengetahuan = isset($_POST['id' . $ia]) ? mysql_real_escape_string($_POST['id' . $ia]) : '';
+$nisn = isset($_POST['nisn' . $ia]) ? mysql_real_escape_string($_POST['nisn' . $ia]) : '';
+$nilai_uh = isset($_POST['nilai_uh' . $ia]) ? mysql_real_escape_string($_POST['nilai_uh' . $ia]) : 0;
+$sts = isset($_POST['sts' . $ia]) ? mysql_real_escape_string($_POST['sts' . $ia]) : 0;
+$sas = isset($_POST['sas' . $ia]) ? mysql_real_escape_string($_POST['sas' . $ia]) : 0;
+$nilai_akhir = isset($_POST['nilai_akhir' . $ia]) ? mysql_real_escape_string($_POST['nilai_akhir' . $ia]) : 0;
+$nilai_tertinggi = isset($_POST['nilai_tertinggi' . $ia]) ? mysql_real_escape_string($_POST['nilai_tertinggi' . $ia]) : 0;
+$nilai_terendah = isset($_POST['nilai_terendah' . $ia]) ? mysql_real_escape_string($_POST['nilai_terendah' . $ia]) : 0;
+$deskripsi_tertinggi = isset($_POST['deskripsi_tertinggi' . $ia]) ? mysql_real_escape_string($_POST['deskripsi_tertinggi' . $ia]) : '';
+$deskripsi_terendah = isset($_POST['deskripsi_terendah' . $ia]) ? mysql_real_escape_string($_POST['deskripsi_terendah' . $ia]) : '';
+
+// Debug data
+echo "<pre>";
+var_dump([
+    'id_pengetahuan' => $id_pengetahuan,
+    'nisn' => $nisn,
+    'nilai_uh' => $nilai_uh,
+    'sts' => $sts,
+    'sas' => $sas,
+    'nilai_akhir' => $nilai_akhir,
+    'nilai_tertinggi' => $nilai_tertinggi,
+    'nilai_terendah' => $nilai_terendah,
+    'deskripsi_tertinggi' => $deskripsi_tertinggi,
+    'deskripsi_terendah' => $deskripsi_terendah
+]);
+die();
+
+
     // Ambil semua data untuk siswa ke-$ia
     $id_pengetahuan = isset($_POST['id' . $ia]) ? mysql_real_escape_string($_POST['id' . $ia]) : '';
     $nisn = isset($_POST['nisn' . $ia]) ? mysql_real_escape_string($_POST['nisn' . $ia]) : '';

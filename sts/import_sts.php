@@ -7,7 +7,7 @@ if (!isset($_GET['kodejdwl']) || !isset($_GET['kode_kelas'])) {
     exit;
 }
 
-require_once 'Classes/SimpleXLSX.php';
+require_once '../Classes/SimpleXLSX.php';
 include 'config/koneksi.php'; // koneksi MySQL
 
 if ($_FILES['excel_file']['error'] === 0) {

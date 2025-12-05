@@ -30,6 +30,9 @@ $jumls = mysql_num_rows(
     if (!empty($nisn)) {
       // Cek apakah data sudah ada
       $query = mysql_query("SELECT * FROM rb_nilai_pengetahuan WHERE kodejdwl='$kode_jdwl' AND nisn='$nisn'");
+      var_dump($query);
+      exit;
+
 
       if (mysql_num_rows($query) > 0) {
         // Update data yang ada
@@ -43,9 +46,9 @@ $jumls = mysql_num_rows(
                                  deskripsi_tertinggi='$deskripsi_tertinggi', 
                                  deskripsi_terendah='$deskripsi_terendah', 
                                  user_akses='$user_akses', 
-                                 waktu='$waktu' 
-                             WHERE id_nilai_pengetahuan = '$id_pengetahuan' 
-                             AND kodejdwl='$kode_jdwl' 
+                                 waktu='$waktu'
+                             WHERE id_nilai_pengetahuan = '$id_pengetahuan'
+                             AND kodejdwl='$kode_jdwl'
                              AND nisn='$nisn'";
 
         $result = mysql_query($update_query);

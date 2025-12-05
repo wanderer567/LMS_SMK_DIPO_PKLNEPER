@@ -5,65 +5,62 @@ ini_set('display_errors', 1);
 ini_set('log_errors', 1);
 ini_set('error_log', __DIR__ . '/excel_error.log');
 
-if (!isset($_GET['kodejdwl']) || !isset($_GET['kode_kelas'])) {
+if (!isset($_GET['kodejdwl']) || !isset($_GET['kode_kelas']) || !isset($_GET['kelas'])) {
     echo "<script>document.location='index.php';</script>";
     exit;
 }
 
-require_once '../Classes/PHPExcel.php';
-require_once '../config/koneksi.php';
+require_once '../Classes/xlsxwriter.class.php';
+include '../config/koneksi.php';
 
 $kode_kelas = mysql_real_escape_string($_GET['kode_kelas']);
 $kodejdwl   = mysql_real_escape_string($_GET['kodejdwl']);
+$kelas      = mysql_real_escape_string($_GET['kelas']);
 
 // Ambil data siswa
 $query  = "SELECT * FROM rb_siswa WHERE kode_kelas = '$kode_kelas' ORDER BY nama ASC";
 $result = mysql_query($query);
-
 if (!$result) {
     die("Query gagal: " . mysql_error());
 }
 
-// Buat file Excel
-$objPHPExcel = new PHPExcel();
-$sheet = $objPHPExcel->setActiveSheetIndex(0);
+// Buat XLSXWriter
+$writer = new XLSXWriter();
+$writer->setAuthor('Sistem Akademik');
 
 // Header kolom
-$sheet->setCellValue('A1', 'kodejdwl');
-$sheet->setCellValue('B1', 'NISN');
-$sheet->setCellValue('C1', 'Nama');
-$sheet->setCellValue('D1', 'Nilai STS');
-$sheet->setCellValue('E1', 'Deskripsi');
+$header = [
+    'kodejdwl' => 'string',
+    'NISN'     => 'string',
+    'Nama'     => 'string',
+    'Nilai STS'=> 'string',
+    'Deskripsi'=> 'string'
+];
+$writer->writeSheetHeader('Data', $header);
 
-// Isi data siswa
-$row = 2;
+// Isi data
 while ($data = mysql_fetch_assoc($result)) {
-    $sheet->setCellValue('A' . $row, $kodejdwl);
-    $sheet->setCellValue('B' . $row, $data['nisn']);
-    $sheet->setCellValue('C' . $row, $data['nama']);
-    $row++;
+    $writer->writeSheetRow('Data', [
+        $kodejdwl,
+        $data['nisn'],
+        $data['nama'],
+        '',
+        ''
+    ]);
 }
 
 // Bersihkan output buffer
 while (ob_get_level()) { ob_end_clean(); }
 
 // Nama file
-$nama_kelas = isset($_GET['kelas']) ? str_replace(' ', '_', $_GET['kelas']) : 'KELAS';
-$filename   = 'format_nilai_STS_' . $nama_kelas . '.xls';
+$nama_kelas = str_replace(' ', '_', $kelas);
+$filename = "format_nilai_STS_" . $nama_kelas . ".xlsx";
 
 // Header download
-header('Content-Type: application/vnd.ms-excel');
-header('Content-Disposition: attachment; filename="' . $filename . '"');
+header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+header("Content-Disposition: attachment; filename=\"$filename\"");
 header('Cache-Control: max-age=0');
 
-// Generate file Excel5
-$objWriter = PHPExcel_IOFactory::createWriter($objPHPExcel, 'Excel5');
-
-try {
-    $objWriter->save('php://output');
-} catch (Exception $e) {
-    error_log("PHPExcel ERROR: " . $e->getMessage());
-    echo "Gagal membuat file Excel. Lihat excel_error.log";
-}
-
+// Output file
+$writer->writeToStdOut();
 exit;

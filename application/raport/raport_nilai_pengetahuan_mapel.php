@@ -215,7 +215,7 @@ echo "<div class='col-md-12'>
                                           <td align=center><input type='text' name='deskripsi_tertinggi".$no."' value='".(!empty($nilaiSAS['deskripsi']) ? $nilaiSAS['deskripsi'] : '')."' style='width:100%; padding:0px'></td>
                               
                                           <td align=center><input type='number' value='".(!empty($nilaiUH['nilai_terendah']) ? $nilaiUH['nilai_terendah'] : '')."' style='width:35px; background:#e3e3e3; text-align:center; border:1px solid #e3e3e3;' disabled>
-                                          <input type='hidden' name='nilai_terendah".$no."' value='".(!empty($nilaiUH['nilai_terendah']) ? $nilaiUH['nilai_terendah'] : '')."'></td>
+                                          <input type='hidden' name='nilai_terendah".$no."' value='".(!empty($nilaiUH['nilai_terendah']) ? $nilaiUH['nilai_terendah'] : 0)."'></td>
                               
                                           <td align=center><input type='text' name='deskripsi_terendah".$no."' value='".(!empty($nilaiSAS['deskripsi_terendah']) ? $nilaiSAS['deskripsi_terendah'] : '')."' style='width:100%; padding:0px'></td>
                                         </tr>";

@@ -2,31 +2,25 @@
 error_reporting(E_ALL);
 ini_set('display_errors', 1);
 
-require_once 'Classes/SimpleXLSXGen.php';
+require_once 'Classes/xlsxwriter.class.php';
 require_once 'config/koneksi.php';
 
-// Cek parameter
 if (!isset($_GET['kodejdwl']) || !isset($_GET['kode_kelas']) || !isset($_GET['kelas'])) {
-    die("Parameter GET tidak lengkap. Pastikan URL berisi: ?kodejdwl=xx&kode_kelas=xx&kelas=xx");
+    die("Parameter GET tidak lengkap!");
 }
 
 $kode_kelas = mysql_real_escape_string($_GET['kode_kelas']);
 $kodejdwl   = mysql_real_escape_string($_GET['kodejdwl']);
 $kelas      = mysql_real_escape_string($_GET['kelas']);
 
-// Ambil data siswa
 $query = mysql_query("SELECT * FROM rb_siswa WHERE kode_kelas='$kode_kelas' ORDER BY nama ASC");
+if (!$query) die(mysql_error());
 
-if (!$query) {
-    die("MySQL Error: " . mysql_error());
-}
-
-// Siapkan data array untuk Excel
-$data = [];
-$data[] = ['kodejdwl', 'NISN', 'Nama', 'Nilai SAS', 'Deskripsi Tertinggi', 'Deskripsi Terendah'];
+$rows = [];
+$rows[] = ['kodejdwl','NISN','Nama','Nilai SAS','Deskripsi Tertinggi','Deskripsi Terendah'];
 
 while ($d = mysql_fetch_assoc($query)) {
-    $data[] = [
+    $rows[] = [
         $kodejdwl,
         $d['nisn'],
         $d['nama'],
@@ -36,12 +30,12 @@ while ($d = mysql_fetch_assoc($query)) {
     ];
 }
 
-// Nama file
-$nama_kelas = str_replace(' ', '_', $kelas);
-$filename = "format_nilai_STS_$nama_kelas.xlsx";
+$filename = "format_nilai_STS_" . str_replace(' ', '_', $kelas) . ".xlsx";
 
-// Generate & download Excel
-$xlsx = SimpleXLSXGen::fromArray($data);
-$xlsx->downloadAs($filename);
+$writer = new XLSXWriter();
+$writer->writeSheet($rows, 'Data');
+
+header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+header("Content-Disposition: attachment; filename=\"$filename\"");
+$writer->writeToStdOut();
 exit;
-?>

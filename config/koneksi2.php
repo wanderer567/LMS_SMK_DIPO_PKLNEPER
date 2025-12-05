@@ -37,7 +37,7 @@ function cek_walikelas(){
 
                 // Jika parameter kd tidak cocok dengan kode_kelas, tendang
                 if ($kd != '' && $kd != $data['kode_kelas']) {
-                        echo "<script>alert('Akses ditolak!'); document.location='index.php';</script>";
+                        echo "<script>alert('Akses ditolak111!'); document.location='index.php';</script>";
                         exit;
                 }
         } else {
@@ -65,7 +65,7 @@ function cek_session_adminkhusus(){
         }
 
         // Selain itu, tendang
-        echo "<script>alert('Akses ditolak!'); document.location='index.php';</script>";
+        echo "<script>alert('Akses ditolak222!'); document.location='index.php';</script>";
         exit;
 }
 

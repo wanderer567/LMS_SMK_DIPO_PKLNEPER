@@ -1,3 +1,5 @@
+
+
 <?php
 if (isset($_POST['simpan-pengetahuan'])) {
   // Koneksi database harus sudah dibuat sebelumnya

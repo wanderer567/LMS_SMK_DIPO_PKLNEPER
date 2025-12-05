@@ -1,21 +1,35 @@
 <?php
+// Aktifkan log error
+ini_set('log_errors', 1);
+ini_set('error_log', __DIR__ . '/log_export.txt');
+error_log("=== EXPORT STARTED ===");
+
+// Cek parameter
 if (!isset($_GET['kodejdwl']) || !isset($_GET['kode_kelas'])) {
+    error_log("Parameter tidak lengkap");
     echo "<script>document.location='index.php';</script>";
     exit;
 }
+
 require_once 'Classes/PHPExcel.php';
-require_once 'config/koneksi.php'; // koneksi ke MySQL
-// cek_session_guru();
+require_once 'config/koneksi.php';
 
+// Ambil parameter
 $kode_kelas = $_GET['kode_kelas'];
-$kodejdwl = $_GET['kodejdwl'];
+$kodejdwl   = $_GET['kodejdwl'];
 
+// Log GET
+error_log("GET: kodejdwl=$kodejdwl, kode_kelas=$kode_kelas");
 
-// Ambil data siswa dari database
+// Query siswa
 $query = "SELECT * FROM rb_siswa WHERE kode_kelas = '$kode_kelas' ORDER BY nama ASC";
 $result = mysql_query($query);
 
-// Buat objek PHPExcel
+if (!$result) {
+    error_log("MySQL ERROR: " . mysql_error());
+}
+
+// Buat Excel
 $objPHPExcel = new PHPExcel();
 $sheet = $objPHPExcel->setActiveSheetIndex(0);
 
@@ -27,7 +41,6 @@ $sheet->setCellValue('D1', 'Nilai SAS');
 $sheet->setCellValue('E1', 'Deskripsi_tertinggi');
 $sheet->setCellValue('F1', 'Deskripsi_terendah');
 
-// Tulis data ke baris berikutnya
 $row = 2;
 while ($data = mysql_fetch_assoc($result)) {
     $sheet->setCellValue('A' . $row, $kodejdwl);
@@ -36,18 +49,29 @@ while ($data = mysql_fetch_assoc($result)) {
     $row++;
 }
 
-// Bersihkan buffer
+// Bersihkan buffer output
 while (ob_get_level()) {
     ob_end_clean();
 }
 
-$nama_kelas = str_replace(' ', '_', $_GET['kelas']);
+if (!isset($_GET['kelas'])) {
+    error_log("Warning: parameter 'kelas' tidak ditemukan");
+    $nama_kelas = "KELAS_TIDAK_DITEMUKAN";
+} else {
+    $nama_kelas = str_replace(' ', '_', $_GET['kelas']);
+}
+
 $filename = 'format_nilai_STS_' . $nama_kelas;
-// Download file Excel
+
+error_log("Mengirim file: $filename.xlsx");
+
+// Header download
 header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
-header('Content-Disposition: attachment;filename=' . $filename . '.xlsx');
+header("Content-Disposition: attachment; filename=\"$filename.xlsx\"");
 header('Cache-Control: max-age=0');
 
+// Tulis file
 $objWriter = PHPExcel_IOFactory::createWriter($objPHPExcel, 'Excel2007');
 $objWriter->save('php://output');
+
 exit;

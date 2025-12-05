@@ -17,39 +17,39 @@ $jumls = mysql_num_rows(
 
   for ($ia = 1; $ia <= $jumls; $ia++) {
 
-$debug_data = []; // penampung semua data
+// $debug_data = []; // penampung semua data
 
-for ($ia = 1; $ia <= $jumls; $ia++) {
-    $id_pengetahuan = isset($_POST['id' . $ia]) ? mysql_real_escape_string($_POST['id' . $ia]) : '';
-    $nisn = isset($_POST['nisn' . $ia]) ? mysql_real_escape_string($_POST['nisn' . $ia]) : '';
-    $nilai_uh = isset($_POST['nilai_uh' . $ia]) ? mysql_real_escape_string($_POST['nilai_uh' . $ia]) : 0;
-    $sts = isset($_POST['sts' . $ia]) ? mysql_real_escape_string($_POST['sts' . $ia]) : 0;
-    $sas = isset($_POST['sas' . $ia]) ? mysql_real_escape_string($_POST['sas' . $ia]) : 0;
-    $nilai_akhir = isset($_POST['nilai_akhir' . $ia]) ? mysql_real_escape_string($_POST['nilai_akhir' . $ia]) : 0;
-    $nilai_tertinggi = isset($_POST['nilai_tertinggi' . $ia]) ? mysql_real_escape_string($_POST['nilai_tertinggi' . $ia]) : 0;
-    $nilai_terendah = isset($_POST['nilai_terendah' . $ia]) ? mysql_real_escape_string($_POST['nilai_terendah' . $ia]) : 0;
-    $deskripsi_tertinggi = isset($_POST['deskripsi_tertinggi' . $ia]) ? mysql_real_escape_string($_POST['deskripsi_tertinggi' . $ia]) : '';
-    $deskripsi_terendah = isset($_POST['deskripsi_terendah' . $ia]) ? mysql_real_escape_string($_POST['deskripsi_terendah' . $ia]) : '';
+// for ($ia = 1; $ia <= $jumls; $ia++) {
+//     $id_pengetahuan = isset($_POST['id' . $ia]) ? mysql_real_escape_string($_POST['id' . $ia]) : '';
+//     $nisn = isset($_POST['nisn' . $ia]) ? mysql_real_escape_string($_POST['nisn' . $ia]) : '';
+//     $nilai_uh = isset($_POST['nilai_uh' . $ia]) ? mysql_real_escape_string($_POST['nilai_uh' . $ia]) : 0;
+//     $sts = isset($_POST['sts' . $ia]) ? mysql_real_escape_string($_POST['sts' . $ia]) : 0;
+//     $sas = isset($_POST['sas' . $ia]) ? mysql_real_escape_string($_POST['sas' . $ia]) : 0;
+//     $nilai_akhir = isset($_POST['nilai_akhir' . $ia]) ? mysql_real_escape_string($_POST['nilai_akhir' . $ia]) : 0;
+//     $nilai_tertinggi = isset($_POST['nilai_tertinggi' . $ia]) ? mysql_real_escape_string($_POST['nilai_tertinggi' . $ia]) : 0;
+//     $nilai_terendah = isset($_POST['nilai_terendah' . $ia]) ? mysql_real_escape_string($_POST['nilai_terendah' . $ia]) : 0;
+//     $deskripsi_tertinggi = isset($_POST['deskripsi_tertinggi' . $ia]) ? mysql_real_escape_string($_POST['deskripsi_tertinggi' . $ia]) : '';
+//     $deskripsi_terendah = isset($_POST['deskripsi_terendah' . $ia]) ? mysql_real_escape_string($_POST['deskripsi_terendah' . $ia]) : '';
 
-    // MASUKKAN KE ARRAY    
-    $debug_data[$ia] = [
-        'id_pengetahuan' => $id_pengetahuan,
-        'nisn' => $nisn,
-        'nilai_uh' => $nilai_uh,
-        'sts' => $sts,
-        'sas' => $sas,
-        'nilai_akhir' => $nilai_akhir,
-        'nilai_tertinggi' => $nilai_tertinggi,
-        'nilai_terendah' => $nilai_terendah,
-        'deskripsi_tertinggi' => $deskripsi_tertinggi,
-        'deskripsi_terendah' => $deskripsi_terendah
-    ];
-}
+//     // MASUKKAN KE ARRAY    
+//     $debug_data[$ia] = [
+//         'id_pengetahuan' => $id_pengetahuan,
+//         'nisn' => $nisn,
+//         'nilai_uh' => $nilai_uh,
+//         'sts' => $sts,
+//         'sas' => $sas,
+//         'nilai_akhir' => $nilai_akhir,
+//         'nilai_tertinggi' => $nilai_tertinggi,
+//         'nilai_terendah' => $nilai_terendah,
+//         'deskripsi_tertinggi' => $deskripsi_tertinggi,
+//         'deskripsi_terendah' => $deskripsi_terendah
+//     ];
+// }
 
-// DUMP SEMUA DATA SEKALIGUS
-echo "<pre>";
-var_dump($debug_data);
-die();
+// // DUMP SEMUA DATA SEKALIGUS
+// echo "<pre>";
+// var_dump($debug_data);
+// die();
 
 
     // Ambil semua data untuk siswa ke-$ia

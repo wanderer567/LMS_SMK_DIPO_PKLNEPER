@@ -8,7 +8,7 @@ if (!isset($_GET['kodejdwl']) || !isset($_GET['kode_kelas'])) {
 }
 
 require_once '../Classes/PHPExcel.php'; // pastikan path benar
-include 'config/koneksi.php'; // koneksi MySQL
+include '../config/koneksi.php'; // koneksi MySQL
 
 if (!isset($_FILES['excel_file']) || $_FILES['excel_file']['error'] !== 0) {
     echo "<script>alert('Upload gagal atau file tidak ada.'); history.back();</script>";

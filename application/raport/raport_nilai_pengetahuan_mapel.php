@@ -204,7 +204,7 @@ echo "<div class='col-md-12'>
                                           <input type='hidden' name='sts".$no."' value='".(!empty($nilaiSTS['angka_pengetahuan']) ? $nilaiSTS['angka_pengetahuan'] : '')."'></td>
                                           
                                           <td align=center><input type='number' value='".(!empty($nilaiSAS['nilai']) ? $nilaiSAS['nilai'] : '')."' style='width:35px; text-align:center; padding:0px' disabled>
-                                          <input type='hidden' name='sas".$no."' value='".(!empty($nilaiSAS['nilai']) ? $nilaiSAS['nilai'] : 0')."'></td>
+                                          <input type='hidden' name='sas".$no."' value='".(!empty($nilaiSAS['nilai']) ? $nilaiSAS['nilai'] : 0)."'></td>
                               
                                           <td align=center><input type='number' value='".round($nilaiAkhir,2)."' style='width:35px; border:1px solid #e3e3e3; text-align:center;' disabled>
                                           <input type='hidden' name='nilai_akhir".$no."' value='".round($nilaiAkhir,2)."'></td>

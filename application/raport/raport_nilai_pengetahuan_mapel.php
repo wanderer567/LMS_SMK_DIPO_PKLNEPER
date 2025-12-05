@@ -1,59 +1,39 @@
 <?php
-// Aktifkan error reporting untuk debug (hapus di produksi)
-error_reporting(E_ALL);
-ini_set('display_errors', 1);
-
-// Pastikan session sudah dimulai
-if (session_status() == PHP_SESSION_NONE) {
-    session_start();
-}
-
-// --- PROSES SIMPAN ---
 if (isset($_POST['simpan-pengetahuan'])) {
-    // Ambil dari POST, bukan GET
-    $kelas_id     = isset($_POST['kelas_id']) ? mysql_real_escape_string($_POST['kelas_id']) : '';
-    $kode_jdwl    = isset($_POST['kode_jdwl']) ? mysql_real_escape_string($_POST['kode_jdwl']) : '';
-    $tahun        = isset($_POST['tahun']) ? mysql_real_escape_string($_POST['tahun']) : '';
-    $user_akses   = isset($_SESSION['id']) ? mysql_real_escape_string($_SESSION['id']) : '';
-    $waktu        = date('Y-m-d H:i:s');
+  // Koneksi database harus sudah dibuat sebelumnya
 
-    // Validasi wajib
-    if (empty($kelas_id) || empty($kode_jdwl) || empty($user_akses)) {
-        die("Error: Data wajib (kelas, jadwal, atau user) tidak lengkap.");
-    }
+  $kelas_id = mysql_real_escape_string($_GET['id']);
+$jumls = mysql_num_rows(
+    mysql_query("SELECT * FROM rb_siswa 
+                 WHERE kode_kelas = '$kelas_id' 
+                   AND status_siswa = 'Aktif'")
+);
 
-    // Cari semua field NISN yang dikirim
-    $nisn_keys = array_filter(array_keys($_POST), function($key) {
-        return strpos($key, 'nisn') === 0;
-    });
+  $kode_jdwl = mysql_real_escape_string($_GET['jdwl']);
+  $user_akses = mysql_real_escape_string($_SESSION['id']);
+  $waktu = date('Y-m-d H:i:s');
 
-    foreach ($nisn_keys as $key) {
-        $index = substr($key, 4); // angka setelah 'nisn'
+  for ($ia = 1; $ia <= $jumls; $ia++) {
+    // Ambil semua data untuk siswa ke-$ia
+    $id_pengetahuan = isset($_POST['id' . $ia]) ? mysql_real_escape_string($_POST['id' . $ia]) : '';
+    $nisn = isset($_POST['nisn' . $ia]) ? mysql_real_escape_string($_POST['nisn' . $ia]) : '';
+    $nilai_uh = isset($_POST['nilai_uh' . $ia]) ? mysql_real_escape_string($_POST['nilai_uh' . $ia]) : 0;
+    $sts = isset($_POST['sts' . $ia]) ? mysql_real_escape_string($_POST['sts' . $ia]) : 0;
+    $sas = isset($_POST['sas' . $ia]) ? mysql_real_escape_string($_POST['sas' . $ia]) : 0;
+    $nilai_akhir = isset($_POST['nilai_akhir' . $ia]) ? mysql_real_escape_string($_POST['nilai_akhir' . $ia]) : '';
+    $nilai_tertinggi = isset($_POST['nilai_tertinggi' . $ia]) ? mysql_real_escape_string($_POST['nilai_tertinggi' . $ia]) : '';
+    $nilai_terendah = isset($_POST['nilai_terendah' . $ia]) ? mysql_real_escape_string($_POST['nilai_terendah' . $ia]) : '';
+    $deskripsi_tertinggi = isset($_POST['deskripsi_tertinggi' . $ia]) ? mysql_real_escape_string($_POST['deskripsi_tertinggi' . $ia]) : '';
+    $deskripsi_terendah = isset($_POST['deskripsi_terendah' . $ia]) ? mysql_real_escape_string($_POST['deskripsi_terendah' . $ia]) : '';
 
-        $nisn = trim(mysql_real_escape_string($_POST['nisn' . $index]));
-        if (empty($nisn)) continue;
+    // Pastikan data tidak kosong sebelum diproses
+    if (!empty($nisn)) {
+      // Cek apakah data sudah ada
+      $query = mysql_query("SELECT * FROM rb_nilai_pengetahuan WHERE kodejdwl='$kode_jdwl' AND nisn='$nisn'");
 
-        // Ambil data lain
-        $id_pengetahuan       = isset($_POST['id' . $index]) ? mysql_real_escape_string($_POST['id' . $index]) : '';
-        $nilai_uh             = isset($_POST['nilai_uh' . $index]) ? (float)$_POST['nilai_uh' . $index] : 0;
-        $sts                  = isset($_POST['sts' . $index]) ? (float)$_POST['sts' . $index] : 0;
-        $sas                  = isset($_POST['sas' . $index]) ? (float)$_POST['sas' . $index] : 0;
-        $nilai_akhir          = isset($_POST['nilai_akhir' . $index]) ? (float)$_POST['nilai_akhir' . $index] : 0;
-        $nilai_tertinggi      = isset($_POST['nilai_tertinggi' . $index]) ? (float)$_POST['nilai_tertinggi' . $index] : 0;
-        $nilai_terendah       = isset($_POST['nilai_terendah' . $index]) ? (float)$_POST['nilai_terendah' . $index] : 0;
-        $deskripsi_tertinggi  = isset($_POST['deskripsi_tertinggi' . $index]) ? mysql_real_escape_string($_POST['deskripsi_tertinggi' . $index]) : '';
-        $deskripsi_terendah   = isset($_POST['deskripsi_terendah' . $index]) ? mysql_real_escape_string($_POST['deskripsi_terendah' . $index]) : '';
-
-        // Cek apakah sudah ada
-        $query = mysql_query("SELECT * FROM rb_nilai_pengetahuan 
-                              WHERE kodejdwl='$kode_jdwl' AND nisn='$nisn'");
-        if (!$query) {
-            die('Query error (cek keberadaan): ' . mysql_error());
-        }
-
-        if (mysql_num_rows($query) > 0) {
-            // Update
-            $update_query = "UPDATE rb_nilai_pengetahuan 
+      if (mysql_num_rows($query) > 0) {
+        // Update data yang ada
+        $update_query = "UPDATE rb_nilai_pengetahuan 
                              SET nilai_ulangan_harian='$nilai_uh', 
                                  nilai_sts='$sts', 
                                  nilai_sas='$sas', 
@@ -64,33 +44,47 @@ if (isset($_POST['simpan-pengetahuan'])) {
                                  deskripsi_terendah='$deskripsi_terendah', 
                                  user_akses='$user_akses', 
                                  waktu='$waktu' 
-                             WHERE kodejdwl='$kode_jdwl' AND nisn='$nisn'";
+                             WHERE id_nilai_pengetahuan = '$id_pengetahuan' 
+                             AND kodejdwl='$kode_jdwl' 
+                             AND nisn='$nisn'";
 
-            $result = mysql_query($update_query);
-            if (!$result) {
-                die('Update gagal: ' . mysql_error() . '<br>Query: ' . htmlspecialchars($update_query));
-            }
-        } else {
-            // Insert
-            $insert_query = "INSERT INTO rb_nilai_pengetahuan 
+        $result = mysql_query($update_query);
+        if (!$result) {
+          die('Query Error update: ' . mysql_error() . '<br>Query: ' . htmlspecialchars($update_query));
+        }
+      } else {
+        // Insert data baru
+        $insert_query = "INSERT INTO rb_nilai_pengetahuan 
                              (kodejdwl, nisn, nilai_ulangan_harian, nilai_sts, nilai_sas, nilai_akhir, 
                               nilai_tertinggi, nilai_terendah, deskripsi_tertinggi, deskripsi_terendah, 
                               user_akses, waktu) 
                              VALUES 
-                             ('$kode_jdwl', '$nisn', '$nilai_uh', '$sts', '$sas', '$nilai_akhir',
-                              '$nilai_tertinggi', '$nilai_terendah', '$deskripsi_tertinggi', '$deskripsi_terendah',
-                              '$user_akses', '$waktu')";
+                             ('$kode_jdwl', 
+                              '$nisn', 
+                              '$nilai_uh', 
+                              '$sts', 
+                              '$sas', 
+                              '$nilai_akhir', 
+                              '$nilai_tertinggi', 
+                              '$nilai_terendah', 
+                              '$deskripsi_tertinggi', 
+                              '$deskripsi_terendah', 
+                              '$user_akses', 
+                              '$waktu')";
 
-            $result = mysql_query($insert_query);
-            if (!$result) {
-                die('Insert gagal: ' . mysql_error() . '<br>Query: ' . htmlspecialchars($insert_query));
-            }
+        $result = mysql_query($insert_query);
+        echo $insert_query;
+        var_dump($result);
+        if (!$result) {
+          die('Query Error insert: ' . mysql_error() . '<br>Query: ' . htmlspecialchars($insert_query));
         }
+      }
     }
+  }
 
-    // Redirect
-    echo "<script>document.location='index.php?view=raport&act=listsiswa&jdwl=" . urlencode($kode_jdwl) . "&id=" . urlencode($kelas_id) . "&tahun=" . urlencode($tahun) . "';</script>";
-    exit;
+  // Redirect setelah semua data diproses
+  echo "<script>document.location='index.php?view=raport&act=siswa&jdwl=$kode_jdwl&id=" . mysql_real_escape_string($_GET['id']) . "&tahun=" . mysql_real_escape_string($_GET['tahun']) . "';</script>";
+  exit;
 }
 
 // if ($_POST['status'] == 'Update') {

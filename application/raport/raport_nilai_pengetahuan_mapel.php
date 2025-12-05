@@ -34,12 +34,12 @@ if (isset($_POST['simpan-pengetahuan'])) {
                           WHERE kodejdwl='$kode_jdwl' AND nisn='$nisn'");
 
       // DEBUG isi data dari SELECT
-      // $data_select = mysql_fetch_assoc($query);
+      $data_select = mysql_fetch_assoc($query);
 
-      // echo "<h3>DEBUG SELECT untuk NISN: $nisn</h3>";
-      // echo "<pre>";
-      // var_dump($data_select);
-      // echo "</pre>";
+      echo "<h3>DEBUG SELECT untuk NISN: $nisn</h3>";
+      echo "<pre>";
+      var_dump($data_select);
+      echo "</pre>";
 
       // exit; // STOP di sini agar kamu bisa lihat hasilnya
       // -----------------------------------------------
@@ -61,10 +61,10 @@ if (isset($_POST['simpan-pengetahuan'])) {
                          AND kodejdwl='$kode_jdwl'
                          AND nisn='$nisn'";
 
-        // // DEBUG UPDATE QUERY
-        // echo "<h3>DEBUG UPDATE QUERY:</h3>";
-        // echo "<pre>$update_query</pre>";
-        // // exit;
+        // DEBUG UPDATE QUERY
+        echo "<h3>DEBUG UPDATE QUERY:</h3>";
+        echo "<pre>$update_query</pre>";
+        // exit;
 
         $result = mysql_query($update_query);
         if (!$result) {
@@ -90,10 +90,10 @@ if (isset($_POST['simpan-pengetahuan'])) {
                           '$user_akses', 
                           '$waktu')";
 
-        // // DEBUG INSERT
-        // echo "<h3>DEBUG INSERT QUERY:</h3>";
-        // echo "<pre>$insert_query</pre>";
-        // exit;
+        // DEBUG INSERT
+        echo "<h3>DEBUG INSERT QUERY:</h3>";
+        echo "<pre>$insert_query</pre>";
+        exit;
 
         $result = mysql_query($insert_query);
         if (!$result) {

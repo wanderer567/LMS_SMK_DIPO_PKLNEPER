@@ -17,8 +17,8 @@ $jumls = mysql_num_rows(
     // Ambil semua data untuk siswa ke-$ia
     $id_pengetahuan = isset($_POST['id' . $ia]) ? mysql_real_escape_string($_POST['id' . $ia]) : '';
     $nisn = isset($_POST['nisn' . $ia]) ? mysql_real_escape_string($_POST['nisn' . $ia]) : '';
-    $nilai_uh = isset($_POST['nilai_uh' . $ia]) ? mysql_real_escape_string($_POST['nilai_uh' . $ia]) : '';
-    $sts = isset($_POST['sts' . $ia]) ? mysql_real_escape_string($_POST['sts' . $ia]) : '';
+    $nilai_uh = isset($_POST['nilai_uh' . $ia]) ? mysql_real_escape_string($_POST['nilai_uh' . $ia]) : 0;
+    $sts = isset($_POST['sts' . $ia]) ? mysql_real_escape_string($_POST['sts' . $ia]) : 0;
     $sas = isset($_POST['sas' . $ia]) ? mysql_real_escape_string($_POST['sas' . $ia]) : 0;
     $nilai_akhir = isset($_POST['nilai_akhir' . $ia]) ? mysql_real_escape_string($_POST['nilai_akhir' . $ia]) : '';
     $nilai_tertinggi = isset($_POST['nilai_tertinggi' . $ia]) ? mysql_real_escape_string($_POST['nilai_tertinggi' . $ia]) : '';
@@ -197,25 +197,25 @@ echo "<div class='col-md-12'>
                                           <input type='hidden' name='id".$no."' value='".$nilaiResult['id_nilai_pengetahuan']."'>
                                           <input type='hidden' name='status' value='$name'>
                               
-                                          <td align=center><input type='number' value='".(!empty($nilaiUH['nilai']) ? $nilaiUH['nilai'] : 0)."' style='width:35px; text-align:center; padding:0px' disabled>
-                                          <input type='hidden' name='nilai_uh".$no."' value='".(!empty($nilaiUH['nilai']) ? $nilaiUH['nilai'] : 0)."'></td>
+                                          <td align=center><input type='number' value='".(!empty($nilaiUH['nilai']) ? $nilaiUH['nilai'] : '')."' style='width:35px; text-align:center; padding:0px' disabled>
+                                          <input type='hidden' name='nilai_uh".$no."' value='".(!empty($nilaiUH['nilai']) ? $nilaiUH['nilai'] : '')."'></td>
                               
                                           <td align=center><input type='number' value='".(!empty($nilaiSTS['angka_pengetahuan']) ? $nilaiSTS['angka_pengetahuan'] : '')."' style='width:35px; text-align:center; padding:0px' disabled>
-                                          <input type='hidden' name='sts".$no."' value='".(!empty($nilaiSTS['angka_pengetahuan']) ? $nilaiSTS['angka_pengetahuan'] : 0)."'></td>
+                                          <input type='hidden' name='sts".$no."' value='".(!empty($nilaiSTS['angka_pengetahuan']) ? $nilaiSTS['angka_pengetahuan'] : '')."'></td>
                                           
                                           <td align=center><input type='number' value='".(!empty($nilaiSAS['nilai']) ? $nilaiSAS['nilai'] : '')."' style='width:35px; text-align:center; padding:0px' disabled>
-                                          <input type='hidden' name='sas".$no."' value='".(!empty($nilaiSAS['nilai']) ? $nilaiSAS['nilai'] : 0)."'></td>
+                                          <input type='hidden' name='sas".$no."' value='".(!empty($nilaiSAS['nilai']) ? $nilaiSAS['nilai'] : '')."'></td>
                               
                                           <td align=center><input type='number' value='".round($nilaiAkhir,2)."' style='width:35px; border:1px solid #e3e3e3; text-align:center;' disabled>
                                           <input type='hidden' name='nilai_akhir".$no."' value='".round($nilaiAkhir,2)."'></td>
                               
-                                          <td align=center><input type='number' value='".(!empty($nilaiUH['nilai_tertinggi']) ? $nilaiUH['nilai_tertinggi'] : 0)."' style='width:35px; text-align:center; background:#e3e3e3; border:1px solid #e3e3e3;' disabled>
-                                          <input type='hidden' name='nilai_tertinggi".$no."' value='".(!empty($nilaiUH['nilai_tertinggi']) ? $nilaiUH['nilai_tertinggi'] : 0)."'></td>
+                                          <td align=center><input type='number' value='".(!empty($nilaiUH['nilai_tertinggi']) ? $nilaiUH['nilai_tertinggi'] : '')."' style='width:35px; text-align:center; background:#e3e3e3; border:1px solid #e3e3e3;' disabled>
+                                          <input type='hidden' name='nilai_tertinggi".$no."' value='".(!empty($nilaiUH['nilai_tertinggi']) ? $nilaiUH['nilai_tertinggi'] : '')."'></td>
                               
                                           <td align=center><input type='text' name='deskripsi_tertinggi".$no."' value='".(!empty($nilaiSAS['deskripsi']) ? $nilaiSAS['deskripsi'] : '')."' style='width:100%; padding:0px'></td>
                               
-                                          <td align=center><input type='number' value='".(!empty($nilaiUH['nilai_terendah']) ? $nilaiUH['nilai_terendah'] : 0)."' style='width:35px; background:#e3e3e3; text-align:center; border:1px solid #e3e3e3;' disabled>
-                                          <input type='hidden' name='nilai_terendah".$no."' value='".(!empty($nilaiUH['nilai_terendah']) ? $nilaiUH['nilai_terendah'] : 0)."'></td>
+                                          <td align=center><input type='number' value='".(!empty($nilaiUH['nilai_terendah']) ? $nilaiUH['nilai_terendah'] : '')."' style='width:35px; background:#e3e3e3; text-align:center; border:1px solid #e3e3e3;' disabled>
+                                          <input type='hidden' name='nilai_terendah".$no."' value='".(!empty($nilaiUH['nilai_terendah']) ? $nilaiUH['nilai_terendah'] : '')."'></td>
                               
                                           <td align=center><input type='text' name='deskripsi_terendah".$no."' value='".(!empty($nilaiSAS['deskripsi_terendah']) ? $nilaiSAS['deskripsi_terendah'] : '')."' style='width:100%; padding:0px'></td>
                                         </tr>";

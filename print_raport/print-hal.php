@@ -67,10 +67,10 @@ $logo_path = !empty($identitas['logo']) ? "../images/logo/".$identitas['logo'] :
             margin: 40px auto 40px auto; /* atas dan bawah sama agar benar-benar di tengah */
         }
 
-        #debug {
+        /* #debug {
             border: 2px solid red;
             padding: 10px;
-        }
+        } */
     </style>
 </head>
 

@@ -44,14 +44,21 @@ $logo_path = !empty($identitas['logo']) ? "../images/logo/".$identitas['logo'] :
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            min-height: 60vh;
+            min-height: 50vh; /* bisa disesuaikan */
             text-align: center;
+            margin-top: 20px;
         }
 
         footer {
             text-align: center;
             margin-top: 40px;
             font-size: 18px;
+        }
+
+        .logo-sekolah {
+            width: 170px;
+            display: block;
+            margin: 40px auto 40px auto; /* atas dan bawah sama agar benar-benar di tengah */
         }
     </style>
 </head>
@@ -67,7 +74,7 @@ $logo_path = !empty($identitas['logo']) ? "../images/logo/".$identitas['logo'] :
     </header>
 
     <div class="content-wrapper">
-        <img src="<?php echo $logo_path; ?>" width="170" style="margin:20px 0;">
+        <img src="<?php echo $logo_path; ?>" class="logo-sekolah">
 
         <div style="margin: 20px 0;">
             <span style="font-size: 16px; display: block;">Nama Siswa :</span>

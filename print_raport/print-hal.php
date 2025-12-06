@@ -39,6 +39,11 @@ $logo_path = !empty($identitas['logo']) ? "../images/logo/".$identitas['logo'] :
             margin-top: 30px;
         }
 
+        header h1 {
+            font-size: 26px;
+            line-height: 1.3;
+        }
+
         .content-wrapper {
             display: flex;
             flex-direction: column;

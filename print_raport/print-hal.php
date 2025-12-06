@@ -46,7 +46,7 @@ $logo_path = !empty($identitas['logo']) ? "../images/logo/".$identitas['logo'] :
             align-items: center;
             min-height: 51vh; /* bisa disesuaikan */
             text-align: center;
-            margin-top: 40px;
+            margin-top: 35px;
             margin-bottom: 70px;
         }
 

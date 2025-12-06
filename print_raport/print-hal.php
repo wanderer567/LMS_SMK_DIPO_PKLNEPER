@@ -52,7 +52,7 @@ $logo_path = !empty($identitas['logo']) ? "../images/logo/".$identitas['logo'] :
             min-height: 51vh; /* bisa disesuaikan */
             text-align: center;
             margin-top: 35px;
-            margin-bottom: 100px;
+            margin-bottom: 150px;
         }
 
         footer {

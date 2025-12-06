@@ -66,6 +66,22 @@ $logo_path = !empty($identitas['logo']) ? "../images/logo/".$identitas['logo'] :
             display: block;
             margin: 40px auto 40px auto; /* atas dan bawah sama agar benar-benar di tengah */
         }
+
+
+        @media screen {
+            body {
+                outline: 2px dashed red;
+                margin: 0;
+            }
+
+            .content-wrapper {
+                outline: 2px dashed blue;
+            }
+
+            header, footer {
+                outline: 2px dashed green;
+            }
+        }
     </style>
 </head>
 

@@ -77,18 +77,20 @@ $logo_path = !empty($identitas['logo']) ? "../images/logo/".$identitas['logo'] :
         <img src="<?php echo $logo_path; ?>" class="logo-sekolah">
 
         <div style="margin: 20px 0;">
-            <span style="font-size: 16px; display: block;">Nama Siswa :</span>
-            <h3 style="border:1px solid #000; width:400px; padding:10px; margin:10px auto;">
-                <?= $s['nama']; ?>
-            </h3>
+            <div>
+                <span style="font-size: 16px; display: block;">Nama Siswa :</span>
+                <h3 style="border:1px solid #000; width:400px; padding:10px; margin:10px auto;">
+                    <?= $s['nama']; ?>
+                </h3>
+            </div>
+            <div>
+                <span style="font-size: 16px; display: block;">NIS / NISN :</span>
+                <h3 style="border:1px solid #000; width:400px; padding:8px; margin:10px auto;">
+                    <?= $s['nipd'].' / '.$s['nisn']; ?>
+                </h3>
+            </div>
         </div>
 
-        <div>
-            <span style="font-size: 16px; display: block;">NIS / NISN :</span>
-            <h3 style="border:1px solid #000; width:400px; padding:8px; margin:10px auto;">
-                <?= $s['nipd'].' / '.$s['nisn']; ?>
-            </h3>
-        </div>
     </div>
 
     <footer>

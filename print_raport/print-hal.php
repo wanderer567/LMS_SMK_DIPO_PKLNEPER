@@ -42,9 +42,9 @@ $logo_path = !empty($identitas['logo']) ? "../images/logo/".$identitas['logo'] :
         .content-wrapper {
             display: flex;
             flex-direction: column;
-            justify-content: center;
+            justify-content: space-between;
             align-items: center;
-            min-height: 50vh; /* bisa disesuaikan */
+            min-height: 52vh; /* bisa disesuaikan */
             text-align: center;
             margin-top: 20px;
         }

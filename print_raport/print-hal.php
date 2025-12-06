@@ -40,7 +40,7 @@ $logo_path = !empty($identitas['logo']) ? "../images/logo/".$identitas['logo'] :
         }
 
         header h1 {
-            font-size: 26px;
+            font-size: 28px;
             line-height: 1.3;
         }
 

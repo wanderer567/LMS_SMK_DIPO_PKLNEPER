@@ -23,7 +23,11 @@ $logo_path = !empty($identitas['logo']) ? "../images/logo/" . $identitas['logo']
     }
 
     @media print {
-      @page {
+      .page-break {
+        page-break-before: always;
+      }
+
+      #cover {
           margin-top: 2.5cm;
           margin-bottom: 2.5cm;
           margin-left: 2cm;
@@ -82,47 +86,49 @@ $logo_path = !empty($identitas['logo']) ? "../images/logo/" . $identitas['logo']
 
 <body onload="handlePrint()">
 
-  <!-- Cover -->
-  <header>
-      <h1>
-          LAPORAN <br>
-          HASIL BELAJAR PESERTA DIDIK <br>
-          SEKOLAH MENENGAH KEJURUAN (SMK)
-      </h1>
-  </header>
-
-  <div class="content-wrapper">
-      <img src="<?php echo $logo_path; ?>" class="logo-sekolah">
-
-      <div style="margin: 20px 0;">
-          <div>
-              <span style="font-size: 16px; display: block;">Nama Siswa :</span>
-              <h3 style="border:1px solid #000; width:400px; padding:10px; margin:10px auto;">
-                  <?= $s['nama']; ?>
-              </h3>
-          </div>
-          <div>
-              <span style="font-size: 16px; display: block;">NIS / NISN :</span>
-              <h3 style="border:1px solid #000; width:400px; padding:8px; margin:10px auto;">
-                  <?= $s['nipd'].' / '.$s['nisn']; ?>
-              </h3>
-          </div>
-      </div>
-
+  <div id="cover">
+    <!-- Cover -->
+    <header>
+        <h1>
+            LAPORAN <br>
+            HASIL BELAJAR PESERTA DIDIK <br>
+            SEKOLAH MENENGAH KEJURUAN (SMK)
+        </h1>
+    </header>
+  
+    <div class="content-wrapper">
+        <img src="<?php echo $logo_path; ?>" class="logo-sekolah">
+  
+        <div style="margin: 20px 0;">
+            <div>
+                <span style="font-size: 16px; display: block;">Nama Siswa :</span>
+                <h3 style="border:1px solid #000; width:400px; padding:10px; margin:10px auto;">
+                    <?= $s['nama']; ?>
+                </h3>
+            </div>
+            <div>
+                <span style="font-size: 16px; display: block;">NIS / NISN :</span>
+                <h3 style="border:1px solid #000; width:400px; padding:8px; margin:10px auto;">
+                    <?= $s['nipd'].' / '.$s['nisn']; ?>
+                </h3>
+            </div>
+        </div>
+  
+    </div>
+  
+    <footer>
+        <p style="font-size: 20px; font-weight: bold; margin-bottom: 5px;">
+            YAYASAN WAKAF ISLAM DIPONEGORO <br>
+            <?= strtoupper($identitas['nama_sekolah']); ?>
+        </p>
+  
+        <p style="font-style: italic; font-size: 18px; margin-top: 0;">
+            Alamat : <?= $identitas['alamat_sekolah']; ?> Telp. <?= $identitas['no_telpon']; ?> <br>
+            <?= $identitas['kecamatan']; ?> - <?= $identitas['kabupaten_kota']; ?> <?= $identitas['kode_pos']; ?> |
+            Email : <?= $identitas['email']; ?>
+        </p>
+    </footer>
   </div>
-
-  <footer>
-      <p style="font-size: 20px; font-weight: bold; margin-bottom: 5px;">
-          YAYASAN WAKAF ISLAM DIPONEGORO <br>
-          <?= strtoupper($identitas['nama_sekolah']); ?>
-      </p>
-
-      <p style="font-style: italic; font-size: 18px; margin-top: 0;">
-          Alamat : <?= $identitas['alamat_sekolah']; ?> Telp. <?= $identitas['no_telpon']; ?> <br>
-          <?= $identitas['kecamatan']; ?> - <?= $identitas['kabupaten_kota']; ?> <?= $identitas['kode_pos']; ?> |
-          Email : <?= $identitas['email']; ?>
-      </p>
-  </footer>
 
   <div class="page-break"></div>
 

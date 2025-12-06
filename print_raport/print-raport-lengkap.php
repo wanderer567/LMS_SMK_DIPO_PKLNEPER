@@ -23,11 +23,22 @@ $logo_path = !empty($identitas['logo']) ? "../images/logo/" . $identitas['logo']
     }
 
     @media print {
-      .page-break {
+      /* .page-break {
         page-break-before: always;
       }
 
       #cover {
+          margin-top: 2.5cm;
+          margin-bottom: 2.5cm;
+          margin-left: 2cm;
+          margin-right: 2cm;
+      }
+
+      body {
+          margin: 0;
+      } */
+
+      @page {
           margin-top: 2.5cm;
           margin-bottom: 2.5cm;
           margin-left: 2cm;

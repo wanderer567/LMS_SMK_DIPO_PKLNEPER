@@ -1,14 +1,82 @@
 <?php if ($_GET[act] == '') {
   $k = mysql_fetch_array(mysql_query("SELECT * FROM rb_kelas where kode_kelas='$_GET[id]'"));
   $t = mysql_fetch_array(mysql_query("SELECT * FROM rb_tahun_akademik where id_tahun_akademik='$_GET[tahun]'"));
-  if($k['nip'] != $_SESSION['id'] && $_SESSION['level'] == 'guru' && $_SESSION['is_penjamin_mutu'] != true){
+  if ($k['nip'] != $_SESSION['id'] && $_SESSION['level'] == 'guru' && $_SESSION['is_penjamin_mutu'] != true) {
     echo "<script>window.location='index.php';</script>";
   }
 ?>
+
+  <?php
+  // ===== AMBIL DATA IDENTITAS SEKOLAH =====
+  $identitas = mysql_fetch_array(mysql_query("
+    SELECT * FROM rb_identitas_sekolah 
+    ORDER BY id_identitas_sekolah DESC LIMIT 1
+"));
+
+  // ===== HANDLE FORM SUBMIT TANGGAL CETAK =====
+  if (isset($_POST['tanggal_cetak_identitas_raport'])) {
+
+    $tanggal = mysql_real_escape_string($_POST['tanggal_cetak_identitas_raport']);
+    $id      = intval($identitas['id_identitas_sekolah']);
+
+    // Update hanya 1 kolom
+    mysql_query("UPDATE rb_identitas_sekolah SET 
+                    tanggal_cetak_identitas_raport = '$tanggal'
+                 WHERE id_identitas_sekolah = '$id'");
+
+    echo "<script>
+            alert('Tanggal cetak berhasil disimpan!');
+            window.location.href = window.location.href;
+          </script>";
+    exit;
+  }
+  ?>
+
+
   <div class="col-xs-12">
     <div class="box">
       <div class="box-header">
         <h3 class="box-title">Cetak Raport Siswa <?php echo $_GET[tahun]; ?></h3>
+        <button type="button" class="btn btn-warning btn-sm pull-left" data-toggle="modal" data-target="#modalTanggalCetak">
+          <span class="glyphicon glyphicon-cog"></span> Setting Tanggal Cetak
+        </button>
+        <!-- Modal Setting Tanggal Cetak -->
+        <!-- Modal Setting Tanggal Cetak -->
+        <div class="modal fade" id="modalTanggalCetak" tabindex="-1" role="dialog" aria-labelledby="modalTanggalCetakLabel">
+          <div class="modal-dialog" role="document">
+            <div class="modal-content">
+              <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                  <span aria-hidden="true">&times;</span>
+                </button>
+                <h4 class="modal-title" id="modalTanggalCetakLabel">Setting Tanggal Cetak</h4>
+              </div>
+
+              <form id="formTanggalCetak" method="post" action="">
+                <div class="modal-body">
+                  <div class="form-group">
+                    <label for="tanggal_cetak">Tanggal Cetak</label>
+                    <input type="text" class="form-control datepicker"
+                      id="tanggal_cetak_identitas_raport"
+                      name="tanggal_cetak_identitas_raport"
+                      value="<?php echo $identitas['tanggal_cetak_identitas_raport']; ?>"
+                      placeholder="Pilih tanggal" required>
+                  </div>
+                </div>
+
+                <div class="modal-footer">
+                  <button type="button" class="btn btn-default" data-dismiss="modal">Batal</button>
+                  <button type="submit" class="btn btn-primary">Simpan</button>
+                </div>
+              </form>
+
+            </div>
+          </div>
+        </div>
+
+
+
+
         <form style='margin-right:5px; margin-top:0px' class='pull-right' action='' method='GET'>
           <input type="hidden" name='view' value='raportcetak'>
           <select name='tahun' style='padding:4px'>
@@ -26,30 +94,30 @@
           </select>
 
           <select name='id' style='padding:4px'>
-                    <?php if ($_SESSION['level'] == 'superuser' || $_SESSION['is_penjamin_mutu'] == true || $_SESSION['level'] == 'kepala' || $_SESSION['is_kurikulum'] == true || $_SESSION['is_kesiswaan'] == true) { ?>
-         
-            <?php
-            echo "<option value=''>- Filter Kelas -</option>";
-            $kelas = mysql_query("SELECT * FROM rb_kelas");
-            while ($k = mysql_fetch_array($kelas)) {
-              if ($_GET[id] == $k[kode_kelas]) {
-                echo "<option value='$k[kode_kelas]' selected>$k[nama_kelas]</option>";
-              } else {
-                echo "<option value='$k[kode_kelas]'>$k[nama_kelas]</option>";
-              }
-            }
-            ?>
-            <?php }elseif ($_SESSION['walikelas'] == true) { ?>            
-                <?php
-           echo "<option value=''>- Filter Kelas -</option>";
+            <?php if ($_SESSION['level'] == 'superuser' || $_SESSION['is_penjamin_mutu'] == true || $_SESSION['level'] == 'kepala' || $_SESSION['is_kurikulum'] == true || $_SESSION['is_kesiswaan'] == true) { ?>
 
-$kelas = mysql_fetch_array(mysql_query("SELECT * FROM rb_kelas WHERE kode_kelas = '" . $_SESSION['kode_kelas_wali'] . "'"));
-if ($kelas) {
-    $selected = ($_GET['id'] == $kelas['kode_kelas']) ? 'selected' : '';
-    echo "<option value='{$kelas['kode_kelas']}' $selected>{$kelas['nama_kelas']}</option>";
-}
-            ?>
-              <?php }?>
+              <?php
+              echo "<option value=''>- Filter Kelas -</option>";
+              $kelas = mysql_query("SELECT * FROM rb_kelas");
+              while ($k = mysql_fetch_array($kelas)) {
+                if ($_GET[id] == $k[kode_kelas]) {
+                  echo "<option value='$k[kode_kelas]' selected>$k[nama_kelas]</option>";
+                } else {
+                  echo "<option value='$k[kode_kelas]'>$k[nama_kelas]</option>";
+                }
+              }
+              ?>
+            <?php } elseif ($_SESSION['walikelas'] == true) { ?>
+              <?php
+              echo "<option value=''>- Filter Kelas -</option>";
+
+              $kelas = mysql_fetch_array(mysql_query("SELECT * FROM rb_kelas WHERE kode_kelas = '" . $_SESSION['kode_kelas_wali'] . "'"));
+              if ($kelas) {
+                $selected = ($_GET['id'] == $kelas['kode_kelas']) ? 'selected' : '';
+                echo "<option value='{$kelas['kode_kelas']}' $selected>{$kelas['nama_kelas']}</option>";
+              }
+              ?>
+            <?php } ?>
 
           </select>
           <input type="submit" style='margin-top:-4px' class='btn btn-success btn-sm' value='Lihat'>

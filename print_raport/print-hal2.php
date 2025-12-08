@@ -63,7 +63,10 @@ $s = mysql_fetch_array(mysql_query("SELECT * FROM rb_siswa a LEFT JOIN rb_jenis_
     $kepsek = mysql_fetch_array(mysql_query("SELECT * FROM rb_users where level!='superuser' AND jabatan='Kepala Sekolah' ORDER BY id_user DESC"));
 
     ?>
-        <tr><td>Brebes, <?php echo tgl_raport(date('Y-m-d')); ?> <br>
+        <?php 
+        $sekolah = mysql_fetch_array(mysql_query("SELECT * FROM rb_identitas_sekolah"));
+        ?>
+        <tr><td>Brebes, <?php echo tgl_raport($sekolah['tanggal_cetak_identitas_raport']); ?> <br>
                 Kepala Sekolah,<br><br><br><br>
 
 

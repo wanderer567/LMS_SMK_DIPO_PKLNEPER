@@ -420,10 +420,10 @@ $logo_path = !empty($identitas['logo']) ? "../images/logo/" . $identitas['logo']
       continue;
     }
 
-    if ($s[fase] == 'F' && strtolower($k['nama_kelompok_mata_pelajaran']) == 'muatan lokal') {
+    // if ($s[fase] == 'F' && strtolower($k['nama_kelompok_mata_pelajaran']) == 'muatan lokal') {
 
-      continue;
-    }
+    //   continue;
+    // }
 
 
 

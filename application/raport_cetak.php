@@ -38,9 +38,11 @@
       <div class="box-header">
         <div class="clearfix">
           <h3 class="box-title pull-left">Cetak Raport Siswa <?php echo $_GET[tahun]; ?></h3>
-          <button type="button" class="btn btn-warning btn-sm pull-right" data-toggle="modal" data-target="#modalTanggalCetak">
-            <span class="glyphicon glyphicon-cog"></span> Setting Tanggal Cetak
-          </button>
+          <div class="pull-right" style="display: flex; align-items: center; gap: 10px;">
+            <button type="button" class="btn btn-warning btn-sm" data-toggle="modal" data-target="#modalTanggalCetak">
+              <span class="glyphicon glyphicon-cog"></span> Setting Tanggal Cetak
+            </button>
+          </div>
         </div>
         <!-- Modal Setting Tanggal Cetak -->
         <!-- Modal Setting Tanggal Cetak -->

@@ -66,7 +66,7 @@ $s = mysql_fetch_array(mysql_query("SELECT * FROM rb_siswa a LEFT JOIN rb_jenis_
         <?php 
         $sekolah = mysql_fetch_array(mysql_query("SELECT * FROM rb_identitas_sekolah"));
         ?>
-        <tr><td>Brebes, <?php echo date('d', strtotime($sekolah['tanggal_cetak_identitas_raport'])) . ' ' . bulanIndo(date('m', strtotime($sekolah['tanggal_cetak_identitas_raport']))) . ' ' . date('Y', strtotime($sekolah['tanggal_cetak_identitas_raport'])); ?> <br>
+        <tr><td>Brebes, <?php echo tgl_raport(date('Y-m-d', strtotime($sekolah['tanggal_cetak_identitas_raport']))); ?> <br>
                 Kepala Sekolah,<br><br><br><br>
 
 

@@ -36,10 +36,12 @@
   <div class="col-xs-12">
     <div class="box">
       <div class="box-header">
-        <h3 class="box-title">Cetak Raport Siswa <?php echo $_GET[tahun]; ?></h3>
-        <button type="button" class="btn btn-warning btn-sm pull-left" data-toggle="modal" data-target="#modalTanggalCetak">
-          <span class="glyphicon glyphicon-cog"></span> Setting Tanggal Cetak
-        </button>
+        <div class="clearfix">
+          <h3 class="box-title pull-left">Cetak Raport Siswa <?php echo $_GET[tahun]; ?></h3>
+          <button type="button" class="btn btn-warning btn-sm pull-right" data-toggle="modal" data-target="#modalTanggalCetak">
+            <span class="glyphicon glyphicon-cog"></span> Setting Tanggal Cetak
+          </button>
+        </div>
         <!-- Modal Setting Tanggal Cetak -->
         <!-- Modal Setting Tanggal Cetak -->
         <div class="modal fade" id="modalTanggalCetak" tabindex="-1" role="dialog" aria-labelledby="modalTanggalCetakLabel">

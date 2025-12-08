@@ -18,8 +18,8 @@ $logo_path = !empty($identitas['logo']) ? "../images/logo/" . $identitas['logo']
   <link rel="stylesheet" href="../bootstrap/css/printer.css">
   <style>
     body {
-        margin: 0;
-        padding: 0;
+      margin: 0;
+      padding: 0;
     }
 
     @media print {
@@ -28,51 +28,51 @@ $logo_path = !empty($identitas['logo']) ? "../images/logo/" . $identitas['logo']
       }
 
       @page :first {
-          margin-top: 2.5cm;
-          margin-bottom: 2.5cm;
-          margin-left: 2cm;
-          margin-right: 2cm;
+        margin-top: 2.5cm;
+        margin-bottom: 2.5cm;
+        margin-left: 2cm;
+        margin-right: 2cm;
       }
 
       body {
-          margin: 0;
+        margin: 0;
       }
     }
 
     header {
-        text-align: center;
-        margin-top: 30px;
+      text-align: center;
+      margin-top: 30px;
     }
 
     header h1 {
-        font-size: 24px;
-        line-height: 1.3;
+      font-size: 24px;
+      line-height: 1.3;
     }
 
     .content-wrapper {
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        align-items: center;
-        min-height: 51vh; /* bisa disesuaikan */
-        text-align: center;
-        margin-top: 35px;
-        margin-bottom: 150px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 51vh;
+      /* bisa disesuaikan */
+      text-align: center;
+      margin-top: 35px;
+      margin-bottom: 150px;
     }
 
     footer {
-        text-align: center;
-        margin-top: 40px;
-        font-size: 18px;
+      text-align: center;
+      margin-top: 40px;
+      font-size: 18px;
     }
 
     .logo-sekolah {
-        width: 170px;
-        display: block;
-        margin: 40px auto 40px auto; /* atas dan bawah sama agar benar-benar di tengah */
+      width: 170px;
+      display: block;
+      margin: 40px auto 40px auto;
+      /* atas dan bawah sama agar benar-benar di tengah */
     }
-
-    
   </style>
   <script>
     function handlePrint() {
@@ -89,44 +89,44 @@ $logo_path = !empty($identitas['logo']) ? "../images/logo/" . $identitas['logo']
   <div id="cover">
     <!-- Cover -->
     <header>
-        <h1>
-            LAPORAN <br>
-            HASIL BELAJAR PESERTA DIDIK <br>
-            SEKOLAH MENENGAH KEJURUAN (SMK)
-        </h1>
+      <h1>
+        LAPORAN <br>
+        HASIL BELAJAR PESERTA DIDIK <br>
+        SEKOLAH MENENGAH KEJURUAN (SMK)
+      </h1>
     </header>
-  
+
     <div class="content-wrapper">
-        <img src="<?php echo $logo_path; ?>" class="logo-sekolah">
-  
-        <div style="margin: 20px 0;">
-            <div>
-                <span style="font-size: 16px; display: block;">Nama Siswa :</span>
-                <h3 style="border:1px solid #000; width:400px; padding:10px; margin:10px auto;">
-                    <?= $s['nama']; ?>
-                </h3>
-            </div>
-            <div>
-                <span style="font-size: 16px; display: block;">NIS / NISN :</span>
-                <h3 style="border:1px solid #000; width:400px; padding:8px; margin:10px auto;">
-                    <?= $s['nipd'].' / '.$s['nisn']; ?>
-                </h3>
-            </div>
+      <img src="<?php echo $logo_path; ?>" class="logo-sekolah">
+
+      <div style="margin: 20px 0;">
+        <div>
+          <span style="font-size: 16px; display: block;">Nama Siswa :</span>
+          <h3 style="border:1px solid #000; width:400px; padding:10px; margin:10px auto;">
+            <?= $s['nama']; ?>
+          </h3>
         </div>
-  
+        <div>
+          <span style="font-size: 16px; display: block;">NIS / NISN :</span>
+          <h3 style="border:1px solid #000; width:400px; padding:8px; margin:10px auto;">
+            <?= $s['nipd'] . ' / ' . $s['nisn']; ?>
+          </h3>
+        </div>
+      </div>
+
     </div>
-  
+
     <footer>
-        <p style="font-size: 20px; font-weight: bold; margin-bottom: 5px;">
-            YAYASAN WAKAF ISLAM DIPONEGORO <br>
-            <?= strtoupper($identitas['nama_sekolah']); ?>
-        </p>
-  
-        <p style="font-style: italic; font-size: 18px; margin-top: 0;">
-            Alamat : <?= $identitas['alamat_sekolah']; ?> Telp. <?= $identitas['no_telpon']; ?> <br>
-            <?= $identitas['kecamatan']; ?> - <?= $identitas['kabupaten_kota']; ?> <?= $identitas['kode_pos']; ?> |
-            Email : <?= $identitas['email']; ?>
-        </p>
+      <p style="font-size: 20px; font-weight: bold; margin-bottom: 5px;">
+        YAYASAN WAKAF ISLAM DIPONEGORO <br>
+        <?= strtoupper($identitas['nama_sekolah']); ?>
+      </p>
+
+      <p style="font-style: italic; font-size: 18px; margin-top: 0;">
+        Alamat : <?= $identitas['alamat_sekolah']; ?> Telp. <?= $identitas['no_telpon']; ?> <br>
+        <?= $identitas['kecamatan']; ?> - <?= $identitas['kabupaten_kota']; ?> <?= $identitas['kode_pos']; ?> |
+        Email : <?= $identitas['email']; ?>
+      </p>
     </footer>
   </div>
 
@@ -195,6 +195,190 @@ $logo_path = !empty($identitas['logo']) ? "../images/logo/" . $identitas['logo']
   </table>
 
   <div class="page-break"></div>
+  <h1 align=center>IDENTITAS PESERTA DIDIK</h1><br>
+
+  <table style='font-size:15px' width='100%'>
+    <tr>
+      <td width='25px'>1.</td>
+      <td width='190px'>Nama Lengkap Peserta Didik</td>
+      <td width='10px'> : </td>
+      <td> <?php echo "$s[nama]"; ?></td>
+    </tr>
+    <tr>
+      <td>2.</td>
+      <td width='190px'>Nomor Induk/NISN</td>
+      <td width='10px'> : </td>
+      <td> <?php echo "$s[nipd] / $s[nisn]"; ?></td>
+    </tr>
+    <tr>
+      <td>3.</td>
+      <td width='190px'>Tempat,Tanggal Lahir</td>
+      <td width='10px'> : </td>
+      <td> <?php echo "$s[tempat_lahir], " . tgl_raport($s[tanggal_lahir]); ?></td>
+    </tr>
+    <tr>
+      <td>4.</td>
+      <td width='190px'>Jenis Kelamin</td>
+      <td width='10px'> : </td>
+      <td> <?php echo "$s[jenis_kelamin]"; ?></td>
+    </tr>
+    <tr>
+      <td>5.</td>
+      <td width='190px'>Agama</td>
+      <td width='10px'> : </td>
+      <td> <?php echo "$s[nama_agama]"; ?></td>
+    </tr>
+    <tr>
+      <td>6.</td>
+      <td width='190px'>Status dalam Keluarga</td>
+      <td width='10px'> : </td>
+      <td> <?php echo "Anak Kandung"; ?></td>
+    </tr>
+    <tr>
+      <td>7.</td>
+      <td width='190px'>Anak ke</td>
+      <td width='10px'> : </td>
+      <td> <?php echo "-"; ?></td>
+    </tr>
+    <tr>
+      <td>8.</td>
+      <td width='190px'>Alamat Peserta Didik</td>
+      <td width='10px'> : </td>
+      <td> <?php echo "$s[alamat]"; ?></td>
+    </tr>
+    <tr>
+      <td>9.</td>
+      <td width='190px'>Nomor Telepon Rumah</td>
+      <td width='10px'> : </td>
+      <td> <?php echo "$s[telepon]"; ?></td>
+    </tr>
+    <tr>
+      <td>10.</td>
+      <td width='190px'>Sekolah Asal (SMP/MTs)</td>
+      <td width='10px'> : </td>
+      <td> <?php echo ""; ?></td>
+    </tr>
+    <tr>
+      <td>11.</td>
+      <td width='190px'>Diterima di sekolah ini</td>
+      <td width='10px'> : </td>
+      <td> <?php echo ""; ?></td>
+    </tr>
+    <tr>
+      <td></td>
+      <td width='190px'>Di Kelas</td>
+      <td width='10px'> : </td>
+      <td> <?php echo "$s[nama_kelas]"; ?></td>
+    </tr>
+    <tr>
+      <td></td>
+      <td width='190px'>Pada Tanggal</td>
+      <td width='10px'> : </td>
+      <td> <?php echo tgl_raport(date('Y-m-d')); ?></td>
+    </tr>
+    <tr>
+      <td>12.</td>
+      <td width='190px'>Orang Tua</td>
+      <td width='10px'> : </td>
+      <td> <?php echo ""; ?></td>
+    </tr>
+    <tr>
+      <td></td>
+      <td width='190px'>a. Nama Ayah</td>
+      <td width='10px'> : </td>
+      <td> <?php echo "$s[nama_ayah]"; ?></td>
+    </tr>
+    <tr>
+      <td></td>
+      <td width='190px'>b. Nama Ibu</td>
+      <td width='10px'> : </td>
+      <td> <?php echo "$s[nama_ibu]"; ?></td>
+    </tr>
+    <tr>
+      <td></td>
+      <td width='190px'>c. Alamat</td>
+      <td width='10px'> : </td>
+      <td> <?php echo "$s[alamat]"; ?></td>
+    </tr>
+    <tr>
+      <td></td>
+      <td width='190px'>d. Nomor Telepon/HP</td>
+      <td width='10px'> : </td>
+      <td> <?php echo "$s[no_telpon_ayah]"; ?></td>
+    </tr>
+    <tr>
+      <td>13.</td>
+      <td width='190px'>Pekerjaan Orang Tua</td>
+      <td width='10px'> : </td>
+      <td> <?php echo ""; ?></td>
+    </tr>
+    <tr>
+      <td></td>
+      <td width='190px'>a. Ayah</td>
+      <td width='10px'> : </td>
+      <td> <?php echo "$s[pekerjaan_ayah]"; ?></td>
+    </tr>
+    <tr>
+      <td></td>
+      <td width='190px'>b. Ibu</td>
+      <td width='10px'> : </td>
+      <td> <?php echo "$s[pekerjaan_ibu]"; ?></td>
+    </tr>
+    <tr>
+      <td>14.</td>
+      <td width='190px'>Wali Peserta Didik</td>
+      <td width='10px'> : </td>
+      <td> <?php echo ""; ?></td>
+    </tr>
+    <tr>
+      <td></td>
+      <td width='190px'>a. Nama Wali</td>
+      <td width='10px'> : </td>
+      <td> <?php echo "$s[nama_wali]"; ?></td>
+    </tr>
+    <tr>
+      <td></td>
+      <td width='190px'>b. No Telepon/HP</td>
+      <td width='10px'> : </td>
+      <td> <?php echo "-"; ?></td>
+    </tr>
+    <tr>
+      <td></td>
+      <td width='190px'>c. Alamat</td>
+      <td width='10px'> : </td>
+      <td> <?php echo "$s[alamat]"; ?></td>
+    </tr>
+    <tr>
+      <td></td>
+      <td width='190px'>d. Pekerjaan</td>
+      <td width='10px'> : </td>
+      <td> <?php echo "$s[pekerjaan_wali]"; ?></td>
+    </tr>
+  </table>
+  <br><br><br>
+  <table width='40%' style='float:right'>
+
+    <?php
+    $kepsek = mysql_fetch_array(mysql_query("SELECT * FROM rb_users where level!='superuser' AND jabatan='Kepala Sekolah' ORDER BY id_user DESC"));
+
+    ?>
+    <?php
+    $sekolah = mysql_fetch_array(mysql_query("SELECT * FROM rb_identitas_sekolah"));
+    ?>
+    <tr>
+      <td>Brebes, <?php echo tgl_raport(date('Y-m-d', strtotime($sekolah['tanggal_cetak_identitas_raport']))); ?> <br>
+        Kepala Sekolah,<br><br><br><br>
+
+
+        <b><?php echo $kepsek['nama_lengkap'] ?><br>
+          NIP : <?php echo $kepsek['username'] ?></b>
+      </td>
+    </tr>
+  </table>
+  <div class="page-break"></div>
+
+
+
 
   <!-- Halaman 2 -->
   <?php

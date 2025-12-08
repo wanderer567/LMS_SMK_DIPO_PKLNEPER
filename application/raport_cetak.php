@@ -123,55 +123,6 @@
             </div>
           </div>
         </div>
-
-
-
-
-        <form style='margin-right:5px; margin-top:0px' class='pull-right' action='' method='GET'>
-          <input type="hidden" name='view' value='raportcetak'>
-          <select name='tahun' style='padding:4px'>
-            <?php
-            echo "<option value=''>- Pilih Tahun Akademik -</option>";
-            $tahun = mysql_query("SELECT * FROM rb_tahun_akademik");
-            while ($k = mysql_fetch_array($tahun)) {
-              if ($_GET[tahun] == $k[id_tahun_akademik]) {
-                echo "<option value='$k[id_tahun_akademik]' selected>$k[nama_tahun]</option>";
-              } else {
-                echo "<option value='$k[id_tahun_akademik]'>$k[nama_tahun]</option>";
-              }
-            }
-            ?>
-          </select>
-
-          <select name='id' style='padding:4px'>
-            <?php if ($_SESSION['level'] == 'superuser' || $_SESSION['is_penjamin_mutu'] == true || $_SESSION['level'] == 'kepala' || $_SESSION['is_kurikulum'] == true || $_SESSION['is_kesiswaan'] == true) { ?>
-
-              <?php
-              echo "<option value=''>- Filter Kelas -</option>";
-              $kelas = mysql_query("SELECT * FROM rb_kelas");
-              while ($k = mysql_fetch_array($kelas)) {
-                if ($_GET[id] == $k[kode_kelas]) {
-                  echo "<option value='$k[kode_kelas]' selected>$k[nama_kelas]</option>";
-                } else {
-                  echo "<option value='$k[kode_kelas]'>$k[nama_kelas]</option>";
-                }
-              }
-              ?>
-            <?php } elseif ($_SESSION['walikelas'] == true) { ?>
-              <?php
-              echo "<option value=''>- Filter Kelas -</option>";
-
-              $kelas = mysql_fetch_array(mysql_query("SELECT * FROM rb_kelas WHERE kode_kelas = '" . $_SESSION['kode_kelas_wali'] . "'"));
-              if ($kelas) {
-                $selected = ($_GET['id'] == $kelas['kode_kelas']) ? 'selected' : '';
-                echo "<option value='{$kelas['kode_kelas']}' $selected>{$kelas['nama_kelas']}</option>";
-              }
-              ?>
-            <?php } ?>
-
-          </select>
-          <input type="submit" style='margin-top:-4px' class='btn btn-success btn-sm' value='Lihat'>
-        </form>
       </div><!-- /.box-header -->
       <div class="box-body">
         <div class="table-responsive">

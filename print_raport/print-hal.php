@@ -8,7 +8,7 @@ include "../config/fungsi_indotgl.php";
 $s = mysql_fetch_array(mysql_query("SELECT * FROM rb_siswa WHERE nisn='$_GET[id]'"));
 $identitas = mysql_fetch_array(mysql_query("SELECT * FROM rb_identitas_sekolah ORDER BY id_identitas_sekolah DESC LIMIT 1"));
 
-$logo_path = !empty($identitas['logo']) ? "../images/logo/".$identitas['logo'] : "logo.png";
+$logo_path = !empty($identitas['logo']) ? "../images/logo/" . $identitas['logo'] : "logo.png";
 ?>
 <html>
 
@@ -49,7 +49,8 @@ $logo_path = !empty($identitas['logo']) ? "../images/logo/".$identitas['logo'] :
             flex-direction: column;
             justify-content: space-between;
             align-items: center;
-            min-height: 51vh; /* bisa disesuaikan */
+            min-height: 51vh;
+            /* bisa disesuaikan */
             text-align: center;
             margin-top: 35px;
             margin-bottom: 150px;
@@ -64,17 +65,26 @@ $logo_path = !empty($identitas['logo']) ? "../images/logo/".$identitas['logo'] :
         .logo-sekolah {
             width: 170px;
             display: block;
-            margin: 40px auto 40px auto; /* atas dan bawah sama agar benar-benar di tengah */
+            margin: 40px auto 40px auto;
+            /* atas dan bawah sama agar benar-benar di tengah */
         }
 
-        /* #debug {
+        #debug {
             border: 2px solid red;
             padding: 10px;
-        } */
+        }
     </style>
 </head>
+<script>
+    function handlePrint() {
+        window.print();
+        setTimeout(() => {
+            // window.close();
+        }, 500);
+    }
+</script>
 
-<body id="debug">
+<body id="debug" onload="handlePrint()">
 
     <header>
         <h1>
@@ -97,7 +107,7 @@ $logo_path = !empty($identitas['logo']) ? "../images/logo/".$identitas['logo'] :
             <div>
                 <span style="font-size: 16px; display: block;">NIS / NISN :</span>
                 <h3 style="border:1px solid #000; width:400px; padding:8px; margin:10px auto;">
-                    <?= $s['nipd'].' / '.$s['nisn']; ?>
+                    <?= $s['nipd'] . ' / ' . $s['nisn']; ?>
                 </h3>
             </div>
         </div>

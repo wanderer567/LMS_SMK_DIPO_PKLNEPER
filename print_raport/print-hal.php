@@ -39,13 +39,20 @@ $logo_path = !empty($identitas['logo']) ? "../images/logo/".$identitas['logo'] :
             margin-top: 30px;
         }
 
+        header h1 {
+            font-size: 24px;
+            line-height: 1.3;
+        }
+
         .content-wrapper {
             display: flex;
             flex-direction: column;
-            justify-content: center;
+            justify-content: space-between;
             align-items: center;
-            min-height: 60vh;
+            min-height: 51vh; /* bisa disesuaikan */
             text-align: center;
+            margin-top: 35px;
+            margin-bottom: 150px;
         }
 
         footer {
@@ -53,10 +60,21 @@ $logo_path = !empty($identitas['logo']) ? "../images/logo/".$identitas['logo'] :
             margin-top: 40px;
             font-size: 18px;
         }
+
+        .logo-sekolah {
+            width: 170px;
+            display: block;
+            margin: 40px auto 40px auto; /* atas dan bawah sama agar benar-benar di tengah */
+        }
+
+        /* #debug {
+            border: 2px solid red;
+            padding: 10px;
+        } */
     </style>
 </head>
 
-<body>
+<body id="debug">
 
     <header>
         <h1>
@@ -67,21 +85,23 @@ $logo_path = !empty($identitas['logo']) ? "../images/logo/".$identitas['logo'] :
     </header>
 
     <div class="content-wrapper">
-        <img src="<?php echo $logo_path; ?>" width="170" style="margin:20px 0;">
+        <img src="<?php echo $logo_path; ?>" class="logo-sekolah">
 
         <div style="margin: 20px 0;">
-            <span style="font-size: 16px; display: block;">Nama Siswa :</span>
-            <h3 style="border:1px solid #000; width:400px; padding:10px; margin:10px auto;">
-                <?= $s['nama']; ?>
-            </h3>
+            <div>
+                <span style="font-size: 16px; display: block;">Nama Siswa :</span>
+                <h3 style="border:1px solid #000; width:400px; padding:10px; margin:10px auto;">
+                    <?= $s['nama']; ?>
+                </h3>
+            </div>
+            <div>
+                <span style="font-size: 16px; display: block;">NIS / NISN :</span>
+                <h3 style="border:1px solid #000; width:400px; padding:8px; margin:10px auto;">
+                    <?= $s['nipd'].' / '.$s['nisn']; ?>
+                </h3>
+            </div>
         </div>
 
-        <div>
-            <span style="font-size: 16px; display: block;">NIS / NISN :</span>
-            <h3 style="border:1px solid #000; width:400px; padding:8px; margin:10px auto;">
-                <?= $s['nipd'].' / '.$s['nisn']; ?>
-            </h3>
-        </div>
     </div>
 
     <footer>

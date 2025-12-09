@@ -194,7 +194,7 @@ while ($r = mysql_fetch_array($tampil)) {
   }
 
   // --- Cetak baris siswa ---
-  var_dump($nilaiUH);
+  // var_dump($nilaiUH);
   // exit;
   echo "<tr>
             <td>$no</td>

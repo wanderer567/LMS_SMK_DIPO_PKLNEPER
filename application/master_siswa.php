@@ -163,7 +163,7 @@ if ($_GET[act] == '') {
             if ($_SESSION[level] != 'kepala') {
               echo "<td><center>
                                   <a class='btn btn-default btn-xs' title='Lihat Detail' href='?view=siswa&act=detailsiswa&id=$r[nisn]'><span class='glyphicon glyphicon-search'></span></a>
-                                  <a class='btn btn-info btn-xs' title='Edit Siswa' href='?view=siswa&act=editsiswa&id=$r[nisn]'><span class='glyphicon glyphicon-edit'></span></a>
+                                  <a class='btn btn-info btn-xs' title='Edit Siswa' href='?view=siswa&act=editsiswa&id=$r[id_siswa]'><span class='glyphicon glyphicon-edit'></span></a>
                                   <a class='btn btn-success btn-xs' title='Penilaian Diri' href='?view=siswa&act=penilaiandiri&id=$r[nisn]'><span class='glyphicon glyphicon-th-list'></span></a>
                                   <a class='btn btn-warning btn-xs' title='Penilaian Teman' href='?view=siswa&act=penilaianteman&id=$r[nisn]'><span class='glyphicon glyphicon-list'></span></a>
                                   <a class='btn btn-danger btn-xs' title='Delete Siswa' href='?view=siswa&hapus=$r[nisn]' onclick=\"return confirm('Apa anda yakin untuk hapus Data ini?')\"><span class='glyphicon glyphicon-remove'></span></a>
@@ -413,6 +413,7 @@ if ($_GET[act] == '') {
 } elseif ($_GET[act] == 'editsiswa') {
   // cek_session_siswa();
   if (isset($_POST[update1])) {
+    // var_dump($_POST);
     $rtrw = explode('/', $_POST[ai]);
     $rt = $rtrw[0];
     $rw = $rtrw[1];
@@ -454,7 +455,7 @@ if ($_GET[act] == '') {
                                skhun = '$_POST[bl]',
                                penerima_kps = '$_POST[bm]',
                                no_kps = '$_POST[bn]',
-                               status_siswa = '$_POST[bo]' where nisn='$_POST[ab]'");
+                               status_siswa = '$_POST[bo]' where id_siswa='$_GET[id]'");
       }
     } else {
       mysql_query("UPDATE rb_siswa SET 
@@ -488,9 +489,9 @@ if ($_GET[act] == '') {
                                skhun = '$_POST[bl]',
                                penerima_kps = '$_POST[bm]',
                                no_kps = '$_POST[bn]',
-                               status_siswa = '$_POST[bo]' where nisn='$_POST[ab]'");
+                               status_siswa = '$_POST[bo]' where id_siswa='$_GET[id]'");
     }
-    echo "<script>document.location='index.php?view=siswa&act=editsiswa&id=" . $_POST[ab] . "';</script>";
+    echo "<script>document.location='index.php?view=siswa&act=editsiswa&id=" . $_GET['id'] . "';</script>";
   }
 
   if (isset($_POST[update2])) {

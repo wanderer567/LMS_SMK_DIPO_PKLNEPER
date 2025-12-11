@@ -151,7 +151,7 @@ $skp = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_sikap_semester wher
     </tr>
 
     <tr>
-      <td align="right" style="text-align:right;">
+      <td align="left" style="text-align:left;">
         <br /><br /><br />
         ................................... <br /><br />
       </td>

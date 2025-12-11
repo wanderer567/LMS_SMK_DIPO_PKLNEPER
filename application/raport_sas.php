@@ -127,9 +127,9 @@ if ($_GET[act] == '') {
   if (isset($_POST[simpan])) {
     $jumls = mysql_num_rows(mysql_query("SELECT * FROM rb_siswa where kode_kelas='$_GET[kode_kelas]' AND status_siswa='Aktif' "));
     for ($ia = 1; $ia <= $jumls; $ia++) {
-$a = isset($_POST['a' . $ia]) ? $_POST['a' . $ia] : 0;
-var_dump($a);
-exit;
+      $a = isset($_POST['a' . $ia]) && $_POST['a' . $ia] !== '' ? $_POST['a' . $ia] : 0;
+      var_dump($a);
+      exit;
       $b = $_POST['b' . $ia];
       $deskripsi_terendah = $_POST['desk_terendah' . $ia];
       $nisn = $_POST['nisn' . $ia];

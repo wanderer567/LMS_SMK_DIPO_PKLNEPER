@@ -5,7 +5,7 @@ if ($_GET[act] == '') {
   // cek_session_admin();
   cek_session_guru();
 
-  ?>
+?>
   <div class="col-xs-12">
     <div class="box">
       <div class="box-header">
@@ -82,7 +82,6 @@ if ($_GET[act] == '') {
                                                   where a.kode_kelas='$_GET[kelas]' 
                                                     AND a.id_tahun_akademik='$_GET[tahun]' 
                                                       AND b.kode_kurikulum='$kurikulum[kode_kurikulum]' ORDER BY a.hari DESC");
-
               }
               $no = 1;
               while ($r = mysql_fetch_array($tampil)) {
@@ -117,17 +116,16 @@ if ($_GET[act] == '') {
       ?>
     </div>
   </div>
-  <?php
+<?php
 } elseif ($_GET[act] == 'detailguru') {
   cek_session_guru();
   include "raport/raport_sas_halaman_guru.php";
-
 } elseif ($_GET[act] == 'listsiswa') {
   cek_session_guru();
   if (isset($_POST[simpan])) {
     $jumls = mysql_num_rows(mysql_query("SELECT * FROM rb_siswa where kode_kelas='$_GET[kode_kelas]' AND status_siswa='Aktif' "));
     for ($ia = 1; $ia <= $jumls; $ia++) {
-      $a = $_POST['a' . $ia];
+      $a = isset($_POST['a' . $ia]) ? $_POST['a' . $ia] : 0;
       $b = $_POST['b' . $ia];
       $deskripsi_terendah = $_POST['desk_terendah' . $ia];
       $nisn = $_POST['nisn' . $ia];
@@ -229,7 +227,6 @@ if ($_GET[act] == '') {
       // var_dump($cekQuiz);
       // echo $cekQuiz;
       echo "<input type='number' name='a" . $no . "' value='$nilaiQuiz[nilai]' style='width:90px; text-align:center; padding:0px' placeholder='-' colspan='2'>";
-
     } else {
       echo "<input type='number' name='a" . $no . "' value='$n[nilai]' style='width:90px; text-align:center; padding:0px' placeholder='-' colspan='2'>";
     }
@@ -238,11 +235,9 @@ if ($_GET[act] == '') {
     if ($cekQuiz && $nilaiQuiz) {
       echo "<td align=center colspan='2'><textarea type='text' name='b" . $no . "' value='' style='width:350px; text-align:center; padding:20px' placeholder='-' colspan='2'>11</textarea></td>";
       echo "<td align=center colspan='2'><textarea type='text' name='desk_terendah" . $no . "' value='' style='width:350px; text-align:center; padding:20px' placeholder='-' colspan='2'>11</textarea></td>";
-
     } else {
       echo "<td align=center colspan='2'><textarea type='text' name='b" . $no . "' value='$n[deskripsi]' style='width:350px; text-align:center; padding:20px' placeholder='-' colspan='2'>$n[deskripsi]</textarea></td>";
       echo "<td align=center colspan='2'><textarea type='text' name='desk_terendah" . $no . "' value='$n[deskripsi_terendah]' style='width:350px; text-align:center; padding:20px' placeholder='-' colspan='2'>$n[deskripsi_terendah]</textarea></td>";
-
     }
     echo "</tr>";
     $no++;
@@ -260,7 +255,6 @@ if ($_GET[act] == '') {
           </form>
 
       </div>";
-
 } elseif ($_GET[act] == 'detailsiswa') {
   cek_session_siswa();
   include "raport/raport_sas_halaman_siswa.php";
@@ -295,7 +289,7 @@ if ($_GET[act] == '') {
 
 
 
-                          <!-- Tombol untuk membuka modal -->
+<!-- Tombol untuk membuka modal -->
 
 <!-- Modal Import -->
 <div class="modal fade" id="importModal" tabindex="-1" role="dialog" aria-labelledby="importModalLabel" aria-hidden="true">
@@ -315,7 +309,7 @@ if ($_GET[act] == '') {
           </div>
         </div>
         <div class="modal-footer">
-        <a href='https://lms.smki-diponegoro.com/format_export_sas.php?kodejdwl=<?= $_GET['jdwl'] ?>&kode_kelas=<?= $_GET['kode_kelas'] ?>&kelas=<?= $d['nama_kelas'] ?>' class='btn btn-success'>Unduh Format</a>
+          <a href='https://lms.smki-diponegoro.com/format_export_sas.php?kodejdwl=<?= $_GET['jdwl'] ?>&kode_kelas=<?= $_GET['kode_kelas'] ?>&kelas=<?= $d['nama_kelas'] ?>' class='btn btn-success'>Unduh Format</a>
 
           <button type="submit" class="btn btn-primary">Import</button>
           <button type="button" class="btn btn-secondary" data-dismiss="modal">Batal</button>

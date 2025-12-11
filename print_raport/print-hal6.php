@@ -140,41 +140,36 @@ $skp = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_sikap_semester wher
   ?>
   <table border="0" width="100%">
     <tr>
-      <!-- Orang Tua / Wali — rata kiri -->
-      <td width="50%" align="left" style="text-align:left;">
+      <td width="260" align="left" style="text-align:left;">
         Orang Tua / Wali
       </td>
 
-      <!-- Wali Kelas — rata kanan -->
-      <td width="50%" align="right" style="text-align:right;">
-        Brebes, <?php echo tgl_raport(date("Y-06-21")); ?><br>
+      <td width="260" align="right" style="text-align:right;">
+        Brebes, <?php echo tgl_raport(date("Y-06-21")); ?> <br>
         Wali Kelas
       </td>
     </tr>
 
     <tr>
-      <!-- Tanda tangan Orang Tua / Wali — tetap kiri -->
-      <td align="left" style="text-align:left;">
-        <br><br><br>
-        ...................................<br><br>
+      <td align="right" style="text-align:right;">
+        <br /><br /><br />
+        ................................... <br /><br />
       </td>
 
-      <!-- Tanda tangan Wali Kelas — kanan -->
-      <td align="right" style="text-align:right;" valign="top"></td>
-        <br><br><br>
-        <b><?php echo $s['walikelas']; ?><br>
+      <td align="right" valign="top" style="text-align:right;">
+        <br /><br /><br />
+        <b><?php echo $s['walikelas']; ?><br />
           NIP : -</b>
       </td>
     </tr>
 
     <tr>
-      <!-- Kepala sekolah — tengah -->
-      <td colspan="2" align="center" style="text-align:center;" valign="top">
-        <br><br><br>
-        Mengetahui<br>
-        Kepala <?php echo $identitas['nama_sekolah']; ?><br><br><br><br><br>
+      <td colspan="2" align="center" valign="top" style="text-align:center;">
+        <br /><br /><br />
+        Mengetahui <br> Kepala <?php echo $identitas['nama_sekolah']; ?>
+        <br /><br /><br><br><br>
         <b><?php echo $kepsek['nama_lengkap']; ?><br>
-          NIP : -</b>
+          NIP : - </b>
       </td>
     </tr>
   </table>

@@ -162,8 +162,8 @@ $skp = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_sikap_semester wher
       <!-- Tanda tangan Wali Kelas — kanan -->
       <td align="right" style="text-align:right;" valign="top">
         <br><br><br>
-        <b style="text-align:left; "><?php echo $s['walikelas']; ?><br>
-          NIP : -</b>
+        <b style="text-align:left;"><?php echo $s['walikelas']; ?><br>
+          <span style="float:left;">NIP : -</span></b>
       </td>
     </tr>
 

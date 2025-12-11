@@ -85,9 +85,12 @@
               <button type="submit" class="btn btn-primary btn-sm">Filter</button>
             </form>
             
+            <?php if ($_SESSION['level'] == 'superuser') { ?>
             <button type="button" class="btn btn-warning btn-sm" data-toggle="modal" data-target="#modalTanggalCetak">
               <span class="glyphicon glyphicon-cog"></span> Setting Tanggal Cetak
             </button>
+            <?php } ?>
+
           </div>
         </div>
         <!-- Modal Setting Tanggal Cetak -->

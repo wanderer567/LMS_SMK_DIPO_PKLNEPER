@@ -144,19 +144,19 @@ $skp = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_sikap_semester wher
         Orang Tua / Wali
       </td>
 
-      <td width="260" align="left" style="text-align:left;">
+      <td width="260" align="right" style="text-align:right;">
         Brebes, <?php echo tgl_raport(date("Y-06-21")); ?> <br>
         Wali Kelas
       </td>
     </tr>
 
     <tr>
-      <td align="left" style="text-align:left;">
+      <td align="right" style="text-align:right;">
         <br /><br /><br />
         ................................... <br /><br />
       </td>
 
-      <td align="left" valign="top" style="text-align:left;">
+      <td align="right" valign="top" style="text-align:right;">
         <br /><br /><br />
         <b><?php echo $s['walikelas']; ?><br />
           NIP : -</b>

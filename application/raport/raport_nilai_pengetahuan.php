@@ -182,22 +182,22 @@ echo "<div class='col-md-12'>
                                           <td style='font-size:12px' id='" . $r['nisn'] . "'>" . $r['nama'] . "</td>
                               
                                           <input type='hidden' name='nisn$no' value='" . $r['nisn'] . "'>
-                                          <input type='hidden' name='id$no' value='" . (isset($nilaiResult['id_nilai_pengetahuan']) ? $nilaiResult['id_nilai_pengetahuan'] : '') . "'>
+                                          <input type='hidden' name='id$no' value='" . (isset($nilaiResult['id_nilai_pengetahuan']) ? $nilaiResult['id_nilai_pengetahuan'] : 0) . "'>
                                           <input type='hidden' name='status' value='$name'>
                               
                                           <td align=center>
-                                            <input type='number' value='" . (isset($nilaiUH['nilai']) ? $nilaiUH['nilai'] : '') . "' style='width:35px; text-align:center;' disabled>
-                                            <input type='hidden' name='nilai_uh$no' value='" . (isset($nilaiUH['nilai']) ? $nilaiUH['nilai'] : '') . "'>
+                                            <input type='number' value='" . (isset($nilaiUH['nilai']) ? $nilaiUH['nilai'] : 0) . "' style='width:35px; text-align:center;' disabled>
+                                            <input type='hidden' name='nilai_uh$no' value='" . (isset($nilaiUH['nilai']) ? $nilaiUH['nilai'] : 0) . "'>
                                           </td>
                               
                                           <td align=center>
-                                            <input type='number' value='" . (isset($nilaiSTS['angka_pengetahuan']) ? $nilaiSTS['angka_pengetahuan'] : '') . "' style='width:35px; text-align:center;' disabled>
-                                            <input type='hidden' name='sts$no' value='" . (isset($nilaiSTS['angka_pengetahuan']) ? $nilaiSTS['angka_pengetahuan'] : '') . "'>
+                                            <input type='number' value='" . (isset($nilaiSTS['angka_pengetahuan']) ? $nilaiSTS['angka_pengetahuan'] : 0) . "' style='width:35px; text-align:center;' disabled>
+                                            <input type='hidden' name='sts$no' value='" . (isset($nilaiSTS['angka_pengetahuan']) ? $nilaiSTS['angka_pengetahuan'] : 0) . "'>
                                           </td>
                                           
                                           <td align=center>
-                                            <input type='number' value='" . (isset($nilaiSAS['nilai']) ? $nilaiSAS['nilai'] : '') . "' style='width:35px; text-align:center;' disabled>
-                                            <input type='hidden' name='sas$no' value='" . (isset($nilaiSAS['nilai']) ? $nilaiSAS['nilai'] : '') . "'>
+                                            <input type='number' value='" . (isset($nilaiSAS['nilai']) ? $nilaiSAS['nilai'] : 0) . "' style='width:35px; text-align:center;' disabled>
+                                            <input type='hidden' name='sas$no' value='" . (isset($nilaiSAS['nilai']) ? $nilaiSAS['nilai'] : 0) . "'>
                                           </td>
                               
                                           <td align=center>
@@ -206,8 +206,8 @@ echo "<div class='col-md-12'>
                                           </td>
                               
                                           <td align=center>
-                                            <input type='number' value='" . (isset($nilaiUH['nilai_tertinggi']) ? $nilaiUH['nilai_tertinggi'] : '') . "' style='width:35px; text-align:center; background:#e3e3e3; border:1px solid #e3e3e3;' disabled>
-                                            <input type='hidden' name='nilai_tertinggi$no' value='" . (isset($nilaiUH['nilai_tertinggi']) ? $nilaiUH['nilai_tertinggi'] : '') . "'>
+                                            <input type='number' value='" . (isset($nilaiUH['nilai_tertinggi']) ? $nilaiUH['nilai_tertinggi'] : 0) . "' style='width:35px; text-align:center; background:#e3e3e3; border:1px solid #e3e3e3;' disabled>
+                                            <input type='hidden' name='nilai_tertinggi$no' value='" . (isset($nilaiUH['nilai_tertinggi']) ? $nilaiUH['nilai_tertinggi'] : 0) . "'>
                                           </td>
                               
                                           <td align=center>
@@ -215,8 +215,8 @@ echo "<div class='col-md-12'>
                                           </td>
                               
                                           <td align=center>
-                                            <input type='number' value='" . (isset($nilaiUH['nilai_terendah']) ? $nilaiUH['nilai_terendah'] : '') . "' style='width:35px; text-align:center; background:#e3e3e3; border:1px solid #e3e3e3;' disabled>
-                                            <input type='hidden' name='nilai_terendah$no' value='" . (isset($nilaiUH['nilai_terendah']) ? $nilaiUH['nilai_terendah'] : '') . "'>
+                                            <input type='number' value='" . (isset($nilaiUH['nilai_terendah']) ? $nilaiUH['nilai_terendah'] : 0) . "' style='width:35px; text-align:center; background:#e3e3e3; border:1px solid #e3e3e3;' disabled>
+                                            <input type='hidden' name='nilai_terendah$no' value='" . (isset($nilaiUH['nilai_terendah']) ? $nilaiUH['nilai_terendah'] : 0) . "'>
                                           </td>
                               
                                           <td align=center>

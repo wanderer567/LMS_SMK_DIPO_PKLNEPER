@@ -176,7 +176,7 @@ echo "<div class='col-md-12'>
                                   // --- Tentukan tombol ---
                                   $name = isset($_GET['edit_pengetahuan']) ? 'Update' : 'Simpan';
 
-                                  var_dump($nilaiSAS);
+                                  // var_dump($nilaiSAS);
                               
                                   // --- Cetak baris siswa ---
                                   echo "<tr>

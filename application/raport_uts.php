@@ -121,7 +121,7 @@ cek_session_guru();
     if (isset($_POST['simpan'])){
         $jumls = mysql_num_rows(mysql_query("SELECT * FROM rb_siswa where kode_kelas='$_GET[kode_kelas]' AND status_siswa='Aktif' "));
         for ($ia=1; $ia<=$jumls; $ia++){
-          $a  = $_POST['a'.$ia];
+         $a = isset($_POST['a' . $ia]) && $_POST['a' . $ia] !== '' ? $_POST['a' . $ia] : 0;
           $b  = $_POST['b'.$ia];
           $nisn = $_POST['nisn'.$ia];
           if ($a != '' OR $b != ''){

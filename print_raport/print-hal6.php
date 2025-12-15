@@ -24,7 +24,7 @@ $skp = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_sikap_semester wher
   <link rel="stylesheet" href="../bootstrap/css/printer.css">
 </head>
 
-<body onload="handlePrint()">
+<body onload="handlePrint1()">
   <?php
   $t = mysql_fetch_array(mysql_query("SELECT * FROM rb_tahun_akademik where id_tahun_akademik='$_GET[tahun]'"));
   $s = mysql_fetch_array(mysql_query("SELECT a.*, b.*, c.nama_guru as walikelas, c.nip FROM rb_siswa a 

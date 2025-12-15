@@ -140,43 +140,38 @@ $skp = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_sikap_semester wher
           </table><br/>";
   }
   ?>
-  <table border="0" width="100%">
-    <!-- Judul kolom -->
-    <tr>
-      <td width="50%" align="center">
-        Orang Tua / Wali
-      </td>
-      <td width="50%" align="center">
-        Brebes, <?php echo tgl_raport(date("Y-06-21")); ?><br>
-        Wali Kelas
-      </td>
-    </tr>
+  <!-- Orang Tua & Wali Kelas -->
+  <div style="width:100%; display:flex; justify-content:space-between;">
 
-    <!-- Tanda tangan -->
-    <tr>
-      <td align="center">
-        <br><br><br>
-        ...................................<br><br>
-      </td>
-      <td align="center" valign="top">
-        <br><br><br>
-        <b><?php echo $s['walikelas']; ?></b><br>
-        NIP : -
-      </td>
-    </tr>
+    <!-- Orang Tua / Wali -->
+    <div style="width:45%; text-align:left;">
+      Orang Tua / Wali
+      <br><br><br>
+      ...................................
+    </div>
 
-    <!-- Kepala Sekolah -->
-    <tr>
-      <td colspan="2" align="center" valign="top">
-        <br><br><br>
-        Mengetahui<br>
-        Kepala <?php echo $identitas['nama_sekolah']; ?>
-        <br><br><br><br><br>
-        <b><?php echo $kepsek['nama_lengkap']; ?></b><br>
-        NIP : -
-      </td>
-    </tr>
-  </table>
+    <!-- Wali Kelas -->
+    <div style="width:45%; text-align:left;">
+      Brebes, <?php echo tgl_raport(date("Y-06-21")); ?><br>
+      Wali Kelas
+      <br><br><br>
+      <b><?php echo $s['walikelas']; ?></b><br>
+      NIP : -
+    </div>
+
+  </div>
+
+  <!-- Kepala Sekolah -->
+  <div style="width:100%; text-align:center; margin-top:60px;">
+    Mengetahui<br>
+    Kepala <?php echo $identitas['nama_sekolah']; ?>
+    <br><br><br><br><br>
+    <div style="display:inline-block; text-align:left;">
+      <b><?php echo $kepsek['nama_lengkap']; ?></b><br>
+      NIP : -
+    </div>
+  </div>
+
 
 
 

@@ -148,7 +148,7 @@ $skp = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_sikap_semester wher
         Brebes, <?php echo tgl_raport(date("Y-06-21")); ?> <br>
         Wali Kelas
       </td>
-      
+
     </tr>
 
     <tr>
@@ -158,9 +158,11 @@ $skp = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_sikap_semester wher
       </td>
 
       <td align="right" valign="top" style="text-align:right;">
-        <br /><br /><br />
-        <b style="text-align:center;"><?php echo $s['walikelas']; ?><br />
-          NIP : -</b>
+        <div style="display:inline-block; text-align:left;">
+          <br /><br /><br />
+          <b><?php echo $s['walikelas']; ?></b><br>
+          NIP : -
+        </div>
       </td>
     </tr>
 

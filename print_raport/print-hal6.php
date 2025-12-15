@@ -142,7 +142,7 @@ $skp = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_sikap_semester wher
   ?>
   <table border="0" width="100%">
     <tr>
-      <td width="260" align="left" style="text-align:left;">
+      <td width="500" align="left" style="text-align:left;">
         Orang Tua / Wali
       </td>
 
@@ -167,16 +167,16 @@ $skp = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_sikap_semester wher
     </tr>
 
     <tr>
-      <td width="260" align="left" style="text-align:left;">
+      <!-- <td width="260" align="left" style="text-align:left;">
         &nbsp;
-      </td>
+      </td> -->
 
-      <td width="260" align="center" valign="top" style="text-align:center;">
+      <td width="760" align="center" valign="top" style="text-align:center;">
         <br /><br /><br />
         Mengetahui <br> Kepala <?php echo $identitas['nama_sekolah']; ?>
         <br /><br /><br><br><br>
         <b><?php echo $kepsek['nama_lengkap']; ?></b><br>
-        NIP : - 
+        NIP : -
       </td>
     </tr>
   </table>

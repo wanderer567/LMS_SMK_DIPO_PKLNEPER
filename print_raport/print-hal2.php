@@ -4,7 +4,9 @@ error_reporting(0);
 include "../config/koneksi.php"; 
 include "../config/fungsi_indotgl.php"; 
 $s = mysql_fetch_array(mysql_query("SELECT * FROM rb_siswa a LEFT JOIN rb_jenis_kelamin b ON a.id_jenis_kelamin=b.id_jenis_kelamin 
-                                        LEFT JOIN rb_agama c ON a.id_agama=c.id_agama where a.nisn='$_GET[id]'"));
+                                        LEFT JOIN rb_agama c ON a.id_agama=c.id_agama
+                                        LEFT JOIN rb_kelas d ON a.kode_kelas=d.kode_kelas
+                                         where a.nisn='$_GET[id]'"));
 ?>
 <html>
 <head>
@@ -41,7 +43,19 @@ $s = mysql_fetch_array(mysql_query("SELECT * FROM rb_siswa a LEFT JOIN rb_jenis_
         <tr><td>10.</td> <td width='190px'>Sekolah Asal (SMP/MTs)</td>                    <td width='10px'> : </td><td> <?php echo ""; ?></td></tr>
         <tr><td>11.</td> <td width='190px'>Diterima di sekolah ini</td>                   <td width='10px'> : </td><td> <?php echo ""; ?></td></tr>
         <tr><td></td> <td width='190px'>Di Kelas</td>                                     <td width='10px'> : </td><td> <?php echo "$s[nama_kelas]"; ?></td></tr>
-        <tr><td></td> <td width='190px'>Pada Tanggal</td>                                 <td width='10px'> : </td><td> <?php echo tgl_raport(date('Y-m-d')); ?></td></tr>
+        <tr><td></td> <td width='190px'>Pada Tanggal</td>                                 <td width='10px'> : </td><td> <?php 
+            // Ambil prefix kelas
+            $prefix = strtoupper(substr(trim($s['nama_kelas']), 0, 3));
+            if ($prefix == 'X') {
+                echo tgl_raport('2025-07-22');
+            } elseif ($prefix == 'XI') {
+                echo tgl_raport('2024-07-22');
+            } elseif ($prefix == 'XII') {
+                echo tgl_raport('2023-07-22');
+            } else {
+                echo tgl_raport('2025-07-22');
+            }
+        ?></td></tr>
         <tr><td>12.</td> <td width='190px'>Orang Tua</td>                                 <td width='10px'> : </td><td> <?php echo ""; ?></td></tr>
         <tr><td></td> <td width='190px'>a. Nama Ayah</td>                                 <td width='10px'> : </td><td> <?php echo "$s[nama_ayah]"; ?></td></tr>
         <tr><td></td> <td width='190px'>b. Nama Ibu</td>                                  <td width='10px'> : </td><td> <?php echo "$s[nama_ibu]"; ?></td></tr>

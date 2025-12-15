@@ -159,22 +159,24 @@ $skp = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_sikap_semester wher
         ................................... <br /><br />
       </td>
 
-      <td align="right" valign="top" style="text-align:right;">
-        <div style="display:inline-block; text-align:left;">
-          <br /><br /><br />
-          <b><?php echo $s['walikelas']; ?></b><br>
-          NIP : -
-        </div>
+      <td align="left" valign="top" style="text-align:left;">
+        <br /><br /><br />
+        <b><?php echo $s['walikelas']; ?></b><br>
+        NIP : -
       </td>
     </tr>
 
     <tr>
-      <td colspan="2" align="center" valign="top" style="text-align:center;">
+      <td width="260" align="left" style="text-align:left;">
+        &nbsp;
+      </td>
+
+      <td width="260" align="center" valign="top" style="text-align:center;">
         <br /><br /><br />
         Mengetahui <br> Kepala <?php echo $identitas['nama_sekolah']; ?>
         <br /><br /><br><br><br>
         <b><?php echo $kepsek['nama_lengkap']; ?></b><br>
-          NIP : - 
+        NIP : - 
       </td>
     </tr>
   </table>

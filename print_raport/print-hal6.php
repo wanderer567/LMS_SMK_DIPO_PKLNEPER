@@ -146,8 +146,8 @@ $skp = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_sikap_semester wher
         Orang Tua / Wali
       </td>
 
-      <td width="260" align="right" style="text-align:right;">
-        Brebes, <?php echo tgl_raport(date("Y-06-21")); ?> <br>
+      <td width="260" align="left" style="text-align:left;">
+        Brebes, <?php echo tgl_raport(date("Y-12-19")); ?> <br>
         Wali Kelas
       </td>
 
@@ -173,8 +173,8 @@ $skp = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_sikap_semester wher
         <br /><br /><br />
         Mengetahui <br> Kepala <?php echo $identitas['nama_sekolah']; ?>
         <br /><br /><br><br><br>
-        <b><?php echo $kepsek['nama_lengkap']; ?><br>
-          NIP : - </b>
+        <b><?php echo $kepsek['nama_lengkap']; ?></b><br>
+          NIP : - 
       </td>
     </tr>
   </table>

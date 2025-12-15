@@ -274,7 +274,25 @@ $logo_path = !empty($identitas['logo']) ? "../images/logo/" . $identitas['logo']
       <td></td>
       <td width='190px'>Pada Tanggal</td>
       <td width='10px'> : </td>
-      <td> <?php echo tgl_raport(date('Y-m-d')); ?></td>
+      <td> 
+        <?php 
+        // echo tgl_raport(date('Y-m-d')); 
+
+        // Ambil prefix kelas
+          $prefix = strtoupper(substr(trim($s['nama_kelas']), 0, 3));
+          if ($prefix == 'X') {
+              echo tgl_raport('2025-07-22');
+          } elseif ($prefix == 'XI') {
+              echo tgl_raport('2024-07-22');
+          } elseif ($prefix == 'XII') {
+              echo tgl_raport('2023-07-22');
+          } else {
+              echo tgl_raport('2025-07-22');
+          }
+        
+        ?>
+
+      </td>
     </tr>
     <tr>
       <td>12.</td>

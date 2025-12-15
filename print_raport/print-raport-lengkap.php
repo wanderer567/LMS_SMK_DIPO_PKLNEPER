@@ -608,42 +608,36 @@ $logo_path = !empty($identitas['logo']) ? "../images/logo/" . $identitas['logo']
           </table><br/>";
   }
   ?>
-  <table border="0" width="100%">
-    <tr>
-      <td width="500" align="left" style="text-align:left;">
-        Orang Tua / Wali
-      </td>
+  <div style="width:100%; display:flex; justify-content:space-between;">
 
-      <td width="260" align="left" style="text-align:left;">
-        Brebes, <?php echo tgl_raport(date("Y-12-19")); ?><br>
-        Wali Kelas
-      </td>
-    </tr>
+    <!-- Orang Tua / Wali -->
+    <div style="width:30%; text-align:left;">
+      Orang Tua / Wali
+      <br><br><br><br><br>
+      ...................................
+    </div>
 
-    <tr>
-      <td align="left" style="text-align:left;">
-        <br><br><br>
-        ...................................<br><br>
-      </td>
+    <!-- Wali Kelas -->
+    <div style="width:30%; text-align:left;">
+      Brebes, <?php echo tgl_raport(date("Y-12-19")); ?><br>
+      Wali Kelas
+      <br><br><br><br><br>
+      <b><?php echo $s['walikelas']; ?></b><br>
+      NIP : -
+    </div>
 
-      <td align="left" valign="top" style="text-align:left;">
-        <br><br><br>
-        <b><?php echo $s['walikelas']; ?></b><br>
-        NIP : -
-      </td>
-    </tr>
+  </div>
 
-    <tr>
-      <td colspan="2" align="center" valign="top" style="text-align:center;">
-        <br><br><br>
-        Mengetahui<br>
-        Kepala <?php echo $identitas['nama_sekolah']; ?>
-        <br><br><br><br><br>
-        <b><?php echo $kepsek['nama_lengkap']; ?></b><br>
-        NIP : -
-      </td>
-    </tr>
-  </table>
+  <!-- Kepala Sekolah -->
+  <div style="width:90%; text-align:center; margin-top:60px;">
+    Mengetahui<br>
+    Kepala <?php echo $identitas['nama_sekolah']; ?>
+    <br><br><br><br><br>
+    <div style="display:inline-block; text-align:left;">
+      <b><?php echo $kepsek['nama_lengkap']; ?></b><br>
+      NIP : -
+    </div>
+  </div>
 
 
   <!-- <div class="page-break"></div> -->

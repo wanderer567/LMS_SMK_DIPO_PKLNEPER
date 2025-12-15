@@ -162,7 +162,7 @@ $skp = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_sikap_semester wher
   </div>
 
   <!-- Kepala Sekolah -->
-  <div style="width:60%; text-align:center; margin-top:60px;">
+  <div style="width:90%; text-align:center; margin-top:60px;">
     Mengetahui<br>
     Kepala <?php echo $identitas['nama_sekolah']; ?>
     <br><br><br><br><br>

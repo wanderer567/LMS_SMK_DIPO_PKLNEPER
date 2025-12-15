@@ -84,9 +84,23 @@
             <tbody>
               <?php
               $no = 1;
+              
+              // Optimasi: Ambil semua data siswa sekaligus
               $tampil = mysql_query("SELECT * FROM rb_siswa a JOIN rb_jenis_kelamin b ON a.id_jenis_kelamin=b.id_jenis_kelamin WHERE a.kode_kelas='$_GET[id]' AND status_siswa='Aktif' ORDER BY a.id_siswa");
               $kktp = mysql_query("SELECT * FROM rb_jadwal_pelajaran WHERE kodejdwl='$_GET[idjr]'");
               $kk = mysql_fetch_array($kktp);
+              
+              // Ambil semua data absensi sekaligus untuk optimasi
+              $allAbsensiQuery = "SELECT kodejdwl, nisn, tanggal, total FROM rb_absensi_siswa 
+                                  WHERE kodejdwl='" . mysql_real_escape_string($_GET['idjr']) . "' 
+                                  AND tanggal IN ('" . implode("','", array_map('mysql_real_escape_string', $tanggalArray)) . "')
+                                  ORDER BY tanggal ASC";
+              $allAbsensiResult = mysql_query($allAbsensiQuery);
+              $absensiData = array();
+              $nilaiSrlData = array(); // Inisialisasi array untuk data nilai srl
+              while ($absRow = mysql_fetch_array($allAbsensiResult)) {
+                $absensiData[$absRow['nisn']][$absRow['tanggal']] = $absRow['total'];
+              }
 
               while ($r = mysql_fetch_array($tampil)) {
                 $totalAbsensi = 0; // Reset total absensi untuk setiap siswa
@@ -100,20 +114,14 @@
 
                 // Loop untuk nilai absensi
                 for ($i = 0; $i < $header_count; $i++) {
-                  $kodejdwl = mysql_real_escape_string($_GET['idjr']);
-                  $nisn = mysql_real_escape_string($r['nisn']);
-                  $tanggal = mysql_real_escape_string($tanggalArray[$i]);
-
-                  // Query ke rb_absensi_siswa
-                  $abs = mysql_fetch_array(mysql_query("SELECT * FROM rb_absensi_siswa 
-                                                        WHERE kodejdwl='$kodejdwl' 
-                                                        AND nisn='$nisn' 
-                                                        AND tanggal='$tanggal' 
-                                                        ORDER BY tanggal ASC"));
-
-                  $totalAbsensi += (isset($abs['total']) ? $abs['total'] : 0); // Tambahkan absensi
-                  $nilaiArray[$i] = isset($abs['total']) ? $abs['total'] : 0; // Simpan nilai absensi ke dalam array
-                  echo "<td>" . (isset($abs['total']) ? $abs['total'] : 0) . "</td>";
+                  $tanggal = $tanggalArray[$i];
+                  
+                  // Gunakan data yang sudah diambil sebelumnya
+                  $absensiValue = isset($absensiData[$r['nisn']][$tanggal]) ? $absensiData[$r['nisn']][$tanggal] : 0;
+                  
+                  $totalAbsensi += $absensiValue; // Tambahkan absensi
+                  $nilaiArray[$i] = $absensiValue; // Simpan nilai absensi ke dalam array
+                  echo "<td>" . $absensiValue . "</td>";
 
                 }
                 $maxIndex = array_search(max($nilaiArray), $nilaiArray);
@@ -140,34 +148,14 @@
                 if ($header_count > 0) {
                   $rataRata = $totalAbsensi / $header_count;
 
-                  // Validasi sebelum insert atau update
-                  $cekData = mysql_query("SELECT * FROM rb_nilai_srl WHERE kodejdwl='" . mysql_real_escape_string($_GET['idjr']) . "' AND nisn='" . mysql_real_escape_string($r['nisn']) . "'");
-                  if (mysql_num_rows($cekData) > 0) {
-                    // Jika data sudah ada, lakukan update
-                    $queryUpdate = "UPDATE rb_nilai_srl 
-                                    SET nilai='" . mysql_real_escape_string($rataRata) . "',nilai_tertinggi='" . mysql_real_escape_string($nilaiTertinggi) . "',nilai_terendah='" . mysql_real_escape_string($nilaiTerendah) . "', waktu_input=NOW() 
-                                    WHERE kodejdwl='" . mysql_real_escape_string($_GET['idjr']) . "' 
-                                    AND nisn='" . mysql_real_escape_string($r['nisn']) . "'";
-                    mysql_query($queryUpdate);
-                  } else {
-                    // echo "else ini";
-            
-                    // Jika data belum ada, lakukan insert
-                    $queryInsert = "INSERT INTO rb_nilai_srl (id_nilai_srl,kodejdwl, nisn, nilai, nilai_tertinggi, nilai_terendah, waktu_input)
-
-                                    VALUES (NULL,
-                                            '" . mysql_real_escape_string($_GET['idjr']) . "', 
-                                            '" . mysql_real_escape_string($r['nisn']) . "', 
-                                            '" . mysql_real_escape_string($rataRata) . "', 
-                                            '" . mysql_real_escape_string($nilaiTertinggi) . "', 
-                                            '" . mysql_real_escape_string($nilaiTerendah) . "', 
-                                            NOW())";
-                    // var_dump($queryInsert);
-                    mysql_query($queryInsert);
-                  }
-                  if ($_GET['absen'] == 'true') {
-                    echo "<script>document.location='index.php?view=absensiswa&act=tampilabsen&id=" . $_GET['id'] . "&kd=" . $_GET['kd'] . "&idjr=" . $_GET['idjr'] . "&tgl=" . $_GET['tgl'] . "&jam=" . $_GET['jam'] . "&tahun=" . $tahun_akademik . "&id_journal=" . $_GET['id_journal'] .  "';</script>";
-                  }
+                  // Kumpulkan data untuk batch operation
+                  $nilaiSrlData[] = array(
+                    'kodejdwl' => $_GET['idjr'],
+                    'nisn' => $r['nisn'],
+                    'nilai' => $rataRata,
+                    'nilai_tertinggi' => $nilaiTertinggi,
+                    'nilai_terendah' => $nilaiTerendah
+                  );
 
                   echo round($rataRata, 2); // Tampilkan nilai rata-rata
                 } else {
@@ -192,6 +180,32 @@
                 echo "</tr>";
 
                 $no++;
+              }
+              
+              // Batch processing untuk data nilai_srl
+              if (!empty($nilaiSrlData)) {
+                foreach ($nilaiSrlData as $data) {
+                  $kodejdwl = mysql_real_escape_string($data['kodejdwl']);
+                  $nisn = mysql_real_escape_string($data['nisn']);
+                  $nilai = mysql_real_escape_string($data['nilai']);
+                  $nilai_tertinggi = mysql_real_escape_string($data['nilai_tertinggi']);
+                  $nilai_terendah = mysql_real_escape_string($data['nilai_terendah']);
+                  
+                  // Cek apakah data sudah ada
+                  $cekData = mysql_query("SELECT * FROM rb_nilai_srl WHERE kodejdwl='$kodejdwl' AND nisn='$nisn'");
+                  if (mysql_num_rows($cekData) > 0) {
+                    // Update data yang sudah ada
+                    $queryUpdate = "UPDATE rb_nilai_srl 
+                                    SET nilai='$nilai', nilai_tertinggi='$nilai_tertinggi', nilai_terendah='$nilai_terendah', waktu_input=NOW() 
+                                    WHERE kodejdwl='$kodejdwl' AND nisn='$nisn'";
+                    mysql_query($queryUpdate);
+                  } else {
+                    // Insert data baru
+                    $queryInsert = "INSERT INTO rb_nilai_srl (kodejdwl, nisn, nilai, nilai_tertinggi, nilai_terendah, waktu_input)
+                                    VALUES ('$kodejdwl', '$nisn', '$nilai', '$nilai_tertinggi', '$nilai_terendah', NOW())";
+                    mysql_query($queryInsert);
+                  }
+                }
               }
               ?>
             </tbody>

@@ -274,22 +274,22 @@ $logo_path = !empty($identitas['logo']) ? "../images/logo/" . $identitas['logo']
       <td></td>
       <td width='190px'>Pada Tanggal</td>
       <td width='10px'> : </td>
-      <td> 
-        <?php 
+      <td>
+        <?php
         // echo tgl_raport(date('Y-m-d')); 
 
         // Ambil prefix kelas
-          $prefix = strtoupper(substr(trim($s['nama_kelas']), 0, 3));
-          if ($prefix == 'X') {
-              echo tgl_raport('2025-07-22');
-          } elseif ($prefix == 'XI') {
-              echo tgl_raport('2024-07-22');
-          } elseif ($prefix == 'XII') {
-              echo tgl_raport('2023-07-22');
-          } else {
-              echo tgl_raport('2025-07-22');
-          }
-        
+        $prefix = strtoupper(substr(trim($s['nama_kelas']), 0, 3));
+        if ($prefix == 'X') {
+          echo tgl_raport('2025-07-22');
+        } elseif ($prefix == 'XI') {
+          echo tgl_raport('2024-07-22');
+        } elseif ($prefix == 'XII') {
+          echo tgl_raport('2023-07-22');
+        } else {
+          echo tgl_raport('2025-07-22');
+        }
+
         ?>
 
       </td>
@@ -608,30 +608,43 @@ $logo_path = !empty($identitas['logo']) ? "../images/logo/" . $identitas['logo']
           </table><br/>";
   }
   ?>
-  <table border=0 width=100%>
+  <table border="0" width="100%">
     <tr>
-      <td width="260" align="left">Orang Tua / Wali</td>
-      <td width="260" align="left">Brebes, <?php echo tgl_raport(date("Y-06-21")); ?> <br> Wali Kelas</td>
-      <!-- <td width="260" align="left">Brebes, <?php echo tgl_raport(date("Y-m-d")); ?> <br> Wali Kelas</td> -->
-    </tr>
-    <tr>
-      <td align="left"><br /><br /><br />
-        ................................... <br /><br /></td>
-      <td align="left" valign="top"><br /><br /><br />
-        <b><?php echo $s['walikelas']; ?><br />
-          NIP : -</b>
-        <!-- NIP : <?php echo $s['nip']; ?></b> -->
+      <td width="500" align="left" style="text-align:left;">
+        Orang Tua / Wali
+      </td>
+
+      <td width="260" align="left" style="text-align:left;">
+        Brebes, <?php echo tgl_raport(date("Y-12-19")); ?><br>
+        Wali Kelas
       </td>
     </tr>
+
     <tr>
-      <td colspan="2" align="center" valign="top"><br /><br /><br />
-        Mengetahui <br> Kepala <?php echo $identitas['nama_sekolah']; ?> <br /><br /><br><br><br>
-        <b><?php echo $kepsek['nama_lengkap']; ?><br>
-          NIP : - </b>
-        <!-- NIP : <?php echo $kepsek['username']; ?></b> -->
+      <td align="left" style="text-align:left;">
+        <br><br><br>
+        ...................................<br><br>
+      </td>
+
+      <td align="left" valign="top" style="text-align:left;">
+        <br><br><br>
+        <b><?php echo $s['walikelas']; ?></b><br>
+        NIP : -
+      </td>
+    </tr>
+
+    <tr>
+      <td colspan="2" align="center" valign="top" style="text-align:center;">
+        <br><br><br>
+        Mengetahui<br>
+        Kepala <?php echo $identitas['nama_sekolah']; ?>
+        <br><br><br><br><br>
+        <b><?php echo $kepsek['nama_lengkap']; ?></b><br>
+        NIP : -
       </td>
     </tr>
   </table>
+
 
   <!-- <div class="page-break"></div> -->
 

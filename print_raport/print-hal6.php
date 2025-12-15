@@ -105,8 +105,8 @@ $skp = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_sikap_semester wher
     ) AS distinct_absen
   ")) or die(mysql_error());
 
-// var_dump($rekapAbsen);
-// exit;
+  // var_dump($rekapAbsen);
+  // exit;
 
 
 
@@ -141,45 +141,43 @@ $skp = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_sikap_semester wher
   }
   ?>
   <table border="0" width="100%">
+    <!-- Judul kolom -->
     <tr>
-      <td width="500" align="left" style="text-align:left;">
+      <td width="50%" align="center">
         Orang Tua / Wali
       </td>
-
-      <td width="260" align="left" style="text-align:left;">
-        Brebes, <?php echo tgl_raport(date("Y-12-19")); ?> <br>
+      <td width="50%" align="center">
+        Brebes, <?php echo tgl_raport(date("Y-06-21")); ?><br>
         Wali Kelas
       </td>
-
     </tr>
 
+    <!-- Tanda tangan -->
     <tr>
-      <td align="left" style="text-align:left;">
-        <br /><br /><br />
-        ................................... <br /><br />
+      <td align="center">
+        <br><br><br>
+        ...................................<br><br>
       </td>
-
-      <td align="left" valign="top" style="text-align:left;">
-        <br /><br /><br />
+      <td align="center" valign="top">
+        <br><br><br>
         <b><?php echo $s['walikelas']; ?></b><br>
         NIP : -
       </td>
     </tr>
 
+    <!-- Kepala Sekolah -->
     <tr>
-      <!-- <td width="260" align="left" style="text-align:left;">
-        &nbsp;
-      </td> -->
-
-      <td width="760" align="center" valign="top" style="text-align:center;">
-        <br /><br /><br />
-        Mengetahui <br> Kepala <?php echo $identitas['nama_sekolah']; ?>
-        <br /><br /><br><br><br>
+      <td colspan="2" align="center" valign="top">
+        <br><br><br>
+        Mengetahui<br>
+        Kepala <?php echo $identitas['nama_sekolah']; ?>
+        <br><br><br><br><br>
         <b><?php echo $kepsek['nama_lengkap']; ?></b><br>
         NIP : -
       </td>
     </tr>
   </table>
+
 
 
 </body>

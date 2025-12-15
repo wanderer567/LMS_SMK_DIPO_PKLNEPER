@@ -146,7 +146,7 @@ $skp = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_sikap_semester wher
     <!-- Orang Tua / Wali -->
     <div style="width:30%; text-align:left;">
       Orang Tua / Wali
-      <br><br><br><br><br>
+      <br><br><br><br><br><br>
       ...................................
     </div>
 

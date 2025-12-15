@@ -613,7 +613,7 @@ $logo_path = !empty($identitas['logo']) ? "../images/logo/" . $identitas['logo']
     <!-- Orang Tua / Wali -->
     <div style="width:30%; text-align:left;">
       Orang Tua / Wali
-      <br><br><br><br><br>
+      <br><br><br><br><br><br>
       ...................................
     </div>
 

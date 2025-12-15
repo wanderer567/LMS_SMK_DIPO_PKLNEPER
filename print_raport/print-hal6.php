@@ -106,6 +106,9 @@ $skp = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_sikap_semester wher
     ) AS distinct_absen
 "));
 
+var_dump($rekapAbsen);
+exit;
+
 
 
   echo "<b>D. Ketidak hadiran</b>

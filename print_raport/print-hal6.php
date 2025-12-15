@@ -144,17 +144,17 @@ $skp = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_sikap_semester wher
   <div style="width:100%; display:flex; justify-content:space-between;">
 
     <!-- Orang Tua / Wali -->
-    <div style="width:45%; text-align:left;">
+    <div style="width:30%; text-align:left;">
       Orang Tua / Wali
-      <br><br><br>
+      <br><br><br><br><br>
       ...................................
     </div>
 
     <!-- Wali Kelas -->
-    <div style="width:45%; text-align:left;">
-      Brebes, <?php echo tgl_raport(date("Y-06-21")); ?><br>
+    <div style="width:30%; text-align:left;">
+      Brebes, <?php echo tgl_raport(date("Y-12-19")); ?><br>
       Wali Kelas
-      <br><br><br>
+      <br><br><br><br><br>
       <b><?php echo $s['walikelas']; ?></b><br>
       NIP : -
     </div>
@@ -162,7 +162,7 @@ $skp = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_sikap_semester wher
   </div>
 
   <!-- Kepala Sekolah -->
-  <div style="width:100%; text-align:center; margin-top:60px;">
+  <div style="width:60%; text-align:center; margin-top:60px;">
     Mengetahui<br>
     Kepala <?php echo $identitas['nama_sekolah']; ?>
     <br><br><br><br><br>

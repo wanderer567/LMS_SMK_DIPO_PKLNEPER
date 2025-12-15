@@ -17,7 +17,7 @@ $skp = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_sikap_semester wher
 
       // Setelah dialog cetak ditutup, kembali ke halaman sebelumnya
       setTimeout(() => {
-        window.close();
+        // window.close();
       }, 500); // Tambahkan sedikit jeda untuk memastikan dialog selesai ditutup
     }
   </script>
@@ -148,6 +148,7 @@ $skp = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_sikap_semester wher
         Brebes, <?php echo tgl_raport(date("Y-06-21")); ?> <br>
         Wali Kelas
       </td>
+      
     </tr>
 
     <tr>

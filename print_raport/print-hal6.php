@@ -94,7 +94,6 @@ $skp = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_sikap_semester wher
   //       echo "</table>";
   $rekapAbsen = mysql_fetch_array(mysql_query("
     SELECT 
-        tanggal,
         SUM(CASE WHEN kode_kehadiran = 'S' THEN 1 ELSE 0 END) AS sakit,
         SUM(CASE WHEN kode_kehadiran = 'I' THEN 1 ELSE 0 END) AS izin,
         SUM(CASE WHEN kode_kehadiran = 'A' THEN 1 ELSE 0 END) AS alpa
@@ -104,10 +103,10 @@ $skp = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_sikap_semester wher
         WHERE id_tahun_akademik = '$_GET[tahun]' 
         AND nisn = '$_GET[id]'
     ) AS distinct_absen
-"));
+  ")) or die(mysql_error());
 
-var_dump($rekapAbsen);
-exit;
+// var_dump($rekapAbsen);
+// exit;
 
 
 

@@ -338,7 +338,7 @@
                 if ($cekNilai && $cekNilai['nilai'] <= $kk['kktp']) {
                   echo "<a href='#' style='color: red;'>Remedial</a>";
                 } else {
-                  var_dump($cekNilai);
+                  // var_dump($cekNilai);
                   echo "<span style='color: green;'>Lulus</span>";
                 }
                 echo "</td>";

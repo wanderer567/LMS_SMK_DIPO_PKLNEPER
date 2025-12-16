@@ -108,7 +108,10 @@ if ($_GET['act'] == '') {
                         </tr>
                         </form>";
 
-                        $pe = mysql_query("SELECT * FROM rb_nilai_extrakulikuler WHERE nisn='$r[nisn]'");
+                        // Ambil data tahun akademik yang paling tinggi
+                        $tahun_akademik_aktif = mysql_query("SELECT * FROM rb_tahun_akademik ORDER BY id_tahun_akademik DESC LIMIT 1");
+                        $ta = mysql_fetch_assoc($tahun_akademik_aktif);
+                        $pe = mysql_query("SELECT * FROM rb_nilai_extrakulikuler WHERE nisn='$r[nisn]' AND id_tahun_akademik='{$ta['id_tahun_akademik']}'");
                         while ($n = mysql_fetch_array($pe)) {
                             echo "<tr>
                                       <td></td>

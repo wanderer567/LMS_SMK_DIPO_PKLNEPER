@@ -58,7 +58,7 @@ $skp = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_sikap_semester wher
               WHERE id_tahun_akademik='$_GET[tahun]' 
                 AND nisn='$_GET[id]' 
                 AND kode_kelas='$_GET[kelas]'";
-  var_dump($q_extra);
+  // var_dump($q_extra);
 
   $extra = mysql_query($q_extra) or die("MySQL Error: " . mysql_error());
   if (mysql_num_rows($extra) > 0) {

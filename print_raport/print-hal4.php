@@ -76,7 +76,7 @@ $frt = mysql_fetch_array(mysql_query("SELECT * FROM rb_header_print ORDER BY id_
 
       echo "<tr>
               <td rowspan='2' align='center'>$no</td>
-              <td colspan='2' rowspan='2'>$m[namamatapelajaran]</td>";
+              <td colspan='2' align='justify' rowspan='2'>$m[namamatapelajaran]</td>";
 
       // Periksa apakah nilai raport kurang dari KKTp
       // if ($rapot['nilai_akhir'] <= $m['kktp']) {

@@ -63,7 +63,7 @@ $skp = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_sikap_semester wher
   if (mysql_num_rows($extra) > 0) {
     $no = 1;
     while ($ex = mysql_fetch_array($extra)) {
-      var_dump($ex); // lihat isi tiap baris
+      // var_dump($ex); // lihat isi tiap baris
       echo "<tr>
               <td>$no</td>
               <td>$ex[kegiatan]</td>

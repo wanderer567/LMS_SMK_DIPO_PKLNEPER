@@ -53,23 +53,32 @@ $skp = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_sikap_semester wher
             <th>Keterangan</th>
           </tr>";
 
-  $extra = mysql_query("SELECT * FROM rb_nilai_extrakulikuler where id_tahun_akademik='$_GET[tahun]' AND nisn='$_GET[id]' AND kode_kelas='$_GET[kelas]'");
+  // Debugging: tampilkan query dan parameter
+  $q_extra = "SELECT * FROM rb_nilai_extrakulikuler 
+              WHERE id_tahun_akademik='$_GET[tahun]' 
+                AND nisn='$_GET[id]' 
+                AND kode_kelas='$_GET[kelas]'";
+  var_dump($q_extra);
+
+  $extra = mysql_query($q_extra) or die("MySQL Error: " . mysql_error());
   if (mysql_num_rows($extra) > 0) {
     $no = 1;
     while ($ex = mysql_fetch_array($extra)) {
+      var_dump($ex); // lihat isi tiap baris
+      
       echo "<tr>
-                      <td>$no</td>
-                      <td>$ex[kegiatan]</td>
-                      <td align='center'>$ex[deskripsi]</td>
-                    </tr>";
+              <td>$no</td>
+              <td>$ex[kegiatan]</td>
+              <td align='center'>$ex[deskripsi]</td>
+            </tr>";
       $no++;
     }
   } else {
     echo "<tr>
-            <td  align='center'>-</td>
-            <td  align='center'>-</td>
-            <td  align='center'>-</td>
-            </tr>";
+            <td align='center'>-</td>
+            <td align='center'>-</td>
+            <td align='center'>-</td>
+          </tr>";
   }
   echo "</table>";
 

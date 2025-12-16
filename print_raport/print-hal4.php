@@ -91,10 +91,10 @@ $frt = mysql_fetch_array(mysql_query("SELECT * FROM rb_header_print ORDER BY id_
       echo "<td rowspan='2' align='center'>
               " . number_format($rapot['nilai_akhir']) . "
             </td>
-            <td align='center'>$rapot[deskripsi_tertinggi]</td>
+            <td align='justify'>$rapot[deskripsi_tertinggi]</td>
           </tr>
           <tr>
-            <td align='center'>$rapot[deskripsi_terendah]</td>
+            <td align='justify'>$rapot[deskripsi_terendah]</td>
           </tr>";
 
       $no++;

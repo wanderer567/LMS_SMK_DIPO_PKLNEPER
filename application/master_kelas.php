@@ -75,6 +75,7 @@
 <?php 
 }elseif($_GET[act] == 'edit'){
           if (isset($_POST['update'])){
+            var_dump($_POST);
               // Validasi input
               if (!empty($_POST['a']) && !empty($_POST['b']) && !empty($_POST['c']) && !empty($_POST['d']) && !empty($_POST['e']) && !empty($_POST['fase']) && isset($_POST['f']) && isset($_POST['id'])) {
                   // Sanitize input untuk mencegah SQL injection
@@ -123,7 +124,7 @@
                         <tbody>
                           <input type='hidden' name='id' value='$s[kode_kelas]'>
                           <tr><th width='120px' scope='row'>Kode Kelas</th> <td><input type='text' class='form-control' name='a' value='$s[kode_kelas]'> </td></tr>
-                           <tr><th scope='row'>Fase</th>           <td><input type='text' class='form-control' name='fase'></td></tr>
+                           <tr><th scope='row'>Fase</th>           <td><input type='text' value='$s[fase]' class='form-control' name='fase'></td></tr>
                           <tr><th scope='row'>Wali Kelas</th>               <td><select class='form-control' name='b'> 
                                                                                 <option value='0' selected>- Pilih Wali Kelas -</option>"; 
                                                                                   $wali = mysql_query("SELECT * FROM rb_guru WHERE id_jenis_ptk NOT IN (6, 7) ORDER BY nama_guru ASC");

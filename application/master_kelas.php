@@ -75,7 +75,7 @@
 <?php 
 }elseif($_GET[act] == 'edit'){
           if (isset($_POST['update'])){
-            var_dump($_POST);
+            // var_dump($_POST);
               // Validasi input
               if (!empty($_POST['a']) && !empty($_POST['b']) && !empty($_POST['c']) && !empty($_POST['d']) && !empty($_POST['e']) && !empty($_POST['fase']) && isset($_POST['f']) && isset($_POST['id'])) {
                   // Sanitize input untuk mencegah SQL injection
@@ -96,6 +96,7 @@
                                                   nama_kelas = '$nama_kelas', 
                                                   aktif = '$aktif' WHERE kode_kelas='$id'";
                   $result = mysql_query($query);
+                  var_dump($result,$query);
                   
                   // Cek apakah query berhasil
                   if ($result) {

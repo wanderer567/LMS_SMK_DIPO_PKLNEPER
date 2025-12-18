@@ -564,15 +564,16 @@ $logo_path = !empty($identitas['logo']) ? "../images/logo/" . $identitas['logo']
   //       echo "</table>";
   $rekapAbsen = mysql_fetch_array(mysql_query("
     SELECT 
-        'rekap' AS dummy,
         SUM(CASE WHEN kode_kehadiran = 'S' THEN 1 ELSE 0 END) AS sakit,
         SUM(CASE WHEN kode_kehadiran = 'I' THEN 1 ELSE 0 END) AS izin,
         SUM(CASE WHEN kode_kehadiran = 'A' THEN 1 ELSE 0 END) AS alpa
-    FROM rb_absensi_siswa 
-    WHERE id_tahun_akademik = '$_GET[tahun]' 
-    AND nisn = '$_GET[id]'
-    GROUP BY dummy
-")) or die(mysql_error());
+    FROM (
+        SELECT DISTINCT tanggal, kode_kehadiran 
+        FROM rb_absensi_siswa 
+        WHERE id_tahun_akademik = '$_GET[tahun]' 
+        AND nisn = '$_GET[id]'
+    ) AS distinct_absen
+  ")) or die(mysql_error());
 
 
 

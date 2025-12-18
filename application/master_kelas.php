@@ -95,16 +95,20 @@
                                                   fase = '$fase',
                                                   nama_kelas = '$nama_kelas', 
                                                   aktif = '$aktif' WHERE kode_kelas='$id'";
+      // Tambahan: tampilkan error MySQL jika query gagal
+      if (!mysql_query($query)) {
+          die('MySQL Error: ' . mysql_error());
+      }
       $result = mysql_query($query);
 
       // Cek apakah query berhasil
       if ($result) {
-        var_dump($result, $query . 'berhasil');
-        exit;
+        // var_dump($result, $query . 'berhasil');
+        // exit;
         echo "<script>document.location='index.php?view=kelas';</script>";
       } else {
-        var_dump($result, $query . ' berhasil');
-        exit;
+        // var_dump($result, $query . ' berhasil');
+        // exit;
         echo "<script>alert('Gagal Update: " . mysql_error() . "');</script>";
       }
     } else {

@@ -96,12 +96,15 @@
                                                   nama_kelas = '$nama_kelas', 
                                                   aktif = '$aktif' WHERE kode_kelas='$id'";
                   $result = mysql_query($query);
-                  var_dump($result,$query);
                   
                   // Cek apakah query berhasil
                   if ($result) {
-                      echo "<script>document.location='index.php?view=kelas';</script>";
+                    var_dump($result,$query . 'berhasil');
+                    exit;
+                    echo "<script>document.location='index.php?view=kelas';</script>";
                   } else {
+                    exit;
+                    var_dump($result,$query);
                       echo "<script>alert('Gagal Update: " . mysql_error() . "');</script>";
                   }
               } else {

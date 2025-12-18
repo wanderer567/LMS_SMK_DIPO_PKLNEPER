@@ -76,24 +76,34 @@
 }elseif($_GET[act] == 'edit'){
           if (isset($_POST['update'])){
               // Validasi input
-              if (!empty($_POST['a']) && !empty($_POST['b']) && !empty($_POST['c']) && !empty($_POST['d']) && !empty($_POST['e']) && isset($_POST['id'])) {
-                  $query = "UPDATE rb_kelas SET kode_kelas = '$_POST[a]',
-                                                  nip = '$_POST[b]',
-                                                  kode_jurusan = '$_POST[c]',
-                                                  kode_ruangan = '$_POST[d]',
-                                                  fase = '$_POST[fase]',
-                                                  nama_kelas = '$_POST[e]', 
-                                                  aktif = '$_POST[f]' WHERE kode_kelas='$_POST[id]'";
+              if (!empty($_POST['a']) && !empty($_POST['b']) && !empty($_POST['c']) && !empty($_POST['d']) && !empty($_POST['e']) && !empty($_POST['fase']) && isset($_POST['f']) && isset($_POST['id'])) {
+                  // Sanitize input untuk mencegah SQL injection
+                  $kode_kelas = mysql_real_escape_string($_POST['a']);
+                  $nip = mysql_real_escape_string($_POST['b']);
+                  $kode_jurusan = mysql_real_escape_string($_POST['c']);
+                  $kode_ruangan = mysql_real_escape_string($_POST['d']);
+                  $fase = mysql_real_escape_string($_POST['fase']);
+                  $nama_kelas = mysql_real_escape_string($_POST['e']);
+                  $aktif = mysql_real_escape_string($_POST['f']);
+                  $id = mysql_real_escape_string($_POST['id']);
+                  
+                  $query = "UPDATE rb_kelas SET kode_kelas = '$kode_kelas',
+                                                  nip = '$nip',
+                                                  kode_jurusan = '$kode_jurusan',
+                                                  kode_ruangan = '$kode_ruangan',
+                                                  fase = '$fase',
+                                                  nama_kelas = '$nama_kelas', 
+                                                  aktif = '$aktif' WHERE kode_kelas='$id'";
                   $result = mysql_query($query);
                   
                   // Cek apakah query berhasil
                   if ($result) {
                       echo "<script>document.location='index.php?view=kelas';</script>";
                   } else {
-                      echo "<script>alert('Gagal Update');</script>";
+                      echo "<script>alert('Gagal Update: " . mysql_error() . "');</script>";
                   }
               } else {
-                  echo "<script>alert('Gagal Menyimpan Perubahan');</script>";
+                  echo "<script>alert('Gagal Menyimpan Perubahan: Semua field harus diisi');</script>";
               }
           }
           $edit = mysql_query("SELECT * FROM rb_kelas a LEFT JOIN rb_guru b ON a.nip=b.nip 

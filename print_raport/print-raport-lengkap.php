@@ -574,7 +574,7 @@ $logo_path = !empty($identitas['logo']) ? "../images/logo/" . $identitas['logo']
         WHERE id_tahun_akademik = '$_GET[tahun]' 
         AND nisn = '$_GET[id]'
     ) AS distinct_absen
-"));
+")) or die(mysql_error());
 
 
 

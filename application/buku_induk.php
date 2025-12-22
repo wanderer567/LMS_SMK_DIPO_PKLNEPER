@@ -70,7 +70,7 @@ if ($_GET[act]==''){
             </div>
 <?php }  
 if ($_GET[act]=='print'){ 
-    include "buku_induk/print_buku_induk.php";
+    echo "<script>window.open('buku_induk/print_buku_induk.php', '_blank');</script>";
 } 
 
 ?>

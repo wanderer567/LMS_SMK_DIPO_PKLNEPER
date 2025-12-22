@@ -154,7 +154,7 @@ $angkatan = $r['angkatan'];
         ON mp.id_kelompok_mata_pelajaran = kmp.id_kelompok_mata_pelajaran
     WHERE jp.kode_kelas = '05'
       AND jp.id_tahun_akademik IN ('20251', '20252')
-    ORDER BY kmp.nama_kelompok_mata_pelajaran, mp.namamatapelajaran
+    ORDER BY kmp.nama_kelompok_mata_pelajaran, mp.urutan
 ");
 
         // ================= PENAMPUNG =================
@@ -255,7 +255,7 @@ $angkatan = $r['angkatan'];
             <tr>
 
                 <!-- ===== KIRI ===== -->
-                <td width="65.88%" style="border-top:none;" valign="top">
+                <td width="65.89%" style="border-top:none;" valign="top">
                     <table>
 
                         <!-- <tr>

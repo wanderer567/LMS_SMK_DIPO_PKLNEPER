@@ -175,19 +175,22 @@ $r = mysql_fetch_array($siswa);
 
                 <table style="width:100%; border-collapse:collapse;">
 
-                    <!-- EKSTRAKURIKULER (TANPA BORDER-TOP) -->
+                    <!-- ================= EKSTRAKURIKULER ================= -->
                     <tr>
                         <td colspan="4"
-                            style="border-left:1px solid #000; border-right:1px solid #000; border-bottom:1px solid #000;
-               font-weight:bold; padding:4px;">
+                            style="border-left:1px solid #000;
+               border-right:1px solid #000;
+               border-bottom:1px solid #000;
+               font-weight:bold;
+               padding:4px;">
                             EKSTRAKURIKULER
                         </td>
                     </tr>
                     <tr>
-                        <th style="border:1px solid #000;">No</th>
-                        <th style="border:1px solid #000;">Kegiatan</th>
-                        <th style="border:1px solid #000;">Semester 1</th>
-                        <th style="border:1px solid #000;">Semester 2</th>
+                        <th style="border-left:1px solid #000; border-right:1px solid #000; border-bottom:1px solid #000;">No</th>
+                        <th style="border-left:1px solid #000; border-right:1px solid #000; border-bottom:1px solid #000;">Kegiatan</th>
+                        <th style="border-left:1px solid #000; border-right:1px solid #000; border-bottom:1px solid #000;">Semester 1</th>
+                        <th style="border-left:1px solid #000; border-right:1px solid #000; border-bottom:1px solid #000;">Semester 2</th>
                     </tr>
 
                     <tr>
@@ -227,20 +230,24 @@ $r = mysql_fetch_array($siswa);
                         <td style="border:1px solid #000;"></td>
                     </tr>
 
-                    <!-- KETIDAKHADIRAN (TANPA BORDER-TOP) -->
+                    <!-- ================= KETIDAKHADIRAN ================= -->
                     <tr>
                         <td colspan="4"
-                            style="border-left:1px solid #000; border-right:1px solid #000; border-bottom:1px solid #000;
-               font-weight:bold; padding:4px;">
+                            style="border-left:1px solid #000;
+               border-right:1px solid #000;
+               border-bottom:1px solid #000;
+               font-weight:bold;
+               padding:4px;">
                             KETIDAKHADIRAN
                         </td>
                     </tr>
                     <tr>
-                        <th style="border:1px solid #000;">No</th>
-                        <th style="border:1px solid #000;">Alasan</th>
-                        <th style="border:1px solid #000;">Semester 1</th>
-                        <th style="border:1px solid #000;">Semester 2</th>
+                        <th style="border-left:1px solid #000; border-right:1px solid #000; border-bottom:1px solid #000;">No</th>
+                        <th style="border-left:1px solid #000; border-right:1px solid #000; border-bottom:1px solid #000;">Alasan</th>
+                        <th style="border-left:1px solid #000; border-right:1px solid #000; border-bottom:1px solid #000;">Semester 1</th>
+                        <th style="border-left:1px solid #000; border-right:1px solid #000; border-bottom:1px solid #000;">Semester 2</th>
                     </tr>
+
                     <tr>
                         <td style="border:1px solid #000; text-align:center;">1</td>
                         <td style="border:1px solid #000;">Sakit</td>
@@ -260,13 +267,15 @@ $r = mysql_fetch_array($siswa);
                         <td style="border:1px solid #000; text-align:center;">Hari</td>
                     </tr>
 
-                    <!-- PENUTUP KIRI (TANPA BORDER-TOP) -->
-                        <!-- <tr>
-                            <td colspan="4"
-                                style="border-left:1px solid #000; border-right:1px solid #000; border-bottom:1px solid #000;
-                height:120px;">
-                            </td>
-                        </tr> -->
+                    <!-- ================= FILLER ================= -->
+                    <tr>
+                        <td colspan="4"
+                            style="border-left:1px solid #000;
+               border-right:1px solid #000;
+               border-bottom:1px solid #000;
+               height:140px;">
+                        </td>
+                    </tr>
 
                 </table>
             </td>
@@ -303,6 +312,7 @@ $r = mysql_fetch_array($siswa);
 
         </tr>
     </table>
+
 
 
 

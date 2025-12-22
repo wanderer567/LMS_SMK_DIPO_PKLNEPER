@@ -160,9 +160,9 @@ $r = mysql_fetch_array($siswa);
             <td width="65%" style="border-top:none;" valign="top">
                 <table>
 
-                    <tr>
+                    <!-- <tr>
                         <td colspan="4" class="section">EKSTRAKURIKULER</td>
-                    </tr>
+                    </tr> -->
                     <tr>
                         <th width="8%">No</th>
                         <th>Kegiatan</th>
@@ -183,7 +183,7 @@ $r = mysql_fetch_array($siswa);
                     </tr>
                     <tr>
                         <th>No</th>
-                        <th>Alasan</th>
+                        <th>Alasan Ketidakhadiran</th>
                         <th>Semester 1</th>
                         <th>Semester 2</th>
                     </tr>

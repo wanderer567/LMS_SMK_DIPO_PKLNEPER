@@ -170,22 +170,24 @@ $r = mysql_fetch_array($siswa);
     <table style="width:100%; border-collapse:collapse; margin:0;">
         <tr>
 
-            <!-- KIRI -->
+            <!-- ================= KIRI ================= -->
             <td width="65%" style="vertical-align:top; padding:0;">
 
-                <!-- SATU TABEL KIRI -->
-                <table style="width:100%; border-collapse:collapse; margin:0;">
-                    <!-- EKSTRAKURIKULER -->
+                <table style="width:100%; border-collapse:collapse;">
+
+                    <!-- EKSTRAKURIKULER (TANPA BORDER-TOP) -->
                     <tr>
-                        <td colspan="4" style="border-left:1px solid #000; border-right:1px solid #000; border-bottom:1px solid #000; font-weight:bold; padding:4px;">
+                        <td colspan="4"
+                            style="border-left:1px solid #000; border-right:1px solid #000; border-bottom:1px solid #000;
+               font-weight:bold; padding:4px;">
                             EKSTRAKURIKULER
                         </td>
                     </tr>
                     <tr>
-                        <th style="border:1px solid #000; width:10%;">No</th>
-                        <th style="border:1px solid #000; width:45%;">Kegiatan</th>
-                        <th style="border:1px solid #000; width:22%;">Semester 1</th>
-                        <th style="border:1px solid #000; width:23%;">Semester 2</th>
+                        <th style="border:1px solid #000;">No</th>
+                        <th style="border:1px solid #000;">Kegiatan</th>
+                        <th style="border:1px solid #000;">Semester 1</th>
+                        <th style="border:1px solid #000;">Semester 2</th>
                     </tr>
 
                     <tr>
@@ -225,9 +227,11 @@ $r = mysql_fetch_array($siswa);
                         <td style="border:1px solid #000;"></td>
                     </tr>
 
-                    <!-- KETIDAKHADIRAN (LANGSUNG NYAMBUNG) -->
+                    <!-- KETIDAKHADIRAN (TANPA BORDER-TOP) -->
                     <tr>
-                        <td colspan="4" style="border:1px solid #000; font-weight:bold; padding:4px;">
+                        <td colspan="4"
+                            style="border-left:1px solid #000; border-right:1px solid #000; border-bottom:1px solid #000;
+               font-weight:bold; padding:4px;">
                             KETIDAKHADIRAN
                         </td>
                     </tr>
@@ -256,39 +260,41 @@ $r = mysql_fetch_array($siswa);
                         <td style="border:1px solid #000; text-align:center;">Hari</td>
                     </tr>
 
-                    <!-- BARIS PENGISI BIAR TINGGI SAMA -->
+                    <!-- PENUTUP KIRI (TANPA BORDER-TOP) -->
                     <tr>
-                        <td colspan="4" style="border:1px solid #000; height:100%;"></td>
+                        <td colspan="4"
+                            style="border-left:1px solid #000; border-right:1px solid #000; border-bottom:1px solid #000;
+               height:120px;">
+                        </td>
                     </tr>
-                </table>
 
+                </table>
             </td>
 
-            <!-- KANAN -->
+            <!-- ================= KANAN ================= -->
             <td width="35%" style="vertical-align:top; padding-left:10px;">
 
-                <table style="width:100%; border-collapse:collapse; height:100%;">
+                <table style="width:100%; border-collapse:collapse;">
                     <tr>
-                        <td style=" vertical-align:top; padding:6px;">
+                        <td style="border:1px solid #000; vertical-align:top; padding:6px;">
+
                             <b>KEPUTUSAN :</b><br><br>
-                            Berdasarkan hasil yang dicapai pada
-                            Semester 1 dan Semester 2,
+                            Berdasarkan hasil yang dicapai pada Semester 1 dan Semester 2,
                             peserta didik ditetapkan :
                             <br><br>
 
-                            <b>NAIK / TINGGAL</b>
-                            &nbsp;&nbsp;( &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; )
+                            <b>NAIK / TINGGAL</b> ( &nbsp;&nbsp;&nbsp;&nbsp; )
                             <br><br><br>
 
                             Brebes, .................... 20....
                             <br><br><br>
 
                             <div style="text-align:center;">
-                                Kepala Sekolah SMK
-                                <br><br><br><br><br><br><br>
+                                Kepala Sekolah SMK<br><br><br><br><br>
                                 <b>Aida Mawaddah, S.Si., M.Sc</b><br>
                                 NIP. .....................................
                             </div>
+
                         </td>
                     </tr>
                 </table>
@@ -297,6 +303,7 @@ $r = mysql_fetch_array($siswa);
 
         </tr>
     </table>
+
 
 
 </body>

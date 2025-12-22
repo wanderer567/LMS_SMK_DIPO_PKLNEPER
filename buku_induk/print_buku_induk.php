@@ -1,7 +1,13 @@
 
 <?php
 session_start();
+var_dump($_SESSION);
 if (!isset($_SESSION['guru']) || $_SESSION['level'] == 'siswa') {
+if (empty($_SERVER['HTTPS']) || $_SERVER['HTTPS'] === 'off') {
+    $redirect = 'https://' . $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI'];
+    header('Location: ' . $redirect);
+    exit;
+}
     header("Location: login.php");
     exit;
 }

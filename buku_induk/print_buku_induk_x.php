@@ -14,32 +14,36 @@ $angkatan = $r['angkatan'];
 
 // Query untuk mengambil mata pelajaran berdasarkan tahun akademik (angkatan + semester)
 $mapel_query = mysql_query("
-    SELECT 
-        jp.*, 
-        mp.nama_mapel,
-        mp.kelompok_mapel,
-        kmp.nama_kelompok
-    FROM rb_jadwal_pelajaran jp
-    LEFT JOIN rb_mata_pelajaran mp ON jp.kode_pelajaran = mp.kode_pelajaran
-    LEFT JOIN rb_kelompok_mata_pelajaran kmp ON mp.kelompok_mapel = kmp.kode_kelompok
-    WHERE jp.kode_kelas = '$r[kode_kelas]'
-    AND jp.id_tahun_akademik IN ('{$angkatan}1', '{$angkatan}2')
-    GROUP BY jp.kode_pelajaran
-    ORDER BY kmp.nama_kelompok, mp.nama_mapel
+SELECT DISTINCT
+    mp.kode_pelajaran,
+    mp.namamatapelajaran,
+    mp.id_kelompok_mata_pelajaran,
+    kmp.nama_kelompok_mata_pelajaran
+FROM rb_jadwal_pelajaran jp
+LEFT JOIN rb_mata_pelajaran mp 
+    ON jp.kode_pelajaran = mp.kode_pelajaran
+LEFT JOIN rb_kelompok_mata_pelajaran kmp 
+    ON mp.id_kelompok_mata_pelajaran = kmp.id_kelompok_mata_pelajaran
+WHERE jp.kode_kelas = '05'
+  AND jp.id_tahun_akademik IN ('20251', '20252')
+ORDER BY kmp.nama_kelompok_mata_pelajaran, mp.namamatapelajaran;
+
 ");
 
-echo "SELECT 
-        jp.*, 
-        mp.nama_mapel,
-        mp.kelompok_mapel,
-        kmp.nama_kelompok
-    FROM rb_jadwal_pelajaran jp
-    LEFT JOIN rb_mata_pelajaran mp ON jp.kode_pelajaran = mp.kode_pelajaran
-    LEFT JOIN rb_kelompok_mata_pelajaran kmp ON mp.kelompok_mapel = kmp.kode_kelompok
-    WHERE jp.kode_kelas = '$r[kode_kelas]'
-    AND jp.id_tahun_akademik IN ('{$angkatan}1', '{$angkatan}2')
-    GROUP BY jp.kode_pelajaran
-    ORDER BY kmp.nama_kelompok, mp.nama_mapel";
+echo "SELECT DISTINCT
+    mp.kode_pelajaran,
+    mp.namamatapelajaran,
+    mp.id_kelompok_mata_pelajaran,
+    kmp.nama_kelompok_mata_pelajaran
+FROM rb_jadwal_pelajaran jp
+LEFT JOIN rb_mata_pelajaran mp 
+    ON jp.kode_pelajaran = mp.kode_pelajaran
+LEFT JOIN rb_kelompok_mata_pelajaran kmp 
+    ON mp.id_kelompok_mata_pelajaran = kmp.id_kelompok_mata_pelajaran
+WHERE jp.kode_kelas = '05'
+  AND jp.id_tahun_akademik IN ('20251', '20252')
+ORDER BY kmp.nama_kelompok_mata_pelajaran, mp.namamatapelajaran;
+";
 
 // Kelompokkan mata pelajaran berdasarkan kelompok
 $mapel_data = array();
@@ -50,7 +54,7 @@ while ($mapel = mysql_fetch_array($mapel_query)) {
     }
     $mapel_data[$kelompok][] = $mapel;
 }
-var_dump($mapel_data,$mapel_query);
+var_dump($mapel_data, $mapel_query);
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -150,7 +154,7 @@ var_dump($mapel_data,$mapel_query);
     </table>
 
     <!-- ================= NILAI ================= -->
-   
+
 
     <table>
         <tr>
@@ -176,33 +180,33 @@ var_dump($mapel_data,$mapel_query);
             <th width="24%" colspan="6">Capaian Pembelajaran</th>
         </tr>
 
-<?php
-// Tampilkan data mata pelajaran berdasarkan kelompok
-$no = 1;
-foreach ($mapel_data as $kelompok => $mapels): 
-    if (!empty($mapels)):
-?>
-        <tr class="section-title">
-            <td colspan="18">Kelompok Mata Pelajaran <?= $kelompok ?></td>
-        </tr>
+        <?php
+        // Tampilkan data mata pelajaran berdasarkan kelompok
+        $no = 1;
+        foreach ($mapel_data as $kelompok => $mapels):
+            if (!empty($mapels)):
+        ?>
+                <tr class="section-title">
+                    <td colspan="18">Kelompok Mata Pelajaran <?= $kelompok ?></td>
+                </tr>
 
-        <?php foreach ($mapels as $mapel): ?>
-        <tr>
-            <td class="center"><?= $no++ ?></td>
-            <td><?= $mapel['nama_mapel'] ?></td>
-            <td class="center">75</td>
-            <td class="center">80</td>
-            <td colspan="6">asajshajsahsajsh</td>
-            <td class="center">75</td>
-            <td class="center">82</td>
-            <td colspan="6">asajshajsahsajsh</td>
-        </tr>
-        <?php endforeach; ?>
+                <?php foreach ($mapels as $mapel): ?>
+                    <tr>
+                        <td class="center"><?= $no++ ?></td>
+                        <td><?= $mapel['nama_mapel'] ?></td>
+                        <td class="center">75</td>
+                        <td class="center">80</td>
+                        <td colspan="6">asajshajsahsajsh</td>
+                        <td class="center">75</td>
+                        <td class="center">82</td>
+                        <td colspan="6">asajshajsahsajsh</td>
+                    </tr>
+                <?php endforeach; ?>
 
-<?php 
-    endif;
-endforeach; 
-?>
+        <?php
+            endif;
+        endforeach;
+        ?>
     </table>
 
     <!-- ================= EKSTRAKURIKULER + KEPUTUSAN ================= -->

@@ -13,47 +13,7 @@ $r = mysql_fetch_array($siswa);
 $angkatan = $r['angkatan'];
 
 // Query untuk mengambil mata pelajaran berdasarkan tahun akademik (angkatan + semester)
-$mapel_query = mysql_query("
-SELECT DISTINCT
-    mp.kode_pelajaran,
-    mp.namamatapelajaran,
-    mp.id_kelompok_mata_pelajaran,
-    kmp.nama_kelompok_mata_pelajaran
-FROM rb_jadwal_pelajaran jp
-LEFT JOIN rb_mata_pelajaran mp 
-    ON jp.kode_pelajaran = mp.kode_pelajaran
-LEFT JOIN rb_kelompok_mata_pelajaran kmp 
-    ON mp.id_kelompok_mata_pelajaran = kmp.id_kelompok_mata_pelajaran
-WHERE jp.kode_kelas = '05'
-  AND jp.id_tahun_akademik IN ('20251', '20252')
-ORDER BY kmp.nama_kelompok_mata_pelajaran, mp.namamatapelajaran;
 
-");
-
-echo "SELECT DISTINCT
-    mp.kode_pelajaran,
-    mp.namamatapelajaran,
-    mp.id_kelompok_mata_pelajaran,
-    kmp.nama_kelompok_mata_pelajaran
-FROM rb_jadwal_pelajaran jp
-LEFT JOIN rb_mata_pelajaran mp 
-    ON jp.kode_pelajaran = mp.kode_pelajaran
-LEFT JOIN rb_kelompok_mata_pelajaran kmp 
-    ON mp.id_kelompok_mata_pelajaran = kmp.id_kelompok_mata_pelajaran
-WHERE jp.kode_kelas = '05'
-  AND jp.id_tahun_akademik IN ('20251', '20252')
-ORDER BY kmp.nama_kelompok_mata_pelajaran, mp.namamatapelajaran;
-";
-
-// Kelompokkan mata pelajaran berdasarkan kelompok
-$mapel_data = array();
-while ($mapel = mysql_fetch_array($mapel_query)) {
-    $kelompok = $mapel['nama_kelompok_mata_pelajaran'];
-    if (!isset($mapel_data[$kelompok])) {
-        $mapel_data[$kelompok] = array();
-    }
-    $mapel_data[$kelompok][] = $mapel;
-}
 // var_dump($mapel_data, $mapel_query);
 ?>
 <!DOCTYPE html>
@@ -181,121 +141,202 @@ while ($mapel = mysql_fetch_array($mapel_query)) {
         </tr>
 
         <?php
-        // Tampilkan data mata pelajaran berdasarkan kelompok
+        $mapel_query = mysql_query("
+    SELECT DISTINCT
+        mp.kode_pelajaran,
+        mp.namamatapelajaran,
+        mp.id_kelompok_mata_pelajaran,
+        kmp.nama_kelompok_mata_pelajaran
+    FROM rb_jadwal_pelajaran jp
+    LEFT JOIN rb_mata_pelajaran mp 
+        ON jp.kode_pelajaran = mp.kode_pelajaran
+    LEFT JOIN rb_kelompok_mata_pelajaran kmp 
+        ON mp.id_kelompok_mata_pelajaran = kmp.id_kelompok_mata_pelajaran
+    WHERE jp.kode_kelas = '05'
+      AND jp.id_tahun_akademik IN ('20251', '20252')
+    ORDER BY kmp.nama_kelompok_mata_pelajaran, mp.namamatapelajaran
+");
+
+        // ================= PENAMPUNG =================
+        $mapel_data = array(
+            'umum' => array(
+                'utama' => array(),
+                'mulok' => array()
+            ),
+            'kejuruan' => array()
+        );
+
+        // ================= KELOMPOKKAN =================
+        while ($mapel = mysql_fetch_array($mapel_query)) {
+
+            $nama_kelompok = strtolower($mapel['nama_kelompok_mata_pelajaran']);
+            $nama_mapel    = strtolower($mapel['namamatapelajaran']);
+
+            // KEJURUAN
+            if (strpos($nama_kelompok, 'kejuruan') !== false) {
+                $mapel_data['kejuruan'][] = $mapel;
+                continue;
+            }
+
+            // UMUM
+            if (strpos($nama_mapel, 'jawa') !== false) {
+                $mapel_data['umum']['mulok'][] = $mapel;
+            } else {
+                $mapel_data['umum']['utama'][] = $mapel;
+            }
+        }
+
+        // ================= TAMPILKAN =================
         $no = 1;
-        foreach ($mapel_data as $kelompok => $mapels):
-            if (!empty($mapels)):
-        ?>
-                <tr class="section-title">
-                    <td colspan="18">Kelompok Mata Pelajaran <?= $kelompok ?></td>
-                </tr>
 
-                <?php foreach ($mapels as $mapel): ?>
-                    <tr>
-                        <td class="center"><?= $no++ ?></td>
-                        <td><?= $mapel['namamatapelajaran'] ?></td>
-                        <td class="center">75</td>
-                        <td class="center">80</td>
-                        <td colspan="6">asajshajsahsajsh</td>
-                        <td class="center">75</td>
-                        <td class="center">82</td>
-                        <td colspan="6">asajshajsahsajsh</td>
-                    </tr>
-                <?php endforeach; ?>
+        /* ===== UMUM ===== */
+        if (!empty($mapel_data['umum']['utama']) || !empty($mapel_data['umum']['mulok'])) {
 
-        <?php
-            endif;
-        endforeach;
-        ?>
-    </table>
+            echo '<tr class="section-title">
+            <td colspan="18">Kelompok Mata Pelajaran Umum</td>
+          </tr>';
 
-    <!-- ================= EKSTRAKURIKULER + KEPUTUSAN ================= -->
-    <table>
+            // UMUM UTAMA
+            foreach ($mapel_data['umum']['utama'] as $mapel) {
+                echo '
         <tr>
+            <td class="center">' . $no++ . '</td>
+            <td>' . $mapel['namamatapelajaran'] . '</td>
+            <td class="center">75</td>
+            <td class="center">80</td>
+            <td colspan="6">asajshajsahsajsh</td>
+            <td class="center">75</td>
+            <td class="center">82</td>
+            <td colspan="6">asajshajsahsajsh</td>
+        </tr>';
+            }
 
-            <!-- ===== KIRI ===== -->
-            <td width="65.88%" style="border-top:none;" valign="top">
-                <table>
+            // MUATAN LOKAL (PALING BAWAH UMUM)
+            foreach ($mapel_data['umum']['mulok'] as $mapel) {
+                echo '
+        <tr>
+            <td class="center">' . $no++ . '</td>
+            <td>' . $mapel['namamatapelajaran'] . '</td>
+            <td class="center">75</td>
+            <td class="center">80</td>
+            <td colspan="6">asajshajsahsajsh</td>
+            <td class="center">75</td>
+            <td class="center">82</td>
+            <td colspan="6">asajshajsahsajsh</td>
+        </tr>';
+            }
+        }
 
-                    <!-- <tr>
+        /* ===== KEJURUAN ===== */
+        if (!empty($mapel_data['kejuruan'])) {
+
+            echo '<tr class="section-title">
+            <td colspan="18">Kelompok Mata Pelajaran Kejuruan</td>
+          </tr>';
+
+            foreach ($mapel_data['kejuruan'] as $mapel) {
+                echo '
+        <tr>
+            <td class="center">' . $no++ . '</td>
+            <td>' . $mapel['namamatapelajaran'] . '</td>
+            <td class="center">75</td>
+            <td class="center">80</td>
+            <td colspan="6">asajshajsahsajsh</td>
+            <td class="center">75</td>
+            <td class="center">82</td>
+            <td colspan="6">asajshajsahsajsh</td>
+        </tr>';
+            }
+        }
+        ?>
+
+        <!-- ================= EKSTRAKURIKULER + KEPUTUSAN ================= -->
+        <table>
+            <tr>
+
+                <!-- ===== KIRI ===== -->
+                <td width="65.88%" style="border-top:none;" valign="top">
+                    <table>
+
+                        <!-- <tr>
                         <td colspan="4" class="section">EKSTRAKURIKULER</td>
                     </tr> -->
-                    <tr>
-                        <th width="8%">No</th>
-                        <th>Ekstrakurikuler</th>
-                        <th width="18%">Semester 1</th>
-                        <th width="18%">Semester 2</th>
-                    </tr>
-                    <?php for ($i = 1; $i <= 6; $i++) { ?>
                         <tr>
-                            <td class="center"><?= $i ?></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
+                            <th width="8%">No</th>
+                            <th>Ekstrakurikuler</th>
+                            <th width="18%">Semester 1</th>
+                            <th width="18%">Semester 2</th>
                         </tr>
-                    <?php } ?>
+                        <?php for ($i = 1; $i <= 6; $i++) { ?>
+                            <tr>
+                                <td class="center"><?= $i ?></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                        <?php } ?>
 
-                    <tr>
-                        <td colspan="4" class="section">KETIDAKHADIRAN</td>
-                    </tr>
-                    <tr>
-                        <th>No</th>
-                        <th>Alasan Ketidakhadiran</th>
-                        <th>Semester 1</th>
-                        <th>Semester 2</th>
-                    </tr>
-                    <tr>
-                        <td class="center">1</td>
-                        <td>Sakit</td>
-                        <td class="center">Hari</td>
-                        <td class="center">Hari</td>
-                    </tr>
-                    <tr>
-                        <td class="center">2</td>
-                        <td>Izin</td>
-                        <td class="center">Hari</td>
-                        <td class="center">Hari</td>
-                    </tr>
-                    <tr>
-                        <td class="center">3</td>
-                        <td>Tanpa Keterangan</td>
-                        <td class="center">Hari</td>
-                        <td class="center">Hari</td>
-                    </tr>
+                        <tr>
+                            <td colspan="4" class="section">KETIDAKHADIRAN</td>
+                        </tr>
+                        <tr>
+                            <th>No</th>
+                            <th>Alasan Ketidakhadiran</th>
+                            <th>Semester 1</th>
+                            <th>Semester 2</th>
+                        </tr>
+                        <tr>
+                            <td class="center">1</td>
+                            <td>Sakit</td>
+                            <td class="center">Hari</td>
+                            <td class="center">Hari</td>
+                        </tr>
+                        <tr>
+                            <td class="center">2</td>
+                            <td>Izin</td>
+                            <td class="center">Hari</td>
+                            <td class="center">Hari</td>
+                        </tr>
+                        <tr>
+                            <td class="center">3</td>
+                            <td>Tanpa Keterangan</td>
+                            <td class="center">Hari</td>
+                            <td class="center">Hari</td>
+                        </tr>
 
-                </table>
-            </td>
+                    </table>
+                </td>
 
-            <!-- ===== KANAN ===== -->
-            <td width="35%" valign="top" style="padding-left:10px;border-top:none;">
-                <table>
-                    <tr>
-                        <td style="padding:8px; border:none;">
+                <!-- ===== KANAN ===== -->
+                <td width="35%" valign="top" style="padding-left:10px;border-top:none;">
+                    <table>
+                        <tr>
+                            <td style="padding:8px; border:none;">
 
-                            <b>KEPUTUSAN :</b><br><br>
-                            Berdasarkan hasil yang dicapai pada Semester 1 dan Semester 2,
-                            peserta didik ditetapkan :
-                            <br><br>
+                                <b>KEPUTUSAN :</b><br><br>
+                                Berdasarkan hasil yang dicapai pada Semester 1 dan Semester 2,
+                                peserta didik ditetapkan :
+                                <br><br>
 
-                            <b>NAIK / TINGGAL</b> ( .......... )
-                            <br><br><br>
+                                <b>NAIK / TINGGAL</b> ( .......... )
+                                <br><br><br>
 
-                            Brebes, .................... 20....
-                            <br><br><br>
+                                Brebes, .................... 20....
+                                <br><br><br>
 
-                            <div class="center">
-                                Kepala Sekolah SMK<br><br><br><br>
-                                <b>Aida Mawaddah, S.Si., M.Sc</b><br>
-                                NIP. .....................................
-                            </div>
+                                <div class="center">
+                                    Kepala Sekolah SMK<br><br><br><br>
+                                    <b>Aida Mawaddah, S.Si., M.Sc</b><br>
+                                    NIP. .....................................
+                                </div>
 
-                        </td>
-                    </tr>
-                </table>
-            </td>
+                            </td>
+                        </tr>
+                    </table>
+                </td>
 
-        </tr>
-    </table>
+            </tr>
+        </table>
 
 </body>
 

@@ -1,7 +1,9 @@
 
 <?php
 include "../config/koneksi.php";
-var_dump($_SESSION);
+$siswa = mysql_query("SELECT * FROM rb_siswa WHERE nisn='$_GET[nisn]'");
+$r = mysql_fetch_array($siswa);
+var_dump($r);
 ?>
 <!DOCTYPE html>
 <html lang="id">

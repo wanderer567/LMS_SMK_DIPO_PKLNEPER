@@ -80,7 +80,7 @@ $r = mysql_fetch_array($siswa);
 </tr>
 <tr>
     <td>Konsentrasi</td><td>: <?php echo $r[bidang_keahlian]; ?></td>
-    <td>Tahun Ajaran</td><td>: <?php echo ($r[tahun_angkatan] . ' - ' . ($r[tahun_angkatan] + 1)); ?></td>
+    <td>Tahun Ajaran</td><td>: <?php echo ($r[angkatan] . ' - ' . ($r[angkatan] + 1)); ?></td>
 </tr>
 </table>
 

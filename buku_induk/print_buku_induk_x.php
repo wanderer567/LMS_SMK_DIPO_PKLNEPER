@@ -134,7 +134,7 @@ $r = mysql_fetch_array($siswa);
         </tr>
 
         <tr class="section-title">
-            <td colspan="16">Kelompok Mata Pelajaran Umum</td>
+            <td colspan="18">Kelompok Mata Pelajaran Umum</td>
         </tr>
 
         <tr>
@@ -150,7 +150,7 @@ $r = mysql_fetch_array($siswa);
         </tr>
 
         <tr class="section-title">
-            <td colspan="16">Kelompok Mata Pelajaran Kejuruan</td>
+            <td colspan="18">Kelompok Mata Pelajaran Kejuruan</td>
         </tr>
 
         <tr>

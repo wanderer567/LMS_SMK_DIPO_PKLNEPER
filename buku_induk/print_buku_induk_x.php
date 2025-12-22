@@ -107,10 +107,11 @@ $r = mysql_fetch_array($siswa);
     </table>
 
     <!-- ================= NILAI ================= -->
-    <table>
+    <!-- <table>
         <tr>
             <th rowspan="2" width="4%">No</th>
             <th rowspan="2" width="26%">Mata Pelajaran</th>
+            <th colspan="2">Semester 1 (Ganjil)</th>
             <th colspan="4">Semester 1 (Ganjil)</th>
             <th colspan="4">Semester 2 (Genap)</th>
         </tr>
@@ -150,6 +151,64 @@ $r = mysql_fetch_array($siswa);
             <td class="center">75</td>
             <td colspan="2"></td>
         </tr>
+    </table> -->
+
+    <table>
+        <tr>
+            <th rowspan="2" width="4%">No</th>
+            <th rowspan="2" width="26%">Mata Pelajaran</th>
+            <th colspan="2">KELAS</th>
+            <th colspan="2">10 (Sepuluh)</th>
+            <th colspan="2">SEMESTER</th>
+            <th colspan="2">1 (Ganjil)</th>
+
+
+            <th colspan="2">KELAS</th>
+            <th colspan="2">10 (Sepuluh)</th>
+            <th colspan="2">SEMESTER</th>
+            <th colspan="2">2 (Genap)</th>
+        </tr>
+        <tr>
+            <th class="vertical" width="6%" colspan="1">KKTP</th>
+            <th width="6%">Nilai</th>
+            <th width="24%" colspan="6">Capaian Pembelajaran</th>
+            <th class="vertical" width="6%" colspan="1">KKTP</th>
+            <th width="6%">Nilai</th>
+            <th width="24%" colspan="6">Capaian Pembelajaran</th>
+        </tr>
+
+        <tr class="section-title">
+            <td colspan="18">Kelompok Mata Pelajaran Umum</td>
+        </tr>
+
+        <tr>
+            <td class="center">1</td>
+            <td>Pendidikan Agama dan BP</td>
+            <td class="center">75</td>
+            <td class="center">80</td>
+            <td colspan="6">asajshajsahsajsh</td>
+            <td class="center">75</td>
+            <td class="center">82</td>
+            <td colspan="6">asajshajsahsajsh</td>
+
+        </tr>
+
+        <tr class="section-title">
+            <td colspan="18">Kelompok Mata Pelajaran Kejuruan</td>
+        </tr>
+
+        <tr>
+            <td class="center">1</td>
+            <td>Matematika</td>
+            <td class="center">78</td>
+            <td class="center">75</td>
+            <td colspan="6">asajshajsahsajsh</td>
+
+            <td class="center">80</td>
+            <td class="center">75</td>
+            <td colspan="6">asajshajsahsajsh</td>
+
+        </tr>
     </table>
 
     <!-- ================= EKSTRAKURIKULER + KEPUTUSAN ================= -->
@@ -165,7 +224,7 @@ $r = mysql_fetch_array($siswa);
                     </tr> -->
                     <tr>
                         <th width="8%">No</th>
-                        <th>Kegiatan</th>
+                        <th>Ekstrakurikuler</th>
                         <th width="18%">Semester 1</th>
                         <th width="18%">Semester 2</th>
                     </tr>

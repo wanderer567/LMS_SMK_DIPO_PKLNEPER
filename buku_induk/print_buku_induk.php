@@ -1,3 +1,5 @@
+
+<?php cek_walikelas(); ?>
 <!DOCTYPE html>
 <html lang="id">
 <head>

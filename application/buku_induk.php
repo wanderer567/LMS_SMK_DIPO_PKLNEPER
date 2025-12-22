@@ -52,7 +52,7 @@ if ($_GET[act]==''){
                               <td>$r[nisn]</td>
                               <td>$r[nama]</td>
                               <td>$r[jenis_kelamin]</td>
-                              <td width='170px' align=center><a class='btn btn-success btn-xs' href='/buku_induk/print_buku_induk.php?nisn=".$r['nisn']."'><span class='glyphicon glyphicon-print'></span> Print Buku Induk</a></td>
+                              <td width='170px' align=center><a target='_BLANK' class='btn btn-success btn-xs' href='/buku_induk/print_buku_induk.php?nisn=".$r['nisn']."'><span class='glyphicon glyphicon-print'></span> Print Buku Induk</a></td>
                             </tr>";
                       $no++;
                       }
@@ -68,9 +68,5 @@ if ($_GET[act]==''){
               </div><!-- /.box -->
               
             </div>
-<?php }  
-if ($_GET[act]=='print'){ 
-    echo "<script>window.open('buku_induk/print_buku_induk.php', '_blank');</script>";
-} 
-
+<?php }
 ?>

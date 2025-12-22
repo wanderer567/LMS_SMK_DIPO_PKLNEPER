@@ -167,17 +167,17 @@ $r = mysql_fetch_array($siswa);
         </tr>
     </table>
 
-    <table style="width:100%; border-collapse:collapse;">
+    <table style="width:100%; border-collapse:collapse; margin:0;">
         <tr>
 
             <!-- KIRI -->
             <td width="65%" style="vertical-align:top; padding:0;">
 
                 <!-- SATU TABEL KIRI -->
-                <table style="width:100%; border-collapse:collapse;">
+                <table style="width:100%; border-collapse:collapse; margin:0;">
                     <!-- EKSTRAKURIKULER -->
                     <tr>
-                        <td colspan="4" style="border:1px solid #000; font-weight:bold; padding:4px;">
+                        <td colspan="4" style="border-left:1px solid #000; border-right:1px solid #000; border-bottom:1px solid #000; font-weight:bold; padding:4px;">
                             EKSTRAKURIKULER
                         </td>
                     </tr>

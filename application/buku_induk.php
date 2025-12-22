@@ -52,7 +52,7 @@ if ($_GET[act]==''){
                               <td>$r[nisn]</td>
                               <td>$r[nama]</td>
                               <td>$r[jenis_kelamin]</td>
-                              <td width='170px' align=center><a target='_BLANK' class='btn btn-success btn-xs' href='#'><span class='glyphicon glyphicon-print'></span> Print Buku Induk</a></td>
+                              <td width='170px' align=center><a target='_BLANK' class='btn btn-success btn-xs' href='?view=bukuinduk&act=print&nisn=$r[nisn]'><span class='glyphicon glyphicon-print'></span> Print Buku Induk</a></td>
                             </tr>";
                       $no++;
                       }
@@ -68,4 +68,9 @@ if ($_GET[act]==''){
               </div><!-- /.box -->
               
             </div>
-<?php }  ?>
+<?php }  
+if ($_GET[act]=='print'){ 
+    include "application/print_buku_induk.php";
+} 
+
+?>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Buku Induk Nilai Siswa SMK</title>
+
+<style>
+    body {
+        font-family: "Times New Roman", serif;
+        font-size: 11px;
+        margin: 20px;
+    }
+
+    h3 {
+        text-align: center;
+        margin: 0;
+        font-size: 14px;
+        font-weight: bold;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 6px;
+    }
+
+    th, td {
+        border: 1px solid #000;
+        padding: 4px;
+        vertical-align: middle;
+    }
+
+    th {
+        text-align: center;
+        font-weight: bold;
+    }
+
+    .no-border td {
+        border: none;
+        padding: 2px 4px;
+    }
+
+    .center { text-align: center; }
+    .right { text-align: right; }
+    .bold { font-weight: bold; }
+
+    .section-title {
+        background: #f2f2f2;
+        font-weight: bold;
+    }
+
+    @media print {
+        body {
+            margin: 0;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<h3>DATA NILAI SISWA SMK</h3>
+
+<!-- IDENTITAS -->
+<table class="no-border">
+<tr>
+    <td width="15%">Bidang Keahlian</td><td width="35%">: Bisnis dan Manajemen</td>
+    <td width="15%">Nama</td><td width="35%">: DEWI KARTIKA</td>
+</tr>
+<tr>
+    <td>Program Keahlian</td><td>: Akuntansi dan Keuangan Lembaga</td>
+    <td>NIS / NISN</td><td>: 2223.6029.30 / 0077284070</td>
+</tr>
+<tr>
+    <td>Konsentrasi</td><td>: Akuntansi</td>
+    <td>Tahun Ajaran</td><td>: 2025–2026</td>
+</tr>
+</table>
+
+<!-- NILAI RAPORT -->
+<table>
+<tr>
+    <th rowspan="2" width="4%">No</th>
+    <th rowspan="2" width="26%">Mata Pelajaran</th>
+    <th colspan="3">Semester 1 (Ganjil)</th>
+    <th colspan="3">Semester 2 (Genap)</th>
+</tr>
+<tr>
+    <th width="6%">Nilai</th>
+    <th width="6%">KKTP</th>
+    <th width="24%">Capaian Pembelajaran</th>
+    <th width="6%">Nilai</th>
+    <th width="6%">KKTP</th>
+    <th width="24%">Capaian Pembelajaran</th>
+</tr>
+
+<tr class="section-title">
+    <td colspan="8">Kelompok Mata Pelajaran Umum</td>
+</tr>
+
+<tr>
+    <td class="center">1</td>
+    <td>Pendidikan Agama dan BP</td>
+    <td class="center">80</td>
+    <td class="center">75</td>
+    <td></td>
+    <td class="center">82</td>
+    <td class="center">75</td>
+    <td></td>
+</tr>
+
+<tr>
+    <td class="center">2</td>
+    <td>PPKN</td>
+    <td class="center">75</td>
+    <td class="center">75</td>
+    <td></td>
+    <td class="center">78</td>
+    <td class="center">75</td>
+    <td></td>
+</tr>
+
+<tr class="section-title">
+    <td colspan="8">Kelompok Mata Pelajaran Kejuruan</td>
+</tr>
+
+<tr>
+    <td class="center">1</td>
+    <td>Matematika</td>
+    <td class="center">78</td>
+    <td class="center">75</td>
+    <td></td>
+    <td class="center">80</td>
+    <td class="center">75</td>
+    <td></td>
+</tr>
+
+<tr>
+    <td class="center">2</td>
+    <td>Dasar-Dasar Program Keahlian</td>
+    <td class="center">85</td>
+    <td class="center">75</td>
+    <td></td>
+    <td class="center">88</td>
+    <td class="center">75</td>
+    <td></td>
+</tr>
+</table>
+
+<!-- EKSTRAKURIKULER -->
+<table>
+<tr class="section-title">
+    <td colspan="3">Ekstrakurikuler</td>
+</tr>
+<tr>
+    <th width="50%">Kegiatan</th>
+    <th width="25%">Semester 1</th>
+    <th width="25%">Semester 2</th>
+</tr>
+<tr>
+    <td></td><td></td><td></td>
+</tr>
+</table>
+
+<!-- KETIDAKHADIRAN -->
+<table>
+<tr class="section-title">
+    <td colspan="3">Ketidakhadiran</td>
+</tr>
+<tr>
+    <th width="50%">Alasan</th>
+    <th width="25%">Semester 1</th>
+    <th width="25%">Semester 2</th>
+</tr>
+<tr>
+    <td>Sakit</td><td class="center">-</td><td class="center">-</td>
+</tr>
+<tr>
+    <td>Izin</td><td class="center">-</td><td class="center">-</td>
+</tr>
+<tr>
+    <td>Tanpa Keterangan</td><td class="center">-</td><td class="center">-</td>
+</tr>
+</table>
+
+<!-- KEPUTUSAN -->
+<table class="no-border" style="margin-top:15px;">
+<tr>
+    <td width="60%">
+        Berdasarkan hasil yang dicapai pada Semester 1 dan 2, peserta didik ditetapkan:
+        <br><br>
+        <b>Naik / Tinggal Kelas</b> : ( ............. )
+    </td>
+    <td width="40%" class="center">
+        Brebes, .................... 20....
+        <br><br><br>
+        Kepala Sekolah SMK
+        <br><br><br>
+        <b>Aida Mawaddah, S.Si., M.Sc</b>
+        <br>
+        NIP. .............................
+    </td>
+</tr>
+</table>
+
+</body>
+</html>

@@ -1,15 +1,15 @@
 
 <?php
 include "../config/koneksi.php";
-$siswa = mysql_query("SELECT * FROM rb_siswa WHERE nisn='$_GET[nisn]'");
+$siswa = mysql_query("SELECT * FROM rb_siswa a LEFT JOIN rb_kelas b ON a.kode_kelas=b.kode_kelas LEFT JOIN rb_jurusan c ON a.kode_jurusan=c.kode_jurusan WHERE a.nisn='$_GET[nisn]'");
 $r = mysql_fetch_array($siswa);
-var_dump($r);
+// var_dump($r);
 ?>
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>Buku Induk Nilai Siswa SMK</title>
+<title>Buku Induk Siswa <?php echo $r[nama]; ?></title>
 
 <style>
     body {
@@ -71,16 +71,16 @@ var_dump($r);
 <!-- IDENTITAS -->
 <table class="no-border">
 <tr>
-    <td width="15%">Bidang Keahlian</td><td width="35%">: Bisnis dan Manajemen</td>
-    <td width="15%">Nama</td><td width="35%">: DEWI KARTIKA</td>
+    <td width="15%">Bidang Keahlian</td><td width="35%">: <?php echo $r[kompetensi_umum]; ?></td>
+    <td width="15%">Nama</td><td width="35%">: <?php echo $r[nama]; ?></td>
 </tr>
 <tr>
-    <td>Program Keahlian</td><td>: Akuntansi dan Keuangan Lembaga</td>
-    <td>NIS / NISN</td><td>: 2223.6029.30 / 0077284070</td>
+    <td>Program Keahlian</td><td>: <?php echo $r[nama_jurusan]; ?></td>
+    <td>NIS / NISN</td><td>: <?php echo $r[nipd] . ' / ' . $r[nisn]; ?></td>
 </tr>
 <tr>
-    <td>Konsentrasi</td><td>: Akuntansi</td>
-    <td>Tahun Ajaran</td><td>: 2025–2026</td>
+    <td>Konsentrasi</td><td>: <?php echo $r[bidang_keahlian]; ?></td>
+    <td>Tahun Ajaran</td><td>: <?php echo ($r[tahun_angkatan] . ' - ' . ($r[tahun_angkatan] + 1)); ?></td>
 </tr>
 </table>
 

@@ -190,9 +190,6 @@ $r = mysql_fetch_array($siswa);
                 <tr><td class="center">5</td><td></td><td></td><td></td></tr>
                 <tr><td class="center">6</td><td></td><td></td><td></td></tr>
             </table>
-
-            <br>
-
             <!-- KETIDAKHADIRAN -->
             <table>
                 <tr class="section-title">

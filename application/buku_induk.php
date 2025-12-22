@@ -70,7 +70,7 @@ if ($_GET[act]==''){
             </div>
 <?php }  
 if ($_GET[act]=='print'){ 
-    include "application/print_buku_induk.php";
+    include "buku_induk/print_buku_induk.php";
 } 
 
 ?>

@@ -48,7 +48,7 @@ ORDER BY kmp.nama_kelompok_mata_pelajaran, mp.namamatapelajaran;
 // Kelompokkan mata pelajaran berdasarkan kelompok
 $mapel_data = array();
 while ($mapel = mysql_fetch_array($mapel_query)) {
-    $kelompok = $mapel['nama_kelompok'];
+    $kelompok = $mapel['nama_kelompok_mata_pelajaran'];
     if (!isset($mapel_data[$kelompok])) {
         $mapel_data[$kelompok] = array();
     }

@@ -1,5 +1,6 @@
 
 <?php
+include "../config/koneksi.php";
 var_dump($_SESSION);
 ?>
 <!DOCTYPE html>

@@ -103,9 +103,9 @@ $r = mysql_fetch_array($siswa);
     
 
     <th colspan="2">KELAS</th>
-    <th colspan="1">10 (Sepuluh)</th>
+    <th colspan="2">10 (Sepuluh)</th>
     <th colspan="2">SEMESTER</th>
-    <th colspan="1">2 (Genap)</th>
+    <th colspan="2">2 (Genap)</th>
 </tr>
 <tr>
     <th class="vertical" width="6%" colspan="1">KKTP</th>

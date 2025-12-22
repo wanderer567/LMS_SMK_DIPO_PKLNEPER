@@ -620,7 +620,7 @@ if (isset($_SESSION['id'])) {
             include "application/raport/raport_prestasi.php";
             echo "</div>";
           } elseif ($_GET[view] == 'bukuinduk') {
-            cek_session_admin();
+            cek_walikelas();
             echo "<div class='row'>";
             include "application/buku_induk.php";
             echo "</div>";

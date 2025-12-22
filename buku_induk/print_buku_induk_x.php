@@ -20,11 +20,11 @@ $mapel_query = mysql_query("
         mp.kelompok_mapel,
         kmp.nama_kelompok
     FROM rb_jadwal_pelajaran jp
-    LEFT JOIN rb_mata_pelajaran mp ON jp.kode_mapel = mp.kode_mapel
+    LEFT JOIN rb_mata_pelajaran mp ON jp.kode_pelajaran = mp.kode_pelajaran
     LEFT JOIN rb_kelompok_mata_pelajaran kmp ON mp.kelompok_mapel = kmp.kode_kelompok
     WHERE jp.kode_kelas = '$r[kode_kelas]'
     AND jp.id_tahun_akademik IN ('{$angkatan}1', '{$angkatan}2')
-    GROUP BY jp.kode_mapel
+    GROUP BY jp.kode_pelajaran
     ORDER BY kmp.nama_kelompok, mp.nama_mapel
 ");
 

@@ -37,6 +37,7 @@ while ($mapel = mysql_fetch_array($mapel_query)) {
     }
     $mapel_data[$kelompok][] = $mapel;
 }
+var_dump($mapel_data);
 ?>
 <!DOCTYPE html>
 <html lang="id">

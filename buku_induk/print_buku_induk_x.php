@@ -170,12 +170,12 @@ $r = mysql_fetch_array($siswa);
     <table style="width:100%; margin-top:10px;" cellspacing="0" cellpadding="0">
     <tr>
         <!-- KIRI -->
-        <td width="65%" style="vertical-align: top; padding-right:10px;">
+        <td width="65%" style="vertical-align: top;">
 
             <!-- EKSTRAKURIKULER -->
             <table>
                 <tr class="section-title">
-                    <td colspan="3">EKSTRAKURIKULER</td>
+                    <td colspan="4">EKSTRAKURIKULER</td>
                 </tr>
                 <tr>
                     <th width="10%">No</th>

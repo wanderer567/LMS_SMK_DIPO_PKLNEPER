@@ -157,7 +157,7 @@ $r = mysql_fetch_array($siswa);
         <tr>
 
             <!-- ===== KIRI ===== -->
-            <td width="65%" valign="top">
+            <td width="65%" style="border-top:none;" valign="top">
                 <table>
 
                     <tr>
@@ -210,7 +210,7 @@ $r = mysql_fetch_array($siswa);
             </td>
 
             <!-- ===== KANAN ===== -->
-            <td width="35%" valign="top" style="padding-left:10px;">
+            <td width="35%" valign="top" style="padding-left:10px;border-top:none;">
                 <table>
                     <tr>
                         <td style="padding:8px; border:none;">

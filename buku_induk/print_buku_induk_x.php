@@ -167,14 +167,14 @@ $r = mysql_fetch_array($siswa);
         </tr>
     </table>
 
-    <table style="width:100%; border-collapse:collapse; margin:0;">
+    <table style="width:100%; border-collapse:collapse;">
         <tr>
 
             <!-- KIRI -->
             <td width="65%" style="vertical-align:top; padding:0;">
 
                 <!-- SATU TABEL KIRI -->
-                <table style="width:100%; border-collapse:collapse; margin:0;">
+                <table style="width:100%; border-collapse:collapse;">
                     <!-- EKSTRAKURIKULER -->
                     <tr>
                         <td colspan="4" style="border:1px solid #000; font-weight:bold; padding:4px;">
@@ -269,14 +269,14 @@ $r = mysql_fetch_array($siswa);
 
                 <table style="width:100%; border-collapse:collapse; height:100%;">
                     <tr>
-                        <td style="border:1px solid #000; vertical-align:top; padding:6px;">
+                        <td style=" vertical-align:top; padding:6px;">
                             <b>KEPUTUSAN :</b><br><br>
                             Berdasarkan hasil yang dicapai pada
                             Semester 1 dan Semester 2,
                             peserta didik ditetapkan :
                             <br><br>
 
-                            <b>NAIK / TINGGAL KELAS</b>
+                            <b>NAIK / TINGGAL</b>
                             &nbsp;&nbsp;( &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; )
                             <br><br><br>
 
@@ -285,7 +285,7 @@ $r = mysql_fetch_array($siswa);
 
                             <div style="text-align:center;">
                                 Kepala Sekolah SMK
-                                <br><br><br><br>
+                                <br><br><br><br><br><br><br>
                                 <b>Aida Mawaddah, S.Si., M.Sc</b><br>
                                 NIP. .....................................
                             </div>

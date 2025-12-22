@@ -97,9 +97,9 @@ $r = mysql_fetch_array($siswa);
     <th rowspan="2" width="4%">No</th>
     <th rowspan="2" width="26%">Mata Pelajaran</th>
     <th colspan="2">KELAS</th>
-    <th colspan="1" width="8%">10 (Sepuluh)</th>
-    <th colspan="1" width="8%">SEMESTER</th>
-    <th colspan="1" width="8%">1 (Ganjil)</th>
+    <th colspan="2" >10 (Sepuluh)</th>
+    <th colspan="2" >SEMESTER</th>
+    <th colspan="2" >1 (Ganjil)</th>
     
 
     <th colspan="2">KELAS</th>
@@ -110,14 +110,14 @@ $r = mysql_fetch_array($siswa);
 <tr>
     <th class="vertical" width="6%" colspan="1">KKTP</th>
     <th width="6%">Nilai</th>
-    <th width="24%">Capaian Pembelajaran</th>
+    <th width="24%" colspan="6">Capaian Pembelajaran</th>
     <th class="vertical" width="6%" colspan="1">KKTP</th>
     <th width="6%">Nilai</th>
-    <th width="24%">Capaian Pembelajaran</th>
+    <th width="24%" colspan="6">Capaian Pembelajaran</th>
 </tr>
 
 <tr class="section-title">
-    <td colspan="">Kelompok Mata Pelajaran Umum</td>
+    <td colspan="8">Kelompok Mata Pelajaran Umum</td>
 </tr>
 
 <tr>

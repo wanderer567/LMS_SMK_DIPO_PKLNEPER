@@ -216,7 +216,7 @@ $r = mysql_fetch_array($siswa);
         <tr>
 
             <!-- ===== KIRI ===== -->
-            <td width="65%" style="border-top:none;" valign="top">
+            <td width="65.88%" style="border-top:none;" valign="top">
                 <table>
 
                     <!-- <tr>

@@ -146,6 +146,7 @@ $angkatan = $r['angkatan'];
         mp.kode_pelajaran,
         mp.namamatapelajaran,
         mp.id_kelompok_mata_pelajaran,
+        mp.urutan,
         kmp.nama_kelompok_mata_pelajaran
     FROM rb_jadwal_pelajaran jp
     LEFT JOIN rb_mata_pelajaran mp 
@@ -154,8 +155,11 @@ $angkatan = $r['angkatan'];
         ON mp.id_kelompok_mata_pelajaran = kmp.id_kelompok_mata_pelajaran
     WHERE jp.kode_kelas = '05'
       AND jp.id_tahun_akademik IN ('20251', '20252')
-    ORDER BY kmp.nama_kelompok_mata_pelajaran, jp.urutan
+    ORDER BY 
+        kmp.nama_kelompok_mata_pelajaran ASC,
+        mp.urutan ASC
 ");
+
 
         // ================= PENAMPUNG =================
         $mapel_data = array(

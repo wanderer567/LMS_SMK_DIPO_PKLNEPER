@@ -26,38 +26,35 @@ body{
 h3{
     text-align:center;
     font-size:14px;
-    margin:0 0 8px 0;
+    margin:0;
 }
 
-/* ================= TABLE BASE ================= */
+/* ================= TABLE ================= */
 table{
     width:100%;
     border-collapse:collapse;
+    margin:0;
 }
 
-.bordered{
+th, td{
     border:1px solid #000;
-}
-
-.bordered th,
-.bordered td{
     padding:4px;
     vertical-align:middle;
 }
-
-/* ================= UTIL ================= */
-.center{ text-align:center; }
-.bold{ font-weight:bold; }
 
 .no-border td{
     border:none;
     padding:2px 4px;
 }
 
+/* ================= UTIL ================= */
+.center{ text-align:center; }
+.bold{ font-weight:bold; }
+
 /* ================= SECTION ================= */
 .section{
     font-weight:bold;
-    text-align:left;
+    background:#f2f2f2;
 }
 
 /* ================= VERTICAL ================= */
@@ -100,10 +97,8 @@ table{
 </tr>
 </table>
 
-<br>
-
 <!-- ================= NILAI ================= -->
-<table class="bordered">
+<table>
 <tr>
     <th rowspan="2" width="4%">No</th>
     <th rowspan="2" width="26%">Mata Pelajaran</th>
@@ -148,15 +143,13 @@ table{
 </tr>
 </table>
 
-<br>
-
-<!-- ================= EKSKUL + KEPUTUSAN ================= -->
+<!-- ================= EKSTRAKURIKULER + KEPUTUSAN ================= -->
 <table>
 <tr>
 
 <!-- ===== KIRI ===== -->
 <td width="65%" valign="top">
-<table class="bordered">
+<table>
 
 <tr><td colspan="4" class="section">EKSTRAKURIKULER</td></tr>
 <tr>
@@ -190,7 +183,7 @@ table{
 
 <!-- ===== KANAN ===== -->
 <td width="35%" valign="top" style="padding-left:10px;">
-<table class="bordered">
+<table>
 <tr>
 <td style="padding:8px;">
 

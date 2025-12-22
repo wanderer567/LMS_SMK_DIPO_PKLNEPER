@@ -167,93 +167,137 @@ $r = mysql_fetch_array($siswa);
         </tr>
     </table>
 
-    <table style="width:100%; margin-top:10px;" cellspacing="0" cellpadding="0">
-    <tr>
-        <!-- KIRI -->
-        <td width="65%" style="vertical-align: top;">
+    <table style="width:100%; border-collapse:collapse; margin:0;">
+        <tr>
 
-            <!-- EKSTRAKURIKULER -->
-            <table>
-                <tr class="section-title">
-                    <td colspan="4">EKSTRAKURIKULER</td>
-                </tr>
-                <tr>
-                    <th width="10%">No</th>
-                    <th width="45%">Kegiatan</th>
-                    <th width="22%">Semester 1</th>
-                    <th width="23%">Semester 2</th>
-                </tr>
-                <tr><td class="center">1</td><td></td><td></td><td></td></tr>
-                <tr><td class="center">2</td><td></td><td></td><td></td></tr>
-                <tr><td class="center">3</td><td></td><td></td><td></td></tr>
-                <tr><td class="center">4</td><td></td><td></td><td></td></tr>
-                <tr><td class="center">5</td><td></td><td></td><td></td></tr>
-                <tr><td class="center">6</td><td></td><td></td><td></td></tr>
-            </table>
-            <!-- KETIDAKHADIRAN -->
-            <table>
-                <tr class="section-title">
-                    <td colspan="5">KETIDAKHADIRAN</td>
-                </tr>
-                <tr>
-                    <th width="10%">No</th>
-                    <th width="40%">Alasan</th>
-                    <th width="25%">Semester 1</th>
-                    <th width="25%">Semester 2</th>
-                </tr>
-                <tr>
-                    <td class="center">1</td>
-                    <td>Sakit</td>
-                    <td class="center">Hari</td>
-                    <td class="center">Hari</td>
-                </tr>
-                <tr>
-                    <td class="center">2</td>
-                    <td>Izin</td>
-                    <td class="center">Hari</td>
-                    <td class="center">Hari</td>
-                </tr>
-                <tr>
-                    <td class="center">3</td>
-                    <td>Tanpa Keterangan</td>
-                    <td class="center">Hari</td>
-                    <td class="center">Hari</td>
-                </tr>
-            </table>
+            <!-- KIRI -->
+            <td width="65%" style="vertical-align:top; padding:0;">
 
-        </td>
+                <!-- SATU TABEL KIRI -->
+                <table style="width:100%; border-collapse:collapse; margin:0;">
+                    <!-- EKSTRAKURIKULER -->
+                    <tr>
+                        <td colspan="4" style="border:1px solid #000; font-weight:bold; padding:4px;">
+                            EKSTRAKURIKULER
+                        </td>
+                    </tr>
+                    <tr>
+                        <th style="border:1px solid #000; width:10%;">No</th>
+                        <th style="border:1px solid #000; width:45%;">Kegiatan</th>
+                        <th style="border:1px solid #000; width:22%;">Semester 1</th>
+                        <th style="border:1px solid #000; width:23%;">Semester 2</th>
+                    </tr>
 
-        <!-- KANAN -->
-        <td width="35%" style="vertical-align: top; padding-left:10px;">
+                    <tr>
+                        <td style="border:1px solid #000; text-align:center;">1</td>
+                        <td style="border:1px solid #000;"></td>
+                        <td style="border:1px solid #000;"></td>
+                        <td style="border:1px solid #000;"></td>
+                    </tr>
+                    <tr>
+                        <td style="border:1px solid #000; text-align:center;">2</td>
+                        <td style="border:1px solid #000;"></td>
+                        <td style="border:1px solid #000;"></td>
+                        <td style="border:1px solid #000;"></td>
+                    </tr>
+                    <tr>
+                        <td style="border:1px solid #000; text-align:center;">3</td>
+                        <td style="border:1px solid #000;"></td>
+                        <td style="border:1px solid #000;"></td>
+                        <td style="border:1px solid #000;"></td>
+                    </tr>
+                    <tr>
+                        <td style="border:1px solid #000; text-align:center;">4</td>
+                        <td style="border:1px solid #000;"></td>
+                        <td style="border:1px solid #000;"></td>
+                        <td style="border:1px solid #000;"></td>
+                    </tr>
+                    <tr>
+                        <td style="border:1px solid #000; text-align:center;">5</td>
+                        <td style="border:1px solid #000;"></td>
+                        <td style="border:1px solid #000;"></td>
+                        <td style="border:1px solid #000;"></td>
+                    </tr>
+                    <tr>
+                        <td style="border:1px solid #000; text-align:center;">6</td>
+                        <td style="border:1px solid #000;"></td>
+                        <td style="border:1px solid #000;"></td>
+                        <td style="border:1px solid #000;"></td>
+                    </tr>
 
-            <table style="width:100%;" class="no-border">
-                <tr>
-                    <td>
-                        <b>KEPUTUSAN :</b><br><br>
-                        Berdasarkan hasil yang dicapai pada
-                        Semester 1 dan Semester 2,
-                        peserta didik ditetapkan :
-                        <br><br><br>
+                    <!-- KETIDAKHADIRAN (LANGSUNG NYAMBUNG) -->
+                    <tr>
+                        <td colspan="4" style="border:1px solid #000; font-weight:bold; padding:4px;">
+                            KETIDAKHADIRAN
+                        </td>
+                    </tr>
+                    <tr>
+                        <th style="border:1px solid #000;">No</th>
+                        <th style="border:1px solid #000;">Alasan</th>
+                        <th style="border:1px solid #000;">Semester 1</th>
+                        <th style="border:1px solid #000;">Semester 2</th>
+                    </tr>
+                    <tr>
+                        <td style="border:1px solid #000; text-align:center;">1</td>
+                        <td style="border:1px solid #000;">Sakit</td>
+                        <td style="border:1px solid #000; text-align:center;">Hari</td>
+                        <td style="border:1px solid #000; text-align:center;">Hari</td>
+                    </tr>
+                    <tr>
+                        <td style="border:1px solid #000; text-align:center;">2</td>
+                        <td style="border:1px solid #000;">Izin</td>
+                        <td style="border:1px solid #000; text-align:center;">Hari</td>
+                        <td style="border:1px solid #000; text-align:center;">Hari</td>
+                    </tr>
+                    <tr>
+                        <td style="border:1px solid #000; text-align:center;">3</td>
+                        <td style="border:1px solid #000;">Tanpa Keterangan</td>
+                        <td style="border:1px solid #000; text-align:center;">Hari</td>
+                        <td style="border:1px solid #000; text-align:center;">Hari</td>
+                    </tr>
 
-                        <b>NAIK / TINGGAL KELAS</b>
-                        &nbsp;&nbsp;( &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; )
-                        <br><br><br><br>
+                    <!-- BARIS PENGISI BIAR TINGGI SAMA -->
+                    <tr>
+                        <td colspan="4" style="border:1px solid #000; height:100%;"></td>
+                    </tr>
+                </table>
 
-                        Brebes, .................... 20....
-                        <br><br><br>
-                        <div style="text-align:center;">
-                            Kepala Sekolah SMK
-                            <br><br><br><br><br>
-                            <b>Aida Mawaddah, S.Si., M.Sc</b><br>
-                            NIP. .....................................
-                        </div>
-                    </td>
-                </tr>
-            </table>
+            </td>
 
-        </td>
-    </tr>
-</table>
+            <!-- KANAN -->
+            <td width="35%" style="vertical-align:top; padding-left:10px;">
+
+                <table style="width:100%; border-collapse:collapse; height:100%;">
+                    <tr>
+                        <td style="border:1px solid #000; vertical-align:top; padding:6px;">
+                            <b>KEPUTUSAN :</b><br><br>
+                            Berdasarkan hasil yang dicapai pada
+                            Semester 1 dan Semester 2,
+                            peserta didik ditetapkan :
+                            <br><br>
+
+                            <b>NAIK / TINGGAL KELAS</b>
+                            &nbsp;&nbsp;( &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; )
+                            <br><br><br>
+
+                            Brebes, .................... 20....
+                            <br><br><br>
+
+                            <div style="text-align:center;">
+                                Kepala Sekolah SMK
+                                <br><br><br><br>
+                                <b>Aida Mawaddah, S.Si., M.Sc</b><br>
+                                NIP. .....................................
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+
+            </td>
+
+        </tr>
+    </table>
+
 
 </body>
 

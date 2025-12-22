@@ -2,6 +2,10 @@
 <?php 
 if ($_GET[act]==''){ 
 ?>
+
+<?php
+var_dump($_SESSION);
+?>
             <div class="col-xs-12">  
               <div class="box">
                 <div class="box-header">

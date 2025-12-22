@@ -1,5 +1,11 @@
 
-<?php cek_walikelas(); ?>
+<?php
+session_start();
+if (!isset($_SESSION['guru']) || $_SESSION['level'] == 'siswa') {
+    header("Location: login.php");
+    exit;
+}
+?>
 <!DOCTYPE html>
 <html lang="id">
 <head>

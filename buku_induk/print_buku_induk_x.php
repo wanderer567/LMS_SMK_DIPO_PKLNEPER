@@ -79,7 +79,7 @@ table{
 <h3>DATA NILAI SISWA SMK</h3>
 
 <!-- ================= IDENTITAS ================= -->
-<table1 class="no-border">
+<table class="no-border">
 <tr>
     <td width="15%">Bidang Keahlian</td>
     <td width="35%">: <?= $r['kompetensi_umum']; ?></td>
@@ -103,7 +103,7 @@ table{
 <br>
 
 <!-- ================= NILAI ================= -->
-<table class="bordered" border=1>
+<table class="bordered">
 <tr>
     <th rowspan="2" width="4%">No</th>
     <th rowspan="2" width="26%">Mata Pelajaran</th>
@@ -156,7 +156,7 @@ table{
 
 <!-- ===== KIRI ===== -->
 <td width="65%" valign="top">
-<table class="bordered" border=1>
+<table class="bordered">
 
 <tr><td colspan="4" class="section">EKSTRAKURIKULER</td></tr>
 <tr>
@@ -190,7 +190,7 @@ table{
 
 <!-- ===== KANAN ===== -->
 <td width="35%" valign="top" style="padding-left:10px;">
-<table class="bordered" border=1>
+<table class="bordered">
 <tr>
 <td style="padding:8px;">
 

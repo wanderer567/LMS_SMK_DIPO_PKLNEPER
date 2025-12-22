@@ -54,7 +54,7 @@ while ($mapel = mysql_fetch_array($mapel_query)) {
     }
     $mapel_data[$kelompok][] = $mapel;
 }
-var_dump($mapel_data, $mapel_query);
+// var_dump($mapel_data, $mapel_query);
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -193,7 +193,7 @@ var_dump($mapel_data, $mapel_query);
                 <?php foreach ($mapels as $mapel): ?>
                     <tr>
                         <td class="center"><?= $no++ ?></td>
-                        <td><?= $mapel['nama_mapel'] ?></td>
+                        <td><?= $mapel['namamatapelajaran'] ?></td>
                         <td class="center">75</td>
                         <td class="center">80</td>
                         <td colspan="6">asajshajsahsajsh</td>

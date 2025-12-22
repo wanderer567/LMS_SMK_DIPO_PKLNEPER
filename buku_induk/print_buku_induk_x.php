@@ -89,15 +89,16 @@ $r = mysql_fetch_array($siswa);
 <tr>
     <th rowspan="2" width="4%">No</th>
     <th rowspan="2" width="26%">Mata Pelajaran</th>
-    <th colspan="3">Semester 1 (Ganjil)</th>
+    <th colspan="1">Semester 1 (Ganjil)</th>
+    <th colspan="2">Semester 1 (Ganjil)</th>
     <th colspan="3">Semester 2 (Genap)</th>
 </tr>
 <tr>
-    <th width="6%">Nilai</th>
     <th width="6%">KKTP</th>
+    <th width="6%">Nilai</th>
     <th width="24%">Capaian Pembelajaran</th>
-    <th width="6%">Nilai</th>
     <th width="6%">KKTP</th>
+    <th width="6%">Nilai</th>
     <th width="24%">Capaian Pembelajaran</th>
 </tr>
 

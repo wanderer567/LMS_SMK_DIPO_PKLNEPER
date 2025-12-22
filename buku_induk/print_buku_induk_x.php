@@ -55,6 +55,13 @@ $r = mysql_fetch_array($siswa);
         background: #f2f2f2;
         font-weight: bold;
     }
+    .vertical {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg); /* biar bacanya dari bawah ke atas */
+    text-align: center;
+    vertical-align: middle;
+    padding: 6px 2px;
+}
 
     @media print {
         body {
@@ -101,10 +108,10 @@ $r = mysql_fetch_array($siswa);
     <th colspan="1">2 (Genap)</th>
 </tr>
 <tr>
-    <th width="6%">KKTP</th>
+    <th class="vertical" width="6%">KKTP</th>
     <th width="6%">Nilai</th>
     <th width="24%">Capaian Pembelajaran</th>
-    <th width="6%">KKTP</th>
+    <th class="vertical" width="6%">KKTP</th>
     <th width="6%">Nilai</th>
     <th width="24%">Capaian Pembelajaran</th>
 </tr>

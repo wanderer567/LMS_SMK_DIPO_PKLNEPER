@@ -8,6 +8,35 @@ $siswa = mysql_query("
     WHERE a.nisn='$_GET[nisn]'
 ");
 $r = mysql_fetch_array($siswa);
+
+// Ambil data angkatan dari siswa (asumsi angkatan tersimpan di field angkatan)
+$angkatan = $r['angkatan'];
+
+// Query untuk mengambil mata pelajaran berdasarkan tahun akademik (angkatan + semester)
+$mapel_query = mysql_query("
+    SELECT 
+        jp.*, 
+        mp.nama_mapel,
+        mp.kelompok_mapel,
+        kmp.nama_kelompok
+    FROM rb_jadwal_pelajaran jp
+    LEFT JOIN rb_mata_pelajaran mp ON jp.kode_mapel = mp.kode_mapel
+    LEFT JOIN rb_kelompok_mata_pelajaran kmp ON mp.kelompok_mapel = kmp.kode_kelompok
+    WHERE jp.kode_kelas = '$r[kode_kelas]'
+    AND jp.id_tahun_akademik IN ('{$angkatan}1', '{$angkatan}2')
+    GROUP BY jp.kode_mapel
+    ORDER BY kmp.nama_kelompok, mp.nama_mapel
+");
+
+// Kelompokkan mata pelajaran berdasarkan kelompok
+$mapel_data = array();
+while ($mapel = mysql_fetch_array($mapel_query)) {
+    $kelompok = $mapel['nama_kelompok'];
+    if (!isset($mapel_data[$kelompok])) {
+        $mapel_data[$kelompok] = array();
+    }
+    $mapel_data[$kelompok][] = $mapel;
+}
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -107,51 +136,7 @@ $r = mysql_fetch_array($siswa);
     </table>
 
     <!-- ================= NILAI ================= -->
-    <!-- <table>
-        <tr>
-            <th rowspan="2" width="4%">No</th>
-            <th rowspan="2" width="26%">Mata Pelajaran</th>
-            <th colspan="2">Semester 1 (Ganjil)</th>
-            <th colspan="4">Semester 1 (Ganjil)</th>
-            <th colspan="4">Semester 2 (Genap)</th>
-        </tr>
-        <tr>
-            <th class="vertical">KKTP</th>
-            <th>Nilai</th>
-            <th colspan="2">Capaian Pembelajaran</th>
-            <th class="vertical">KKTP</th>
-            <th>Nilai</th>
-            <th colspan="2">Capaian Pembelajaran</th>
-        </tr>
-
-        <tr>
-            <td colspan="10" class="section">Kelompok Mata Pelajaran Umum</td>
-        </tr>
-        <tr>
-            <td class="center">1</td>
-            <td>Pendidikan Agama dan BP</td>
-            <td class="center">75</td>
-            <td class="center">80</td>
-            <td colspan="2"></td>
-            <td class="center">75</td>
-            <td class="center">82</td>
-            <td colspan="2"></td>
-        </tr>
-
-        <tr>
-            <td colspan="10" class="section">Kelompok Mata Pelajaran Kejuruan</td>
-        </tr>
-        <tr>
-            <td class="center">1</td>
-            <td>Matematika</td>
-            <td class="center">78</td>
-            <td class="center">75</td>
-            <td colspan="2"></td>
-            <td class="center">80</td>
-            <td class="center">75</td>
-            <td colspan="2"></td>
-        </tr>
-    </table> -->
+   
 
     <table>
         <tr>
@@ -177,38 +162,33 @@ $r = mysql_fetch_array($siswa);
             <th width="24%" colspan="6">Capaian Pembelajaran</th>
         </tr>
 
+<?php
+// Tampilkan data mata pelajaran berdasarkan kelompok
+$no = 1;
+foreach ($mapel_data as $kelompok => $mapels): 
+    if (!empty($mapels)):
+?>
         <tr class="section-title">
-            <td colspan="18">Kelompok Mata Pelajaran Umum</td>
+            <td colspan="18">Kelompok Mata Pelajaran <?= $kelompok ?></td>
         </tr>
 
+        <?php foreach ($mapels as $mapel): ?>
         <tr>
-            <td class="center">1</td>
-            <td>Pendidikan Agama dan BP</td>
+            <td class="center"><?= $no++ ?></td>
+            <td><?= $mapel['nama_mapel'] ?></td>
             <td class="center">75</td>
             <td class="center">80</td>
             <td colspan="6">asajshajsahsajsh</td>
             <td class="center">75</td>
             <td class="center">82</td>
             <td colspan="6">asajshajsahsajsh</td>
-
         </tr>
+        <?php endforeach; ?>
 
-        <tr class="section-title">
-            <td colspan="18">Kelompok Mata Pelajaran Kejuruan</td>
-        </tr>
-
-        <tr>
-            <td class="center">1</td>
-            <td>Matematika</td>
-            <td class="center">78</td>
-            <td class="center">75</td>
-            <td colspan="6">asajshajsahsajsh</td>
-
-            <td class="center">80</td>
-            <td class="center">75</td>
-            <td colspan="6">asajshajsahsajsh</td>
-
-        </tr>
+<?php 
+    endif;
+endforeach; 
+?>
     </table>
 
     <!-- ================= EKSTRAKURIKULER + KEPUTUSAN ================= -->

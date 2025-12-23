@@ -219,7 +219,7 @@ $angkatan = $r['angkatan'];
         $nilai = array();
 
         while ($n = mysql_fetch_array($nilai_query)) {
-            // var_dump($n);
+            var_dump($n);
             $nilai[$n['kodejdwl']][$n['id_tahun_akademik']] = array(
                 'nilai_akhir' => $n['nilai_akhir'],
                 'kktp'        => $n['kktp'],
@@ -240,6 +240,7 @@ $angkatan = $r['angkatan'];
         $ganjil = $r['angkatan'] . '1';
         $genap  = $r['angkatan'] . '2';
 
+        
         /* ================= UMUM ================= */
         if (!empty($mapel_data['umum']['utama']) || !empty($mapel_data['umum']['mulok'])) {
 
@@ -265,15 +266,15 @@ $angkatan = $r['angkatan'];
             <td class='center'>{$nilai[$kodejdwl][$ganjil]['kktp']}</td>
             <td class='center'>{$nilai_ganjil}</td>
            <td colspan='6' style='padding:0;'>
-    <div style='height:35px; border-bottom:1px solid #000;'>{$nilai[$kodejdwl][$ganjil]['desk_max']}</div>
-    <div style='height:35px;'>{$nilai[$kodejdwl][$ganjil]['desk_min']}</div>
-</td>
+                <div style='height:35px; border-bottom:1px solid #000; overflow:hidden; white-space:normal; word-break:break-word;'>{$nilai[$kodejdwl][$ganjil]['desk_max']}</div>
+                <div style='height:35px; overflow:hidden; white-space:normal; word-break:break-word;'>{$nilai[$kodejdwl][$ganjil]['desk_min']}</div>
+            </td>
 
             <td class='center'>{$nilai[$kodejdwl][$genap]['kktp']}</td>
             <td class='center'>{$nilai_genap}</td>
                      <td colspan='6' style='padding:0;'>
-    <div style='height:35px; border-bottom:1px solid #000;'>{$nilai[$kodejdwl][$genap]['desk_max']}</div>
-    <div style='height:35px;'>{$nilai[$kodejdwl][$genap]['desk_min']}</div>
+    <div style='height:35px; border-bottom:1px solid #000; overflow:hidden; white-space:normal; word-break:break-word;'>{$nilai[$kodejdwl][$genap]['desk_max']}</div>
+    <div style='height:35px; overflow:hidden; white-space:normal; word-break:break-word;'>{$nilai[$kodejdwl][$genap]['desk_min']}</div>
 </td>
         </tr>";
                 $no++;
@@ -306,15 +307,15 @@ $angkatan = $r['angkatan'];
             <td class='center'>{$nilai_ganjil}</td>
 
                      <td colspan='6' style='padding:0;'>
-    <div style='height:35px; border-bottom:1px solid #000;'>{$nilai[$kodejdwl][$ganjil]['desk_max']}</div>
-    <div style='height:35px;'>{$nilai[$kodejdwl][$ganjil]['desk_min']}</div>
+    <div style='height:35px; border-bottom:1px solid #000; overflow:hidden; white-space:normal; word-break:break-word;'>{$nilai[$kodejdwl][$ganjil]['desk_max']}</div>
+    <div style='height:35px; overflow:hidden; white-space:normal; word-break:break-word;'>{$nilai[$kodejdwl][$ganjil]['desk_min']}</div>
 </td>
 
             <td class='center'>{$nilai[$kodejdwl][$genap]['kktp']}</td>
             <td class='center'>{$nilai_genap}</td>
             <td colspan='6' style='padding:0;'>
-            <div style='height:35px; border-bottom:1px solid #000;'>{$nilai[$kodejdwl][$genap]['desk_max']}</div>
-            <div style='height:35px;'>{$nilai[$kodejdwl][$genap]['desk_min']}</div>
+            <div style='height:35px; border-bottom:1px solid #000; overflow:hidden; white-space:normal; word-break:break-word;'>{$nilai[$kodejdwl][$genap]['desk_max']}</div>
+            <div style='height:35px; overflow:hidden; white-space:normal; word-break:break-word;'>{$nilai[$kodejdwl][$genap]['desk_min']}</div>
             </td>
         </tr>";
                 $no++;

@@ -192,13 +192,13 @@ $angkatan = $r['angkatan'];
         }
 
         /* ======================================================
+   <?php
+/* ======================================================
    3. AMBIL NILAI (MAP KE kodejdwl + semester)
 ====================================================== */
         $nilai_query = mysql_query("
     SELECT 
         a.kodejdwl,
-        a.id_nilai_pengetahuan,
-        a.nisn,
         a.nilai_ulangan_harian,
         a.nilai_sts,
         a.nilai_sas,
@@ -207,8 +207,6 @@ $angkatan = $r['angkatan'];
         a.nilai_terendah,
         a.deskripsi_tertinggi,
         a.deskripsi_terendah,
-        a.user_akses,
-        a.waktu,
         jp.id_tahun_akademik
     FROM rb_nilai_pengetahuan a
     LEFT JOIN rb_jadwal_pelajaran jp 
@@ -216,15 +214,19 @@ $angkatan = $r['angkatan'];
     WHERE a.nisn = '" . $r['nisn'] . "'
       AND jp.id_tahun_akademik IN ('" . $r['angkatan'] . "1', '" . $r['angkatan'] . "2')
 ") or die(mysql_error());
-        // $er = mysql_fetch_array($nilai_query);
-        // var_dump($er);
 
         $nilai = array();
 
         while ($n = mysql_fetch_array($nilai_query)) {
             $nilai[$n['kodejdwl']][$n['id_tahun_akademik']] = array(
-                'nilai' => $n['nilai'],
-                'kktp'  => $n['kktp']
+                'nilai_akhir' => $n['nilai_akhir'],
+                'uh'          => $n['nilai_ulangan_harian'],
+                'sts'         => $n['nilai_sts'],
+                'sas'         => $n['nilai_sas'],
+                'max'         => $n['nilai_tertinggi'],
+                'min'         => $n['nilai_terendah'],
+                'desk_max'    => $n['deskripsi_tertinggi'],
+                'desk_min'    => $n['deskripsi_terendah']
             );
         }
 
@@ -235,7 +237,7 @@ $angkatan = $r['angkatan'];
         $ganjil = $r['angkatan'] . '1';
         $genap  = $r['angkatan'] . '2';
 
-        /* ---------- UMUM ---------- */
+        /* ================= UMUM ================= */
         if (!empty($mapel_data['umum']['utama']) || !empty($mapel_data['umum']['mulok'])) {
 
             echo "<tr class='section-title'>
@@ -246,22 +248,22 @@ $angkatan = $r['angkatan'];
 
                 $kodejdwl = $mapel['kodejdwl'];
 
-                $nilai_ganjil = isset($nilai[$kodejdwl][$ganjil]['nilai']) ? $nilai[$kodejdwl][$ganjil]['nilai'] : '-';
-                $kktp_ganjil  = isset($nilai[$kodejdwl][$ganjil]['kktp'])  ? $nilai[$kodejdwl][$ganjil]['kktp']  : '-';
+                $nilai_ganjil = isset($nilai[$kodejdwl][$ganjil]['nilai_akhir'])
+                    ? $nilai[$kodejdwl][$ganjil]['nilai_akhir'] : '-';
 
-                $nilai_genap  = isset($nilai[$kodejdwl][$genap]['nilai']) ? $nilai[$kodejdwl][$genap]['nilai'] : '-';
-                $kktp_genap   = isset($nilai[$kodejdwl][$genap]['kktp'])  ? $nilai[$kodejdwl][$genap]['kktp']  : '-';
+                $nilai_genap = isset($nilai[$kodejdwl][$genap]['nilai_akhir'])
+                    ? $nilai[$kodejdwl][$genap]['nilai_akhir'] : '-';
 
                 echo "
         <tr>
             <td class='center'>{$no}</td>
             <td>{$mapel['namamatapelajaran']}</td>
 
-            <td class='center'>{$kktp_ganjil}</td>
+            <td class='center'>-</td>
             <td class='center'>{$nilai_ganjil}</td>
             <td colspan='6'></td>
 
-            <td class='center'>{$kktp_genap}</td>
+            <td class='center'>-</td>
             <td class='center'>{$nilai_genap}</td>
             <td colspan='6'></td>
         </tr>";
@@ -269,7 +271,7 @@ $angkatan = $r['angkatan'];
             }
         }
 
-        /* ---------- KEJURUAN ---------- */
+        /* ================= KEJURUAN ================= */
         if (!empty($mapel_data['kejuruan'])) {
 
             echo "<tr class='section-title'>
@@ -280,22 +282,22 @@ $angkatan = $r['angkatan'];
 
                 $kodejdwl = $mapel['kodejdwl'];
 
-                $nilai_ganjil = isset($nilai[$kodejdwl][$ganjil]['nilai']) ? $nilai[$kodejdwl][$ganjil]['nilai'] : '-';
-                $kktp_ganjil  = isset($nilai[$kodejdwl][$ganjil]['kktp'])  ? $nilai[$kodejdwl][$ganjil]['kktp']  : '-';
+                $nilai_ganjil = isset($nilai[$kodejdwl][$ganjil]['nilai_akhir'])
+                    ? $nilai[$kodejdwl][$ganjil]['nilai_akhir'] : '-';
 
-                $nilai_genap  = isset($nilai[$kodejdwl][$genap]['nilai']) ? $nilai[$kodejdwl][$genap]['nilai'] : '-';
-                $kktp_genap   = isset($nilai[$kodejdwl][$genap]['kktp'])  ? $nilai[$kodejdwl][$genap]['kktp']  : '-';
+                $nilai_genap = isset($nilai[$kodejdwl][$genap]['nilai_akhir'])
+                    ? $nilai[$kodejdwl][$genap]['nilai_akhir'] : '-';
 
                 echo "
         <tr>
             <td class='center'>{$no}</td>
             <td>{$mapel['namamatapelajaran']}</td>
 
-            <td class='center'>{$kktp_ganjil}</td>
+            <td class='center'>-</td>
             <td class='center'>{$nilai_ganjil}</td>
             <td colspan='6'></td>
 
-            <td class='center'>{$kktp_genap}</td>
+            <td class='center'>-</td>
             <td class='center'>{$nilai_genap}</td>
             <td colspan='6'></td>
         </tr>";
@@ -303,6 +305,7 @@ $angkatan = $r['angkatan'];
             }
         }
         ?>
+
 
 
         <!-- ================= EKSTRAKURIKULER + KEPUTUSAN ================= -->

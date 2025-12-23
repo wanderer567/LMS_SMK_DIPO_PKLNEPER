@@ -262,11 +262,11 @@ $angkatan = $r['angkatan'];
             <td class='center'>{$no}</td>
             <td>{$mapel['namamatapelajaran']}</td>
 
-            <td class='center'>-</td>
+            <td class='center'>{$nilai[$kodejdwl][$ganjil]['kktp']}</td>
             <td class='center'>{$nilai_ganjil}</td>
             <td colspan='6'></td>
 
-            <td class='center'>-</td>
+            <td class='center'>{$nilai[$kodejdwl][$genap]['kktp']}</td>
             <td class='center'>{$nilai_genap}</td>
             <td colspan='6'></td>
         </tr>";

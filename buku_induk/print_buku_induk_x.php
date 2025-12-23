@@ -265,15 +265,15 @@ $angkatan = $r['angkatan'];
             <td class='center'>{$nilai[$kodejdwl][$ganjil]['kktp']}</td>
             <td class='center'>{$nilai_ganjil}</td>
            <td colspan='6' style='padding:0;'>
-    <div style='height:35px; border-bottom:1px solid #000;'></div>
-    <div style='height:35px;'></div>
+    <div style='height:35px; border-bottom:1px solid #000;'>{$nilai[$kodejdwl][$ganjil]['desk_max']}</div>
+    <div style='height:35px;'>{$nilai[$kodejdwl][$ganjil]['desk_min']}</div>
 </td>
 
             <td class='center'>{$nilai[$kodejdwl][$genap]['kktp']}</td>
             <td class='center'>{$nilai_genap}</td>
                      <td colspan='6' style='padding:0;'>
-    <div style='height:35px; border-bottom:1px solid #000;'></div>
-    <div style='height:35px;'></div>
+    <div style='height:35px; border-bottom:1px solid #000;'>{$nilai[$kodejdwl][$genap]['desk_max']}</div>
+    <div style='height:35px;'>{$nilai[$kodejdwl][$genap]['desk_min']}</div>
 </td>
         </tr>";
                 $no++;
@@ -304,17 +304,18 @@ $angkatan = $r['angkatan'];
 
             <td class='center'>{$nilai[$kodejdwl][$ganjil]['kktp']}</td>
             <td class='center'>{$nilai_ganjil}</td>
+
                      <td colspan='6' style='padding:0;'>
-    <div style='height:35px; border-bottom:1px solid #000;'></div>
-    <div style='height:35px;'></div>
+    <div style='height:35px; border-bottom:1px solid #000;'>{$nilai[$kodejdwl][$ganjil]['desk_max']}</div>
+    <div style='height:35px;'>{$nilai[$kodejdwl][$ganjil]['desk_min']}</div>
 </td>
 
             <td class='center'>{$nilai[$kodejdwl][$genap]['kktp']}</td>
             <td class='center'>{$nilai_genap}</td>
-                     <td colspan='6' style='padding:0;'>
-    <div style='height:35px; border-bottom:1px solid #000;'></div>
-    <div style='height:35px;'></div>
-</td>
+            <td colspan='6' style='padding:0;'>
+            <div style='height:35px; border-bottom:1px solid #000;'>{$nilai[$kodejdwl][$genap]['desk_max']}</div>
+            <div style='height:35px;'>{$nilai[$kodejdwl][$genap]['desk_min']}</div>
+            </td>
         </tr>";
                 $no++;
             }
@@ -328,7 +329,7 @@ $angkatan = $r['angkatan'];
             <tr>
 
                 <!-- ===== KIRI ===== -->
-                <td width="65.89%" style="border-top:none;" valign="top">
+                <td width="66.2%" style="border-top:none;" valign="top">
                     <table>
 
                         <!-- <tr>

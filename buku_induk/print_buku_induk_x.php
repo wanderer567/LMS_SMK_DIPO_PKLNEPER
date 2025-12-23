@@ -141,8 +141,12 @@ $angkatan = $r['angkatan'];
         </tr>
 
         <?php
+        /* ======================================================
+   1. AMBIL MAPEL + KODE JDWL
+====================================================== */
         $mapel_query = mysql_query("
     SELECT DISTINCT
+        jp.kodejdwl,
         mp.kode_pelajaran,
         mp.namamatapelajaran,
         mp.id_kelompok_mata_pelajaran,
@@ -154,15 +158,15 @@ $angkatan = $r['angkatan'];
     LEFT JOIN rb_kelompok_mata_pelajaran kmp 
         ON mp.id_kelompok_mata_pelajaran = kmp.id_kelompok_mata_pelajaran
     WHERE jp.kode_kelas = '05'
-      AND jp.id_tahun_akademik IN ('{$r['angkatan']}1', '{$r['angkatan']}2')
+      AND jp.id_tahun_akademik IN ('" . $r['angkatan'] . "1', '" . $r['angkatan'] . "2')
     ORDER BY 
         kmp.nama_kelompok_mata_pelajaran ASC,
         mp.urutan ASC
 ");
 
-
-
-        // ================= PENAMPUNG =================
+        /* ======================================================
+   2. KELOMPOKKAN MAPEL
+====================================================== */
         $mapel_data = array(
             'umum' => array(
                 'utama' => array(),
@@ -171,99 +175,123 @@ $angkatan = $r['angkatan'];
             'kejuruan' => array()
         );
 
-        // ================= KELOMPOKKAN =================
         while ($mapel = mysql_fetch_array($mapel_query)) {
 
             $nama_kelompok = strtolower($mapel['nama_kelompok_mata_pelajaran']);
             $nama_mapel    = strtolower($mapel['namamatapelajaran']);
 
-            // KEJURUAN
             if (strpos($nama_kelompok, 'kejuruan') !== false) {
                 $mapel_data['kejuruan'][] = $mapel;
-                continue;
-            }
-
-            // UMUM
-            if (strpos($nama_mapel, 'jawa') !== false) {
-                $mapel_data['umum']['mulok'][] = $mapel;
             } else {
-                $mapel_data['umum']['utama'][] = $mapel;
+                if (strpos($nama_mapel, 'jawa') !== false) {
+                    $mapel_data['umum']['mulok'][] = $mapel;
+                } else {
+                    $mapel_data['umum']['utama'][] = $mapel;
+                }
             }
         }
 
-        // NILAI
+        /* ======================================================
+   3. AMBIL NILAI (MAP KE kodejdwl + semester)
+====================================================== */
         $nilai_query = mysql_query("
-        select * from rb_nilai_pengetahuan a LEFT JOIN rb_jadwal_pelajaran jp 
+    SELECT 
+        a.kodejdwl,
+        a.nilai,
+        a.kktp,
+        jp.id_tahun_akademik
+    FROM rb_nilai_pengetahuan a
+    LEFT JOIN rb_jadwal_pelajaran jp 
         ON a.kodejdwl = jp.kodejdwl
-        AND a.nisn = '$r[nisn]'
-        AND jp.id_tahun_akademik IN ('{$r['angkatan']}1', '{$r['angkatan']}2')
+    WHERE a.nisn = '" . $r['nisn'] . "'
+      AND jp.id_tahun_akademik IN ('" . $r['angkatan'] . "1', '" . $r['angkatan'] . "2')
 ");
-        $nilai = mysql_fetch_array($nilai_query);
-        var_dump($nilai);
 
-        // ================= TAMPILKAN =================
+        $nilai = array();
+
+        while ($n = mysql_fetch_array($nilai_query)) {
+            $nilai[$n['kodejdwl']][$n['id_tahun_akademik']] = array(
+                'nilai' => $n['nilai'],
+                'kktp'  => $n['kktp']
+            );
+        }
+
+        /* ======================================================
+   4. CETAK TABEL
+====================================================== */
         $no = 1;
+        $ganjil = $r['angkatan'] . '1';
+        $genap  = $r['angkatan'] . '2';
 
-        /* ===== UMUM ===== */
+        /* ---------- UMUM ---------- */
         if (!empty($mapel_data['umum']['utama']) || !empty($mapel_data['umum']['mulok'])) {
 
-            echo '<tr class="section-title">
-            <td colspan="18">Kelompok Mata Pelajaran Umum</td>
-          </tr>';
+            echo "<tr class='section-title'>
+            <td colspan='18'>Kelompok Mata Pelajaran Umum</td>
+          </tr>";
 
-            // UMUM UTAMA
-            foreach ($mapel_data['umum']['utama'] as $mapel) {
-                echo '
-        <tr>
-            <td class="center">' . $no++ . '</td>
-            <td>' . $mapel['namamatapelajaran'] . '</td>
-            <td class="center">' . $mapel['kktp'] . '</td>
-            <td class="center">80</td>
-            <td colspan="6">asajshajsahsajsh</td>
-            <td class="center">75</td>
-            <td class="center">82</td>
-            <td colspan="6">asajshajsahsajsh</td>
-        </tr>';
-            }
+            foreach (array_merge($mapel_data['umum']['utama'], $mapel_data['umum']['mulok']) as $mapel) {
 
-            // MUATAN LOKAL (PALING BAWAH UMUM)
-            foreach ($mapel_data['umum']['mulok'] as $mapel) {
-                echo '
+                $kodejdwl = $mapel['kodejdwl'];
+
+                $nilai_ganjil = isset($nilai[$kodejdwl][$ganjil]['nilai']) ? $nilai[$kodejdwl][$ganjil]['nilai'] : '-';
+                $kktp_ganjil  = isset($nilai[$kodejdwl][$ganjil]['kktp'])  ? $nilai[$kodejdwl][$ganjil]['kktp']  : '-';
+
+                $nilai_genap  = isset($nilai[$kodejdwl][$genap]['nilai']) ? $nilai[$kodejdwl][$genap]['nilai'] : '-';
+                $kktp_genap   = isset($nilai[$kodejdwl][$genap]['kktp'])  ? $nilai[$kodejdwl][$genap]['kktp']  : '-';
+
+                echo "
         <tr>
-            <td class="center">' . $no++ . '</td>
-            <td>' . $mapel['namamatapelajaran'] . '</td>
-            <td class="center">75</td>
-            <td class="center">80</td>
-            <td colspan="6">asajshajsahsajsh</td>
-            <td class="center">75</td>
-            <td class="center">82</td>
-            <td colspan="6">asajshajsahsajsh</td>
-        </tr>';
+            <td class='center'>{$no}</td>
+            <td>{$mapel['namamatapelajaran']}</td>
+
+            <td class='center'>{$kktp_ganjil}</td>
+            <td class='center'>{$nilai_ganjil}</td>
+            <td colspan='6'></td>
+
+            <td class='center'>{$kktp_genap}</td>
+            <td class='center'>{$nilai_genap}</td>
+            <td colspan='6'></td>
+        </tr>";
+                $no++;
             }
         }
 
-        /* ===== KEJURUAN ===== */
+        /* ---------- KEJURUAN ---------- */
         if (!empty($mapel_data['kejuruan'])) {
 
-            echo '<tr class="section-title">
-            <td colspan="18">Kelompok Mata Pelajaran Kejuruan</td>
-          </tr>';
+            echo "<tr class='section-title'>
+            <td colspan='18'>Kelompok Mata Pelajaran Kejuruan</td>
+          </tr>";
 
             foreach ($mapel_data['kejuruan'] as $mapel) {
-                echo '
+
+                $kodejdwl = $mapel['kodejdwl'];
+
+                $nilai_ganjil = isset($nilai[$kodejdwl][$ganjil]['nilai']) ? $nilai[$kodejdwl][$ganjil]['nilai'] : '-';
+                $kktp_ganjil  = isset($nilai[$kodejdwl][$ganjil]['kktp'])  ? $nilai[$kodejdwl][$ganjil]['kktp']  : '-';
+
+                $nilai_genap  = isset($nilai[$kodejdwl][$genap]['nilai']) ? $nilai[$kodejdwl][$genap]['nilai'] : '-';
+                $kktp_genap   = isset($nilai[$kodejdwl][$genap]['kktp'])  ? $nilai[$kodejdwl][$genap]['kktp']  : '-';
+
+                echo "
         <tr>
-            <td class="center">' . $no++ . '</td>
-            <td>' . $mapel['namamatapelajaran'] . '</td>
-            <td class="center">75</td>
-            <td class="center">80</td>
-            <td colspan="6">asajshajsahsajsh</td>
-            <td class="center">75</td>
-            <td class="center">82</td>
-            <td colspan="6">asajshajsahsajsh</td>
-        </tr>';
+            <td class='center'>{$no}</td>
+            <td>{$mapel['namamatapelajaran']}</td>
+
+            <td class='center'>{$kktp_ganjil}</td>
+            <td class='center'>{$nilai_ganjil}</td>
+            <td colspan='6'></td>
+
+            <td class='center'>{$kktp_genap}</td>
+            <td class='center'>{$nilai_genap}</td>
+            <td colspan='6'></td>
+        </tr>";
+                $no++;
             }
         }
         ?>
+
 
         <!-- ================= EKSTRAKURIKULER + KEPUTUSAN ================= -->
         <table>

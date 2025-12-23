@@ -333,21 +333,21 @@ $angkatan = $r['angkatan'];
                 <td width="66.2%" style="border-top:none;" valign="top">
                     <table>
 
-<?php
-$nilai_eksul_q = mysql_query("
+                        <?php
+                        $nilai_eksul_q = mysql_query("
     SELECT * 
     FROM rb_nilai_extrakulikuler 
     WHERE id_tahun_akademik IN ('" . $r['angkatan'] . "1', '" . $r['angkatan'] . "2') 
       AND nisn = '$r[nisn]'
 ") or die(mysql_error());
 
-$nilai_eksul = array();
-while ($row = mysql_fetch_array($nilai_eksul_q)) {
-    // Kelompokkan berdasarkan ganjil/genap
-    $semester = ($row['id_tahun_akademik'] == $r['angkatan'] . '1') ? 'ganjil' : 'genap';
-    $nilai_eksul[$semester][] = $row;
-}
-?>
+                        $nilai_eksul = array();
+                        while ($row = mysql_fetch_array($nilai_eksul_q)) {
+                            // Kelompokkan berdasarkan ganjil/genap
+                            $semester = ($row['id_tahun_akademik'] == $r['angkatan'] . '1') ? 'ganjil' : 'genap';
+                            $nilai_eksul[$semester][] = $row;
+                        }
+                        ?>
 
                         <!-- <tr>
                         <td colspan="4" class="section">EKSTRAKURIKULER</td>
@@ -384,19 +384,31 @@ while ($row = mysql_fetch_array($nilai_eksul_q)) {
                             <td colspan="4" class="section">KETIDAKHADIRAN</td>
                         </tr>
 
-                        <?php 
-                        $kehadiran_q = mysql_query("
-                            SELECT kode_kehadiran, COUNT(*) AS jml
+                        <?php
+                        // Ambil data absensi per-semester
+                        $absensi_q = mysql_query("
+                            SELECT 
+                                id_tahun_akademik,
+                                kode_kehadiran,
+                                COUNT(*) AS jml
                             FROM rb_absensi_siswa 
                             WHERE id_tahun_akademik IN ('" . $r['angkatan'] . "1', '" . $r['angkatan'] . "2') 
                               AND nisn = '$r[nisn]'
-                            GROUP BY kode_kehadiran
+                            GROUP BY id_tahun_akademik, kode_kehadiran
                         ") or die(mysql_error());
 
-                        $absensi = array('S'=>0,'I'=>0,'A'=>0);
-                        while($row = mysql_fetch_assoc($kehadiran_q)){
-                            if(isset($absensi[$row['kode_kehadiran']])){
-                                $absensi[$row['kode_kehadiran']] = $row['jml'];
+                        // Persiapan array hasil
+                        $absensi = array(
+                            'S' => array('ganjil' => 0, 'genap' => 0),
+                            'I' => array('ganjil' => 0, 'genap' => 0),
+                            'A' => array('ganjil' => 0, 'genap' => 0)
+                        );
+
+                        // Loop hasil query
+                        while ($row = mysql_fetch_assoc($absensi_q)) {
+                            $semester = ($row['id_tahun_akademik'] == $r['angkatan'] . '1') ? 'ganjil' : 'genap';
+                            if (isset($absensi[$row['kode_kehadiran']])) {
+                                $absensi[$row['kode_kehadiran']][$semester] = $row['jml'];
                             }
                         }
                         ?>
@@ -409,25 +421,24 @@ while ($row = mysql_fetch_array($nilai_eksul_q)) {
                         <tr>
                             <td class="center">1</td>
                             <td>Sakit</td>
-                            <td class="center">Hari</td>
-                            <td class="center">Hari</td>
+                            <td class="center"><?= $absensi['S']['ganjil'] ?> Hari</td>
+                            <td class="center"><?= $absensi['S']['genap'] ?> Hari</td>
                         </tr>
                         <tr>
                             <td class="center">2</td>
                             <td>Izin</td>
-                            <td class="center">Hari</td>
-                            <td class="center">Hari</td>
+                            <td class="center"><?= $absensi['I']['ganjil'] ?> Hari</td>
+                            <td class="center"><?= $absensi['I']['genap'] ?> Hari</td>
                         </tr>
                         <tr>
                             <td class="center">3</td>
                             <td>Tanpa Keterangan</td>
-                            <td class="center">Hari</td>
-                            <td class="center">Hari</td>
+                            <td class="center"><?= $absensi['A']['ganjil'] ?> Hari</td>
+                            <td class="center"><?= $absensi['A']['genap'] ?> Hari</td>
                         </tr>
 
                     </table>
                 </td>
-
                 <!-- ===== KANAN ===== -->
                 <td width="35%" valign="top" style="padding-left:10px;border-top:none;">
                     <table>

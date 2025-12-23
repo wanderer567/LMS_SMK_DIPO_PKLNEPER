@@ -194,11 +194,22 @@ $angkatan = $r['angkatan'];
         /* ======================================================
    3. AMBIL NILAI (MAP KE kodejdwl + semester)
 ====================================================== */
-$nilai_query = mysql_query("
+        $nilai_query = mysql_query("
     SELECT 
         a.kodejdwl,
-        a.nilai,
-        a.kktp,
+       id_nilai_pengetahuan,
+        kodejdwl,
+        nisn,
+        nilai_ulangan_harian,
+        nilai_sts,
+        nilai_sas,
+        nilai_akhir,
+        nilai_tertinggi,
+        nilai_terendah,
+        deskripsi_tertinggi,
+        deskripsi_terendah,
+        user_akses,
+        waktu,
         jp.id_tahun_akademik
     FROM rb_nilai_pengetahuan a
     LEFT JOIN rb_jadwal_pelajaran jp 
@@ -206,8 +217,8 @@ $nilai_query = mysql_query("
     WHERE a.nisn = '" . $r['nisn'] . "'
       AND jp.id_tahun_akademik IN ('" . $r['angkatan'] . "1', '" . $r['angkatan'] . "2')
 ") or die(mysql_error());
-$er = mysql_fetch_array($nilai_query);
-var_dump($er);
+        $er = mysql_fetch_array($nilai_query);
+        var_dump($er);
 
         $nilai = array();
 

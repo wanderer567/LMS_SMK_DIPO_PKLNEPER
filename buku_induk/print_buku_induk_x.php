@@ -154,11 +154,12 @@ $angkatan = $r['angkatan'];
     LEFT JOIN rb_kelompok_mata_pelajaran kmp 
         ON mp.id_kelompok_mata_pelajaran = kmp.id_kelompok_mata_pelajaran
     WHERE jp.kode_kelas = '05'
-      AND jp.id_tahun_akademik IN ('20251', '20252')
+      AND jp.id_tahun_akademik IN ('{$r['angkatan']}1', '{$r['angkatan']}2')
     ORDER BY 
         kmp.nama_kelompok_mata_pelajaran ASC,
         mp.urutan ASC
 ");
+
 
 
         // ================= PENAMPUNG =================
@@ -190,6 +191,16 @@ $angkatan = $r['angkatan'];
             }
         }
 
+        // NILAI
+        $nilai_query = mysql_query("
+        select * from rb_nilai_pengetahuan a LEFT JOIN rb_jadwal_pelajaran jp 
+        ON a.kodejdwl = jp.kodejdwl
+        AND a.nisn = '$r[nisn]'
+        AND jp.id_tahun_akademik IN ('{$r['angkatan']}1', '{$r['angkatan']}2')
+");
+        $nilai = mysql_fetch_array($nilai_query);
+        var_dump($nilai);
+
         // ================= TAMPILKAN =================
         $no = 1;
 
@@ -206,7 +217,7 @@ $angkatan = $r['angkatan'];
         <tr>
             <td class="center">' . $no++ . '</td>
             <td>' . $mapel['namamatapelajaran'] . '</td>
-            <td class="center">75</td>
+            <td class="center">' . $mapel['kktp'] . '</td>
             <td class="center">80</td>
             <td colspan="6">asajshajsahsajsh</td>
             <td class="center">75</td>

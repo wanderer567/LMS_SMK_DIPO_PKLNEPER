@@ -378,34 +378,50 @@ while ($row = mysql_fetch_array($nilai_eksul_q)) {
                                 </td>
                             </tr>
                         <?php } ?>
+
+
                         <tr>
                             <td colspan="4" class="section">KETIDAKHADIRAN</td>
                         </tr>
+
+                        <?php 
+                        $kehadiran_q = mysql_query("
+                            SELECT kode_kehadiran, COUNT(*) AS jml
+                            FROM rb_absensi_siswa 
+                            WHERE id_tahun_akademik IN ('" . $r['angkatan'] . "1', '" . $r['angkatan'] . "2') 
+                              AND nisn = '$r[nisn]'
+                            GROUP BY kode_kehadiran
+                        ") or die(mysql_error());
+
+                        $absensi = array('S'=>0,'I'=>0,'A'=>0);
+                        while($row = mysql_fetch_assoc($kehadiran_q)){
+                            if(isset($absensi[$row['kode_kehadiran']])){
+                                $absensi[$row['kode_kehadiran']] = $row['jml'];
+                            }
+                        }
+                        ?>
                         <tr>
                             <th>No</th>
                             <th>Alasan Ketidakhadiran</th>
                             <th>Semester 1</th>
                             <th>Semester 2</th>
                         </tr>
+<?php
+$absensi_list = array(
+    array('no'=>1,'label'=>'Sakit'),
+    array('no'=>2,'label'=>'Izin'),
+    array('no'=>3,'label'=>'Tanpa Keterangan')
+);
+foreach($absensi_list as $item){
+    echo "
                         <tr>
-                            <td class="center">1</td>
-                            <td>Sakit</td>
-                            <td class="center">Hari</td>
-                            <td class="center">Hari</td>
-                        </tr>
-                        <tr>
-                            <td class="center">2</td>
-                            <td>Izin</td>
-                            <td class="center">Hari</td>
-                            <td class="center">Hari</td>
-                        </tr>
-                        <tr>
-                            <td class="center">3</td>
-                            <td>Tanpa Keterangan</td>
-                            <td class="center">Hari</td>
-                            <td class="center">Hari</td>
-                        </tr>
-
+                            <td class='center'>{$item['no']}</td>
+                            <td>{$item['label']}</td>
+                            <td class='center'>{$absensi[$item['label'][0]]} Hari</td>
+                            <td class='center'>{$absensi[$item['label'][0]]} Hari</td>
+                        </tr>";
+}
+?>
                     </table>
                 </td>
 

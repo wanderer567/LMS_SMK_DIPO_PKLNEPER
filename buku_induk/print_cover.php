@@ -83,6 +83,7 @@ include '../config/koneksi.php';
 $sql = "SELECT * FROM rb_identitas_sekolah LIMIT 1";
 $result = mysql_query($sql) or die(mysql_error());
 $row = mysql_fetch_array($result);
+$logo_path = !empty($row['logo']) ? "../images/logo/" . $row['logo'] : "logo.png";
 ?>
 
 <!-- ===== KOTAK ATAS (TETAP DI ATAS) ===== -->
@@ -91,12 +92,12 @@ $row = mysql_fetch_array($result);
     <?= $row['npsn']; ?>
 </div><br>
 
-<div class="box">Kode Sekolah</div><br>
-<div class="box">Nomor Statistik Sekolah</div>
+<div class="box">Kode Sekolah<br><?= isset($row['kode_sekolah']) && $row['kode_sekolah'] !== '' ? $row['kode_sekolah'] : '-' ?></div><br>
+<div class="box">Nomor Statistik Sekolah<br><?= $row['nss']; ?></div>
 
 <!-- ===== LOGO ===== -->
 <div class="logo">
-    <img src="logo.png" alt="Logo Sekolah">
+    <img src="<?= $logo_path; ?>" alt="Logo Sekolah">
 </div>
 
 <!-- ===== JUDUL ===== -->
@@ -119,7 +120,7 @@ $row = mysql_fetch_array($result);
 </tr>
 <tr>
     <td></td>
-    <td><?= $row['kecamatan']; ?> <?= $row['kabupaten']; ?></td>
+    <td><?= $row['kecamatan']; ?> <?= $row['kabupaten_kota']; ?></td>
 </tr>
 <tr>
     <td>KODE POS</td>
@@ -127,7 +128,7 @@ $row = mysql_fetch_array($result);
 </tr>
 <tr>
     <td>DESA/KELURAHAN</td>
-    <td>: <?= $row['desa']; ?></td>
+    <td>: <?= $row['kelurahan']; ?></td>
 </tr>
 <tr>
     <td>KECAMATAN</td>
@@ -135,7 +136,7 @@ $row = mysql_fetch_array($result);
 </tr>
 <tr>
     <td>KOTA/KABUPATEN</td>
-    <td>: <?= $row['kabupaten']; ?></td>
+    <td>: <?= $row['kabupaten_kota']; ?></td>
 </tr>
 <tr>
     <td>PROVINSI</td>

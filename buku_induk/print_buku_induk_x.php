@@ -264,14 +264,12 @@ $angkatan = $r['angkatan'];
 
             <td class='center'>{$nilai[$kodejdwl][$ganjil]['kktp']}</td>
             <td class='center'>{$nilai_ganjil}</td>
-            <td rowspan='2' align='center'>
-              <?= number_format($nilai[$kodejdwl][$ganjil]['nilai_akhir']) ?>
-            </td>
-            
-            <td align='justify'><?= $nilai[$kodejdwl][$ganjil]['deskripsi_tertinggi'] ?></td>
-          </tr>
-          <tr>
-            <td align='justify'><?= $nilai[$kodejdwl][$ganjil]['deskripsi_terendah'] ?></td>
+           <tr>
+                <td colspan='6' style='padding:0;'>
+                    <div style='height:40px; border-bottom:1px solid #000;'></div>
+                    <div style='height:40px;'></div>
+                </td>
+            </tr>
 
             <td class='center'>{$nilai[$kodejdwl][$genap]['kktp']}</td>
             <td class='center'>{$nilai_genap}</td>

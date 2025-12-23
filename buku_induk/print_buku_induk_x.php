@@ -443,9 +443,10 @@ $angkatan = $r['angkatan'];
                 <td width="35%" valign="top" style="padding-left:10px;border-top:none;">
                     <table>
                         <?php
-                          $identitas = mysql_fetch_array(mysql_query("SELECT * FROM rb_identitas_sekolah"));
+                        $kepsek = mysql_fetch_array(mysql_query("SELECT * FROM rb_users where level!='superuser' AND jabatan='Kepala Sekolah' ORDER BY id_user DESC"));
+
                         ?>
-                          <tr>
+                        <tr>
                             <td style="padding:8px; border:none;">
 
                                 <b>KEPUTUSAN :</b><br><br>
@@ -461,7 +462,7 @@ $angkatan = $r['angkatan'];
 
                                 <div class="center">
                                     Kepala Sekolah SMK<br><br><br><br>
-                                    <b><?= $identitas['kepala_sekolah'] ?></b><br>
+                                    <b><?= $kepsek['nama_lengkap'] ?></b><br>
                                     NIP. .....................................
                                 </div>
 

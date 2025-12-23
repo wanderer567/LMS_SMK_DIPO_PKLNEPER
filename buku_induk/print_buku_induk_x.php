@@ -210,6 +210,7 @@ $angkatan = $r['angkatan'];
         $nilai = array();
 
         while ($n = mysql_fetch_array($nilai_query)) {
+            var_dump($n);
             $nilai[$n['kodejdwl']][$n['id_tahun_akademik']] = array(
                 'nilai' => $n['nilai'],
                 'kktp'  => $n['kktp']

@@ -333,11 +333,21 @@ $angkatan = $r['angkatan'];
                 <td width="66.2%" style="border-top:none;" valign="top">
                     <table>
 
-                        <?php
-                        $nilai_eksul_q = mysql_query("SELECT * FROM rb_nilai_extrakulikuler WHERE id_tahun_akademik IN ('" . $r['angkatan'] . "1', '" . $r['angkatan'] . "2') AND nisn = '$r[nisn]'") or die(mysql_error());
-                        $nilai_eksul = mysql_fetch_array($nilai_eksul_q);
-                        var_dump($nilai_eksul);
-                        ?>
+<?php
+$nilai_eksul_q = mysql_query("
+    SELECT * 
+    FROM rb_nilai_extrakulikuler 
+    WHERE id_tahun_akademik IN ('" . $r['angkatan'] . "1', '" . $r['angkatan'] . "2') 
+      AND nisn = '$r[nisn]'
+") or die(mysql_error());
+
+$nilai_eksul = array();
+while ($row = mysql_fetch_array($nilai_eksul_q)) {
+    // Kelompokkan berdasarkan ganjil/genap
+    $semester = ($row['id_tahun_akademik'] == $r['angkatan'] . '1') ? 'ganjil' : 'genap';
+    $nilai_eksul[$semester][] = $row;
+}
+?>
 
                         <!-- <tr>
                         <td colspan="4" class="section">EKSTRAKURIKULER</td>
@@ -349,15 +359,25 @@ $angkatan = $r['angkatan'];
                             <th width="18%">Semester 1</th>
                             <th width="18%">Semester 2</th>
                         </tr>
-                        <?php for ($i = 1; $i <= 6; $i++) { ?>
+                        <?php
+                        // Tampilkan maksimal 6 baris ekstrakurikuler
+                        for ($i = 0; $i < 6; $i++) {
+                            $eks_ganjil = isset($nilai_eksul['ganjil'][$i]) ? $nilai_eksul['ganjil'][$i] : null;
+                            $eks_genap  = isset($nilai_eksul['genap'][$i])  ? $nilai_eksul['genap'][$i]  : null;
+                        ?>
                             <tr>
-                                <td class="center"><?= $i ?></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
+                                <td class="center"><?= $i + 1 ?></td>
+                                <td>
+                                    <?= $eks_ganjil ? $eks_ganjil['kegiatan'] : ($eks_genap ? $eks_genap['kegiatan'] : '') ?>
+                                </td>
+                                <td class="center">
+                                    <?= $eks_ganjil ? $eks_ganjil['deskripsi'] : '' ?>
+                                </td>
+                                <td class="center">
+                                    <?= $eks_genap ? $eks_genap['deskripsi'] : '' ?>
+                                </td>
                             </tr>
                         <?php } ?>
-
                         <tr>
                             <td colspan="4" class="section">KETIDAKHADIRAN</td>
                         </tr>

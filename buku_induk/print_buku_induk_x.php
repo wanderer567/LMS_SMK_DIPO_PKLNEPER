@@ -206,11 +206,12 @@ $angkatan = $r['angkatan'];
     WHERE a.nisn = '" . $r['nisn'] . "'
       AND jp.id_tahun_akademik IN ('" . $r['angkatan'] . "1', '" . $r['angkatan'] . "2')
 ");
+$er = mysql_fetch_array($nilai_query);
+var_dump($er);
 
         $nilai = array();
 
         while ($n = mysql_fetch_array($nilai_query)) {
-            var_dump($n);
             $nilai[$n['kodejdwl']][$n['id_tahun_akademik']] = array(
                 'nilai' => $n['nilai'],
                 'kktp'  => $n['kktp']

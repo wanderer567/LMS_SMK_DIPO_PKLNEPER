@@ -216,8 +216,8 @@ $angkatan = $r['angkatan'];
     WHERE a.nisn = '" . $r['nisn'] . "'
       AND jp.id_tahun_akademik IN ('" . $r['angkatan'] . "1', '" . $r['angkatan'] . "2')
 ") or die(mysql_error());
-        $er = mysql_fetch_array($nilai_query);
-        var_dump($er);
+        // $er = mysql_fetch_array($nilai_query);
+        // var_dump($er);
 
         $nilai = array();
 

@@ -8,7 +8,7 @@ $siswa = mysql_query("
     WHERE a.nisn='$_GET[nisn]'
 ");
 $r = mysql_fetch_array($siswa);
-
+var_dump($r['kode_kelas']);
 // Ambil data angkatan dari siswa (asumsi angkatan tersimpan di field angkatan)
 $angkatan = $r['angkatan'];
 

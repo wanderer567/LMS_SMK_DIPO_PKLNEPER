@@ -325,6 +325,296 @@
             <td colspan="2">00 Januari 1900</td>
         </tr>
     </table>
+    <table style="width:100%; border-collapse:collapse; font-size:11px; margin-top:10px;">
+
+        <!-- ================= ORANG TUA ================= -->
+        <tr>
+            <th colspan="4" style="text-align:left;">E. KETERANGAN ORANG TUA</th>
+        </tr>
+
+        <tr>
+            <td colspan="4"><b>Ayah Kandung</b></td>
+        </tr>
+        <tr>
+            <td>a. Nama</td>
+            <td>:</td>
+            <td colspan="2">0</td>
+        </tr>
+        <tr>
+            <td>b. Agama</td>
+            <td>:</td>
+            <td colspan="2">0</td>
+        </tr>
+        <tr>
+            <td>c. Kewarganegaraan</td>
+            <td>:</td>
+            <td colspan="2">0</td>
+        </tr>
+        <tr>
+            <td>d. Pendidikan Terakhir</td>
+            <td>:</td>
+            <td colspan="2">0</td>
+        </tr>
+        <tr>
+            <td>e. Pekerjaan</td>
+            <td>:</td>
+            <td colspan="2">0</td>
+        </tr>
+        <tr>
+            <td>f. Penghasilan per bulan</td>
+            <td>:</td>
+            <td colspan="2">0</td>
+        </tr>
+
+        <tr>
+            <td>g. Alamat</td>
+            <td>:</td>
+            <td>Jalan</td>
+            <td>0</td>
+        </tr>
+        <tr>
+            <td></td>
+            <td></td>
+            <td>RT / RW</td>
+            <td>0</td>
+        </tr>
+        <tr>
+            <td></td>
+            <td></td>
+            <td>Desa</td>
+            <td>0</td>
+        </tr>
+        <tr>
+            <td></td>
+            <td></td>
+            <td>Kecamatan</td>
+            <td>0</td>
+        </tr>
+        <tr>
+            <td></td>
+            <td></td>
+            <td>Kabupaten</td>
+            <td>0</td>
+        </tr>
+        <tr>
+            <td></td>
+            <td></td>
+            <td>Provinsi</td>
+            <td>0</td>
+        </tr>
+        <tr>
+            <td></td>
+            <td></td>
+            <td>Kode Pos</td>
+            <td>0</td>
+        </tr>
+
+        <tr>
+            <td>h. Nomor Telepon / HP</td>
+            <td>:</td>
+            <td colspan="2">0</td>
+        </tr>
+        <tr>
+            <td>i. Keadaan</td>
+            <td>:</td>
+            <td colspan="2">0</td>
+        </tr>
+
+        <tr>
+            <td colspan="4">&nbsp;</td>
+        </tr>
+
+        <tr>
+            <td colspan="4"><b>Ibu Kandung</b></td>
+        </tr>
+        <tr>
+            <td>a. Nama</td>
+            <td>:</td>
+            <td colspan="2">0</td>
+        </tr>
+        <tr>
+            <td>b. Agama</td>
+            <td>:</td>
+            <td colspan="2">0</td>
+        </tr>
+        <tr>
+            <td>c. Kewarganegaraan</td>
+            <td>:</td>
+            <td colspan="2">0</td>
+        </tr>
+        <tr>
+            <td>d. Pendidikan Terakhir</td>
+            <td>:</td>
+            <td colspan="2">0</td>
+        </tr>
+        <tr>
+            <td>e. Pekerjaan</td>
+            <td>:</td>
+            <td colspan="2">0</td>
+        </tr>
+        <tr>
+            <td>f. Penghasilan per bulan</td>
+            <td>:</td>
+            <td colspan="2">0</td>
+        </tr>
+
+        <tr>
+            <td>g. Alamat</td>
+            <td>:</td>
+            <td>Jalan</td>
+            <td>0</td>
+        </tr>
+        <tr>
+            <td></td>
+            <td></td>
+            <td>RT / RW</td>
+            <td>0</td>
+        </tr>
+        <tr>
+            <td></td>
+            <td></td>
+            <td>Desa</td>
+            <td>0</td>
+        </tr>
+        <tr>
+            <td></td>
+            <td></td>
+            <td>Kecamatan</td>
+            <td>0</td>
+        </tr>
+        <tr>
+            <td></td>
+            <td></td>
+            <td>Kabupaten</td>
+            <td>0</td>
+        </tr>
+        <tr>
+            <td></td>
+            <td></td>
+            <td>Provinsi</td>
+            <td>0</td>
+        </tr>
+        <tr>
+            <td></td>
+            <td></td>
+            <td>Kode Pos</td>
+            <td>0</td>
+        </tr>
+
+        <tr>
+            <td>h. Nomor Telepon / HP</td>
+            <td>:</td>
+            <td colspan="2">0</td>
+        </tr>
+        <tr>
+            <td>i. Keadaan</td>
+            <td>:</td>
+            <td colspan="2">0</td>
+        </tr>
+
+        <tr>
+            <td colspan="4">&nbsp;</td>
+        </tr>
+
+        <!-- ================= PERKEMBANGAN ================= -->
+        <tr>
+            <th colspan="4" style="text-align:left;">F. KETERANGAN PERKEMBANGAN PESERTA DIDIK</th>
+        </tr>
+
+        <tr>
+            <td>Menerima Beasiswa</td>
+            <td>:</td>
+            <td colspan="2"></td>
+        </tr>
+        <tr>
+            <td></td>
+            <td>:</td>
+            <td>Tahun</td>
+            <td>/ TK &nbsp;&nbsp;&nbsp;&nbsp; dari</td>
+        </tr>
+        <tr>
+            <td></td>
+            <td>:</td>
+            <td>Tahun</td>
+            <td>/ TK &nbsp;&nbsp;&nbsp;&nbsp; dari</td>
+        </tr>
+        <tr>
+            <td></td>
+            <td>:</td>
+            <td>Tahun</td>
+            <td>/ TK &nbsp;&nbsp;&nbsp;&nbsp; dari</td>
+        </tr>
+
+        <tr>
+            <td>Meninggalkan Sekolah</td>
+            <td>:</td>
+            <td colspan="2"></td>
+        </tr>
+        <tr>
+            <td>a. Tanggal</td>
+            <td>:</td>
+            <td colspan="2">00 Januari 1900</td>
+        </tr>
+        <tr>
+            <td>b. Alasan</td>
+            <td>:</td>
+            <td colspan="2">0</td>
+        </tr>
+
+        <tr>
+            <td>Akhir Pendidikan</td>
+            <td>:</td>
+            <td colspan="2"></td>
+        </tr>
+        <tr>
+            <td>a. Tanggal</td>
+            <td>:</td>
+            <td colspan="2">00 Januari 1900</td>
+        </tr>
+        <tr>
+            <td>b. Nomor Ijazah</td>
+            <td>:</td>
+            <td colspan="2">0</td>
+        </tr>
+
+        <tr>
+            <td colspan="4">&nbsp;</td>
+        </tr>
+
+        <!-- ================= SETELAH LULUS ================= -->
+        <tr>
+            <th colspan="4" style="text-align:left;">G. KETERANGAN SETELAH SELESAI PENDIDIKAN</th>
+        </tr>
+
+        <tr>
+            <td>Melanjutkan ke</td>
+            <td>:</td>
+            <td colspan="2">0</td>
+        </tr>
+
+        <tr>
+            <td>Bekerja</td>
+            <td>:</td>
+            <td colspan="2"></td>
+        </tr>
+        <tr>
+            <td>a. Tanggal Mulai Bekerja</td>
+            <td>:</td>
+            <td colspan="2">00 Januari 1900</td>
+        </tr>
+        <tr>
+            <td>b. Nama Perusahaan</td>
+            <td>:</td>
+            <td colspan="2">0</td>
+        </tr>
+        <tr>
+            <td>c. Penghasilan</td>
+            <td>:</td>
+            <td colspan="2">Rp 0,00</td>
+        </tr>
+
+    </table>
+
 
 
 </body>

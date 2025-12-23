@@ -161,8 +161,77 @@
             <td>Bahasa sehari-hari</td>
             <td colspan="2">: Jawa</td>
         </tr>
-    </table>
+        <tr>
+            <td colspan="2"></td>
+            <td colspan="2" class="center ttd">Tanda Tangan<br>( __________ )</td>
+        </tr>
 
+
+        <tr class="section">
+            <td colspan="4">B. KETERANGAN TEMPAT TINGGAL</td>
+        </tr>
+        <tr>
+            <td>Alamat</td>
+            <td colspan="3">: Jalan Prapag Kidul</td>
+        </tr>
+        <tr>
+            <td>RT / RW</td>
+            <td colspan="3">: 3 / 5</td>
+        </tr>
+        <tr>
+            <td>Desa / Kelurahan</td>
+            <td colspan="3">: Prapag Kidul</td>
+        </tr>
+        <tr>
+            <td>Kecamatan</td>
+            <td colspan="3">: Losari</td>
+        </tr>
+        <tr>
+            <td>Kabupaten</td>
+            <td colspan="3">: Brebes</td>
+        </tr>
+        <tr>
+            <td>Provinsi</td>
+            <td colspan="3">: Jawa Tengah</td>
+        </tr>
+        <tr>
+            <td>Nomor Telepon / HP</td>
+            <td colspan="3">: 089512418224</td>
+        </tr>
+
+        <tr class="section">
+            <td colspan="4">C. KETERANGAN KESEHATAN</td>
+        </tr>
+        <tr>
+            <td>Golongan Darah</td>
+            <td colspan="3">: -</td>
+        </tr>
+        <tr>
+            <td>Penyakit yang Pernah Diderita</td>
+            <td colspan="3">: -</td>
+        </tr>
+        <tr>
+            <td>Tinggi Badan</td>
+            <td colspan="3">: 148 cm</td>
+        </tr>
+        <tr>
+            <td>Berat Badan</td>
+            <td colspan="3">: 36 kg</td>
+        </tr>
+
+        <tr class="section">
+            <td colspan="4">D. KETERANGAN PENDIDIKAN</td>
+        </tr>
+        <tr>
+            <td>Asal Sekolah</td>
+            <td colspan="3">: SMP NEGERI 3 LOSARI</td>
+        </tr>
+        <tr>
+            <td>Lama Belajar</td>
+            <td colspan="3">: 3 Tahun</td>
+        </tr>
+
+    </table>
 
     <!-- ================= HALAMAN 2 ================= -->
     <div class="page-break"></div>

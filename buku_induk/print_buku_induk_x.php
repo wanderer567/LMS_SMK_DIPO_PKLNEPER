@@ -219,7 +219,7 @@ $angkatan = $r['angkatan'];
         $nilai = array();
 
         while ($n = mysql_fetch_array($nilai_query)) {
-            var_dump($n);
+            // var_dump($n);
             $nilai[$n['kodejdwl']][$n['id_tahun_akademik']] = array(
                 'nilai_akhir' => $n['nilai_akhir'],
                 'kktp'        => $n['kktp'],
@@ -240,7 +240,7 @@ $angkatan = $r['angkatan'];
         $ganjil = $r['angkatan'] . '1';
         $genap  = $r['angkatan'] . '2';
 
-        
+
         /* ================= UMUM ================= */
         if (!empty($mapel_data['umum']['utama']) || !empty($mapel_data['umum']['mulok'])) {
 
@@ -333,9 +333,16 @@ $angkatan = $r['angkatan'];
                 <td width="66.2%" style="border-top:none;" valign="top">
                     <table>
 
+                        <?php
+                        $nilai_eksul_q = mysql_query("SELECT * FROM rb_nilai_extrakulikuler WHERE id_tahun_akademik IN ('" . $r['angkatan'] . "1', '" . $r['angkatan'] . "2') AND nisn = '$r[nisn]'") or die(mysql_error());
+                        $nilai_eksul = mysql_fetch_array($nilai_eksul_q);
+                        var_dump($nilai_eksul);
+                        ?>
+
                         <!-- <tr>
                         <td colspan="4" class="section">EKSTRAKURIKULER</td>
                     </tr> -->
+
                         <tr>
                             <th width="8%">No</th>
                             <th>Ekstrakurikuler</th>

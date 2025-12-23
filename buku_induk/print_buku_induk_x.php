@@ -406,22 +406,25 @@ while ($row = mysql_fetch_array($nilai_eksul_q)) {
                             <th>Semester 1</th>
                             <th>Semester 2</th>
                         </tr>
-<?php
-$absensi_list = array(
-    array('no'=>1,'label'=>'Sakit'),
-    array('no'=>2,'label'=>'Izin'),
-    array('no'=>3,'label'=>'Tanpa Keterangan')
-);
-foreach($absensi_list as $item){
-    echo "
                         <tr>
-                            <td class='center'>{$item['no']}</td>
-                            <td>{$item['label']}</td>
-                            <td class='center'>{$absensi[$item['label'][0]]} Hari</td>
-                            <td class='center'>{$absensi[$item['label'][0]]} Hari</td>
-                        </tr>";
-}
-?>
+                            <td class="center">1</td>
+                            <td>Sakit</td>
+                            <td class="center">Hari</td>
+                            <td class="center">Hari</td>
+                        </tr>
+                        <tr>
+                            <td class="center">2</td>
+                            <td>Izin</td>
+                            <td class="center">Hari</td>
+                            <td class="center">Hari</td>
+                        </tr>
+                        <tr>
+                            <td class="center">3</td>
+                            <td>Tanpa Keterangan</td>
+                            <td class="center">Hari</td>
+                            <td class="center">Hari</td>
+                        </tr>
+
                     </table>
                 </td>
 

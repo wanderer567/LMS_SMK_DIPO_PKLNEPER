@@ -142,13 +142,13 @@ $logo_path = !empty($row['logo']) ? "../images/logo/" . $row['logo'] : "logo.png
     <td>PROVINSI</td>
     <td>: <?= $row['provinsi']; ?></td>
 </tr>
+<tr>
+    <td>TAHUN AJARAN</td>
+    <td>: <?= $row['tahun_ajaran']; ?></td>
+</tr>
 </table>
 </div>
 
-<!-- ===== TAHUN AJARAN (DI BAWAH, TENGAH) ===== -->
-<div class="tahun-ajaran">
-TAHUN AJARAN <?= $row['tahun_ajaran']; ?>
-</div>
 
 </body>
 </html>

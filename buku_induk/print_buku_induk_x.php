@@ -208,6 +208,7 @@ $angkatan = $r['angkatan'];
         a.deskripsi_tertinggi,
         a.deskripsi_terendah,
         jp.id_tahun_akademik
+        jp.kktp
     FROM rb_nilai_pengetahuan a
     LEFT JOIN rb_jadwal_pelajaran jp 
         ON a.kodejdwl = jp.kodejdwl
@@ -220,6 +221,7 @@ $angkatan = $r['angkatan'];
         while ($n = mysql_fetch_array($nilai_query)) {
             $nilai[$n['kodejdwl']][$n['id_tahun_akademik']] = array(
                 'nilai_akhir' => $n['nilai_akhir'],
+                'kktp'        => $n['kktp'],
                 'uh'          => $n['nilai_ulangan_harian'],
                 'sts'         => $n['nilai_sts'],
                 'sas'         => $n['nilai_sas'],
@@ -293,11 +295,11 @@ $angkatan = $r['angkatan'];
             <td class='center'>{$no}</td>
             <td>{$mapel['namamatapelajaran']}</td>
 
-            <td class='center'>-</td>
+            <td class='center'>{$nilai[$kodejdwl][$ganjil]['kktp']}</td>
             <td class='center'>{$nilai_ganjil}</td>
             <td colspan='6'></td>
 
-            <td class='center'>-</td>
+            <td class='center'>{$nilai[$kodejdwl][$genap]['kktp']}</td>
             <td class='center'>{$nilai_genap}</td>
             <td colspan='6'></td>
         </tr>";

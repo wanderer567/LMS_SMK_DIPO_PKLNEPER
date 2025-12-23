@@ -197,19 +197,18 @@ $angkatan = $r['angkatan'];
         $nilai_query = mysql_query("
     SELECT 
         a.kodejdwl,
-       id_nilai_pengetahuan,
-        kodejdwl,
-        nisn,
-        nilai_ulangan_harian,
-        nilai_sts,
-        nilai_sas,
-        nilai_akhir,
-        nilai_tertinggi,
-        nilai_terendah,
-        deskripsi_tertinggi,
-        deskripsi_terendah,
-        user_akses,
-        waktu,
+        a.id_nilai_pengetahuan,
+        a.nisn,
+        a.nilai_ulangan_harian,
+        a.nilai_sts,
+        a.nilai_sas,
+        a.nilai_akhir,
+        a.nilai_tertinggi,
+        a.nilai_terendah,
+        a.deskripsi_tertinggi,
+        a.deskripsi_terendah,
+        a.user_akses,
+        a.waktu,
         jp.id_tahun_akademik
     FROM rb_nilai_pengetahuan a
     LEFT JOIN rb_jadwal_pelajaran jp 

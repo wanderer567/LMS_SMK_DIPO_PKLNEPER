@@ -207,7 +207,7 @@ $angkatan = $r['angkatan'];
         a.nilai_terendah,
         a.deskripsi_tertinggi,
         a.deskripsi_terendah,
-        jp.id_tahun_akademik
+        jp.id_tahun_akademik,
         jp.kktp
     FROM rb_nilai_pengetahuan a
     LEFT JOIN rb_jadwal_pelajaran jp 

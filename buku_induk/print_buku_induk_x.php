@@ -264,16 +264,17 @@ $angkatan = $r['angkatan'];
 
             <td class='center'>{$nilai[$kodejdwl][$ganjil]['kktp']}</td>
             <td class='center'>{$nilai_ganjil}</td>
-           <tr>
-                <td colspan='6' style='padding:0;'>
-                    <div style='height:40px; border-bottom:1px solid #000;'></div>
-                    <div style='height:40px;'></div>
-                </td>
-            </tr>
+           <td colspan='6' style='padding:0;'>
+    <div style='height:35px; border-bottom:1px solid #000;'></div>
+    <div style='height:35px;'></div>
+</td>
 
             <td class='center'>{$nilai[$kodejdwl][$genap]['kktp']}</td>
             <td class='center'>{$nilai_genap}</td>
-            <td colspan='6'></td>
+                     <td colspan='6' style='padding:0;'>
+    <div style='height:35px; border-bottom:1px solid #000;'></div>
+    <div style='height:35px;'></div>
+</td>
         </tr>";
                 $no++;
             }
@@ -303,11 +304,17 @@ $angkatan = $r['angkatan'];
 
             <td class='center'>{$nilai[$kodejdwl][$ganjil]['kktp']}</td>
             <td class='center'>{$nilai_ganjil}</td>
-            <td colspan='6'></td>
+                     <td colspan='6' style='padding:0;'>
+    <div style='height:35px; border-bottom:1px solid #000;'></div>
+    <div style='height:35px;'></div>
+</td>
 
             <td class='center'>{$nilai[$kodejdwl][$genap]['kktp']}</td>
             <td class='center'>{$nilai_genap}</td>
-            <td colspan='6'></td>
+                     <td colspan='6' style='padding:0;'>
+    <div style='height:35px; border-bottom:1px solid #000;'></div>
+    <div style='height:35px;'></div>
+</td>
         </tr>";
                 $no++;
             }

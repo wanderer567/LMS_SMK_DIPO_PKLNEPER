@@ -80,7 +80,7 @@ body{
 include '../config/koneksi.php';
 
 /* Ambil identitas sekolah */
-$sql = "SELECT * FROM rb_identitas LIMIT 1";
+$sql = "SELECT * FROM rb_identitas_sekolah LIMIT 1";
 $result = mysql_query($sql) or die(mysql_error());
 $row = mysql_fetch_array($result);
 ?>

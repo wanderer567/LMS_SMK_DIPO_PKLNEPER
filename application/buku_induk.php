@@ -52,6 +52,11 @@ if ($_GET[act]==''){
                               <td>$r[nisn]</td>
                               <td>$r[nama]</td>
                               <td>$r[jenis_kelamin]</td>
+                              <td width='170px' align=center><a target='_BLANK' class='btn btn-success btn-xs' href='/buku_induk/print_buku_induk_cover.php?nisn=".$r['nisn']."'><span class='glyphicon glyphicon-print'></span>Cover</a></td>
+                              <td width='170px' align=center><a target='_BLANK' class='btn btn-success btn-xs' href='/buku_induk/print_buku_induk_identitas.php?nisn=".$r['nisn']."'><span class='glyphicon glyphicon-print'></span> Identitas</a></td>
+                              <td width='170px' align=center><a target='_BLANK' class='btn btn-success btn-xs' href='/buku_induk/print_buku_induk_xi.php?nisn=".$r['nisn']."'><span class='glyphicon glyphicon-print'></span> X</a></td>
+                              <td width='170px' align=center><a target='_BLANK' class='btn btn-success btn-xs' href='/buku_induk/print_buku_induk_x.php?nisn=".$r['nisn']."'><span class='glyphicon glyphicon-print'></span> XI</a></td>
+                              <td width='170px' align=center><a target='_BLANK' class='btn btn-success btn-xs' href='/buku_induk/print_buku_induk_x.php?nisn=".$r['nisn']."'><span class='glyphicon glyphicon-print'></span> XII</a></td>
                               <td width='170px' align=center><a target='_BLANK' class='btn btn-success btn-xs' href='/buku_induk/print_buku_induk_x.php?nisn=".$r['nisn']."'><span class='glyphicon glyphicon-print'></span> Print Buku Induk</a></td>
                             </tr>";
                       $no++;

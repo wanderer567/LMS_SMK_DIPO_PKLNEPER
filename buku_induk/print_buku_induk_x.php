@@ -18,6 +18,17 @@ $angkatan = $r['angkatan'];
 ?>
 <!DOCTYPE html>
 <html lang="id">
+<script>
+    function handlePrint() {
+        // Membuka dialog cetak
+        window.print();
+
+        // Setelah dialog cetak ditutup, kembali ke halaman sebelumnya
+        setTimeout(() => {
+            window.close();
+        }, 500); // Tambahkan sedikit jeda untuk memastikan dialog selesai ditutup
+    }
+</script>
 
 <head>
     <meta charset="UTF-8">
@@ -87,7 +98,7 @@ $angkatan = $r['angkatan'];
     </style>
 </head>
 
-<body>
+<body onload="handlePrint1()">
 
     <h3>DATA NILAI SISWA SMK</h3>
 

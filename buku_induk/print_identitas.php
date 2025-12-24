@@ -27,7 +27,7 @@
         table {
             width: 100%;
             border-collapse: collapse;
-            table-layout: fixed;
+            /* table-layout: fixed; */
         }
 
         td,
@@ -258,6 +258,26 @@
             <td class="col-val">0</td>
             <td class="col-unit">kg</td>
         </tr>
+
+        <tr>
+            <td class="col-label">1 a. Sekolah Asal</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">0</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td class="col-label">&nbsp;&nbsp;&nbsp;b. Tanggal & Nomor Ijazah</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">00 Januari 1900</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td class="col-label">&nbsp;&nbsp;&nbsp;c. Lama Belajar</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">0</td>
+            <td>tahun</td>
+        </tr>
+
 
     </table>
 

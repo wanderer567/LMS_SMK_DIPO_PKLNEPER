@@ -48,7 +48,7 @@
             width: 10px;
             text-align: center;
             font-weight: bold;
-            padding: 0 2px;
+            padding: 0  8px;
         }
 
         .col-val {

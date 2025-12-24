@@ -196,6 +196,12 @@
 
         <!-- B -->
         <tr>
+            <td colspan="4" class="section-title">
+                B. KETERANGAN TEMPAT TINGGAL
+            </td>
+        </tr>
+
+        <tr>
             <td class="col-no">12</td>
             <td class="col-label">Alamat</td>
             <td class="col-sep">:</td>

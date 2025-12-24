@@ -205,59 +205,67 @@
             <td class="col-label">12 Alamat</td>
             <td class="col-sep">:</td>
             <td class="col-val">Jalan</td>
-            <td class="col-unit">0</td>
+            <td class="col-unit">: Prapag Kidul</td>
         </tr>
         <tr>
             <td class="col-label"></td>
             <td class="col-sep"></td>
             <td class="col-val">RT / RW</td>
-            <td class="col-unit">0</td>
+            <td class="col-unit">: 3 / 5</td>
         </tr>
         <tr>
             <td class="col-label"></td>
             <td class="col-sep"></td>
             <td class="col-val">Desa</td>
-            <td class="col-unit">0</td>
+            <td class="col-unit">: Prapag Kidul</td>
         </tr>
         <tr>
             <td class="col-label"></td>
             <td class="col-sep"></td>
             <td class="col-val">Kecamatan</td>
-            <td class="col-unit">0</td>
+            <td class="col-unit">: Kec. Losari</td>
         </tr>
         <tr>
             <td class="col-label"></td>
             <td class="col-sep"></td>
             <td class="col-val">Kabupaten</td>
-            <td class="col-unit">0</td>
+            <td class="col-unit">: Kab. Brebes</td>
         </tr>
         <tr>
             <td class="col-label"></td>
             <td class="col-sep"></td>
             <td class="col-val">Provinsi</td>
-            <td class="col-unit">0</td>
+            <td class="col-unit">: Jawa Tengah</td>
         </tr>
         <tr>
             <td class="col-label"></td>
             <td class="col-sep"></td>
             <td class="col-val">Kode Pos</td>
-            <td class="col-unit">0</td>
+            <td class="col-unit">: 52255</td>
         </tr>
 
         <tr>
             <td class="col-label">Nomor Telepon / HP</td>
             <td class="col-sep">:</td>
-            <td class="col-val">0</td>
+            <td class="col-val">0859121481224</td>
             <td></td>
         </tr>
 
         <tr>
-            <td class="col-label">13 Tinggal Bersama</td>
+            <td class="col-label">13 Tinggal bersama</td>
             <td class="col-sep">:</td>
-            <td class="col-val">0<
+            <td class="col-val">Orang Tua</td>
+            <td></td>
+        </tr>
 
+        <tr>
+            <td class="col-label">14 Jarak ke sekolah</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">7</td>
+            <td class="col-unit">km</td>
+        </tr>
 
-                    <!-- C -->
+        <!-- C -->
         <tr>
             <td colspan="4" class="section-title">
                 C. KETERANGAN KESEHATAN

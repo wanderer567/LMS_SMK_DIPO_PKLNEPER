@@ -6,6 +6,7 @@
     <title>Identitas Buku Induk Siswa</title>
 
     <style>
+        /* ===== SETTING HALAMAN CETAK ===== */
         @page {
             size: A4;
             margin: 1.5cm;
@@ -22,11 +23,11 @@
             margin-bottom: 10px;
         }
 
+        /* ===== TABLE GLOBAL ===== */
         table {
             width: 100%;
             border-collapse: collapse;
             table-layout: fixed;
-            /* KUNCI KOLOM */
         }
 
         td,
@@ -34,29 +35,31 @@
             border: 1px solid #000;
             padding: 4px;
             vertical-align: top;
-            word-wrap: break-word;
+            word-break: break-word;
         }
 
-        /* ================= STRUKTUR KOLOM ================= */
+        /* ===== STRUKTUR KOLOM ===== */
         .col-label {
-            width: 38%;
+            width: 40%;
         }
 
+        /* kolom titik dua dipersempit */
         .col-sep {
-            width: 2%;
+            width: 0.8%;
             text-align: center;
             font-weight: bold;
+            padding: 0 2px;
         }
 
         .col-val {
-            width: 45%;
+            width: 44%;
         }
 
         .col-unit {
             width: 15%;
         }
 
-        /* ================= UTILITAS ================= */
+        /* ===== UTILITAS ===== */
         .no-border td {
             border: none;
             padding: 2px;
@@ -64,7 +67,7 @@
 
         .section-title {
             font-weight: bold;
-            background: #f2f2f2;
+            background-color: #f2f2f2;
         }
 
         .center {
@@ -77,27 +80,30 @@
     </style>
 </head>
 
+
 <body>
 
     <h3>LEMBAR BUKU INDUK SISWA</h3>
 
-    <!-- IDENTITAS -->
+    <!-- IDENTITAS SISWA -->
     <table class="no-border">
         <tr>
-            <td width="25%">NIS</td>
-            <td width="25%">: 2223.6029</td>
-            <td width="25%">NISN</td>
-            <td width="25%">: 0073831148</td>
+            <td width="20%">NIS</td>
+            <td width="30%">: 2223.6029</td>
+            <td width="20%">NISN</td>
+            <td width="30%">: 0073831148</td>
         </tr>
     </table>
 
     <br>
-
     <!-- ================= HALAMAN 1 ================= -->
     <table>
 
+        <!-- A -->
         <tr>
-            <td colspan="4" class="section-title">A. KETERANGAN PESERTA DIDIK</td>
+            <td colspan="4" class="section-title">
+                A. KETERANGAN PESERTA DIDIK
+            </td>
         </tr>
 
         <tr>
@@ -114,7 +120,7 @@
         </tr>
 
         <tr>
-            <td class="col-label">2 Jenis Kelamin</td>
+            <td class="col-label">2. Jenis Kelamin</td>
             <td class="col-sep">:</td>
             <td class="col-val">0</td>
             <td></td>
@@ -134,57 +140,17 @@
         </tr>
 
         <tr>
-            <td class="col-label">4 Agama</td>
-            <td class="col-sep">:</td>
-            <td class="col-val">0</td>
-            <td></td>
-        </tr>
-        <tr>
-            <td class="col-label">5 Kewarganegaraan</td>
-            <td class="col-sep">:</td>
-            <td class="col-val">0</td>
-            <td></td>
-        </tr>
-        <tr>
-            <td class="col-label">6 Anak ke</td>
-            <td class="col-sep">:</td>
-            <td class="col-val">0</td>
-            <td></td>
-        </tr>
-        <tr>
-            <td class="col-label">7 Jumlah Saudara Kandung</td>
-            <td class="col-sep">:</td>
-            <td class="col-val">0</td>
-            <td></td>
-        </tr>
-        <tr>
-            <td class="col-label">8 Jumlah Saudara Tiri</td>
-            <td class="col-sep">:</td>
-            <td class="col-val">0</td>
-            <td></td>
-        </tr>
-        <tr>
-            <td class="col-label">9 Jumlah Saudara Angkat</td>
-            <td class="col-sep">:</td>
-            <td class="col-val">0</td>
-            <td></td>
-        </tr>
-        <tr>
-            <td class="col-label">10 Anak Yatim / Yatim Piatu</td>
-            <td class="col-sep">:</td>
-            <td class="col-val">0</td>
-            <td></td>
-        </tr>
-        <tr>
-            <td class="col-label">11 Bahasa Sehari-hari</td>
+            <td class="col-label">4. Agama</td>
             <td class="col-sep">:</td>
             <td class="col-val">0</td>
             <td></td>
         </tr>
 
-
+        <!-- B -->
         <tr>
-            <td colspan="4" class="section-title">B. KETERANGAN TEMPAT TINGGAL</td>
+            <td colspan="4" class="section-title">
+                B. KETERANGAN TEMPAT TINGGAL
+            </td>
         </tr>
 
         <tr>
@@ -234,14 +200,16 @@
             <td class="col-label">Nomor Telepon / HP</td>
             <td class="col-sep">:</td>
             <td class="col-val">0</td>
-            <td class="col-unit"></td>
+            <td></td>
         </tr>
+
         <tr>
             <td class="col-label">Tinggal Bersama</td>
             <td class="col-sep">:</td>
             <td class="col-val">0</td>
-            <td class="col-unit"></td>
+            <td></td>
         </tr>
+
         <tr>
             <td class="col-label">Jarak ke Sekolah</td>
             <td class="col-sep">:</td>
@@ -249,40 +217,154 @@
             <td class="col-unit">km</td>
         </tr>
 
+        <!-- C -->
         <tr>
-            <td colspan="4" class="section-title">C. KETERANGAN KESEHATAN</td>
+            <td colspan="4" class="section-title">
+                C. KETERANGAN KESEHATAN
+            </td>
         </tr>
 
         <tr>
             <td class="col-label">Golongan Darah</td>
             <td class="col-sep">:</td>
             <td class="col-val">0</td>
-            <td class="col-unit"></td>
+            <td></td>
         </tr>
+
         <tr>
             <td class="col-label">Penyakit yang Pernah Diderita</td>
             <td class="col-sep">:</td>
             <td class="col-val">0</td>
-            <td class="col-unit"></td>
+            <td></td>
         </tr>
+
         <tr>
             <td class="col-label">Kelainan Jasmani</td>
             <td class="col-sep">:</td>
             <td class="col-val">0</td>
-            <td class="col-unit"></td>
+            <td></td>
         </tr>
+
         <tr>
             <td class="col-label">a. Tinggi Badan</td>
             <td class="col-sep">:</td>
             <td class="col-val">0</td>
             <td class="col-unit">cm</td>
         </tr>
+
         <tr>
             <td class="col-label">b. Berat Badan</td>
             <td class="col-sep">:</td>
             <td class="col-val">0</td>
             <td class="col-unit">kg</td>
         </tr>
+
+    </table>
+
+    <div class="page-break"></div>
+
+
+
+    <tr>
+        <td colspan="4" class="section-title">B. KETERANGAN TEMPAT TINGGAL</td>
+    </tr>
+
+    <tr>
+        <td class="col-label">Alamat</td>
+        <td class="col-sep">:</td>
+        <td class="col-val">Jalan</td>
+        <td class="col-unit">0</td>
+    </tr>
+    <tr>
+        <td class="col-label"></td>
+        <td class="col-sep"></td>
+        <td class="col-val">RT / RW</td>
+        <td class="col-unit">0</td>
+    </tr>
+    <tr>
+        <td class="col-label"></td>
+        <td class="col-sep"></td>
+        <td class="col-val">Desa</td>
+        <td class="col-unit">0</td>
+    </tr>
+    <tr>
+        <td class="col-label"></td>
+        <td class="col-sep"></td>
+        <td class="col-val">Kecamatan</td>
+        <td class="col-unit">0</td>
+    </tr>
+    <tr>
+        <td class="col-label"></td>
+        <td class="col-sep"></td>
+        <td class="col-val">Kabupaten</td>
+        <td class="col-unit">0</td>
+    </tr>
+    <tr>
+        <td class="col-label"></td>
+        <td class="col-sep"></td>
+        <td class="col-val">Provinsi</td>
+        <td class="col-unit">0</td>
+    </tr>
+    <tr>
+        <td class="col-label"></td>
+        <td class="col-sep"></td>
+        <td class="col-val">Kode Pos</td>
+        <td class="col-unit">0</td>
+    </tr>
+
+    <tr>
+        <td class="col-label">Nomor Telepon / HP</td>
+        <td class="col-sep">:</td>
+        <td class="col-val">0</td>
+        <td class="col-unit"></td>
+    </tr>
+    <tr>
+        <td class="col-label">Tinggal Bersama</td>
+        <td class="col-sep">:</td>
+        <td class="col-val">0</td>
+        <td class="col-unit"></td>
+    </tr>
+    <tr>
+        <td class="col-label">Jarak ke Sekolah</td>
+        <td class="col-sep">:</td>
+        <td class="col-val">0</td>
+        <td class="col-unit">km</td>
+    </tr>
+
+    <tr>
+        <td colspan="4" class="section-title">C. KETERANGAN KESEHATAN</td>
+    </tr>
+
+    <tr>
+        <td class="col-label">Golongan Darah</td>
+        <td class="col-sep">:</td>
+        <td class="col-val">0</td>
+        <td class="col-unit"></td>
+    </tr>
+    <tr>
+        <td class="col-label">Penyakit yang Pernah Diderita</td>
+        <td class="col-sep">:</td>
+        <td class="col-val">0</td>
+        <td class="col-unit"></td>
+    </tr>
+    <tr>
+        <td class="col-label">Kelainan Jasmani</td>
+        <td class="col-sep">:</td>
+        <td class="col-val">0</td>
+        <td class="col-unit"></td>
+    </tr>
+    <tr>
+        <td class="col-label">a. Tinggi Badan</td>
+        <td class="col-sep">:</td>
+        <td class="col-val">0</td>
+        <td class="col-unit">cm</td>
+    </tr>
+    <tr>
+        <td class="col-label">b. Berat Badan</td>
+        <td class="col-sep">:</td>
+        <td class="col-val">0</td>
+        <td class="col-unit">kg</td>
+    </tr>
 
     </table>
 

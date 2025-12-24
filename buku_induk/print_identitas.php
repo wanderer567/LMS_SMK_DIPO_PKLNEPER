@@ -101,86 +101,87 @@
         </tr>
 
         <tr>
-            <td class="col-label">1.a Nama Lengkap</td>
+            <td class="col-label">1 a. Nama Lengkap</td>
             <td class="col-sep">:</td>
             <td class="col-val">0</td>
-            <td class="col-unit"></td>
+            <td></td>
         </tr>
         <tr>
-            <td class="col-label">1.b Nama Panggilan</td>
+            <td class="col-label">&nbsp;&nbsp;&nbsp;b. Nama Panggilan</td>
             <td class="col-sep">:</td>
             <td class="col-val">0</td>
-            <td class="col-unit"></td>
-        </tr>
-
-        <tr>
-            <td class="col-label">2. Jenis Kelamin</td>
-            <td class="col-sep">:</td>
-            <td class="col-val">0</td>
-            <td class="col-unit"></td>
+            <td></td>
         </tr>
 
         <tr>
-            <td class="col-label">3.a Tempat Lahir</td>
+            <td class="col-label">2 Jenis Kelamin</td>
             <td class="col-sep">:</td>
             <td class="col-val">0</td>
-            <td class="col-unit"></td>
+            <td></td>
+        </tr>
+
+        <tr>
+            <td class="col-label">3 a. Tempat Lahir</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">0</td>
+            <td></td>
         </tr>
         <tr>
-            <td class="col-label">3.b Tanggal Lahir</td>
+            <td class="col-label">&nbsp;&nbsp;&nbsp;b. Tanggal Lahir</td>
             <td class="col-sep">:</td>
             <td class="col-val">00 Januari 1900</td>
-            <td class="col-unit"></td>
+            <td></td>
         </tr>
 
         <tr>
-            <td class="col-label">4. Agama</td>
+            <td class="col-label">4 Agama</td>
             <td class="col-sep">:</td>
             <td class="col-val">0</td>
-            <td class="col-unit"></td>
+            <td></td>
         </tr>
         <tr>
-            <td class="col-label">5. Kewarganegaraan</td>
+            <td class="col-label">5 Kewarganegaraan</td>
             <td class="col-sep">:</td>
             <td class="col-val">0</td>
-            <td class="col-unit"></td>
+            <td></td>
         </tr>
         <tr>
-            <td class="col-label">6. Anak ke</td>
+            <td class="col-label">6 Anak ke</td>
             <td class="col-sep">:</td>
             <td class="col-val">0</td>
-            <td class="col-unit"></td>
+            <td></td>
         </tr>
         <tr>
-            <td class="col-label">7. Jumlah Saudara Kandung</td>
+            <td class="col-label">7 Jumlah Saudara Kandung</td>
             <td class="col-sep">:</td>
             <td class="col-val">0</td>
-            <td class="col-unit"></td>
+            <td></td>
         </tr>
         <tr>
-            <td class="col-label">8. Jumlah Saudara Tiri</td>
+            <td class="col-label">8 Jumlah Saudara Tiri</td>
             <td class="col-sep">:</td>
             <td class="col-val">0</td>
-            <td class="col-unit"></td>
+            <td></td>
         </tr>
         <tr>
-            <td class="col-label">9. Jumlah Saudara Angkat</td>
+            <td class="col-label">9 Jumlah Saudara Angkat</td>
             <td class="col-sep">:</td>
             <td class="col-val">0</td>
-            <td class="col-unit"></td>
+            <td></td>
         </tr>
         <tr>
-            <td class="col-label">10. Anak Yatim / Yatim Piatu</td>
+            <td class="col-label">10 Anak Yatim / Yatim Piatu</td>
             <td class="col-sep">:</td>
             <td class="col-val">0</td>
-            <td class="col-unit"></td>
+            <td></td>
         </tr>
         <tr>
-            <td class="col-label">11. Bahasa Sehari-hari</td>
+            <td class="col-label">11 Bahasa Sehari-hari</td>
             <td class="col-sep">:</td>
             <td class="col-val">0</td>
-            <td class="col-unit"></td>
+            <td></td>
         </tr>
+
 
         <tr>
             <td colspan="4" class="section-title">B. KETERANGAN TEMPAT TINGGAL</td>

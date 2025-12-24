@@ -81,539 +81,285 @@
 
     <br>
 
-    <table style="width:100%; border-collapse:collapse; font-size:11px;">
+    <table class="table-induk">
+
         <tr>
-            <th colspan="4" style="text-align:left;">A. KETERANGAN PESERTA DIDIK</th>
+            <td colspan="4" class="section-title">A. KETERANGAN PESERTA DIDIK</td>
         </tr>
 
         <tr>
-            <td>a. Nama Lengkap</td>
-            <td>:</td>
-            <td colspan="2">0</td>
+            <td class="col-label">a. Nama Lengkap</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">0</td>
+            <td class="col-unit"></td>
         </tr>
         <tr>
-            <td>b. Nama Panggilan</td>
-            <td>:</td>
-            <td colspan="2">0</td>
+            <td class="col-label">b. Nama Panggilan</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">0</td>
+            <td class="col-unit"></td>
         </tr>
         <tr>
-            <td>Jenis Kelamin</td>
-            <td>:</td>
-            <td colspan="2">0</td>
+            <td class="col-label">Jenis Kelamin</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">0</td>
+            <td class="col-unit"></td>
         </tr>
         <tr>
-            <td>a. Tempat Lahir</td>
-            <td>:</td>
-            <td colspan="2">0</td>
+            <td class="col-label">a. Tempat Lahir</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">0</td>
+            <td class="col-unit"></td>
         </tr>
         <tr>
-            <td>b. Tanggal Lahir</td>
-            <td>:</td>
-            <td colspan="2">00 Januari 1900</td>
+            <td class="col-label">b. Tanggal Lahir</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">00 Januari 1900</td>
+            <td class="col-unit"></td>
         </tr>
         <tr>
-            <td>Agama</td>
-            <td>:</td>
-            <td colspan="2">0</td>
+            <td class="col-label">Agama</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">0</td>
+            <td class="col-unit"></td>
         </tr>
         <tr>
-            <td>Kewarganegaraan</td>
-            <td>:</td>
-            <td colspan="2">0</td>
+            <td class="col-label">Kewarganegaraan</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">0</td>
+            <td class="col-unit"></td>
         </tr>
         <tr>
-            <td>Anak ke</td>
-            <td>:</td>
-            <td colspan="2">0</td>
+            <td class="col-label">Anak ke</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">0</td>
+            <td class="col-unit"></td>
         </tr>
         <tr>
-            <td>Jumlah Saudara Kandung</td>
-            <td>:</td>
-            <td colspan="2">0</td>
+            <td class="col-label">Jumlah Saudara Kandung</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">0</td>
+            <td class="col-unit"></td>
         </tr>
         <tr>
-            <td>Jumlah Saudara Tiri</td>
-            <td>:</td>
-            <td colspan="2">0</td>
+            <td class="col-label">Jumlah Saudara Tiri</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">0</td>
+            <td class="col-unit"></td>
         </tr>
         <tr>
-            <td>Jumlah Saudara Angkat</td>
-            <td>:</td>
-            <td colspan="2">0</td>
+            <td class="col-label">Jumlah Saudara Angkat</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">0</td>
+            <td class="col-unit"></td>
         </tr>
         <tr>
-            <td>Anak Yatim / Yatim Piatu</td>
-            <td>:</td>
-            <td colspan="2">0</td>
+            <td class="col-label">Anak Yatim/Yatim Piatu</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">0</td>
+            <td class="col-unit"></td>
         </tr>
         <tr>
-            <td>Bahasa sehari-hari</td>
-            <td>:</td>
-            <td colspan="2">0</td>
-        </tr>
-
-        <tr>
-            <td colspan="4">&nbsp;</td>
-        </tr>
-
-        <tr>
-            <th colspan="4" style="text-align:left;">B. KETERANGAN TEMPAT TINGGAL</th>
-        </tr>
-        <tr>
-            <td>Alamat</td>
-            <td>:</td>
-            <td>Jalan</td>
-            <td>0</td>
-        </tr>
-        <tr>
-            <td></td>
-            <td></td>
-            <td>RT / RW</td>
-            <td>0</td>
-        </tr>
-        <tr>
-            <td></td>
-            <td></td>
-            <td>Desa</td>
-            <td>0</td>
-        </tr>
-        <tr>
-            <td></td>
-            <td></td>
-            <td>Kecamatan</td>
-            <td>0</td>
-        </tr>
-        <tr>
-            <td></td>
-            <td></td>
-            <td>Kabupaten</td>
-            <td>0</td>
-        </tr>
-        <tr>
-            <td></td>
-            <td></td>
-            <td>Provinsi</td>
-            <td>0</td>
-        </tr>
-        <tr>
-            <td></td>
-            <td></td>
-            <td>Kode Pos</td>
-            <td>0</td>
-        </tr>
-        <tr>
-            <td>Nomor Telepon / HP</td>
-            <td>:</td>
-            <td colspan="2">0</td>
-        </tr>
-        <tr>
-            <td>Tinggal bersama</td>
-            <td>:</td>
-            <td colspan="2">0</td>
-        </tr>
-        <tr>
-            <td>Jarak ke sekolah</td>
-            <td>:</td>
-            <td>0</td>
-            <td>km</td>
+            <td class="col-label">Bahasa sehari-hari</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">0</td>
+            <td class="col-unit"></td>
         </tr>
 
         <tr>
-            <td colspan="4">&nbsp;</td>
+            <td colspan="4" class="section-title">B. KETERANGAN TEMPAT TINGGAL</td>
         </tr>
 
         <tr>
-            <th colspan="4" style="text-align:left;">C. KETERANGAN KESEHATAN</th>
+            <td class="col-label">Alamat</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">Jalan</td>
+            <td class="col-unit">0</td>
         </tr>
         <tr>
-            <td>Golongan Darah</td>
-            <td>:</td>
-            <td colspan="2">0</td>
+            <td class="col-label"></td>
+            <td class="col-sep"></td>
+            <td class="col-val">RT / RW</td>
+            <td class="col-unit">0</td>
         </tr>
         <tr>
-            <td>Penyakit yang pernah diderita</td>
-            <td>:</td>
-            <td colspan="2">0</td>
+            <td class="col-label"></td>
+            <td class="col-sep"></td>
+            <td class="col-val">Desa</td>
+            <td class="col-unit">0</td>
         </tr>
         <tr>
-            <td>Kelainan jasmani</td>
-            <td>:</td>
-            <td colspan="2">0</td>
+            <td class="col-label"></td>
+            <td class="col-sep"></td>
+            <td class="col-val">Kecamatan</td>
+            <td class="col-unit">0</td>
         </tr>
         <tr>
-            <td>a. Tinggi Badan</td>
-            <td>:</td>
-            <td>0</td>
-            <td>cm</td>
+            <td class="col-label"></td>
+            <td class="col-sep"></td>
+            <td class="col-val">Kabupaten</td>
+            <td class="col-unit">0</td>
         </tr>
         <tr>
-            <td>b. Berat Badan</td>
-            <td>:</td>
-            <td>0</td>
-            <td>kg</td>
-        </tr>
-
-        <tr>
-            <td colspan="4">&nbsp;</td>
-        </tr>
-
-        <tr>
-            <th colspan="4" style="text-align:left;">D. KETERANGAN PENDIDIKAN</th>
+            <td class="col-label"></td>
+            <td class="col-sep"></td>
+            <td class="col-val">Provinsi</td>
+            <td class="col-unit">0</td>
         </tr>
         <tr>
-            <td>Pendidikan sebelumnya</td>
-            <td>:</td>
-            <td colspan="2"></td>
-        </tr>
-        <tr>
-            <td>a. Sekolah Asal</td>
-            <td>:</td>
-            <td colspan="2">0</td>
-        </tr>
-        <tr>
-            <td>b. Tanggal & Nomor Ijazah</td>
-            <td>:</td>
-            <td>00 Januari 1900</td>
-            <td>dan 0</td>
-        </tr>
-        <tr>
-            <td>c. Lama Belajar</td>
-            <td>:</td>
-            <td>0</td>
-            <td>tahun</td>
+            <td class="col-label"></td>
+            <td class="col-sep"></td>
+            <td class="col-val">Kode Pos</td>
+            <td class="col-unit">0</td>
         </tr>
 
         <tr>
-            <td>Pindahan</td>
-            <td>:</td>
-            <td colspan="2"></td>
+            <td class="col-label">Nomor Telepon / HP</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">0</td>
+            <td class="col-unit"></td>
         </tr>
         <tr>
-            <td>a. Dari Sekolah</td>
-            <td>:</td>
-            <td colspan="2">0</td>
+            <td class="col-label">Tinggal bersama</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">0</td>
+            <td class="col-unit"></td>
         </tr>
         <tr>
-            <td>b. Alasan</td>
-            <td>:</td>
-            <td colspan="2">0</td>
-        </tr>
-
-        <tr>
-            <td>Diterima di sekolah ini</td>
-            <td>:</td>
-            <td colspan="2"></td>
-        </tr>
-        <tr>
-            <td>a. Di kelas</td>
-            <td>:</td>
-            <td colspan="2">0</td>
-        </tr>
-        <tr>
-            <td>b. Program Keahlian</td>
-            <td>:</td>
-            <td colspan="2">0</td>
-        </tr>
-        <tr>
-            <td>c. Konsentrasi Keahlian</td>
-            <td>:</td>
-            <td colspan="2">0</td>
-        </tr>
-        <tr>
-            <td>d. Tanggal</td>
-            <td>:</td>
-            <td colspan="2">00 Januari 1900</td>
-        </tr>
-    </table>
-    <table style="width:100%; border-collapse:collapse; font-size:11px; margin-top:10px;">
-
-        <!-- ================= ORANG TUA ================= -->
-        <tr>
-            <th colspan="4" style="text-align:left;">E. KETERANGAN ORANG TUA</th>
+            <td class="col-label">Jarak ke sekolah</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">0</td>
+            <td class="col-unit">km</td>
         </tr>
 
         <tr>
-            <td colspan="4"><b>Ayah Kandung</b></td>
-        </tr>
-        <tr>
-            <td>a. Nama</td>
-            <td>:</td>
-            <td colspan="2">0</td>
-        </tr>
-        <tr>
-            <td>b. Agama</td>
-            <td>:</td>
-            <td colspan="2">0</td>
-        </tr>
-        <tr>
-            <td>c. Kewarganegaraan</td>
-            <td>:</td>
-            <td colspan="2">0</td>
-        </tr>
-        <tr>
-            <td>d. Pendidikan Terakhir</td>
-            <td>:</td>
-            <td colspan="2">0</td>
-        </tr>
-        <tr>
-            <td>e. Pekerjaan</td>
-            <td>:</td>
-            <td colspan="2">0</td>
-        </tr>
-        <tr>
-            <td>f. Penghasilan per bulan</td>
-            <td>:</td>
-            <td colspan="2">0</td>
+            <td colspan="4" class="section-title">C. KETERANGAN KESEHATAN</td>
         </tr>
 
         <tr>
-            <td>g. Alamat</td>
-            <td>:</td>
-            <td>Jalan</td>
-            <td>0</td>
+            <td class="col-label">Golongan Darah</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">0</td>
+            <td class="col-unit"></td>
         </tr>
         <tr>
-            <td></td>
-            <td></td>
-            <td>RT / RW</td>
-            <td>0</td>
+            <td class="col-label">Penyakit yang pernah diderita</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">0</td>
+            <td class="col-unit"></td>
         </tr>
         <tr>
-            <td></td>
-            <td></td>
-            <td>Desa</td>
-            <td>0</td>
+            <td class="col-label">Kelainan jasmani</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">0</td>
+            <td class="col-unit"></td>
         </tr>
         <tr>
-            <td></td>
-            <td></td>
-            <td>Kecamatan</td>
-            <td>0</td>
+            <td class="col-label">a. Tinggi Badan</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">0</td>
+            <td class="col-unit">cm</td>
         </tr>
         <tr>
-            <td></td>
-            <td></td>
-            <td>Kabupaten</td>
-            <td>0</td>
-        </tr>
-        <tr>
-            <td></td>
-            <td></td>
-            <td>Provinsi</td>
-            <td>0</td>
-        </tr>
-        <tr>
-            <td></td>
-            <td></td>
-            <td>Kode Pos</td>
-            <td>0</td>
-        </tr>
-
-        <tr>
-            <td>h. Nomor Telepon / HP</td>
-            <td>:</td>
-            <td colspan="2">0</td>
-        </tr>
-        <tr>
-            <td>i. Keadaan</td>
-            <td>:</td>
-            <td colspan="2">0</td>
-        </tr>
-
-        <tr>
-            <td colspan="4">&nbsp;</td>
-        </tr>
-
-        <tr>
-            <td colspan="4"><b>Ibu Kandung</b></td>
-        </tr>
-        <tr>
-            <td>a. Nama</td>
-            <td>:</td>
-            <td colspan="2">0</td>
-        </tr>
-        <tr>
-            <td>b. Agama</td>
-            <td>:</td>
-            <td colspan="2">0</td>
-        </tr>
-        <tr>
-            <td>c. Kewarganegaraan</td>
-            <td>:</td>
-            <td colspan="2">0</td>
-        </tr>
-        <tr>
-            <td>d. Pendidikan Terakhir</td>
-            <td>:</td>
-            <td colspan="2">0</td>
-        </tr>
-        <tr>
-            <td>e. Pekerjaan</td>
-            <td>:</td>
-            <td colspan="2">0</td>
-        </tr>
-        <tr>
-            <td>f. Penghasilan per bulan</td>
-            <td>:</td>
-            <td colspan="2">0</td>
-        </tr>
-
-        <tr>
-            <td>g. Alamat</td>
-            <td>:</td>
-            <td>Jalan</td>
-            <td>0</td>
-        </tr>
-        <tr>
-            <td></td>
-            <td></td>
-            <td>RT / RW</td>
-            <td>0</td>
-        </tr>
-        <tr>
-            <td></td>
-            <td></td>
-            <td>Desa</td>
-            <td>0</td>
-        </tr>
-        <tr>
-            <td></td>
-            <td></td>
-            <td>Kecamatan</td>
-            <td>0</td>
-        </tr>
-        <tr>
-            <td></td>
-            <td></td>
-            <td>Kabupaten</td>
-            <td>0</td>
-        </tr>
-        <tr>
-            <td></td>
-            <td></td>
-            <td>Provinsi</td>
-            <td>0</td>
-        </tr>
-        <tr>
-            <td></td>
-            <td></td>
-            <td>Kode Pos</td>
-            <td>0</td>
-        </tr>
-
-        <tr>
-            <td>h. Nomor Telepon / HP</td>
-            <td>:</td>
-            <td colspan="2">0</td>
-        </tr>
-        <tr>
-            <td>i. Keadaan</td>
-            <td>:</td>
-            <td colspan="2">0</td>
-        </tr>
-
-        <tr>
-            <td colspan="4">&nbsp;</td>
-        </tr>
-
-        <!-- ================= PERKEMBANGAN ================= -->
-        <tr>
-            <th colspan="4" style="text-align:left;">F. KETERANGAN PERKEMBANGAN PESERTA DIDIK</th>
-        </tr>
-
-        <tr>
-            <td>Menerima Beasiswa</td>
-            <td>:</td>
-            <td colspan="2"></td>
-        </tr>
-        <tr>
-            <td></td>
-            <td>:</td>
-            <td>Tahun</td>
-            <td>/ TK &nbsp;&nbsp;&nbsp;&nbsp; dari</td>
-        </tr>
-        <tr>
-            <td></td>
-            <td>:</td>
-            <td>Tahun</td>
-            <td>/ TK &nbsp;&nbsp;&nbsp;&nbsp; dari</td>
-        </tr>
-        <tr>
-            <td></td>
-            <td>:</td>
-            <td>Tahun</td>
-            <td>/ TK &nbsp;&nbsp;&nbsp;&nbsp; dari</td>
-        </tr>
-
-        <tr>
-            <td>Meninggalkan Sekolah</td>
-            <td>:</td>
-            <td colspan="2"></td>
-        </tr>
-        <tr>
-            <td>a. Tanggal</td>
-            <td>:</td>
-            <td colspan="2">00 Januari 1900</td>
-        </tr>
-        <tr>
-            <td>b. Alasan</td>
-            <td>:</td>
-            <td colspan="2">0</td>
-        </tr>
-
-        <tr>
-            <td>Akhir Pendidikan</td>
-            <td>:</td>
-            <td colspan="2"></td>
-        </tr>
-        <tr>
-            <td>a. Tanggal</td>
-            <td>:</td>
-            <td colspan="2">00 Januari 1900</td>
-        </tr>
-        <tr>
-            <td>b. Nomor Ijazah</td>
-            <td>:</td>
-            <td colspan="2">0</td>
-        </tr>
-
-        <tr>
-            <td colspan="4">&nbsp;</td>
-        </tr>
-
-        <!-- ================= SETELAH LULUS ================= -->
-        <tr>
-            <th colspan="4" style="text-align:left;">G. KETERANGAN SETELAH SELESAI PENDIDIKAN</th>
-        </tr>
-
-        <tr>
-            <td>Melanjutkan ke</td>
-            <td>:</td>
-            <td colspan="2">0</td>
-        </tr>
-
-        <tr>
-            <td>Bekerja</td>
-            <td>:</td>
-            <td colspan="2"></td>
-        </tr>
-        <tr>
-            <td>a. Tanggal Mulai Bekerja</td>
-            <td>:</td>
-            <td colspan="2">00 Januari 1900</td>
-        </tr>
-        <tr>
-            <td>b. Nama Perusahaan</td>
-            <td>:</td>
-            <td colspan="2">0</td>
-        </tr>
-        <tr>
-            <td>c. Penghasilan</td>
-            <td>:</td>
-            <td colspan="2">Rp 0,00</td>
+            <td class="col-label">b. Berat Badan</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">0</td>
+            <td class="col-unit">kg</td>
         </tr>
 
     </table>
+    <div class="page-break"></div>
+
+    <table class="table-induk">
+
+        <tr>
+            <td colspan="4" class="section-title">D. KETERANGAN PENDIDIKAN</td>
+        </tr>
+
+        <tr>
+            <td class="col-label">a. Sekolah Asal</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">0</td>
+            <td class="col-unit"></td>
+        </tr>
+        <tr>
+            <td class="col-label">b. Tanggal & Nomor Ijazah</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">00 Januari 1900</td>
+            <td class="col-unit">dan 0</td>
+        </tr>
+        <tr>
+            <td class="col-label">c. Lama Belajar</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">0</td>
+            <td class="col-unit">tahun</td>
+        </tr>
+
+        <tr>
+            <td colspan="4" class="section-title">E. KETERANGAN PERKEMBANGAN</td>
+        </tr>
+
+        <tr>
+            <td class="col-label">Menerima Beasiswa</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">Tahun ____ / TK ____ dari ____</td>
+            <td class="col-unit"></td>
+        </tr>
+        <tr>
+            <td class="col-label"></td>
+            <td class="col-sep"></td>
+            <td class="col-val">Tahun ____ / TK ____ dari ____</td>
+            <td class="col-unit"></td>
+        </tr>
+
+        <tr>
+            <td colspan="4" class="section-title">F. MENINGGALKAN SEKOLAH</td>
+        </tr>
+
+        <tr>
+            <td class="col-label">a. Tanggal</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">00 Januari 1900</td>
+            <td class="col-unit"></td>
+        </tr>
+        <tr>
+            <td class="col-label">b. Alasan</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">0</td>
+            <td class="col-unit"></td>
+        </tr>
+
+        <tr>
+            <td colspan="4" class="section-title">G. SETELAH SELESAI PENDIDIKAN</td>
+        </tr>
+
+        <tr>
+            <td class="col-label">Melanjutkan ke</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">0</td>
+            <td class="col-unit"></td>
+        </tr>
+        <tr>
+            <td class="col-label">a. Tanggal Mulai Bekerja</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">00 Januari 1900</td>
+            <td class="col-unit"></td>
+        </tr>
+        <tr>
+            <td class="col-label">b. Nama Perusahaan</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">0</td>
+            <td class="col-unit"></td>
+        </tr>
+        <tr>
+            <td class="col-label">c. Penghasilan</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">Rp0,00</td>
+            <td class="col-unit"></td>
+        </tr>
+
+    </table>
+
 
 
 

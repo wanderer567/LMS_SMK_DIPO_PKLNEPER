@@ -273,39 +273,40 @@
         </tr>
 
         <tr>
-            <td class="col-label">Golongan Darah</td>
+            <td class="col-label">15 Golongan Darah</td>
             <td class="col-sep">:</td>
             <td class="col-val">0</td>
             <td></td>
         </tr>
 
         <tr>
-            <td class="col-label">Penyakit yang Pernah Diderita</td>
+            <td class="col-label">16 Penyakit yang Pernah Diderita</td>
             <td class="col-sep">:</td>
             <td class="col-val">0</td>
             <td></td>
         </tr>
 
         <tr>
-            <td class="col-label">Kelainan Jasmani</td>
+            <td class="col-label">17 Kelainan Jasmani</td>
             <td class="col-sep">:</td>
             <td class="col-val">0</td>
             <td></td>
         </tr>
 
         <tr>
-            <td class="col-label">a. Tinggi Badan</td>
+            <td class="col-label">18 a. Tinggi Badan</td>
             <td class="col-sep">:</td>
-            <td class="col-val">0</td>
+            <td class="col-val">48</td>
             <td class="col-unit">cm</td>
         </tr>
 
         <tr>
-            <td class="col-label">b. Berat Badan</td>
+            <td class="col-label">&nbsp;&nbsp;&nbsp; b. Berat Badan</td>
             <td class="col-sep">:</td>
-            <td class="col-val">0</td>
+            <td class="col-val">156</td>
             <td class="col-unit">kg</td>
         </tr>
+
 
         <tr>
             <td colspan="4" class="section-title">

@@ -313,24 +313,91 @@
                 D. KETERANGAN PENDIDIKAN
             </td>
         </tr>
+
         <tr>
-            <td class="col-label">1 a. Sekolah Asal</td>
+            <td class="col-label">19 Pendidikan Sebelumnya</td>
             <td class="col-sep">:</td>
-            <td class="col-val">0</td>
+            <td class="col-val"></td>
             <td></td>
         </tr>
+
         <tr>
-            <td class="col-label">&nbsp;&nbsp;&nbsp;b. Tanggal & Nomor Ijazah</td>
+            <td class="col-label">&nbsp;&nbsp;&nbsp; a. Sekolah Asal</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">SMP NEGERI 3 LOSARI</td>
+            <td></td>
+        </tr>
+
+        <tr>
+            <td class="col-label">&nbsp;&nbsp;&nbsp; b. Tanggal dan Nomor Ijazah</td>
             <td class="col-sep">:</td>
             <td class="col-val">00 Januari 1900</td>
+            <td class="col-unit">dan 0</td>
+        </tr>
+
+        <tr>
+            <td class="col-label">&nbsp;&nbsp;&nbsp; c. Lama Belajar</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">3</td>
+            <td class="col-unit">tahun</td>
+        </tr>
+
+        <tr>
+            <td class="col-label">20 Pindahan</td>
+            <td class="col-sep">:</td>
+            <td class="col-val"></td>
             <td></td>
         </tr>
+
         <tr>
-            <td class="col-label">&nbsp;&nbsp;&nbsp;c. Lama Belajar</td>
+            <td class="col-label">&nbsp;&nbsp;&nbsp; a. Dari Sekolah</td>
             <td class="col-sep">:</td>
             <td class="col-val">0</td>
-            <td>tahun</td>
+            <td></td>
         </tr>
+
+        <tr>
+            <td class="col-label">&nbsp;&nbsp;&nbsp; b. Alasan</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">0</td>
+            <td></td>
+        </tr>
+
+        <tr>
+            <td class="col-label">21 Diterima di Sekolah Ini</td>
+            <td class="col-sep">:</td>
+            <td class="col-val"></td>
+            <td></td>
+        </tr>
+
+        <tr>
+            <td class="col-label">&nbsp;&nbsp;&nbsp; a. Di Kelas</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">X / Sepuluh</td>
+            <td></td>
+        </tr>
+
+        <tr>
+            <td class="col-label">&nbsp;&nbsp;&nbsp; b. Program Keahlian</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">Perhotelan</td>
+            <td></td>
+        </tr>
+
+        <tr>
+            <td class="col-label">&nbsp;&nbsp;&nbsp; c. Konsentrasi Keahlian</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">Perhotelan</td>
+            <td></td>
+        </tr>
+
+        <tr>
+            <td class="col-label">&nbsp;&nbsp;&nbsp; d. Tanggal</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">17 Juli 2022</td>
+            <td></td>
+        </tr>
+
     </table>
 
     <div class="page-break"></div>

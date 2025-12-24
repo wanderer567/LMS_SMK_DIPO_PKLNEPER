@@ -260,6 +260,11 @@
         </tr>
 
         <tr>
+            <td colspan="4" class="section-title">
+                B. KETERANGAN PENDIDIKAN
+            </td>
+        </tr>
+        <tr>
             <td class="col-label">1 a. Sekolah Asal</td>
             <td class="col-sep">:</td>
             <td class="col-val">0</td>
@@ -277,6 +282,8 @@
             <td class="col-val">0</td>
             <td>tahun</td>
         </tr>
+
+
 
 
     </table>

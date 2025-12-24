@@ -261,7 +261,7 @@
 
         <tr>
             <td colspan="4" class="section-title">
-                B. KETERANGAN PENDIDIKAN
+                D. KETERANGAN PENDIDIKAN
             </td>
         </tr>
         <tr>
@@ -282,13 +282,74 @@
             <td class="col-val">0</td>
             <td>tahun</td>
         </tr>
-
-
-
-
     </table>
 
     <div class="page-break"></div>
+    <table>
+        <tr>
+            <td colspan="4" class="section-title">E. KETERANGAN PERKEMBANGAN</td>
+        </tr>
+
+        <tr>
+            <td class="col-label">1 Menerima Beasiswa</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">Tahun ___ / TK ___ dari ___</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td class="col-label">&nbsp;&nbsp;&nbsp;</td>
+            <td class="col-sep"></td>
+            <td class="col-val">Tahun ___ / TK ___ dari ___</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td colspan="4" class="section-title">F. MENINGGALKAN SEKOLAH</td>
+        </tr>
+
+        <tr>
+            <td class="col-label">1 a. Tanggal</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">-</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td class="col-label">&nbsp;&nbsp;&nbsp;b. Alasan</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">-</td>
+            <td></td>
+        </tr>
+
+        <tr>
+            <td colspan="4" class="section-title">G. SETELAH SELESAI PENDIDIKAN</td>
+        </tr>
+
+        <tr>
+            <td class="col-label">1 Melanjutkan ke</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">-</td>
+            <td></td>
+        </tr>
+
+        <tr>
+            <td class="col-label">2 a. Tanggal Mulai Bekerja</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">-</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td class="col-label">&nbsp;&nbsp;&nbsp;b. Nama Perusahaan</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">-</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td class="col-label">&nbsp;&nbsp;&nbsp;c. Penghasilan</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">-</td>
+            <td></td>
+        </tr>
+
+    </table>
 
 
 </body>

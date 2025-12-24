@@ -403,65 +403,210 @@
     <div class="page-break"></div>
     <table>
         <tr>
-            <td colspan="4" class="section-title">E. KETERANGAN PERKEMBANGAN</td>
+            <td colspan="4" class="section-title">
+                E. KETERANGAN ORANG TUA
+            </td>
+        </tr>
+
+        <!-- ================= AYAH ================= -->
+        <tr>
+            <td class="col-label">22 Ayah Kandung</td>
+            <td class="col-sep">:</td>
+            <td class="col-val"></td>
+            <td></td>
         </tr>
 
         <tr>
-            <td class="col-label">1 Menerima Beasiswa</td>
+            <td class="col-label">&nbsp;&nbsp;&nbsp; a. Nama</td>
             <td class="col-sep">:</td>
-            <td class="col-val">Tahun ___ / TK ___ dari ___</td>
+            <td class="col-val">Saeful Amin</td>
             <td></td>
         </tr>
         <tr>
-            <td class="col-label">&nbsp;&nbsp;&nbsp;</td>
+            <td class="col-label">&nbsp;&nbsp;&nbsp; b. Agama</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">Islam</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td class="col-label">&nbsp;&nbsp;&nbsp; c. Kewarganegaraan</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">WNI</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td class="col-label">&nbsp;&nbsp;&nbsp; d. Pendidikan Terakhir</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">SD / sederajat</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td class="col-label">&nbsp;&nbsp;&nbsp; e. Pekerjaan</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">Nelayan</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td class="col-label">&nbsp;&nbsp;&nbsp; f. Penghasilan per bulan</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">Rp. 1,000,000 - Rp. 1,999,999</td>
+            <td></td>
+        </tr>
+
+        <tr>
+            <td class="col-label">&nbsp;&nbsp;&nbsp; g. Alamat</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">Jalan</td>
+            <td class="col-unit">: Prapag Kidul</td>
+        </tr>
+        <tr>
+            <td class="col-label"></td>
             <td class="col-sep"></td>
-            <td class="col-val">Tahun ___ / TK ___ dari ___</td>
-            <td></td>
+            <td class="col-val">RT / RW</td>
+            <td class="col-unit">: 3 / 5</td>
         </tr>
         <tr>
-            <td colspan="4" class="section-title">F. MENINGGALKAN SEKOLAH</td>
+            <td class="col-label"></td>
+            <td class="col-sep"></td>
+            <td class="col-val">Desa</td>
+            <td class="col-unit">: Prapag Kidul</td>
+        </tr>
+        <tr>
+            <td class="col-label"></td>
+            <td class="col-sep"></td>
+            <td class="col-val">Kecamatan</td>
+            <td class="col-unit">: Kec. Losari</td>
+        </tr>
+        <tr>
+            <td class="col-label"></td>
+            <td class="col-sep"></td>
+            <td class="col-val">Kabupaten</td>
+            <td class="col-unit">: Kab. Brebes</td>
+        </tr>
+        <tr>
+            <td class="col-label"></td>
+            <td class="col-sep"></td>
+            <td class="col-val">Provinsi</td>
+            <td class="col-unit">: Jawa Tengah</td>
+        </tr>
+        <tr>
+            <td class="col-label"></td>
+            <td class="col-sep"></td>
+            <td class="col-val">Kode Pos</td>
+            <td class="col-unit">: 52255</td>
         </tr>
 
         <tr>
-            <td class="col-label">1 a. Tanggal</td>
+            <td class="col-label">&nbsp;&nbsp;&nbsp; h. Nomor Telepon / HP</td>
             <td class="col-sep">:</td>
-            <td class="col-val">-</td>
+            <td class="col-val">0</td>
             <td></td>
         </tr>
         <tr>
-            <td class="col-label">&nbsp;&nbsp;&nbsp;b. Alasan</td>
+            <td class="col-label">&nbsp;&nbsp;&nbsp; i. Keadaan</td>
             <td class="col-sep">:</td>
-            <td class="col-val">-</td>
+            <td class="col-val">0</td>
+            <td></td>
+        </tr>
+
+        <!-- ================= IBU ================= -->
+        <tr>
+            <td class="col-label">23 Ibu Kandung</td>
+            <td class="col-sep">:</td>
+            <td class="col-val"></td>
             <td></td>
         </tr>
 
         <tr>
-            <td colspan="4" class="section-title">G. SETELAH SELESAI PENDIDIKAN</td>
-        </tr>
-
-        <tr>
-            <td class="col-label">1 Melanjutkan ke</td>
+            <td class="col-label">&nbsp;&nbsp;&nbsp; a. Nama</td>
             <td class="col-sep">:</td>
-            <td class="col-val">-</td>
+            <td class="col-val">Farikah</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td class="col-label">&nbsp;&nbsp;&nbsp; b. Agama</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">Islam</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td class="col-label">&nbsp;&nbsp;&nbsp; c. Kewarganegaraan</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">WNI</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td class="col-label">&nbsp;&nbsp;&nbsp; d. Pendidikan Terakhir</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">SD / sederajat</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td class="col-label">&nbsp;&nbsp;&nbsp; e. Pekerjaan</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">Tidak bekerja</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td class="col-label">&nbsp;&nbsp;&nbsp; f. Penghasilan per bulan</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">Tidak Berpenghasilan</td>
             <td></td>
         </tr>
 
         <tr>
-            <td class="col-label">2 a. Tanggal Mulai Bekerja</td>
+            <td class="col-label">&nbsp;&nbsp;&nbsp; g. Alamat</td>
             <td class="col-sep">:</td>
-            <td class="col-val">-</td>
+            <td class="col-val">Jalan</td>
+            <td class="col-unit">: Prapag Kidul</td>
+        </tr>
+        <tr>
+            <td class="col-label"></td>
+            <td class="col-sep"></td>
+            <td class="col-val">RT / RW</td>
+            <td class="col-unit">: 3 / 5</td>
+        </tr>
+        <tr>
+            <td class="col-label"></td>
+            <td class="col-sep"></td>
+            <td class="col-val">Desa</td>
+            <td class="col-unit">: Prapag Kidul</td>
+        </tr>
+        <tr>
+            <td class="col-label"></td>
+            <td class="col-sep"></td>
+            <td class="col-val">Kecamatan</td>
+            <td class="col-unit">: Kec. Losari</td>
+        </tr>
+        <tr>
+            <td class="col-label"></td>
+            <td class="col-sep"></td>
+            <td class="col-val">Kabupaten</td>
+            <td class="col-unit">: Kab. Brebes</td>
+        </tr>
+        <tr>
+            <td class="col-label"></td>
+            <td class="col-sep"></td>
+            <td class="col-val">Provinsi</td>
+            <td class="col-unit">: Jawa Tengah</td>
+        </tr>
+        <tr>
+            <td class="col-label"></td>
+            <td class="col-sep"></td>
+            <td class="col-val">Kode Pos</td>
+            <td class="col-unit">: 52255</td>
+        </tr>
+
+        <tr>
+            <td class="col-label">&nbsp;&nbsp;&nbsp; h. Nomor Telepon / HP</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">0</td>
             <td></td>
         </tr>
         <tr>
-            <td class="col-label">&nbsp;&nbsp;&nbsp;b. Nama Perusahaan</td>
+            <td class="col-label">&nbsp;&nbsp;&nbsp; i. Keadaan</td>
             <td class="col-sep">:</td>
-            <td class="col-val">-</td>
-            <td></td>
-        </tr>
-        <tr>
-            <td class="col-label">&nbsp;&nbsp;&nbsp;c. Penghasilan</td>
-            <td class="col-sep">:</td>
-            <td class="col-val">-</td>
+            <td class="col-val">0</td>
             <td></td>
         </tr>
 

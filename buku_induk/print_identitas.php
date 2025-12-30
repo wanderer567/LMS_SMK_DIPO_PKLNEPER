@@ -54,7 +54,7 @@
         }
 
         .col-val {
-            width: 44%;
+            /* width: 44%; */
             border: none;
 
         }

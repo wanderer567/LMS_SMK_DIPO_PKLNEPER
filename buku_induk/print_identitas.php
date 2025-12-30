@@ -612,7 +612,7 @@
             <td class="col-sep"></td>
             <td class="col-val">Kode Pos</td>
             <td class="col-unit">: 52255</td>
-            <td class="col-val">dsdsds</td>
+            <td class="col-unit">dsdsds</td>
         </tr>
 
         <tr>

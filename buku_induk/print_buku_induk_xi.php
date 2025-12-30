@@ -133,13 +133,13 @@ $angkatan = $r['angkatan'];
             <th rowspan="2" width="4%">No</th>
             <th rowspan="2" width="26%">Mata Pelajaran</th>
             <th colspan="2">KELAS</th>
-            <th colspan="2">10 (Sepuluh)</th>
+            <th colspan="2">11 (Sebelas)</th>
             <th colspan="2">SEMESTER</th>
             <th colspan="2">1 (Ganjil)</th>
 
 
             <th colspan="2">KELAS</th>
-            <th colspan="2">10 (Sepuluh)</th>
+            <th colspan="2">11 (Sebelas)</th>
             <th colspan="2">SEMESTER</th>
             <th colspan="2">2 (Genap)</th>
         </tr>
@@ -156,6 +156,7 @@ $angkatan = $r['angkatan'];
         /* ======================================================
    1. AMBIL MAPEL + KODE JDWL
 ====================================================== */
+        $kelas_xi = $r['angkatan'] + 1; // tahun ajaran kelas XI = angkatan + 1 (mis. 2023 → 2024)
         $mapel_query = mysql_query("
     SELECT DISTINCT
         jp.kodejdwl,
@@ -170,7 +171,7 @@ $angkatan = $r['angkatan'];
     LEFT JOIN rb_kelompok_mata_pelajaran kmp 
         ON mp.id_kelompok_mata_pelajaran = kmp.id_kelompok_mata_pelajaran
     WHERE jp.kode_kelas = '" . $r['kode_kelas'] . "'
-      AND jp.id_tahun_akademik IN ('" . $r['angkatan'] . "1', '" . $r['angkatan'] . "2')
+      AND jp.id_tahun_akademik IN ('" . $kelas_xi . "1', '" . $kelas_xi . "2')
     ORDER BY 
         kmp.nama_kelompok_mata_pelajaran ASC,
         mp.urutan ASC

@@ -248,34 +248,29 @@
         </tr>
 
         <tr>
-            <td class="col-label"></td>
+            <td class="col-label">Kecamatan</td>
             <td class="col-sep">:</td>
-            <td class="col-val">Desa Prapag Kidul</td>
+            <td class="col-val">Losari</td>
         </tr>
 
         <tr>
-            <td class="col-label"></td>
+            <td class="col-label">Kabupaten</td>
             <td class="col-sep">:</td>
-            <td class="col-val">Kecamatan Kec. Losari</td>
+            <td class="col-val">Brebes</td>
         </tr>
 
         <tr>
-            <td class="col-label"></td>
+            <td class="col-label">Provinsi</td>
             <td class="col-sep">:</td>
-            <td class="col-val">Kabupaten Kab. Brebes</td>
+            <td class="col-val">Jawa Tengah</td>
         </tr>
 
         <tr>
-            <td class="col-label"></td>
+            <td class="col-label">Kode Pos</td>
             <td class="col-sep">:</td>
-            <td class="col-val">Provinsi Jawa Tengah</td>
+            <td class="col-val">52255</td>
         </tr>
 
-        <tr>
-            <td class="col-label"></td>
-            <td class="col-sep">:</td>
-            <td class="col-val">Kode Pos 52255</td>
-        </tr>
 
         <tr>
             <td class="col-label">Nomor Telepon / HP</td>
@@ -514,47 +509,48 @@
         </tr>
 
         <tr>
-            <td class="col-label">&nbsp;&nbsp;&nbsp; g. Alamat</td>
+            <td class="col-label">g. Alamat</td>
             <td class="col-sep">:</td>
             <td class="col-val">Jalan</td>
-            <td class="col-unit">: Prapag Kidul</td>
+            <td class="col-unit">Prapag Kidul</td>
         </tr>
         <tr>
             <td class="col-label"></td>
             <td class="col-sep"></td>
             <td class="col-val">RT / RW</td>
-            <td class="col-unit">: 3 / 5</td>
+            <td class="col-unit">3 / 5</td>
         </tr>
         <tr>
             <td class="col-label"></td>
             <td class="col-sep"></td>
             <td class="col-val">Desa</td>
-            <td class="col-unit">: Prapag Kidul</td>
+            <td class="col-unit">Prapag Kidul</td>
         </tr>
         <tr>
             <td class="col-label"></td>
             <td class="col-sep"></td>
             <td class="col-val">Kecamatan</td>
-            <td class="col-unit">: Kec. Losari</td>
+            <td class="col-unit">Losari</td>
         </tr>
         <tr>
             <td class="col-label"></td>
             <td class="col-sep"></td>
             <td class="col-val">Kabupaten</td>
-            <td class="col-unit">: Kab. Brebes</td>
+            <td class="col-unit">Brebes</td>
         </tr>
         <tr>
             <td class="col-label"></td>
             <td class="col-sep"></td>
             <td class="col-val">Provinsi</td>
-            <td class="col-unit">: Jawa Tengah</td>
+            <td class="col-unit">Jawa Tengah</td>
         </tr>
         <tr>
             <td class="col-label"></td>
             <td class="col-sep"></td>
             <td class="col-val">Kode Pos</td>
-            <td class="col-unit">: 52255</td>
+            <td class="col-unit">52255</td>
         </tr>
+
 
         <tr>
             <td class="col-label">&nbsp;&nbsp;&nbsp; h. Nomor Telepon / HP</td>

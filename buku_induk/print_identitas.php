@@ -220,7 +220,6 @@
             <td class="col-sep">:</td>
             <td class="col-val">Jalan</td>
 
-            <!-- FOTO -->
             <td rowspan="9" style="vertical-align:top; text-align:center;">
                 <div style="
             border:1px solid #000;
@@ -234,6 +233,7 @@
         ">
                     Pas Foto<br>3 x 4
                 </div>
+
                 <div style="margin-top:40px;">
                     <div>Tanda Tangan</div>
                     <div style="margin-top:30px;">(.....................)</div>
@@ -243,38 +243,38 @@
 
         <tr>
             <td class="col-label"></td>
-            <td class="col-sep"></td>
-            <td class="col-val">RT / RW : 3 / 5</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">RT / RW 3 / 5</td>
         </tr>
 
         <tr>
             <td class="col-label"></td>
-            <td class="col-sep"></td>
-            <td class="col-val">Desa : Prapag Kidul</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">Desa Prapag Kidul</td>
         </tr>
 
         <tr>
             <td class="col-label"></td>
-            <td class="col-sep"></td>
-            <td class="col-val">Kecamatan : Kec. Losari</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">Kecamatan Kec. Losari</td>
         </tr>
 
         <tr>
             <td class="col-label"></td>
-            <td class="col-sep"></td>
-            <td class="col-val">Kabupaten : Kab. Brebes</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">Kabupaten Kab. Brebes</td>
         </tr>
 
         <tr>
             <td class="col-label"></td>
-            <td class="col-sep"></td>
-            <td class="col-val">Provinsi : Jawa Tengah</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">Provinsi Jawa Tengah</td>
         </tr>
 
         <tr>
             <td class="col-label"></td>
-            <td class="col-sep"></td>
-            <td class="col-val">Kode Pos : 52255</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">Kode Pos 52255</td>
         </tr>
 
         <tr>

@@ -612,7 +612,7 @@
 
     </table>
 
-    <!-- <div class="page-break"></div> -->
+    <div class="page-break"></div>
 
     <table>
         <tr>
@@ -701,38 +701,39 @@
         </tr>
 
         <tr>
-            <td class="col-label">27 Melanjutkan Ke</td>
+            <td class="col-label">27 Melanjutkan ke</td>
             <td class="col-sep">:</td>
-            <td class="col-val">...........</td>
-            <td></td>
+            <td class="col-val">0</td>
+            <td class="col-unit"></td>
         </tr>
 
         <tr>
             <td class="col-label">28 Bekerja</td>
             <td class="col-sep">:</td>
             <td class="col-val"></td>
-            <td></td>
+            <td class="col-unit"></td>
         </tr>
 
         <tr>
             <td class="col-label">&nbsp;&nbsp;&nbsp; a. Tanggal Mulai Bekerja</td>
             <td class="col-sep">:</td>
             <td class="col-val">00 Januari 1900</td>
-            <td></td>
+            <td class="col-unit"></td>
         </tr>
 
         <tr>
             <td class="col-label">&nbsp;&nbsp;&nbsp; b. Nama Perusahaan</td>
             <td class="col-sep">:</td>
             <td class="col-val">0</td>
-            <td></td>
+            
+            <td class="col-unit"></td>
         </tr>
 
         <tr>
             <td class="col-label">&nbsp;&nbsp;&nbsp; c. Penghasilan</td>
             <td class="col-sep">:</td>
             <td class="col-val">Rp0,00</td>
-            <td></td>
+            <td class="col-unit"></td>
         </tr>
 
     </table>

@@ -49,7 +49,7 @@
             width: 10px;
             text-align: center;
             font-weight: bold;
-            padding: 0 8px;
+            /* padding: 0 8px; */
             border: none;
         }
 

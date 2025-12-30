@@ -133,13 +133,13 @@ $angkatan = $r['angkatan'];
             <th rowspan="2" width="4%">No</th>
             <th rowspan="2" width="26%">Mata Pelajaran</th>
             <th colspan="2">KELAS</th>
-            <th colspan="2">11 (Sebelas)</th>
+            <th colspan="2">12 (Duabelas)</th>
             <th colspan="2">SEMESTER</th>
             <th colspan="2">1 (Ganjil)</th>
 
 
             <th colspan="2">KELAS</th>
-            <th colspan="2">11 (Sebelas)</th>
+            <th colspan="2">12 (Duabelas)</th>
             <th colspan="2">SEMESTER</th>
             <th colspan="2">2 (Genap)</th>
         </tr>
@@ -235,7 +235,7 @@ $angkatan = $r['angkatan'];
         $nilai = array();
 
         while ($n = mysql_fetch_array($nilai_query)) {
-            // var_dump($n);
+            var_dump($n);
             $nilai[$n['kodejdwl']][$n['id_tahun_akademik']] = array(
                 'nilai_akhir' => $n['nilai_akhir'],
                 'kktp'        => $n['kktp'],

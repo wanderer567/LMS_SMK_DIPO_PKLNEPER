@@ -701,9 +701,9 @@
         </tr>
 
         <tr>
-            <td class="col-label">27 Melanjutkan ke</td>
+            <td class="col-label">27 Melanjutkan Ke</td>
             <td class="col-sep">:</td>
-            <td class="col-val">0</td>
+            <td class="col-val">...........</td>
             <td></td>
         </tr>
 

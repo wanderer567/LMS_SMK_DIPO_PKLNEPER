@@ -523,7 +523,6 @@
             <td class="col-label">22 Ayah Kandung</td>
             <td class="col-sep">:</td>
             <td class="col-val"></td>
-            <td class="col-val"></td>
         </tr>
 
         <tr>
@@ -568,42 +567,52 @@
             <td class="col-sep">:</td>
             <td class="col-val">Jalan</td>
             <td class="col-unit">: Prapag Kidul</td>
+            <td class="col-val"></td>
         </tr>
         <tr>
             <td class="col-label"></td>
             <td class="col-sep"></td>
             <td class="col-val">RT / RW</td>
             <td class="col-unit">: 3 / 5</td>
+            <td class="col-val"></td>
+
         </tr>
         <tr>
             <td class="col-label"></td>
             <td class="col-sep"></td>
             <td class="col-val">Desa</td>
             <td class="col-unit">: Prapag Kidul</td>
+            <td class="col-val"></td>
+
         </tr>
         <tr>
             <td class="col-label"></td>
             <td class="col-sep"></td>
             <td class="col-val">Kecamatan</td>
             <td class="col-unit">: Kec. Losari</td>
+            <td class="col-val"></td>
+
         </tr>
         <tr>
             <td class="col-label"></td>
             <td class="col-sep"></td>
             <td class="col-val">Kabupaten</td>
             <td class="col-unit">: Kab. Brebes</td>
+            <td class="col-val"></td>
         </tr>
         <tr>
             <td class="col-label"></td>
             <td class="col-sep"></td>
             <td class="col-val">Provinsi</td>
             <td class="col-unit">: Jawa Tengah</td>
+            <td class="col-val"></td>
         </tr>
         <tr>
             <td class="col-label"></td>
             <td class="col-sep"></td>
             <td class="col-val">Kode Pos</td>
             <td class="col-unit">: 52255</td>
+            <td class="col-val"></td>
         </tr>
 
         <tr>

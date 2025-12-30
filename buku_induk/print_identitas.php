@@ -123,8 +123,8 @@
             <td rowspan="12" style="vertical-align:top; text-align:center;">
                 <div style="
                 border:1px solid #000;
-                width:100%;
-                height:117px;
+                 width:120px;
+            height:160px;
                 display:flex;
                 align-items:center;
                 justify-content:center;
@@ -233,6 +233,10 @@
             font-size:13px;
         ">
                     Pas Foto<br>3 x 4
+                    <div style="margin-top:40px;">
+                        <div>Tanda Tangan</div>
+                        <div style="margin-top:30px;">(.....................)</div>
+                    </div>
                 </div>
             </td>
         </tr>

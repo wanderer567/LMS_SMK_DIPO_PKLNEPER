@@ -208,7 +208,6 @@
         </tr>
 
 
-        <!-- B -->
         <tr>
             <td colspan="4" class="section-title">
                 B. KETERANGAN TEMPAT TINGGAL
@@ -218,7 +217,7 @@
         <tr>
             <td class="col-label">12 Alamat</td>
             <td class="col-sep">:</td>
-            <td class="col-val">Jalan Prapag Kidul</td>
+            <td class="col-val"></td>
 
             <!-- FOTO & TTD -->
             <td rowspan="11" style="vertical-align:top; text-align:center;">
@@ -243,38 +242,44 @@
 
         <tr>
             <td class="col-label"></td>
-            <td class="col-sep"></td>
-            <td class="col-val">RT / RW 3 / 5</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">Jalan : Prapag Kidul</td>
         </tr>
 
         <tr>
             <td class="col-label"></td>
-            <td class="col-sep"></td>
-            <td class="col-val">Desa Prapag Kidul</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">RT / RW : 3 / 5</td>
         </tr>
 
         <tr>
             <td class="col-label"></td>
-            <td class="col-sep"></td>
-            <td class="col-val">Kecamatan Losari</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">Desa : Prapag Kidul</td>
         </tr>
 
         <tr>
             <td class="col-label"></td>
-            <td class="col-sep"></td>
-            <td class="col-val">Kabupaten Brebes</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">Kecamatan : Losari</td>
         </tr>
 
         <tr>
             <td class="col-label"></td>
-            <td class="col-sep"></td>
-            <td class="col-val">Provinsi Jawa Tengah</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">Kabupaten : Brebes</td>
         </tr>
 
         <tr>
             <td class="col-label"></td>
-            <td class="col-sep"></td>
-            <td class="col-val">Kode Pos 52255</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">Provinsi : Jawa Tengah</td>
+        </tr>
+
+        <tr>
+            <td class="col-label"></td>
+            <td class="col-sep">:</td>
+            <td class="col-val">Kode Pos : 52255</td>
         </tr>
 
         <tr>
@@ -294,6 +299,7 @@
             <td class="col-sep">:</td>
             <td class="col-val">7 km</td>
         </tr>
+
 
 
 

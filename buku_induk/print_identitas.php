@@ -529,37 +529,31 @@
             <td class="col-label">&nbsp;&nbsp;&nbsp; a. Nama</td>
             <td class="col-sep">:</td>
             <td class="col-val">Saeful Amin</td>
-            <td></td>
         </tr>
         <tr>
             <td class="col-label">&nbsp;&nbsp;&nbsp; b. Agama</td>
             <td class="col-sep">:</td>
             <td class="col-val">Islam</td>
-            <td></td>
         </tr>
         <tr>
             <td class="col-label">&nbsp;&nbsp;&nbsp; c. Kewarganegaraan</td>
             <td class="col-sep">:</td>
             <td class="col-val">WNI</td>
-            <td></td>
         </tr>
         <tr>
             <td class="col-label">&nbsp;&nbsp;&nbsp; d. Pendidikan Terakhir</td>
             <td class="col-sep">:</td>
             <td class="col-val">SD / sederajat</td>
-            <td></td>
         </tr>
         <tr>
             <td class="col-label">&nbsp;&nbsp;&nbsp; e. Pekerjaan</td>
             <td class="col-sep">:</td>
             <td class="col-val">Nelayan</td>
-            <td></td>
         </tr>
         <tr>
             <td class="col-label">&nbsp;&nbsp;&nbsp; f. Penghasilan per bulan</td>
             <td class="col-sep">:</td>
             <td class="col-val">Rp. 1,000,000 - Rp. 1,999,999</td>
-            <td></td>
         </tr>
 
         <tr>

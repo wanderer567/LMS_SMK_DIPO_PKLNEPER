@@ -298,51 +298,20 @@
 
 
         <!-- C -->
+        <!-- C -->
         <tr>
             <td colspan="4" class="section-title">
                 C. KETERANGAN KESEHATAN
             </td>
         </tr>
 
-        <tr>
+        <tr class="row-fix">
             <td class="col-label">15 Golongan Darah</td>
             <td class="col-sep">:</td>
             <td class="col-val">0</td>
-            <td></td>
-        </tr>
 
-        <tr>
-            <td class="col-label">16 Penyakit yang Pernah Diderita</td>
-            <td class="col-sep">:</td>
-            <td class="col-val">0</td>
-            <td></td>
-        </tr>
-
-        <tr>
-            <td class="col-label">17 Kelainan Jasmani</td>
-            <td class="col-sep">:</td>
-            <td class="col-val">0</td>
-            <td></td>
-        </tr>
-
-        <tr>
-            <td class="col-label">18 a. Tinggi Badan</td>
-            <td class="col-sep">:</td>
-            <td class="col-val">48 cm</td>
-            <td></td>
-        </tr>
-
-        <tr>
-            <td class="col-label">&nbsp;&nbsp;&nbsp;&nbsp;b. Berat Badan</td>
-            <td class="col-sep">:</td>
-            <td class="col-val">156 kg</td>
-            <td></td>
-        </tr>
-
-        <!-- FOTO & TTD (BARIS TERPISAH, TIDAK PENGARUHI KIRI) -->
-        <tr>
-            <td colspan="3"></td>
-            <td style="vertical-align:top; text-align:center; padding-top:10px;">
+            <!-- FOTO & TTD -->
+            <td rowspan="5" style="vertical-align:top; text-align:center; padding-top:10px;">
                 <div style="
             border:1px solid #000;
             width:120px;
@@ -362,6 +331,31 @@
                 </div>
             </td>
         </tr>
+
+        <tr class="row-fix">
+            <td class="col-label">16 Penyakit yang Pernah Diderita</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">0</td>
+        </tr>
+
+        <tr class="row-fix">
+            <td class="col-label">17 Kelainan Jasmani</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">0</td>
+        </tr>
+
+        <tr class="row-fix">
+            <td class="col-label">18 a. Tinggi Badan</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">48 cm</td>
+        </tr>
+
+        <tr class="row-fix">
+            <td class="col-label">&nbsp;&nbsp;&nbsp;&nbsp;b. Berat Badan</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">156 kg</td>
+        </tr>
+
 
 
 

@@ -178,7 +178,7 @@ $angkatan = $r['angkatan'];
         mp.urutan ASC
 ");
 
-var_dump($mapel_data,$kelas_xi);
+// var_dump($mapel_data,$kelas_xi);
 
         /* ======================================================
    2. KELOMPOKKAN MAPEL
@@ -229,7 +229,7 @@ var_dump($mapel_data,$kelas_xi);
     LEFT JOIN rb_jadwal_pelajaran jp 
         ON a.kodejdwl = jp.kodejdwl
     WHERE a.nisn = '" . $r['nisn'] . "'
-      AND jp.id_tahun_akademik IN ('" . $r['angkatan'] . "1', '" . $r['angkatan'] . "2')
+      AND jp.id_tahun_akademik IN ('" . $kelas_xi . "1', '" . $kelas_xi . "2')
 ") or die(mysql_error());
 
         $nilai = array();
@@ -353,7 +353,7 @@ var_dump($mapel_data,$kelas_xi);
                         $nilai_eksul_q = mysql_query("
     SELECT * 
     FROM rb_nilai_extrakulikuler 
-    WHERE id_tahun_akademik IN ('" . $r['angkatan'] . "1', '" . $r['angkatan'] . "2') 
+    WHERE id_tahun_akademik IN ('" . $kelas_xi . "1', '" . $kelas_xi . "2') 
       AND nisn = '$r[nisn]'
 ") or die(mysql_error());
 

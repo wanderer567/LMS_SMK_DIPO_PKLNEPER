@@ -41,7 +41,7 @@
         /* ===== STRUKTUR KOLOM ===== */
         .col-label {
             width: 40%;
-            border: none;
+            border: 1px solid #000;
         }
 
         /* kolom titik dua dipersempit */
@@ -55,18 +55,18 @@
 
         .col-val {
             /* width: 44%; */
-            border: none;
+            border: 1px solid #000;
 
         }
 
         .col-unit {
             width: 15%;
-            border: none;
+            border: 1px solid #000;
         }
 
         .col-alamat {
             width: 20%;
-            border: none;
+            border: 1px solid #000;
         }
 
         /* ===== UTILITAS ===== */
@@ -636,7 +636,6 @@
         </tr>
 
         <!-- ================= IBU ================= -->
-        <!-- ================= IBU ================= -->
         <tr>
             <td class="col-label">23 Ibu Kandung</td>
             <td class="col-sep">:</td>
@@ -648,103 +647,88 @@
             <td class="col-label">&nbsp;&nbsp;&nbsp; a. Nama</td>
             <td class="col-sep">:</td>
             <td class="col-val">Farikah</td>
-            <td class="col-val"></td>
         </tr>
         <tr>
             <td class="col-label">&nbsp;&nbsp;&nbsp; b. Agama</td>
             <td class="col-sep">:</td>
             <td class="col-val">Islam</td>
-            <td class="col-val"></td>
         </tr>
         <tr>
             <td class="col-label">&nbsp;&nbsp;&nbsp; c. Kewarganegaraan</td>
             <td class="col-sep">:</td>
             <td class="col-val">WNI</td>
-            <td class="col-val"></td>
         </tr>
         <tr>
             <td class="col-label">&nbsp;&nbsp;&nbsp; d. Pendidikan Terakhir</td>
             <td class="col-sep">:</td>
             <td class="col-val">SD / sederajat</td>
-            <td class="col-val"></td>
         </tr>
         <tr>
             <td class="col-label">&nbsp;&nbsp;&nbsp; e. Pekerjaan</td>
             <td class="col-sep">:</td>
             <td class="col-val">Tidak bekerja</td>
-            <td class="col-val"></td>
         </tr>
         <tr>
             <td class="col-label">&nbsp;&nbsp;&nbsp; f. Penghasilan per bulan</td>
             <td class="col-sep">:</td>
             <td class="col-val">Tidak Berpenghasilan</td>
-            <td class="col-val"></td>
         </tr>
 
-        <!-- Alamat Ibu -->
         <tr>
             <td class="col-label">&nbsp;&nbsp;&nbsp; g. Alamat</td>
             <td class="col-sep">:</td>
-            <td class="col-val"></td>
-            <td class="col-val"></td>
+            <td class="col-val">Jalan</td>
+            <td class="col-unit">: Prapag Kidul</td>
         </tr>
         <tr>
             <td class="col-label"></td>
-            <td class="col-sep">:</td>
-            <td class="col-alamat">Jalan</td>
-            <td class="col-alamat">Prapag Kidul</td>
+            <td class="col-sep"></td>
+            <td class="col-val">RT / RW</td>
+            <td class="col-unit">: 3 / 5</td>
         </tr>
         <tr>
             <td class="col-label"></td>
-            <td class="col-sep">:</td>
-            <td class="col-alamat">RT / RW</td>
-            <td class="col-alamat">3 / 5</td>
+            <td class="col-sep"></td>
+            <td class="col-val">Desa</td>
+            <td class="col-unit">: Prapag Kidul</td>
         </tr>
         <tr>
             <td class="col-label"></td>
-            <td class="col-sep">:</td>
-            <td class="col-alamat">Desa</td>
-            <td class="col-alamat">Prapag Kidul</td>
+            <td class="col-sep"></td>
+            <td class="col-val">Kecamatan</td>
+            <td class="col-unit">: Kec. Losari</td>
         </tr>
         <tr>
             <td class="col-label"></td>
-            <td class="col-sep">:</td>
-            <td class="col-alamat">Kecamatan</td>
-            <td class="col-alamat">Losari</td>
+            <td class="col-sep"></td>
+            <td class="col-val">Kabupaten</td>
+            <td class="col-unit">: Kab. Brebes</td>
         </tr>
         <tr>
             <td class="col-label"></td>
-            <td class="col-sep">:</td>
-            <td class="col-alamat">Kabupaten</td>
-            <td class="col-alamat">Brebes</td>
+            <td class="col-sep"></td>
+            <td class="col-val">Provinsi</td>
+            <td class="col-unit">: Jawa Tengah</td>
         </tr>
         <tr>
             <td class="col-label"></td>
-            <td class="col-sep">:</td>
-            <td class="col-alamat">Provinsi</td>
-            <td class="col-alamat">Jawa Tengah</td>
-        </tr>
-        <tr>
-            <td class="col-label"></td>
-            <td class="col-sep">:</td>
-            <td class="col-alamat">Kode Pos</td>
-            <td class="col-alamat">52255</td>
+            <td class="col-sep"></td>
+            <td class="col-val">Kode Pos</td>
+            <td class="col-unit">: 52255</td>
         </tr>
 
         <tr>
             <td class="col-label">&nbsp;&nbsp;&nbsp; h. Nomor Telepon / HP</td>
             <td class="col-sep">:</td>
             <td class="col-val">0</td>
-            <td class="col-val"></td>
+            <td></td>
         </tr>
         <tr>
             <td class="col-label">&nbsp;&nbsp;&nbsp; i. Keadaan</td>
             <td class="col-sep">:</td>
             <td class="col-val">0</td>
-            <td class="col-val"></td>
+            <td></td>
         </tr>
-
-
 
     </table>
 

@@ -404,7 +404,7 @@
     <table>
         <tr>
             <td colspan="4" class="section-title">
-                E. KETERANGAN ORANG TUA
+                E. KETERANGAN ORANG TUA KANDUNG
             </td>
         </tr>
 
@@ -607,6 +607,132 @@
             <td class="col-label">&nbsp;&nbsp;&nbsp; i. Keadaan</td>
             <td class="col-sep">:</td>
             <td class="col-val">0</td>
+            <td></td>
+        </tr>
+
+    </table>
+
+    <div class="page-break"></div>
+
+    <table>
+        <tr>
+            <td colspan="4" class="section-title">
+                F. KETERANGAN PERKEMBANGAN PESERTA DIDIK
+            </td>
+        </tr>
+
+        <tr>
+            <td class="col-label">24 Menerima Beasiswa</td>
+            <td class="col-sep">:</td>
+            <td class="col-val"></td>
+            <td></td>
+        </tr>
+
+        <tr>
+            <td class="col-label">&nbsp;&nbsp;&nbsp; a. Tahun</td>
+            <td class="col-sep">:</td>
+            <td class="col-val"></td>
+            <td class="col-unit">/TK dari</td>
+        </tr>
+
+        <tr>
+            <td class="col-label">&nbsp;&nbsp;&nbsp; b. Tahun</td>
+            <td class="col-sep">:</td>
+            <td class="col-val"></td>
+            <td class="col-unit">/TK dari</td>
+        </tr>
+
+        <tr>
+            <td class="col-label">&nbsp;&nbsp;&nbsp; c. Tahun</td>
+            <td class="col-sep">:</td>
+            <td class="col-val"></td>
+            <td class="col-unit">/TK dari</td>
+        </tr>
+
+        <tr>
+            <td class="col-label">25 Meninggalkan Sekolah</td>
+            <td class="col-sep">:</td>
+            <td class="col-val"></td>
+            <td></td>
+        </tr>
+
+        <tr>
+            <td class="col-label">&nbsp;&nbsp;&nbsp; a. Tanggal</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">00 Januari 1900</td>
+            <td></td>
+        </tr>
+
+        <tr>
+            <td class="col-label">&nbsp;&nbsp;&nbsp; b. Alasan</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">0</td>
+            <td></td>
+        </tr>
+
+        <tr>
+            <td class="col-label">26 Akhir Pendidikan</td>
+            <td class="col-sep">:</td>
+            <td class="col-val"></td>
+            <td></td>
+        </tr>
+
+        <tr>
+            <td class="col-label">&nbsp;&nbsp;&nbsp; a. Tanggal</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">5 Mei 2025</td>
+            <td></td>
+        </tr>
+
+        <tr>
+            <td class="col-label">&nbsp;&nbsp;&nbsp; b. Nomor Ijazah</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">141202510461884</td>
+            <td></td>
+        </tr>
+
+    </table>
+
+    <div class="page-break"></div>
+    <table>
+        <tr>
+            <td colspan="4" class="section-title">
+                G. KETERANGAN SETELAH SELESAI PENDIDIKAN
+            </td>
+        </tr>
+
+        <tr>
+            <td class="col-label">27 Melanjutkan ke</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">0</td>
+            <td></td>
+        </tr>
+
+        <tr>
+            <td class="col-label">28 Bekerja</td>
+            <td class="col-sep">:</td>
+            <td class="col-val"></td>
+            <td></td>
+        </tr>
+
+        <tr>
+            <td class="col-label">&nbsp;&nbsp;&nbsp; a. Tanggal Mulai Bekerja</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">00 Januari 1900</td>
+            <td></td>
+        </tr>
+
+        <tr>
+            <td class="col-label">&nbsp;&nbsp;&nbsp; b. Nama Perusahaan</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">0</td>
+            <td></td>
+        </tr>
+
+        <tr>
+            <td class="col-label">&nbsp;&nbsp;&nbsp; c. Penghasilan</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">Rp0,00</td>
             <td></td>
         </tr>
 

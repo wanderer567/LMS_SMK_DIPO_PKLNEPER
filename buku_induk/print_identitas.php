@@ -233,10 +233,10 @@
             font-size:13px;
         ">
                     Pas Foto<br>3 x 4
-                    <div style="margin-top:40px;">
-                        <div>Tanda Tangan</div>
-                        <div style="margin-top:30px;">(.....................)</div>
-                    </div>
+                </div>
+                <div style="margin-top:40px;">
+                    <div>Tanda Tangan</div>
+                    <div style="margin-top:30px;">(.....................)</div>
                 </div>
             </td>
         </tr>

@@ -209,7 +209,7 @@
 
 
         <tr>
-            <td colspan="4" class="section-title">
+            <td colspan="5" class="section-title">
                 B. KETERANGAN TEMPAT TINGGAL
             </td>
         </tr>
@@ -217,6 +217,7 @@
         <tr>
             <td class="col-label">12 Alamat</td>
             <td class="col-sep">:</td>
+            <td class="col-val"></td>
             <td class="col-val"></td>
 
             <!-- FOTO & TTD -->
@@ -243,61 +244,68 @@
         <tr>
             <td class="col-label"></td>
             <td class="col-sep">:</td>
-            <td class="col-val">Jalan Prapag Kidul</td>
+            <td class="col-val">Jalan</td>
+            <td class="col-val">Prapag Kidul</td>
         </tr>
 
         <tr>
             <td class="col-label"></td>
             <td class="col-sep">:</td>
-            <td class="col-val">RT / RW 3 / 5</td>
+            <td class="col-val">RT / RW</td>
+            <td class="col-val">3 / 5</td>
         </tr>
 
         <tr>
             <td class="col-label"></td>
             <td class="col-sep">:</td>
-            <td class="col-val">Desa Prapag Kidul</td>
+            <td class="col-val">Desa</td>
+            <td class="col-val">Prapag Kidul</td>
         </tr>
 
         <tr>
             <td class="col-label"></td>
             <td class="col-sep">:</td>
-            <td class="col-val">Kecamatan Losari</td>
+            <td class="col-val">Kecamatan</td>
+            <td class="col-val">Losari</td>
         </tr>
 
         <tr>
             <td class="col-label"></td>
             <td class="col-sep">:</td>
-            <td class="col-val">Kabupaten Brebes</td>
+            <td class="col-val">Kabupaten</td>
+            <td class="col-val">Brebes</td>
         </tr>
 
         <tr>
             <td class="col-label"></td>
             <td class="col-sep">:</td>
-            <td class="col-val">Provinsi Jawa Tengah</td>
+            <td class="col-val">Provinsi</td>
+            <td class="col-val">Jawa Tengah</td>
         </tr>
 
         <tr>
             <td class="col-label"></td>
             <td class="col-sep">:</td>
-            <td class="col-val">Kode Pos 52255</td>
+            <td class="col-val">Kode Pos</td>
+            <td class="col-val">52255</td>
         </tr>
 
         <tr>
             <td class="col-label">Nomor Telepon / HP</td>
             <td class="col-sep">:</td>
-            <td class="col-val">0859121481224</td>
+            <td class="col-val" colspan="2">0859121481224</td>
         </tr>
 
         <tr>
             <td class="col-label">13 Tinggal bersama</td>
             <td class="col-sep">:</td>
-            <td class="col-val">Orang Tua</td>
+            <td class="col-val" colspan="2">Orang Tua</td>
         </tr>
 
         <tr>
             <td class="col-label">14 Jarak ke sekolah</td>
             <td class="col-sep">:</td>
-            <td class="col-val">7 km</td>
+            <td class="col-val" colspan="2">7 km</td>
         </tr>
 
 

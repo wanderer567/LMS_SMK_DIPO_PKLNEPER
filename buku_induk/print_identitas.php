@@ -354,6 +354,7 @@
             <td class="col-label">15 Golongan Darah</td>
             <td class="col-sep">:</td>
             <td class="col-val">0</td>
+            <td class="col-val"></td>
 
             <!-- FOTO & TTD -->
             <td rowspan="5" style="vertical-align:top; text-align:center; padding-top:10px;">
@@ -381,24 +382,28 @@
             <td class="col-label">16 Penyakit yang Pernah Diderita</td>
             <td class="col-sep">:</td>
             <td class="col-val">0</td>
+            <td class="col-val"></td>
         </tr>
 
         <tr class="row-fix">
             <td class="col-label">17 Kelainan Jasmani</td>
             <td class="col-sep">:</td>
             <td class="col-val">0</td>
+            <td class="col-val"></td>
         </tr>
 
         <tr class="row-fix">
             <td class="col-label">18 a. Tinggi Badan</td>
             <td class="col-sep">:</td>
             <td class="col-val">48 cm</td>
+            <td class="col-val"></td>
         </tr>
 
         <tr class="row-fix">
             <td class="col-label">&nbsp;&nbsp;&nbsp;&nbsp;b. Berat Badan</td>
             <td class="col-sep">:</td>
             <td class="col-val">156 kg</td>
+            <td class="col-val"></td>
         </tr>
     </table>
     <div class="page-break"></div>
@@ -518,7 +523,7 @@
             <td class="col-label">22 Ayah Kandung</td>
             <td class="col-sep">:</td>
             <td class="col-val"></td>
-            <td></td>
+            <td class="col-val"></td>
         </tr>
 
         <tr>

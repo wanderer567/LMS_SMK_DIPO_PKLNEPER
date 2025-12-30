@@ -414,7 +414,7 @@
     </table>
     <div class="page-break"></div>
 
-    <table>
+    <table style="width:100%; border-collapse:collapse;">
         <tr>
             <td colspan="4" class="section-title">
                 D. KETERANGAN PENDIDIKAN
@@ -518,7 +518,7 @@
 
     </table>
 
-    <table>
+    <table style="width:100%; border-collapse:collapse;">
         <colgroup>
             <col style="width:40%;"> <!-- Label -->
             <col style="width:2%;"> <!-- Titik dua (dipersempit) -->

@@ -106,13 +106,6 @@
     <br>
     <!-- ================= HALAMAN 1 ================= -->
     <table style="width:100%; border-collapse:collapse;">
-    <colgroup>
-        <col style="width:45%">
-        <col style="width:5%">
-        <col style="width:35%">
-        <col style="width:15%">
-    </colgroup>
-
     <!-- A -->
     <tr>
         <td colspan="4" class="section-title">

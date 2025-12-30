@@ -463,7 +463,6 @@
 
     </table>
 
-    <div class="page-break"></div>
     <table>
         <tr>
             <td colspan="4" class="section-title">
@@ -675,7 +674,6 @@
 
     </table>
 
-    <div class="page-break"></div>
 
     <table>
         <tr>

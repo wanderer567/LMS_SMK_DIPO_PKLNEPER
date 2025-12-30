@@ -426,7 +426,6 @@
             <td class="col-label">19 Pendidikan Sebelumnya</td>
             <td class="col-sep">:</td>
             <td class="col-val"></td>
-            <td class="col-val"></td>
 
             <!-- FOTO & TTD -->
             <td rowspan="12" style="vertical-align:top; text-align:center; padding-top:10px;">

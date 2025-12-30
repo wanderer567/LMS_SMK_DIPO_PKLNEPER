@@ -298,6 +298,7 @@
 
 
         <!-- C -->
+        <!-- C -->
         <tr>
             <td colspan="4" class="section-title">
                 C. KETERANGAN KESEHATAN
@@ -309,25 +310,32 @@
             <td class="col-sep">:</td>
             <td class="col-val">0</td>
 
-            <!-- FOTO -->
-            <td rowspan="6" style="vertical-align:top; text-align:center;">
-                <div style="
-            border:1px solid #000;
-            width:120px;
-            height:160px;
-            display:flex;
-            align-items:center;
-            justify-content:center;
-            margin:0 auto 20px;
-            font-size:13px;
-        ">
-                    Pas Foto<br>3 x 4
-                </div>
-
-                <div style="margin-top:40px;">
-                    <div>Tanda Tangan</div>
-                    <div style="margin-top:30px;">(.....................)</div>
-                </div>
+            <!-- KOLOM FOTO (TIDAK MEMPENGARUHI KIRI) -->
+            <td rowspan="5" style="vertical-align:top; padding-left:15px;">
+                <table width="100%" cellpadding="0" cellspacing="0">
+                    <tr>
+                        <td align="center">
+                            <div style="
+                        border:1px solid #000;
+                        width:120px;
+                        height:160px;
+                        display:flex;
+                        align-items:center;
+                        justify-content:center;
+                        font-size:13px;
+                        margin-bottom:25px;
+                    ">
+                                Pas Foto<br>3 x 4
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td align="center">
+                            <div>Tanda Tangan</div>
+                            <div style="margin-top:35px;">(.....................)</div>
+                        </td>
+                    </tr>
+                </table>
             </td>
         </tr>
 
@@ -346,20 +354,15 @@
         <tr>
             <td class="col-label">18 a. Tinggi Badan</td>
             <td class="col-sep">:</td>
-            <td class="col-val">48</td>
+            <td class="col-val">48 cm</td>
         </tr>
 
         <tr>
-            <td class="col-label">18 b. Berat Badan</td>
+            <td class="col-label">&nbsp;&nbsp;&nbsp;b. Berat Badan</td>
             <td class="col-sep">:</td>
-            <td class="col-val">156</td>
+            <td class="col-val">156 kg</td>
         </tr>
 
-        <tr>
-            <td class="col-label"></td>
-            <td class="col-sep"></td>
-            <td class="col-val"></td>
-        </tr>
 
 
 

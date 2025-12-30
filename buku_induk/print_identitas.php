@@ -69,6 +69,7 @@
             border: none;
             padding: 2px;
         }
+
         td {
             border: none;
         }
@@ -106,105 +107,105 @@
     <br>
     <!-- ================= HALAMAN 1 ================= -->
     <table style="width:100%; border-collapse:collapse;">
-    <!-- A -->
-    <tr>
-        <td colspan="4" class="section-title">
-            A. KETERANGAN PESERTA DIDIK
-        </td>
-    </tr>
+        <!-- A -->
+        <tr>
+            <td colspan="4" class="section-title">
+                A. KETERANGAN PESERTA DIDIK
+            </td>
+        </tr>
 
-    <tr>
-        <td class="col-label">1 a. Nama Lengkap</td>
-        <td class="col-sep">:</td>
-        <td class="col-val">TRI NURASIH</td>
+        <tr>
+            <td class="col-label">1 a. Nama Lengkap</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">TRI NURASIH</td>
 
-        <!-- KOLOM FOTO & TTD -->
-        <td rowspan="12" style="vertical-align:top; text-align:center;">
-            <div style="
+            <!-- KOLOM FOTO & TTD -->
+            <td rowspan="12" style="vertical-align:top; text-align:center;">
+                <div style="
                 border:1px solid #000;
                 width:100%;
-                height:180px;
+                height:117px;
                 display:flex;
                 align-items:center;
                 justify-content:center;
                 margin-bottom:20px;
                 font-size:14px;
             ">
-                Pas Foto<br>3 x 4
-            </div>
+                    Pas Foto<br>3 x 4
+                </div>
 
-            <div style="margin-top:40px;">
-                <div>Tanda Tangan</div>
-                <div style="margin-top:30px;">(.....................)</div>
-            </div>
-        </td>
-    </tr>
+                <div style="margin-top:40px;">
+                    <div>Tanda Tangan</div>
+                    <div style="margin-top:30px;">(.....................)</div>
+                </div>
+            </td>
+        </tr>
 
-    <tr>
-        <td class="col-label">&nbsp;&nbsp;&nbsp;b. Nama Panggilan</td>
-        <td class="col-sep">:</td>
-        <td class="col-val">TRI</td>
-    </tr>
+        <tr>
+            <td class="col-label">&nbsp;&nbsp;&nbsp;b. Nama Panggilan</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">TRI</td>
+        </tr>
 
-    <tr>
-        <td class="col-label">2 Jenis Kelamin</td>
-        <td class="col-sep">:</td>
-        <td class="col-val">Perempuan</td>
-    </tr>
+        <tr>
+            <td class="col-label">2 Jenis Kelamin</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">Perempuan</td>
+        </tr>
 
-    <tr>
-        <td class="col-label">3 a. Tempat Lahir</td>
-        <td class="col-sep">:</td>
-        <td class="col-val">Brebes</td>
-    </tr>
+        <tr>
+            <td class="col-label">3 a. Tempat Lahir</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">Brebes</td>
+        </tr>
 
-    <tr>
-        <td class="col-label">&nbsp;&nbsp;&nbsp;b. Tanggal Lahir</td>
-        <td class="col-sep">:</td>
-        <td class="col-val">04 April 2007</td>
-    </tr>
+        <tr>
+            <td class="col-label">&nbsp;&nbsp;&nbsp;b. Tanggal Lahir</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">04 April 2007</td>
+        </tr>
 
-    <tr>
-        <td class="col-label">4 Agama</td>
-        <td class="col-sep">:</td>
-        <td class="col-val">Islam</td>
-    </tr>
+        <tr>
+            <td class="col-label">4 Agama</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">Islam</td>
+        </tr>
 
-    <tr>
-        <td class="col-label">5 Kewarganegaraan</td>
-        <td class="col-sep">:</td>
-        <td class="col-val">WNI</td>
-    </tr>
+        <tr>
+            <td class="col-label">5 Kewarganegaraan</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">WNI</td>
+        </tr>
 
-    <tr>
-        <td class="col-label">6 Anak ke</td>
-        <td class="col-sep">:</td>
-        <td class="col-val">1</td>
-    </tr>
+        <tr>
+            <td class="col-label">6 Anak ke</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">1</td>
+        </tr>
 
-    <tr>
-        <td class="col-label">7 Jumlah Saudara Kandung</td>
-        <td class="col-sep">:</td>
-        <td class="col-val">0</td>
-    </tr>
+        <tr>
+            <td class="col-label">7 Jumlah Saudara Kandung</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">0</td>
+        </tr>
 
-    <tr>
-        <td class="col-label">8 Jumlah Saudara Tiri</td>
-        <td class="col-sep">:</td>
-        <td class="col-val">0</td>
-    </tr>
+        <tr>
+            <td class="col-label">8 Jumlah Saudara Tiri</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">0</td>
+        </tr>
 
-    <tr>
-        <td class="col-label">9 Jumlah Saudara Angkat</td>
-        <td class="col-sep">:</td>
-        <td class="col-val">0</td>
-    </tr>
+        <tr>
+            <td class="col-label">9 Jumlah Saudara Angkat</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">0</td>
+        </tr>
 
-    <tr>
-        <td class="col-label">10 Anak Yatim/Yatim Piatu</td>
-        <td class="col-sep">:</td>
-        <td class="col-val">0</td>
-    </tr>
+        <tr>
+            <td class="col-label">10 Anak Yatim/Yatim Piatu</td>
+            <td class="col-sep">:</td>
+            <td class="col-val">0</td>
+        </tr>
 
 
         <!-- B -->
@@ -218,65 +219,79 @@
             <td class="col-label">12 Alamat</td>
             <td class="col-sep">:</td>
             <td class="col-val">Jalan</td>
-            <td class="col-unit">: Prapag Kidul</td>
+
+            <!-- FOTO -->
+            <td rowspan="9" style="vertical-align:top; text-align:center;">
+                <div style="
+            border:1px solid #000;
+            width:120px;
+            height:160px;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            margin:0 auto 20px;
+            font-size:13px;
+        ">
+                    Pas Foto<br>3 x 4
+                </div>
+            </td>
         </tr>
+
         <tr>
             <td class="col-label"></td>
             <td class="col-sep"></td>
-            <td class="col-val">RT / RW</td>
-            <td class="col-unit">: 3 / 5</td>
+            <td class="col-val">RT / RW : 3 / 5</td>
         </tr>
+
         <tr>
             <td class="col-label"></td>
             <td class="col-sep"></td>
-            <td class="col-val">Desa</td>
-            <td class="col-unit">: Prapag Kidul</td>
+            <td class="col-val">Desa : Prapag Kidul</td>
         </tr>
+
         <tr>
             <td class="col-label"></td>
             <td class="col-sep"></td>
-            <td class="col-val">Kecamatan</td>
-            <td class="col-unit">: Kec. Losari</td>
+            <td class="col-val">Kecamatan : Kec. Losari</td>
         </tr>
+
         <tr>
             <td class="col-label"></td>
             <td class="col-sep"></td>
-            <td class="col-val">Kabupaten</td>
-            <td class="col-unit">: Kab. Brebes</td>
+            <td class="col-val">Kabupaten : Kab. Brebes</td>
         </tr>
+
         <tr>
             <td class="col-label"></td>
             <td class="col-sep"></td>
-            <td class="col-val">Provinsi</td>
-            <td class="col-unit">: Jawa Tengah</td>
+            <td class="col-val">Provinsi : Jawa Tengah</td>
         </tr>
+
         <tr>
             <td class="col-label"></td>
             <td class="col-sep"></td>
-            <td class="col-val">Kode Pos</td>
-            <td class="col-unit">: 52255</td>
+            <td class="col-val">Kode Pos : 52255</td>
         </tr>
 
         <tr>
             <td class="col-label">Nomor Telepon / HP</td>
             <td class="col-sep">:</td>
             <td class="col-val">0859121481224</td>
-            <td></td>
         </tr>
 
         <tr>
             <td class="col-label">13 Tinggal bersama</td>
             <td class="col-sep">:</td>
             <td class="col-val">Orang Tua</td>
-            <td></td>
         </tr>
 
         <tr>
             <td class="col-label">14 Jarak ke sekolah</td>
             <td class="col-sep">:</td>
-            <td class="col-val">7</td>
-            <td class="col-unit">km</td>
+            <td class="col-val">7 km</td>
+            <td></td>
         </tr>
+
 
         <!-- C -->
         <tr>
@@ -738,7 +753,7 @@
             <td class="col-label">&nbsp;&nbsp;&nbsp; b. Nama Perusahaan</td>
             <td class="col-sep">:</td>
             <td class="col-val">0</td>
-            
+
             <td class="col-unit"></td>
         </tr>
 

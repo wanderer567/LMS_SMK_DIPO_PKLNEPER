@@ -50,14 +50,18 @@
             text-align: center;
             font-weight: bold;
             padding: 0 8px;
+            border: none;
         }
 
         .col-val {
             width: 44%;
+            border: none;
+
         }
 
         .col-unit {
             width: 15%;
+            border: none;
         }
 
         /* ===== UTILITAS ===== */

@@ -128,7 +128,6 @@
         <tr>
             <td class="col-label">1 a. Nama Lengkap</td>
             <td class="col-sep">:</td>
-            <td class="col-sep"></td>
             <td class="col-val">TRI NURASIH</td>
             <td class="col-val"></td>
 
@@ -156,7 +155,6 @@
 
         <tr>
             <td class="col-label">&nbsp;&nbsp;&nbsp;b. Nama Panggilan</td>
-            <td class="col-sep"></td>
             <td class="col-sep">:</td>
             <td class="col-val">TRI</td>
 

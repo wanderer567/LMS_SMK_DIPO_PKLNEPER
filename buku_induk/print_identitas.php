@@ -244,51 +244,52 @@
         <tr>
             <td class="col-label"></td>
             <td class="col-sep">:</td>
-            <td class="col-val">Jalan</td>
+            <td class="col-val" style="width:40px;">Jalan</td>
             <td class="col-val">Prapag Kidul</td>
         </tr>
 
         <tr>
             <td class="col-label"></td>
             <td class="col-sep">:</td>
-            <td class="col-val">RT / RW</td>
+            <td class="col-val" style="width:40px;">RT / RW</td>
             <td class="col-val">3 / 5</td>
         </tr>
 
         <tr>
             <td class="col-label"></td>
             <td class="col-sep">:</td>
-            <td class="col-val">Desa</td>
+            <td class="col-val" style="width:40px;">Desa</td>
             <td class="col-val">Prapag Kidul</td>
         </tr>
 
         <tr>
             <td class="col-label"></td>
             <td class="col-sep">:</td>
-            <td class="col-val">Kecamatan</td>
+            <td class="col-val" style="width:40px;">Kecamatan</td>
             <td class="col-val">Losari</td>
         </tr>
 
         <tr>
             <td class="col-label"></td>
             <td class="col-sep">:</td>
-            <td class="col-val">Kabupaten</td>
+            <td class="col-val" style="width:40px;">Kabupaten</td>
             <td class="col-val">Brebes</td>
         </tr>
 
         <tr>
             <td class="col-label"></td>
             <td class="col-sep">:</td>
-            <td class="col-val">Provinsi</td>
+            <td class="col-val" style="width:40px;">Provinsi</td>
             <td class="col-val">Jawa Tengah</td>
         </tr>
 
         <tr>
             <td class="col-label"></td>
             <td class="col-sep">:</td>
-            <td class="col-val">Kode Pos</td>
+            <td class="col-val" style="width:40px;">Kode Pos</td>
             <td class="col-val">52255</td>
         </tr>
+
 
         <tr>
             <td class="col-label">Nomor Telepon / HP</td>

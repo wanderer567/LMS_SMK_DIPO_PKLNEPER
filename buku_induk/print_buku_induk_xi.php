@@ -157,6 +157,7 @@ $angkatan = $r['angkatan'];
    1. AMBIL MAPEL + KODE JDWL
 ====================================================== */
         $kelas_xi = $r['angkatan'] + 1; // tahun ajaran kelas XI = angkatan + 1 (mis. 2023 → 2024)
+        
         $mapel_query = mysql_query("
     SELECT DISTINCT
         jp.kodejdwl,
@@ -176,6 +177,8 @@ $angkatan = $r['angkatan'];
         kmp.nama_kelompok_mata_pelajaran ASC,
         mp.urutan ASC
 ");
+
+var_dump($mapel_data,$kelas_xi);
 
         /* ======================================================
    2. KELOMPOKKAN MAPEL

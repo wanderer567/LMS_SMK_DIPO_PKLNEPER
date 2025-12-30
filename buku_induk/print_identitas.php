@@ -41,6 +41,7 @@
         /* ===== STRUKTUR KOLOM ===== */
         .col-label {
             width: 40%;
+            border: none;
         }
 
         /* kolom titik dua dipersempit */

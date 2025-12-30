@@ -359,8 +359,7 @@
 
 
 
-
-        <!-- D -->
+        <div class="page-break"></div>
         <tr>
             <td colspan="4" class="section-title">
                 D. KETERANGAN PENDIDIKAN

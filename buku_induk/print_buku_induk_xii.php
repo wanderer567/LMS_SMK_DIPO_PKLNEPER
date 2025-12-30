@@ -232,7 +232,9 @@ $angkatan = $r['angkatan'];
       AND jp.id_tahun_akademik IN ('" . $kelas_xi . "1', '" . $kelas_xi . "2')
 ") or die(mysql_error());
 
-        $nilai = array();
+
+$nilai = array();
+var_dump($nilai_query,$nilai);
 
         while ($n = mysql_fetch_array($nilai_query)) {
             var_dump($n);

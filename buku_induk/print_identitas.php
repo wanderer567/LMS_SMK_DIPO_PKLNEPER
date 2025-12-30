@@ -64,6 +64,11 @@
             border: none;
         }
 
+        .col-alamat {
+            width: 20%;
+            border: none;
+        }
+
         /* ===== UTILITAS ===== */
         .no-border td {
             border: none;
@@ -244,50 +249,50 @@
         <tr>
             <td class="col-label"></td>
             <td class="col-sep">:</td>
-            <td class="col-val" style="width:40px;">Jalan</td>
-            <td class="col-val">Prapag Kidul</td>
+            <td class="col-alamat" style="width:40px;">Jalan</td>
+            <td class="col-alamat">Prapag Kidul</td>
         </tr>
 
         <tr>
             <td class="col-label"></td>
             <td class="col-sep">:</td>
-            <td class="col-val" style="width:40px;">RT / RW</td>
-            <td class="col-val">3 / 5</td>
+            <td class="col-alamat" style="width:40px;">RT / RW</td>
+            <td class="col-alamat">3 / 5</td>
         </tr>
 
         <tr>
             <td class="col-label"></td>
             <td class="col-sep">:</td>
-            <td class="col-val" style="width:40px;">Desa</td>
-            <td class="col-val">Prapag Kidul</td>
+            <td class="col-alamat" style="width:40px;">Desa</td>
+            <td class="col-alamat">Prapag Kidul</td>
         </tr>
 
         <tr>
             <td class="col-label"></td>
             <td class="col-sep">:</td>
-            <td class="col-val" style="width:40px;">Kecamatan</td>
-            <td class="col-val">Losari</td>
+            <td class="col-alamat" style="width:40px;">Kecamatan</td>
+            <td class="col-alamat">Losari</td>
         </tr>
 
         <tr>
             <td class="col-label"></td>
             <td class="col-sep">:</td>
-            <td class="col-val" style="width:40px;">Kabupaten</td>
-            <td class="col-val">Brebes</td>
+            <td class="col-alamat" style="width:40px;">Kabupaten</td>
+            <td class="col-alamat">Brebes</td>
         </tr>
 
         <tr>
             <td class="col-label"></td>
             <td class="col-sep">:</td>
-            <td class="col-val" style="width:40px;">Provinsi</td>
-            <td class="col-val">Jawa Tengah</td>
+            <td class="col-alamat" style="width:40px;">Provinsi</td>
+            <td class="col-alamat">Jawa Tengah</td>
         </tr>
 
         <tr>
             <td class="col-label"></td>
             <td class="col-sep">:</td>
-            <td class="col-val" style="width:40px;">Kode Pos</td>
-            <td class="col-val">52255</td>
+            <td class="col-alamat" style="width:40px;">Kode Pos</td>
+            <td class="col-alamat">52255</td>
         </tr>
 
 

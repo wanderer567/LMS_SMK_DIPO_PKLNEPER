@@ -219,6 +219,19 @@
             </td>
         </tr>
 
+        <colgroup>
+            <!-- Label -->
+            <col style="width:130px;">
+            <!-- Titik dua -->
+            <col style="width:15px;">
+            <!-- Sub alamat (Jalan, RT/RW, dll) -->
+            <col style="width:40px;">
+            <!-- Nilai -->
+            <col>
+            <!-- Foto & TTD -->
+            <col style="width:160px;">
+        </colgroup>
+
         <tr>
             <td class="col-label">12 Alamat</td>
             <td class="col-sep">:</td>

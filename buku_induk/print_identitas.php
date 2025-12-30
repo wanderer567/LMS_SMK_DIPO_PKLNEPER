@@ -113,6 +113,12 @@
     <!-- ================= HALAMAN 1 ================= -->
     <table style="width:100%; border-collapse:collapse;">
         <!-- A -->
+        <colgroup>
+            <col style="width:40%;"> <!-- Label -->
+            <col style="width:2%;"> <!-- Titik dua (dipersempit) -->
+            <col style="width:23%;"> <!-- Sub label / value -->
+            <col style="width:35%;"> <!-- Value panjang -->
+        </colgroup>
         <tr>
             <td colspan="4" class="section-title">
                 A. KETERANGAN PESERTA DIDIK

@@ -355,11 +355,10 @@
             <td class="col-sep">:</td>
             <td class="col-val">156 kg</td>
         </tr>
+    </table>
+    <div class="page-break"></div>
 
-
-
-
-        <div class="page-break"></div>
+    <table>
         <tr>
             <td colspan="4" class="section-title">
                 D. KETERANGAN PENDIDIKAN

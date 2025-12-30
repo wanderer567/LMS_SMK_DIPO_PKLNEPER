@@ -419,6 +419,7 @@
             <td class="col-label">19 Pendidikan Sebelumnya</td>
             <td class="col-sep">:</td>
             <td class="col-val"></td>
+            <td class="col-val"></td>
 
             <!-- FOTO & TTD -->
             <td rowspan="12" style="vertical-align:top; text-align:center; padding-top:10px;">
@@ -523,6 +524,7 @@
             <td class="col-label">22 Ayah Kandung</td>
             <td class="col-sep">:</td>
             <td class="col-val"></td>
+            <td class="col-val"></td>
         </tr>
 
         <tr>
@@ -614,13 +616,11 @@
             <td class="col-label">&nbsp;&nbsp;&nbsp; h. Nomor Telepon / HP</td>
             <td class="col-sep">:</td>
             <td class="col-val">0</td>
-            <td></td>
         </tr>
         <tr>
             <td class="col-label">&nbsp;&nbsp;&nbsp; i. Keadaan</td>
             <td class="col-sep">:</td>
             <td class="col-val">0</td>
-            <td></td>
         </tr>
 
         <!-- ================= IBU ================= -->
@@ -628,44 +628,38 @@
             <td class="col-label">23 Ibu Kandung</td>
             <td class="col-sep">:</td>
             <td class="col-val"></td>
-            <td></td>
+            <td class="col-val"></td>
         </tr>
 
         <tr>
             <td class="col-label">&nbsp;&nbsp;&nbsp; a. Nama</td>
             <td class="col-sep">:</td>
             <td class="col-val">Farikah</td>
-            <td></td>
         </tr>
         <tr>
             <td class="col-label">&nbsp;&nbsp;&nbsp; b. Agama</td>
             <td class="col-sep">:</td>
             <td class="col-val">Islam</td>
-            <td></td>
         </tr>
         <tr>
             <td class="col-label">&nbsp;&nbsp;&nbsp; c. Kewarganegaraan</td>
             <td class="col-sep">:</td>
             <td class="col-val">WNI</td>
-            <td></td>
         </tr>
         <tr>
             <td class="col-label">&nbsp;&nbsp;&nbsp; d. Pendidikan Terakhir</td>
             <td class="col-sep">:</td>
             <td class="col-val">SD / sederajat</td>
-            <td></td>
         </tr>
         <tr>
             <td class="col-label">&nbsp;&nbsp;&nbsp; e. Pekerjaan</td>
             <td class="col-sep">:</td>
             <td class="col-val">Tidak bekerja</td>
-            <td></td>
         </tr>
         <tr>
             <td class="col-label">&nbsp;&nbsp;&nbsp; f. Penghasilan per bulan</td>
             <td class="col-sep">:</td>
             <td class="col-val">Tidak Berpenghasilan</td>
-            <td></td>
         </tr>
 
         <tr>

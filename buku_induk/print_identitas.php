@@ -69,6 +69,9 @@
             border: none;
             padding: 2px;
         }
+        td {
+            border: none;
+        }
 
         .section-title {
             font-weight: bold;

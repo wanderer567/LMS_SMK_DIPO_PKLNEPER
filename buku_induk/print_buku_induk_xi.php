@@ -183,10 +183,9 @@ $angkatan = $r['angkatan'];
 ");
 
 
-        var_dump($mapel_data, $kelas_xi);
 
-        /* ======================================================
-   2. KELOMPOKKAN MAPEL
+/* ======================================================
+2. KELOMPOKKAN MAPEL
 ====================================================== */
         $mapel_data = array(
             'umum' => array(
@@ -195,9 +194,10 @@ $angkatan = $r['angkatan'];
             ),
             'kejuruan' => array()
         );
-
+        
         while ($mapel = mysql_fetch_array($mapel_query)) {
-
+            var_dump($mapel, $kelas_xi);
+            
             $nama_kelompok = strtolower($mapel['nama_kelompok_mata_pelajaran']);
             $nama_mapel    = strtolower($mapel['namamatapelajaran']);
 

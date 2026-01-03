@@ -11,7 +11,7 @@ $r = mysql_fetch_array($siswa);
 var_dump($r['kode_kelas']);
 
 // Ambil data angkatan dari siswa (asumsi angkatan tersimpan di field angkatan)
-$angkatan = $r['angkatan'];
+$angkatan = $kelas_x;
 
 // Query untuk mengambil mata pelajaran berdasarkan tahun akademik (angkatan + semester)
 
@@ -121,7 +121,7 @@ $angkatan = $r['angkatan'];
             <td>Konsentrasi</td>
             <td>: <?= $r['bidang_keahlian']; ?></td>
             <td>Tahun Ajaran</td>
-            <td>: <?= $r['angkatan'] . ' / ' . ($r['angkatan'] + 1); ?></td>
+            <td>: <?= $kelas_x . ' / ' . ($kelas_x + 1); ?></td>
         </tr>
     </table>
 
@@ -228,7 +228,7 @@ $kelas_x = $r['angkatan'];
     LEFT JOIN rb_jadwal_pelajaran jp 
         ON a.kodejdwl = jp.kodejdwl
     WHERE a.nisn = '" . $r['nisn'] . "'
-      AND jp.id_tahun_akademik IN ('" . $r['angkatan'] . "1', '" . $r['angkatan'] . "2')
+      AND jp.id_tahun_akademik IN ('" . $kelas_x . "1', '" . $kelas_x . "2')
 ") or die(mysql_error());
 
 
@@ -257,8 +257,8 @@ $kelas_x = $r['angkatan'];
    4. CETAK TABEL
 ====================================================== */
         $no = 1;
-        $ganjil = $r['angkatan'] . '1';
-        $genap  = $r['angkatan'] . '2';
+        $ganjil = $kelas_x . '1';
+        $genap  = $kelas_x . '2';
 
 
 
@@ -374,14 +374,14 @@ $kelas_x = $r['angkatan'];
                         $nilai_eksul_q = mysql_query("
     SELECT * 
     FROM rb_nilai_extrakulikuler 
-    WHERE id_tahun_akademik IN ('" . $r['angkatan'] . "1', '" . $r['angkatan'] . "2') 
+    WHERE id_tahun_akademik IN ('" . $kelas_x . "1', '" . $kelas_x . "2') 
       AND nisn = '$r[nisn]'
 ") or die(mysql_error());
 
                         $nilai_eksul = array();
                         while ($row = mysql_fetch_array($nilai_eksul_q)) {
                             // Kelompokkan berdasarkan ganjil/genap
-                            $semester = ($row['id_tahun_akademik'] == $r['angkatan'] . '1') ? 'ganjil' : 'genap';
+                            $semester = ($row['id_tahun_akademik'] == $kelas_x . '1') ? 'ganjil' : 'genap';
                             $nilai_eksul[$semester][] = $row;
                         }
                         ?>
@@ -429,7 +429,7 @@ $kelas_x = $r['angkatan'];
                                 kode_kehadiran,
                                 COUNT(*) AS jml
                             FROM rb_absensi_siswa 
-                            WHERE id_tahun_akademik IN ('" . $r['angkatan'] . "1', '" . $r['angkatan'] . "2') 
+                            WHERE id_tahun_akademik IN ('" . $kelas_x . "1', '" . $kelas_x . "2') 
                               AND nisn = '$r[nisn]'
                             GROUP BY id_tahun_akademik, kode_kehadiran
                         ") or die(mysql_error());
@@ -443,7 +443,7 @@ $kelas_x = $r['angkatan'];
 
                         // Loop hasil query
                         while ($row = mysql_fetch_assoc($absensi_q)) {
-                            $semester = ($row['id_tahun_akademik'] == $r['angkatan'] . '1') ? 'ganjil' : 'genap';
+                            $semester = ($row['id_tahun_akademik'] == $kelas_x . '1') ? 'ganjil' : 'genap';
                             if (isset($absensi[$row['kode_kehadiran']])) {
                                 $absensi[$row['kode_kehadiran']][$semester] = $row['jml'];
                             }

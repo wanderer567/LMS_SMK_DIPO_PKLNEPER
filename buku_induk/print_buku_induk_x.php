@@ -233,8 +233,7 @@ $angkatan = $r['angkatan'];
         $nilai = array();
 
         while ($n = mysql_fetch_array($nilai_query)) {
-            var_dump($n['kodejdwl'], $n['id_tahun_akademik']);
-            // var_dump($nilai[$n['kodejdwl']][$n['id_tahun_akademik']]);
+            // var_dump($n['kodejdwl'], $n['id_tahun_akademik']);
             $nilai[$n['kodejdwl']][$n['id_tahun_akademik']] = array(
                 'nilai_akhir' => $n['nilai_akhir'],
                 'kktp'        => $n['kktp'],
@@ -246,6 +245,7 @@ $angkatan = $r['angkatan'];
                 'desk_max'    => $n['deskripsi_tertinggi'],
                 'desk_min'    => $n['deskripsi_terendah']
             );
+            var_dump($nilai[$n['kodejdwl']][$n['id_tahun_akademik']]);
         }
 
         /* ======================================================

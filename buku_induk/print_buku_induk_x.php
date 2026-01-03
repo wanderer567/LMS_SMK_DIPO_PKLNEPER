@@ -154,7 +154,7 @@ $angkatan = $r['angkatan'];
 
         <?php
 
-
+$kelas_x = $r['angkatan'];
         $mapel_query = mysql_query("
     SELECT DISTINCT
         jp.kodejdwl,
@@ -170,12 +170,13 @@ $angkatan = $r['angkatan'];
         ON jp.kode_pelajaran = mp.kode_pelajaran
     LEFT JOIN rb_kelompok_mata_pelajaran kmp
         ON mp.id_kelompok_mata_pelajaran = kmp.id_kelompok_mata_pelajaran
-    WHERE jp.kode_kelas = '" . $r['kode_kelas'] . "'
-      AND jp.id_tahun_akademik IN ('" . $r['angkatan'] . "1', '" . $r['angkatan'] . "2')
+    WHERE np.nisn = '" . $r['nisn'] . "'
+      AND jp.id_tahun_akademik IN ('" . $kelas_x . "1', '" . $kelas_x . "2')
     ORDER BY
         kmp.nama_kelompok_mata_pelajaran ASC,
         mp.urutan ASC
-");
+") or die(mysql_error());
+
 
 
         /* ======================================================

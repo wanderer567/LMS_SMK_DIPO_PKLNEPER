@@ -228,16 +228,11 @@ $angkatan = $r['angkatan'];
     WHERE a.nisn = '" . $r['nisn'] . "'
       AND jp.id_tahun_akademik IN ('" . $r['angkatan'] . "1', '" . $r['angkatan'] . "2')
 ") or die(mysql_error());
-
         $nilai = array();
 
-        while ($n = mysql_fetch_array($nilai_query)) {
+        while ($n = mysql_fetch_assoc($nilai_query)) {
             $kodejdwl = $n['kodejdwl'];
             $ta       = $n['id_tahun_akademik'];
-
-            if (!isset($nilai[$kodejdwl])) {
-                $nilai[$kodejdwl] = array();
-            }
 
             $nilai[$kodejdwl][$ta] = array(
                 'nilai_akhir' => $n['nilai_akhir'],
@@ -252,13 +247,20 @@ $angkatan = $r['angkatan'];
             );
         }
 
-
         /* ======================================================
    4. CETAK TABEL
 ====================================================== */
-        $no = 1;
         $ganjil = $r['angkatan'] . '1';
         $genap  = $r['angkatan'] . '2';
+        $no = 1;
+
+        function getNilai($nilai, $kodejdwl, $semester)
+        {
+            return isset($nilai[$kodejdwl][$semester])
+                ? $nilai[$kodejdwl][$semester]
+                : null;
+        }
+
 
 
         /* ================= UMUM ================= */
@@ -270,36 +272,33 @@ $angkatan = $r['angkatan'];
 
             foreach (array_merge($mapel_data['umum']['utama'], $mapel_data['umum']['mulok']) as $mapel) {
 
-                $kodejdwl = $mapel['kodejdwl'];
-
-                $nilai_ganjil = isset($nilai[$kodejdwl][$ganjil]['nilai_akhir'])
-                    ? $nilai[$kodejdwl][$ganjil]['nilai_akhir'] : '-';
-
-                $nilai_genap = isset($nilai[$kodejdwl][$genap]['nilai_akhir'])
-                    ? $nilai[$kodejdwl][$genap]['nilai_akhir'] : '-';
+                $kodejdwl    = $mapel['kodejdwl'];
+                $nilaiGanjil = getNilai($nilai, $kodejdwl, $ganjil);
+                $nilaiGenap  = getNilai($nilai, $kodejdwl, $genap);
 
                 echo "
         <tr>
             <td class='center'>{$no}</td>
             <td>{$mapel['namamatapelajaran']}</td>
 
-            <td class='center'>{$nilai[$kodejdwl][$ganjil]['kktp']}</td>
-            <td class='center'>{$nilai_ganjil}</td>
-           <td colspan='6' style='padding:0;'>
-                <div style='text-align:justify; border-bottom:1px solid #000; overflow:hidden; white-space:normal; word-break:break-word;'>{$nilai[$kodejdwl][$ganjil]['desk_max']}</div>
-                <div style='text-align:justify; overflow:hidden; white-space:normal; word-break:break-word;'>{$nilai[$kodejdwl][$ganjil]['desk_min']}</div>
+            <td class='center'>" . ($nilaiGanjil ? $nilaiGanjil['kktp'] : '-') . "</td>
+            <td class='center'>" . ($nilaiGanjil ? $nilaiGanjil['nilai_akhir'] : '-') . "</td>
+            <td colspan='6'>
+                <div style='border-bottom:1px solid #000;'>" . ($nilaiGanjil ? $nilaiGanjil['desk_max'] : '-') . "</div>
+                <div>" . ($nilaiGanjil ? $nilaiGanjil['desk_min'] : '-') . "</div>
             </td>
 
-            <td class='center'>{$nilai[$kodejdwl][$genap]['kktp']}</td>
-            <td class='center'>{$nilai_genap}</td>
-                     <td colspan='6' style='padding:0;'>
-    <div style='text-align:justify; border-bottom:1px solid #000; overflow:hidden; white-space:normal; word-break:break-word;'>{$nilai[$kodejdwl][$genap]['desk_max']}</div>
-    <div style='text-align:justify; overflow:hidden; white-space:normal; word-break:break-word;'>{$nilai[$kodejdwl][$genap]['desk_min']}</div>
-</td>
+            <td class='center'>" . ($nilaiGenap ? $nilaiGenap['kktp'] : '-') . "</td>
+            <td class='center'>" . ($nilaiGenap ? $nilaiGenap['nilai_akhir'] : '-') . "</td>
+            <td colspan='6'>
+                <div style='border-bottom:1px solid #000;'>" . ($nilaiGenap ? $nilaiGenap['desk_max'] : '-') . "</div>
+                <div>" . ($nilaiGenap ? $nilaiGenap['desk_min'] : '-') . "</div>
+            </td>
         </tr>";
                 $no++;
             }
         }
+
 
         /* ================= KEJURUAN ================= */
         if (!empty($mapel_data['kejuruan'])) {
@@ -310,37 +309,33 @@ $angkatan = $r['angkatan'];
 
             foreach ($mapel_data['kejuruan'] as $mapel) {
 
-                $kodejdwl = $mapel['kodejdwl'];
-
-                $nilai_ganjil = isset($nilai[$kodejdwl][$ganjil]['nilai_akhir'])
-                    ? $nilai[$kodejdwl][$ganjil]['nilai_akhir'] : '-';
-
-                $nilai_genap = isset($nilai[$kodejdwl][$genap]['nilai_akhir'])
-                    ? $nilai[$kodejdwl][$genap]['nilai_akhir'] : '-';
+                $kodejdwl    = $mapel['kodejdwl'];
+                $nilaiGanjil = getNilai($nilai, $kodejdwl, $ganjil);
+                $nilaiGenap  = getNilai($nilai, $kodejdwl, $genap);
 
                 echo "
         <tr>
             <td class='center'>{$no}</td>
             <td>{$mapel['namamatapelajaran']}</td>
 
-            <td class='center'>{$nilai[$kodejdwl][$ganjil]['kktp']}</td>
-            <td class='center'>{$nilai_ganjil}</td>
+            <td class='center'>" . ($nilaiGanjil ? $nilaiGanjil['kktp'] : '-') . "</td>
+            <td class='center'>" . ($nilaiGanjil ? $nilaiGanjil['nilai_akhir'] : '-') . "</td>
+            <td colspan='6'>
+                <div style='border-bottom:1px solid #000;'>" . ($nilaiGanjil ? $nilaiGanjil['desk_max'] : '-') . "</div>
+                <div>" . ($nilaiGanjil ? $nilaiGanjil['desk_min'] : '-') . "</div>
+            </td>
 
-                     <td colspan='6' style='padding:0;'>
-    <div style='text-align:justify; border-bottom:1px solid #000; overflow:hidden; white-space:normal; word-break:break-word;'>{$nilai[$kodejdwl][$ganjil]['desk_max']}</div>
-    <div style='text-align:justify; overflow:hidden; white-space:normal; word-break:break-word;'>{$nilai[$kodejdwl][$ganjil]['desk_min']}</div>
-</td>
-
-            <td class='center'>{$nilai[$kodejdwl][$genap]['kktp']}</td>
-            <td class='center'>{$nilai_genap}</td>
-            <td colspan='6' style='padding:0;'>
-            <div style='text-align:justify; border-bottom:1px solid #000; overflow:hidden; white-space:normal; word-break:break-word;'>{$nilai[$kodejdwl][$genap]['desk_max']}</div>
-            <div style='text-align:justify; overflow:hidden; white-space:normal; word-break:break-word;'>{$nilai[$kodejdwl][$genap]['desk_min']}</div>
+            <td class='center'>" . ($nilaiGenap ? $nilaiGenap['kktp'] : '-') . "</td>
+            <td class='center'>" . ($nilaiGenap ? $nilaiGenap['nilai_akhir'] : '-') . "</td>
+            <td colspan='6'>
+                <div style='border-bottom:1px solid #000;'>" . ($nilaiGenap ? $nilaiGenap['desk_max'] : '-') . "</div>
+                <div>" . ($nilaiGenap ? $nilaiGenap['desk_min'] : '-') . "</div>
             </td>
         </tr>";
                 $no++;
             }
         }
+
         ?>
 
 

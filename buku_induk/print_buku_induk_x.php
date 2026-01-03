@@ -157,6 +157,7 @@ $angkatan = $r['angkatan'];
 
         $mapel_query = mysql_query("
     SELECT DISTINCT
+        jp.kodejdwl,
         mp.kode_pelajaran,
         mp.namamatapelajaran,
         mp.id_kelompok_mata_pelajaran,

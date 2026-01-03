@@ -289,27 +289,27 @@ $angkatan = $r['angkatan'];
     <td class='center'>{$no}</td>
     <td>{$mapel['namamatapelajaran']}</td>
 
-    <td class='center'>" . ($nilai_ganjil['kktp'] ?? '-') . "</td>
-    <td class='center'>" . ($nilai_ganjil['nilai_akhir'] ?? '-') . "</td>
+    <td class='center'>" . ($nilai_ganjil['kktp'] ? $nilai_ganjil['kktp'] : '-') . "</td>
+    <td class='center'>" . ($nilai_ganjil['nilai_akhir'] ? $nilai_ganjil['nilai_akhir'] : '-') . "</td> 
 
     <td colspan='6' style='padding:0;'>
         <div style='text-align:justify; border-bottom:1px solid #000;'>
-            " . ($nilai_ganjil['desk_max'] ?? '-') . "
+            " . ($nilai_ganjil['desk_max'] ? $nilai_ganjil['desk_max'] : '-') . "
         </div>
         <div style='text-align:justify;'>
-            " . ($nilai_ganjil['desk_min'] ?? '-') . "
+            " . ($nilai_ganjil['desk_min'] ? $nilai_ganjil['desk_min'] : '-') . "
         </div>
     </td>
 
-    <td class='center'>" . ($nilai_genap['kktp'] ?? '-') . "</td>
-    <td class='center'>" . ($nilai_genap['nilai_akhir'] ?? '-') . "</td>
+    <td class='center'>" . ($nilai_genap['kktp'] ? $nilai_genap['kktp'] : '-') . "</td>
+    <td class='center'>" . ($nilai_genap['nilai_akhir'] ? $nilai_genap['nilai_akhir'] : '-') . "</td>
 
     <td colspan='6' style='padding:0;'>
         <div style='text-align:justify; border-bottom:1px solid #000;'>
-            " . ($nilai_genap['desk_max'] ?? '-') . "
+            " . ($nilai_genap['desk_max'] ? $nilai_genap['desk_max'] : '-') . "
         </div>
         <div style='text-align:justify;'>
-            " . ($nilai_genap['desk_min'] ?? '-') . "
+            " . ($nilai_genap['desk_min'] ? $nilai_genap['desk_min'] : '-') . "
         </div>
     </td>
 </tr>";

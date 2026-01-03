@@ -153,34 +153,29 @@ $angkatan = $r['angkatan'];
         </tr>
 
         <?php
-        /* ======================================================
-   1. AMBIL MAPEL + KODE JDWL
-====================================================== */
-        $kelas_x = $r['angkatan']; // tahun ajaran kelas XI = angkatan + 1 (mis. 2023 → 2024)
+
 
         $mapel_query = mysql_query("
     SELECT DISTINCT
-        jp.kodejdwl,
         mp.kode_pelajaran,
         mp.namamatapelajaran,
         mp.id_kelompok_mata_pelajaran,
         mp.urutan,
         kmp.nama_kelompok_mata_pelajaran
     FROM rb_nilai_pengetahuan np
-    LEFT JOIN rb_jadwal_pelajaran jp 
+    INNER JOIN rb_jadwal_pelajaran jp
         ON np.kodejdwl = jp.kodejdwl
-    LEFT JOIN rb_jadwal_pelajaran jp2
-        ON jp2.kode_kelas = jp.kode_kelas
-    LEFT JOIN rb_mata_pelajaran mp 
-        ON jp2.kode_pelajaran = mp.kode_pelajaran
-    LEFT JOIN rb_kelompok_mata_pelajaran kmp 
+    INNER JOIN rb_mata_pelajaran mp
+        ON jp.kode_pelajaran = mp.kode_pelajaran
+    LEFT JOIN rb_kelompok_mata_pelajaran kmp
         ON mp.id_kelompok_mata_pelajaran = kmp.id_kelompok_mata_pelajaran
-    WHERE np.nisn = '" . $r['nisn'] . "'
-      AND jp2.id_tahun_akademik IN ('" . $kelas_x . "1', '" . $kelas_x . "2')
-    ORDER BY 
+    WHERE jp.kode_kelas = '" . $r['kode_kelas'] . "'
+      AND jp.id_tahun_akademik IN ('" . $r['angkatan'] . "1', '" . $r['angkatan'] . "2')
+    ORDER BY
         kmp.nama_kelompok_mata_pelajaran ASC,
         mp.urutan ASC
 ");
+
 
         /* ======================================================
    2. KELOMPOKKAN MAPEL
@@ -194,8 +189,7 @@ $angkatan = $r['angkatan'];
         );
 
         while ($mapel = mysql_fetch_array($mapel_query)) {
-            var_dump($mapel, $kelas_x);
-            
+
             $nama_kelompok = strtolower($mapel['nama_kelompok_mata_pelajaran']);
             $nama_mapel    = strtolower($mapel['namamatapelajaran']);
 

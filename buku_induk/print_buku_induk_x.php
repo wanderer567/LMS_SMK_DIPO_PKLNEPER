@@ -280,7 +280,8 @@ $angkatan = $r['angkatan'];
                     ? $nilai[$kodejdwl][$genap]
                     : array();
 
-                    var_dump($nilai[$kodejdwl][$ganjil],$kodejdwl,$ganjil,$nilai_ganjil);
+                    var_dump($kodejdwl, $mapel);
+                    // var_dump($nilai[$kodejdwl][$ganjil],$kodejdwl,$ganjil,$nilai_ganjil);
 
                 // $nilai_ganjil = isset($nilai[$kodejdwl][$ganjil]['nilai_akhir'])
                 //     ? $nilai[$kodejdwl][$ganjil]['nilai_akhir'] : '-';

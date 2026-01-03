@@ -272,48 +272,15 @@ $angkatan = $r['angkatan'];
 
                 $kodejdwl = $mapel['kodejdwl'];
 
-                /* ================= GANJIL ================= */
-                $kktp_ganjil = '-';
-                $nilai_akhir_ganjil = '-';
-                $desk_max_ganjil = '-';
-                $desk_min_ganjil = '-';
+                $nilai_ganjil = isset($nilai[$kodejdwl][$ganjil])
+                    ? $nilai[$kodejdwl][$ganjil]
+                    : array();
 
-                if (isset($nilai[$kodejdwl][$ganjil])) {
-                    if (isset($nilai[$kodejdwl][$ganjil]['kktp'])) {
-                        $kktp_ganjil = $nilai[$kodejdwl][$ganjil]['kktp'];
-                    }
-                    if (isset($nilai[$kodejdwl][$ganjil]['nilai_akhir'])) {
-                        $nilai_akhir_ganjil = $nilai[$kodejdwl][$ganjil]['nilai_akhir'];
-                    }
-                    if (isset($nilai[$kodejdwl][$ganjil]['desk_max'])) {
-                        $desk_max_ganjil = $nilai[$kodejdwl][$ganjil]['desk_max'];
-                    }
-                    if (isset($nilai[$kodejdwl][$ganjil]['desk_min'])) {
-                        $desk_min_ganjil = $nilai[$kodejdwl][$ganjil]['desk_min'];
-                    }
-                }
+                $nilai_genap = isset($nilai[$kodejdwl][$genap])
+                    ? $nilai[$kodejdwl][$genap]
+                    : array();
 
-                /* ================= GENAP ================= */
-                $kktp_genap = '-';
-                $nilai_akhir_genap = '-';
-                $desk_max_genap = '-';
-                $desk_min_genap = '-';
-
-                if (isset($nilai[$kodejdwl][$genap])) {
-                    if (isset($nilai[$kodejdwl][$genap]['kktp'])) {
-                        $kktp_genap = $nilai[$kodejdwl][$genap]['kktp'];
-                    }
-                    if (isset($nilai[$kodejdwl][$genap]['nilai_akhir'])) {
-                        $nilai_akhir_genap = $nilai[$kodejdwl][$genap]['nilai_akhir'];
-                    }
-                    if (isset($nilai[$kodejdwl][$genap]['desk_max'])) {
-                        $desk_max_genap = $nilai[$kodejdwl][$genap]['desk_max'];
-                    }
-                    if (isset($nilai[$kodejdwl][$genap]['desk_min'])) {
-                        $desk_min_genap = $nilai[$kodejdwl][$genap]['desk_min'];
-                    }
-                }
-
+                    var_dump($nilai_ganjil);
 
                 // $nilai_ganjil = isset($nilai[$kodejdwl][$ganjil]['nilai_akhir'])
                 //     ? $nilai[$kodejdwl][$ganjil]['nilai_akhir'] : '-';
@@ -326,27 +293,27 @@ $angkatan = $r['angkatan'];
     <td class='center'>{$no}</td>
     <td>{$mapel['namamatapelajaran']}</td>
 
-    <td class='center'>{$kktp_ganjil}</td>
-    <td class='center'>{$nilai_akhir_ganjil}</td>
+    <td class='center'>" . ($nilai_ganjil['kktp'] ? $nilai_ganjil['kktp'] : '-') . "</td>
+    <td class='center'>" . ($nilai_ganjil['nilai_akhir'] ? $nilai_ganjil['nilai_akhir'] : '-') . "</td> 
 
     <td colspan='6' style='padding:0;'>
         <div style='text-align:justify; border-bottom:1px solid #000;'>
-            {$desk_max_ganjil}
+            " . ($nilai_ganjil['desk_max'] ? $nilai_ganjil['desk_max'] : '-') . "
         </div>
         <div style='text-align:justify;'>
-            {$desk_min_ganjil}
+            " . ($nilai_ganjil['desk_min'] ? $nilai_ganjil['desk_min'] : '-') . "
         </div>
     </td>
 
-    <td class='center'>{$kktp_genap}</td>
-    <td class='center'>{$nilai_akhir_genap}</td>
+    <td class='center'>" . ($nilai_genap['kktp'] ? $nilai_genap['kktp'] : '-') . "</td>
+    <td class='center'>" . ($nilai_genap['nilai_akhir'] ? $nilai_genap['nilai_akhir'] : '-') . "</td>
 
     <td colspan='6' style='padding:0;'>
         <div style='text-align:justify; border-bottom:1px solid #000;'>
-            {$desk_max_genap}
+            " . ($nilai_genap['desk_max'] ? $nilai_genap['desk_max'] : '-') . "
         </div>
         <div style='text-align:justify;'>
-            {$desk_min_genap}
+            " . ($nilai_genap['desk_min'] ? $nilai_genap['desk_min'] : '-') . "
         </div>
     </td>
 </tr>";

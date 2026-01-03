@@ -12,6 +12,8 @@ var_dump($r['kode_kelas']);
 
 // Ambil data angkatan dari siswa (asumsi angkatan tersimpan di field angkatan)
 $angkatan = $kelas_xi;
+$kelas_xi = $r['angkatan'] + 1;
+
 
 // Query untuk mengambil mata pelajaran berdasarkan tahun akademik (angkatan + semester)
 
@@ -154,7 +156,6 @@ $angkatan = $kelas_xi;
 
         <?php
 
-        $kelas_xi = $r['angkatan'] + 1;
         $mapel_query = mysql_query("
     SELECT DISTINCT
         jp.kodejdwl,

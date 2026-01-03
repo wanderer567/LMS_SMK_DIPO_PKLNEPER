@@ -258,13 +258,7 @@ $angkatan = $r['angkatan'];
         $ganjil = $r['angkatan'] . '1';
         $genap  = $r['angkatan'] . '2';
 
-        $nilai_ganjil = isset($nilai[$kodejdwl][$ganjil])
-            ? $nilai[$kodejdwl][$ganjil]
-            : array();
 
-        $nilai_genap = isset($nilai[$kodejdwl][$genap])
-            ? $nilai[$kodejdwl][$genap]
-            : array();
 
 
         /* ================= UMUM ================= */
@@ -277,6 +271,14 @@ $angkatan = $r['angkatan'];
             foreach (array_merge($mapel_data['umum']['utama'], $mapel_data['umum']['mulok']) as $mapel) {
 
                 $kodejdwl = $mapel['kodejdwl'];
+
+                $nilai_ganjil = isset($nilai[$kodejdwl][$ganjil])
+                    ? $nilai[$kodejdwl][$ganjil]
+                    : array();
+
+                $nilai_genap = isset($nilai[$kodejdwl][$genap])
+                    ? $nilai[$kodejdwl][$genap]
+                    : array();
 
                 // $nilai_ganjil = isset($nilai[$kodejdwl][$ganjil]['nilai_akhir'])
                 //     ? $nilai[$kodejdwl][$ganjil]['nilai_akhir'] : '-';

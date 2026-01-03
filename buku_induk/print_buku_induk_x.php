@@ -232,8 +232,14 @@ $angkatan = $r['angkatan'];
         $nilai = array();
 
         while ($n = mysql_fetch_array($nilai_query)) {
-            var_dump($n);
-            $nilai[$n['kodejdwl']][$n['id_tahun_akademik']] = array(
+            $kodejdwl = $n['kodejdwl'];
+            $ta       = $n['id_tahun_akademik'];
+
+            if (!isset($nilai[$kodejdwl])) {
+                $nilai[$kodejdwl] = array();
+            }
+
+            $nilai[$kodejdwl][$ta] = array(
                 'nilai_akhir' => $n['nilai_akhir'],
                 'kktp'        => $n['kktp'],
                 'uh'          => $n['nilai_ulangan_harian'],
@@ -245,6 +251,7 @@ $angkatan = $r['angkatan'];
                 'desk_min'    => $n['deskripsi_terendah']
             );
         }
+
 
         /* ======================================================
    4. CETAK TABEL

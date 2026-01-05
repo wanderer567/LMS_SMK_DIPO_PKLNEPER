@@ -461,12 +461,12 @@ echo "<script>window.location='index.php?view=jadwalpelajaran&act=edit&id=" . $_
                     </td></tr>
                     <tr><th scope='row'>Guru</th>   <td><select class='form-control' name='e'> 
                                                 <option value='0' selected>- Pilih Guru -</option>";
-  $guru = mysql_query("SELECT * FROM rb_guru WHERE id_jenis_ptk NOT IN (6, 7) ORDER BY nama_guru ASC");
+  $guru = mysql_query("SELECT * FROM rb_guru gr LEFT JOIN rb_jenis_ptk jp ON gr.id_jenis_ptk = jp.id_jenis_ptk WHERE jp.id_jenis_ptk = 2 ORDER BY nama_guru ASC");
   while ($a = mysql_fetch_array($guru)) {
     if ($e[nip] == $a[nip]) {
-      echo "<option value='$a[nip]' selected>$a[nama_guru]</option>";
+      echo "<option value='$a[nip]' selected>$a[nama_guru] - $a[jenis_ptk]</option>";
     } else {
-      echo "<option value='$a[nip]'>$a[nama_guru]</option>";
+      echo "<option value='$a[nip]'>$a[nama_guru] - $a[jenis_ptk]</option>";
     }
   }
   echo "</select>

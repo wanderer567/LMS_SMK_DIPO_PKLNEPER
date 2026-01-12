@@ -97,11 +97,11 @@
 
 <?php 
 include '../config/koneksi.php';
-$siswa = mysql_query("SELECT * FROM rb_siswa WHERE nisn = '".$_GET['nisn']."'");
+$siswa = mysql_query("SELECT s.*, a.nama_agama FROM rb_siswa s LEFT JOIN rb_agama a ON s.id_agama = a.id_agama WHERE s.nisn = '".$_GET['nisn']."'");
 $row = mysql_fetch_array($siswa);
 
 
-var_dump('tes',$row);
+// var_dump('tes',$row);
 ?> 
 
 <body>
@@ -112,9 +112,9 @@ var_dump('tes',$row);
     <table class="no-border">
         <tr>
             <td width="20%">NIS</td>
-            <td width="30%">: 2223.6029</td>
+            <td width="30%">: <?php echo $row['nis']; ?></td>
             <td width="20%">NISN</td>
-            <td width="30%">: 0073831148</td>
+            <td width="30%">: <?php echo $row['nisn']; ?></td>
         </tr>
     </table>
 
@@ -138,7 +138,7 @@ var_dump('tes',$row);
         <tr>
             <td class="col-label">1 a. Nama Lengkap</td>
             <td class="col-sep">:</td>
-            <td class="col-val">TRI NURASIH</td>
+            <td class="col-val"><?php echo $row['nama']; ?></td>
             <td class="col-val"></td>
 
             <!-- KOLOM FOTO & TTD -->
@@ -166,7 +166,7 @@ var_dump('tes',$row);
         <tr>
             <td class="col-label">&nbsp;&nbsp;&nbsp;b. Nama Panggilan</td>
             <td class="col-sep">:</td>
-            <td class="col-val">TRI</td>
+            <td class="col-val"><?php echo $row['nama']; ?></td>
 
             <td class="col-val"></td>
 
@@ -175,7 +175,7 @@ var_dump('tes',$row);
         <tr>
             <td class="col-label">2 Jenis Kelamin</td>
             <td class="col-sep">:</td>
-            <td class="col-val">Perempuan</td>
+            <td class="col-val"><?php echo ($row['jenis_kelamin'] == 1 ? 'Laki-laki' : ($row['jenis_kelamin'] == 2 ? 'Perempuan' : '')); ?></td>
             <td class="col-val"></td>
 
         </tr>
@@ -183,7 +183,7 @@ var_dump('tes',$row);
         <tr>
             <td class="col-label">3 a. Tempat Lahir</td>
             <td class="col-sep">:</td>
-            <td class="col-val">Brebes</td>
+            <td class="col-val"><?php echo $row['tempat_lahir']; ?></td>
             <td class="col-val"></td>
 
         </tr>
@@ -191,7 +191,7 @@ var_dump('tes',$row);
         <tr>
             <td class="col-label">&nbsp;&nbsp;&nbsp;b. Tanggal Lahir</td>
             <td class="col-sep">:</td>
-            <td class="col-val">04 April 2007</td>
+            <td class="col-val"><?php echo date('d F Y', strtotime($row['tanggal_lahir'])); ?></td>
             <td class="col-val"></td>
 
         </tr>
@@ -199,7 +199,7 @@ var_dump('tes',$row);
         <tr>
             <td class="col-label">4 Agama</td>
             <td class="col-sep">:</td>
-            <td class="col-val">Islam</td>
+            <td class="col-val"><?php echo $row['nama_agama']; ?></td>
             <td class="col-val"></td>
 
         </tr>
@@ -207,7 +207,7 @@ var_dump('tes',$row);
         <tr>
             <td class="col-label">5 Kewarganegaraan</td>
             <td class="col-sep">:</td>
-            <td class="col-val">WNI</td>
+            <td class="col-val">belum ada di db</td>
             <td class="col-val"></td>
 
         </tr>
@@ -215,7 +215,7 @@ var_dump('tes',$row);
         <tr>
             <td class="col-label">6 Anak ke</td>
             <td class="col-sep">:</td>
-            <td class="col-val">1</td>
+            <td class="col-val">belum ada di db</td>
             <td class="col-val"></td>
 
         </tr>
@@ -223,7 +223,7 @@ var_dump('tes',$row);
         <tr>
             <td class="col-label">7 Jumlah Saudara Kandung</td>
             <td class="col-sep">:</td>
-            <td class="col-val">0</td>
+            <td class="col-val">belum ada</td>
             <td class="col-val"></td>
 
         </tr>
@@ -231,7 +231,7 @@ var_dump('tes',$row);
         <tr>
             <td class="col-label">8 Jumlah Saudara Tiri</td>
             <td class="col-sep">:</td>
-            <td class="col-val">0</td>
+            <td class="col-val">belum ada di db</td>
             <td class="col-val"></td>
 
         </tr>
@@ -239,7 +239,7 @@ var_dump('tes',$row);
         <tr>
             <td class="col-label">9 Jumlah Saudara Angkat</td>
             <td class="col-sep">:</td>
-            <td class="col-val">0</td>
+            <td class="col-val">belum ada di db</td>
             <td class="col-val"></td>
 
         </tr>
@@ -247,7 +247,7 @@ var_dump('tes',$row);
         <tr>
             <td class="col-label">10 Anak Yatim/Yatim Piatu</td>
             <td class="col-sep">:</td>
-            <td class="col-val">0</td>
+            <td class="col-val">belum ada di db</td>
             <td class="col-val"></td>
 
         </tr>

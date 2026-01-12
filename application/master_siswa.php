@@ -423,7 +423,7 @@ if ($_GET[act] == '') {
     $uploadfile = $dir_gambar . $filenamee;
     if ($filename != '') {
       if (move_uploaded_file($_FILES['ao']['tmp_name'], $uploadfile)) {
-        mysql_query("UPDATE rb_siswa SET 
+        $result = mysql_query("UPDATE rb_siswa SET 
                                nipd        = '$_POST[aa]',
                                nisn   = '$_POST[ab]',
                                password         = '$_POST[ac]',
@@ -456,9 +456,12 @@ if ($_GET[act] == '') {
                                penerima_kps = '$_POST[bm]',
                                no_kps = '$_POST[bn]',
                                status_siswa = '$_POST[bo]' where id_siswa='$_GET[id]'");
+        if (!$result) {
+            die('Invalid query: ' . mysql_error());
+        }
       }
     } else {
-      mysql_query("UPDATE rb_siswa SET 
+      $result = mysql_query("UPDATE rb_siswa SET 
                                nipd        = '$_POST[aa]',
                                nisn   = '$_POST[ab]',
                                password         = '$_POST[ac]',
@@ -490,6 +493,9 @@ if ($_GET[act] == '') {
                                penerima_kps = '$_POST[bm]',
                                no_kps = '$_POST[bn]',
                                status_siswa = '$_POST[bo]' where id_siswa='$_GET[id]'");
+      if (!$result) {
+          die('Invalid query: ' . mysql_error());
+      }
     }
     echo "<script>document.location='index.php?view=siswa&act=editsiswa&id=" . $_GET['id'] . "';</script>";
   }

@@ -42,17 +42,18 @@
 
         /* ===== STRUKTUR KOLOM ===== */
         .col-label {
-            width: 38%;
+            width: 40%;
             text-align: left;
             padding-left: 8px;
         }
 
         .col-sep {
-            width: 2%;
+            width: 15px; /* DIPERKECIL */
             text-align: center;
             font-weight: bold;
             border-left: none;
             border-right: none;
+            padding: 4px 2px;
         }
 
         .col-val {
@@ -121,10 +122,10 @@ $row = mysql_fetch_array($siswa);
     <table class="no-border">
         <tr>
             <td width="15%">NIS</td>
-            <td width="2%" style="text-align:center">:</td>
+            <td width="15px" style="text-align:center; padding:0 2px;">:</td>
             <td width="33%"><?php echo $row['nipd']; ?></td>
             <td width="15%">NISN</td>
-            <td width="2%" style="text-align:center">:</td>
+            <td width="15px" style="text-align:center; padding:0 2px;">:</td>
             <td width="33%"><?php echo $row['nisn']; ?></td>
         </tr>
     </table>
@@ -632,7 +633,9 @@ $row = mysql_fetch_array($siswa);
             <td class="col-label sub-label">g. Alamat</td>
             <td class="col-sep">:</td>
             <td class="col-val">Jalan</td>
-            <td class="col-val" style="width: 25%">: belum ada di db</td>
+            <td style="width: 25%; padding-left: 4px;">
+                <span style="font-weight: bold;">:</span> belum ada di db
+            </td>
         </tr>
         
         <tr>
@@ -714,21 +717,27 @@ $row = mysql_fetch_array($siswa);
             <td class="col-label sub-label">a. Tahun</td>
             <td class="col-sep">:</td>
             <td class="col-val"></td>
-            <td class="col-val" style="width: 25%">/TK dari</td>
+            <td style="width: 25%; padding-left: 4px;">
+                <span style="font-weight: bold;">:</span> /TK dari
+            </td>
         </tr>
 
         <tr>
             <td class="col-label sub-label">b. Tahun</td>
             <td class="col-sep">:</td>
             <td class="col-val"></td>
-            <td class="col-val" style="width: 25%">/TK dari</td>
+            <td style="width: 25%; padding-left: 4px;">
+                <span style="font-weight: bold;">:</span> /TK dari
+            </td>
         </tr>
 
         <tr>
             <td class="col-label sub-label">c. Tahun</td>
             <td class="col-sep">:</td>
             <td class="col-val"></td>
-            <td class="col-val" style="width: 25%">/TK dari</td>
+            <td style="width: 25%; padding-left: 4px;">
+                <span style="font-weight: bold;">:</span> /TK dari
+            </td>
         </tr>
 
         <tr>

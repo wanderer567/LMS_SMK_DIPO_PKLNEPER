@@ -596,7 +596,20 @@ if ($_GET[act] == '') {
     }
   }
   echo "</select></td></tr>
-
+<tr><th scope='row'>Angkatan</th> 
+<td>
+  <select class='form-control' name='af' <?php echo ($_SESSION['level'] != 'superuser') ? 'disabled' : ''; ?>>
+    <option value="">- Pilih Angkatan -</option>";
+  $angkatan_query = mysql_query("SELECT * FROM rb_angkatan");
+  while ($angkatan = mysql_fetch_array($angkatan_query)) {
+    // Keep selected value
+    $selected = ($angkatan['tahun_angkatan'] == $s['angkatan']) ? 'selected' : '';
+    echo "<option value='{$angkatan['tahun_angkatan']}' $selected>{$angkatan['tahun_angkatan']}</option>";
+  }
+  echo "
+  </select>
+</td>
+</tr>
                             <tr><th scope='row'>Jurusan</th> <td><select class='form-control' name='ag' $close> 
                                                                           <option value='0' selected>- Pilih Jurusan -</option>";
   $jurusan = mysql_query("SELECT * FROM rb_jurusan");

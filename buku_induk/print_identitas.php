@@ -96,11 +96,12 @@
 
 
 <?php 
+include '../config/koneksi.php';
 $siswa = mysql_query("SELECT * FROM rb_siswa WHERE nisn = '".$_GET['nisn']."'");
 $row = mysql_fetch_array($siswa);
 
 
-var_dump($row);
+var_dump('tes',$row);
 ?> 
 
 <body>

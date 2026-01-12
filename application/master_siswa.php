@@ -540,7 +540,7 @@ if ($_GET[act] == '') {
                                   LEFT JOIN rb_jurusan d ON b.kode_jurusan=d.kode_jurusan
                                     LEFT JOIN rb_agama e ON a.id_agama=e.id_agama 
                                       where a.id_siswa='$id'";
-  var_dump($s,);
+  var_dump($s);
   echo "<div class='col-md-12'>
               <div class='box box-info'>
                 <div class='box-header with-border'>

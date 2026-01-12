@@ -52,7 +52,7 @@ if ($_GET[act] == '') {
 
     echo "<script>document.location='index.php?view=siswa&angkatan=" . $_POST['angkatan'] . "&kelas=" . $_POST['kelas'] . "';</script>";
   }
-  ?>
+?>
   <div class="col-xs-12">
     <div class="box">
       <div class="box-header">
@@ -222,12 +222,12 @@ if ($_GET[act] == '') {
             <button type='button' class='btn btn-sm btn-default pull-right'>Cancel</button>
           </a>
         </div>
-      <?php }
+    <?php }
     } ?>
 
     </form>
   </div>
-  <?php
+<?php
 } elseif ($_GET[act] == 'tambahsiswa') {
   cek_session_admin();
   if (isset($_POST[tambah])) {
@@ -598,7 +598,7 @@ if ($_GET[act] == '') {
   echo "</select></td></tr>";
   $disabled = ($_SESSION['level'] != 'superuser') ? 'disabled' : '';
 
-echo "
+  echo "
 <tr>
   <th scope='row'>Angkatan</th> 
   <td>
@@ -606,18 +606,18 @@ echo "
       <option value=''>- Pilih Angkatan -</option>
 ";
 
-$angkatan_query = mysql_query("SELECT * FROM rb_angkatan");
-while ($angkatan = mysql_fetch_array($angkatan_query)) {
+  $angkatan_query = mysql_query("SELECT * FROM rb_angkatan");
+  while ($angkatan = mysql_fetch_array($angkatan_query)) {
     $selected = ($angkatan['tahun_angkatan'] == $s['angkatan']) ? 'selected' : '';
     echo "<option value='{$angkatan['tahun_angkatan']}' $selected>{$angkatan['tahun_angkatan']}</option>";
-}
+  }
 
-echo "
+  echo "
     </select>
   </td>
 </tr>
 ";
-                            <tr><th scope='row'>Jurusan</th> <td><select class='form-control' name='ag' $close> 
+  echo " <tr><th scope='row'>Jurusan</th> <td><select class='form-control' name='ag' $close> 
                                                                           <option value='0' selected>- Pilih Jurusan -</option>";
   $jurusan = mysql_query("SELECT * FROM rb_jurusan");
   while ($a = mysql_fetch_array($jurusan)) {
@@ -1034,7 +1034,7 @@ echo "
         </div><!-- /.box-body -->
     </div><!-- /.box -->
   </div>
-  <?php
+<?php
 }
 ?>
 

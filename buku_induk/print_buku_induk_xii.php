@@ -16,7 +16,7 @@ $angkatan = $kelas_xii;
 // Query untuk mengambil mata pelajaran berdasarkan tahun akademik (angkatan + semester)
 
 // var_dump($mapel_data, $mapel_query);
-$kelas_xii = $r['angkatan'] + 1;
+$kelas_xii = $r['angkatan'] + 2;
 
 ?>
 <!DOCTYPE html>

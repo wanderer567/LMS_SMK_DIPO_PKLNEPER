@@ -521,7 +521,7 @@ if ($_GET[act] == '') {
     echo "<script>document.location='index.php?view=siswa&act=editsiswa&id=" . $_POST[nisn] . "';</script>";
   }
   if ($_SESSION[level] == 'siswa') {
-    $id = $_SESSION[id];
+    $id = $_SESSION[id_siswa];
     $close = 'readonly=on';
   } else {
     $id = $_GET[id];
@@ -534,13 +534,13 @@ if ($_GET[act] == '') {
                                       where a.id_siswa='$id'");
 
   $s = mysql_fetch_array($edit);
-  echo $s['id_siswa'];
-  echo "SELECT * FROM rb_siswa a LEFT JOIN rb_kelas b ON a.kode_kelas=b.kode_kelas 
-                              LEFT JOIN rb_jenis_kelamin c ON a.id_jenis_kelamin=c.id_jenis_kelamin 
-                                  LEFT JOIN rb_jurusan d ON b.kode_jurusan=d.kode_jurusan
-                                    LEFT JOIN rb_agama e ON a.id_agama=e.id_agama 
-                                      where a.id_siswa='$id'";
-  var_dump($s);
+  // echo $s['id_siswa'];
+  // echo "SELECT * FROM rb_siswa a LEFT JOIN rb_kelas b ON a.kode_kelas=b.kode_kelas 
+  //                             LEFT JOIN rb_jenis_kelamin c ON a.id_jenis_kelamin=c.id_jenis_kelamin 
+  //                                 LEFT JOIN rb_jurusan d ON b.kode_jurusan=d.kode_jurusan
+  //                                   LEFT JOIN rb_agama e ON a.id_agama=e.id_agama 
+  //                                     where a.id_siswa='$id'";
+  // var_dump($s);
   echo "<div class='col-md-12'>
               <div class='box box-info'>
                 <div class='box-header with-border'>

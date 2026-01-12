@@ -125,6 +125,7 @@ if (isset($_POST['login'])) {
     echo "<script>document.location='index.php';</script>";
   } elseif ($hitungsiswa >= 1) {
     $r = mysql_fetch_array($siswa);
+    $_SESSION['id_siswa'] = $r['id_siswa'];
     $_SESSION['id'] = $r['nisn'];
     $_SESSION['namalengkap'] = $r['nama'];
     $_SESSION['kode_kelas'] = $r['kode_kelas'];

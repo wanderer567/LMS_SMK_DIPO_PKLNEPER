@@ -95,6 +95,14 @@
 </head>
 
 
+<?php 
+$siswa = mysql_query("SELECT * FROM rb_siswa WHERE nisn = '".$_GET['nisn']."'");
+$row = mysql_fetch_array($siswa);
+
+
+var_dump($row);
+?> 
+
 <body>
 
     <h3>LEMBAR BUKU INDUK SISWA</h3>

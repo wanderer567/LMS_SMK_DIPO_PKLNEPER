@@ -170,7 +170,7 @@ if ($_GET[act] == '') {
                                 </center></td>";
             } else {
               echo "<td><center>
-                                  <a class='btn btn-default btn-xs' title='Lihat Detail' href='?view=siswa&act=detailsiswa&id=$r[nisn]'><span class='glyphicon glyphicon-search'></span></a>
+                                  <a class='btn btn-default btn-xs' title='Lihat Detail' href='?view=siswa&act=detailsiswa&id=$r[id_siswa]'><span class='glyphicon glyphicon-search'></span></a>
                                   <a class='btn btn-success btn-xs' title='Penilaian Diri' href='?view=siswa&act=penilaiandiri&id=$r[nisn]'><span class='glyphicon glyphicon-th-list'></span></a>
                                   <a class='btn btn-warning btn-xs' title='Penilaian Teman' href='?view=siswa&act=penilaianteman&id=$r[nisn]'><span class='glyphicon glyphicon-list'></span></a>
                                 </center></td>";
@@ -521,17 +521,17 @@ if ($_GET[act] == '') {
     echo "<script>document.location='index.php?view=siswa&act=editsiswa&id=" . $_POST[nisn] . "';</script>";
   }
   if ($_SESSION[level] == 'siswa') {
-    $nisn = $_SESSION[id];
+    $id = $_SESSION[id];
     $close = 'readonly=on';
   } else {
-    $nisn = $_GET[id];
+    $id = $_GET[id];
     $close = '';
   }
   $edit = mysql_query("SELECT * FROM rb_siswa a LEFT JOIN rb_kelas b ON a.kode_kelas=b.kode_kelas 
                               LEFT JOIN rb_jenis_kelamin c ON a.id_jenis_kelamin=c.id_jenis_kelamin 
                                   LEFT JOIN rb_jurusan d ON b.kode_jurusan=d.kode_jurusan
                                     LEFT JOIN rb_agama e ON a.id_agama=e.id_agama 
-                                      where a.id_siswa='$nisn'");
+                                      where a.id_siswa='$id'");
   $s = mysql_fetch_array($edit);
   // var_dump($s);
   echo "<div class='col-md-12'>
@@ -668,7 +668,6 @@ if ($_GET[act] == '') {
                             <tr><th scope='row'>Keb. Khusus</th> <td><input type='text' class='form-control' value='$s[kebutuhan_khusus]' name='bf'></td></tr>
                             <tr><th scope='row'>Jenis Tinggal</th> <td><input type='text' class='form-control' value='$s[jenis_tinggal]' name='bg'></td></tr>
                             <tr><th scope='row'>Transportasi</th> <td><input type='text' class='form-control' value='$s[alat_transportasi]' name='bh'></td></tr>
-                            <tr><th scope='row'>No Telpon</th> <td><input type='text' class='form-control' value='$s[telepon]' name='bi'></td></tr>
                             <tr><th scope='row'>No Handpone</th> <td><input type='text' class='form-control' value='$s[hp]' name='bj'></td></tr>
                             <tr><th scope='row'>Alamat Email</th> <td><input type='text' class='form-control' value='$s[email]' name='bk'></td></tr>
                             <tr><th scope='row'>SKHUN</th> <td><input type='text' class='form-control' value='$s[skhun]' name='bl'></td></tr>
@@ -819,7 +818,6 @@ if ($_GET[act] == '') {
                             <tr><th scope='row'>Keb. Khusus</th> <td>$s[kebutuhan_khusus]</td></tr>
                             <tr><th scope='row'>Jenis Tinggal</th> <td>$s[jenis_tinggal]</td></tr>
                             <tr><th scope='row'>Transportasi</th> <td>$s[alat_transportasi]</td></tr>
-                            <tr><th scope='row'>No Telpon</th> <td>$s[telepon]</td></tr>
                             <tr><th scope='row'>No Handpone</th> <td>$s[hp]</td></tr>
                             <tr><th scope='row'>Alamat Email</th> <td>$s[email]</td></tr>
                             <tr><th scope='row'>SKHUN</th> <td>$s[skhun]</td></tr>

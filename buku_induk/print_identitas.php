@@ -95,14 +95,14 @@
 </head>
 
 
-<?php 
+<?php
 include '../config/koneksi.php';
-$siswa = mysql_query("SELECT s.*, a.nama_agama FROM rb_siswa s LEFT JOIN rb_agama a ON s.id_agama = a.id_agama WHERE s.nisn = '".$_GET['nisn']."'");
+$siswa = mysql_query("SELECT s.*, a.nama_agama FROM rb_siswa s LEFT JOIN rb_agama a ON s.id_agama = a.id_agama WHERE s.nisn = '" . $_GET['nisn'] . "'");
 $row = mysql_fetch_array($siswa);
 
 
 // var_dump('tes',$row);
-?> 
+?>
 
 <body>
 
@@ -175,7 +175,7 @@ $row = mysql_fetch_array($siswa);
         <tr>
             <td class="col-label">2 Jenis Kelamin</td>
             <td class="col-sep">:</td>
-            <td class="col-val"><?php echo ($row['jenis_kelamin'] == 1 ? 'Laki-laki' : ($row['jenis_kelamin'] == 2 ? 'Perempuan' : '')); ?></td>
+            <td class="col-val"><?php echo ($row['id_jenis_kelamin'] == 1 ? 'Laki-laki' : ($row['id_jenis_kelamin'] == 2 ? 'Perempuan' : '')); ?></td>
             <td class="col-val"></td>
 
         </tr>
@@ -290,68 +290,68 @@ $row = mysql_fetch_array($siswa);
             <td class="col-label"></td>
             <td class="col-sep">:</td>
             <td class="col-alamat" style="width:40px;">Jalan</td>
-            <td class="col-alamat">Prapag Kidul</td>
+            <td class="col-alamat"><?php echo $row['alamat']; ?></td>
         </tr>
 
         <tr>
             <td class="col-label"></td>
             <td class="col-sep">:</td>
             <td class="col-alamat" style="width:40px;">RT / RW</td>
-            <td class="col-alamat">3 / 5</td>
+            <td class="col-alamat"><?php echo $row['rt'] . '/' . $row['rw']; ?></td>
         </tr>
 
         <tr>
             <td class="col-label"></td>
             <td class="col-sep">:</td>
             <td class="col-alamat" style="width:40px;">Desa</td>
-            <td class="col-alamat">Prapag Kidul</td>
+            <td class="col-alamat"><?php echo $row['kelurahan']; ?></td>
         </tr>
 
         <tr>
             <td class="col-label"></td>
             <td class="col-sep">:</td>
             <td class="col-alamat" style="width:40px;">Kecamatan</td>
-            <td class="col-alamat">Losari</td>
+            <td class="col-alamat"><?php echo $row['kecamatan']; ?></td>
         </tr>
 
         <tr>
             <td class="col-label"></td>
             <td class="col-sep">:</td>
             <td class="col-alamat" style="width:40px;">Kabupaten</td>
-            <td class="col-alamat">Brebes</td>
+            <td class="col-alamat">belum ada di db</td>
         </tr>
 
         <tr>
             <td class="col-label"></td>
             <td class="col-sep">:</td>
             <td class="col-alamat" style="width:40px;">Provinsi</td>
-            <td class="col-alamat">Jawa Tengah</td>
+            <td class="col-alamat">Belum ada di db</td>
         </tr>
 
         <tr>
             <td class="col-label"></td>
             <td class="col-sep">:</td>
             <td class="col-alamat" style="width:40px;">Kode Pos</td>
-            <td class="col-alamat">52255</td>
+            <td class="col-alamat"><?php echo $row['kode_pos']; ?></td>
         </tr>
 
 
         <tr>
             <td class="col-label">Nomor Telepon / HP</td>
             <td class="col-sep">:</td>
-            <td class="col-val" colspan="2">0859121481224</td>
+            <td class="col-val" colspan="2"><?php echo $row['no_hp']; ?></td>
         </tr>
 
         <tr>
             <td class="col-label">13 Tinggal bersama</td>
             <td class="col-sep">:</td>
-            <td class="col-val" colspan="2">Orang Tua</td>
+            <td class="col-val" colspan="2"><?php echo $row['jenis_tinggal']; ?></td>
         </tr>
 
         <tr>
             <td class="col-label">14 Jarak ke sekolah</td>
             <td class="col-sep">:</td>
-            <td class="col-val" colspan="2">7 km</td>
+            <td class="col-val" colspan="2">Belum ada di db</td>
         </tr>
 
 
@@ -369,7 +369,8 @@ $row = mysql_fetch_array($siswa);
         <tr class="row-fix">
             <td class="col-label">15 Golongan Darah</td>
             <td class="col-sep">:</td>
-            <td class="col-val">0</td>
+            <td class="col-val">belum ada di db</td>
+            <td class="col-val"></td>
 
             <!-- FOTO & TTD -->
             <td rowspan="5" style="vertical-align:top; text-align:center; padding-top:10px;">
@@ -396,31 +397,31 @@ $row = mysql_fetch_array($siswa);
         <tr class="row-fix">
             <td class="col-label">16 Penyakit yang Pernah Diderita</td>
             <td class="col-sep">:</td>
-            <td class="col-val">0</td>
+            <td class="col-val">belum ada di db</td>
         </tr>
 
         <tr class="row-fix">
             <td class="col-label">17 Kelainan Jasmani</td>
             <td class="col-sep">:</td>
-            <td class="col-val">0</td>
+            <td class="col-val">belum ada di db</td>
         </tr>
 
         <tr class="row-fix">
             <td class="col-label">18 Keadaan Fisik</td>
             <td class="col-sep">:</td>
-            <td class="col-val"></td>
+            <td class="col-val">belum ada di db</td>
         </tr>
 
         <tr class="row-fix">
             <td class="col-label">&nbsp;&nbsp;&nbsp; a. Tinggi Badan</td>
             <td class="col-sep">:</td>
-            <td class="col-val">48 cm</td>
+            <td class="col-val">belum ada di db</td>
         </tr>
 
         <tr class="row-fix">
             <td class="col-label">&nbsp;&nbsp;&nbsp; b. Berat Badan</td>
             <td class="col-sep">:</td>
-            <td class="col-val">156 kg</td>
+            <td class="col-val">belum ada di db</td>
         </tr>
 
     </table>
@@ -436,6 +437,7 @@ $row = mysql_fetch_array($siswa);
         <tr class="row-fix">
             <td class="col-label">19 Pendidikan Sebelumnya</td>
             <td class="col-sep">:</td>
+            <td class="col-val">belum ada di db</td>
             <td class="col-val"></td>
 
             <!-- FOTO & TTD -->
@@ -463,25 +465,25 @@ $row = mysql_fetch_array($siswa);
         <tr class="row-fix">
             <td class="col-label">&nbsp;&nbsp;&nbsp; a. Sekolah Asal</td>
             <td class="col-sep">:</td>
-            <td class="col-val">SMP NEGERI 3 LOSARI</td>
+            <td class="col-val">belum ada di db</td>
         </tr>
 
         <tr class="row-fix">
             <td class="col-label">&nbsp;&nbsp;&nbsp; b. Tanggal dan Nomor Ijazah</td>
             <td class="col-sep">:</td>
-            <td class="col-val">00 Januari 1900 dan 0</td>
+            <td class="col-val">belum ada di db</td>
         </tr>
 
         <tr class="row-fix">
             <td class="col-label">&nbsp;&nbsp;&nbsp; c. Lama Belajar</td>
             <td class="col-sep">:</td>
-            <td class="col-val">3 tahun</td>
+            <td class="col-val">belum ada di db</td>
         </tr>
 
         <tr class="row-fix">
             <td class="col-label">20 Pindahan</td>
             <td class="col-sep">:</td>
-            <td class="col-val"></td>
+            <td class="col-val">belum ada di db</td>
         </tr>
 
         <tr class="row-fix">
@@ -553,17 +555,17 @@ $row = mysql_fetch_array($siswa);
         <tr>
             <td class="col-label">&nbsp;&nbsp;&nbsp; a. Nama</td>
             <td class="col-sep">:</td>
-            <td class="col-val">Saeful Amin</td>
+            <td class="col-val"><?php echo $row['nama_ayah']; ?></td>
         </tr>
         <tr>
             <td class="col-label">&nbsp;&nbsp;&nbsp; b. Agama</td>
             <td class="col-sep">:</td>
-            <td class="col-val">Islam</td>
+            <td class="col-val">belum ada di db</td>
         </tr>
         <tr>
             <td class="col-label">&nbsp;&nbsp;&nbsp; c. Kewarganegaraan</td>
             <td class="col-sep">:</td>
-            <td class="col-val">WNI</td>
+            <td class="col-val">belum ada di db</td>
         </tr>
         <tr>
             <td class="col-label">&nbsp;&nbsp;&nbsp; d. Pendidikan Terakhir</td>

@@ -457,7 +457,7 @@ if ($_GET[act] == '') {
                                no_kps = '$_POST[bn]',
                                status_siswa = '$_POST[bo]' where id_siswa='$_GET[id]'");
         if (!$result) {
-            die('Invalid query: ' . mysql_error());
+            die('Invalid query111: ' . mysql_error());
         }
       }
     } else {
@@ -494,7 +494,7 @@ if ($_GET[act] == '') {
                                no_kps = '$_POST[bn]',
                                status_siswa = '$_POST[bo]' where id_siswa='$_GET[id]'");
       if (!$result) {
-          die('Invalid query: ' . mysql_error());
+          die('Invalid query11: ' . mysql_error());
       }
     }
     echo "<script>document.location='index.php?view=siswa&act=editsiswa&id=" . $_GET['id'] . "';</script>";
@@ -608,7 +608,8 @@ if ($_GET[act] == '') {
 <tr>
   <th scope='row'>Angkatan</th> 
   <td>
-    <select class='form-control' name='af' $disabled>
+    <input type='hidden' class='form-control' value='$s[angkatan]' name='af'>
+    <select class='form-control' name='' $disabled>
       <option value=''>- Pilih Angkatan -</option>
 ";
 

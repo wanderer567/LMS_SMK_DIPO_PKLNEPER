@@ -801,7 +801,6 @@ if ($_GET[act] == '') {
                             <tr><th scope='row'>Password</th> <td>$s[password]</td></tr>
                             <tr><th scope='row'>Nama Siswa</th> <td>$s[nama]</td></tr>
                             <tr><th scope='row'>Kelas</th> <td>$s[nama_kelas]</td></tr>
-                            <tr><th scope='row'>Angkatan</th> <td>$s[angkatan]</td></tr>
                             <tr><th scope='row'>Jurusan</th> <td>$s[nama_jurusan]</td></tr>
                             <tr><th scope='row'>Alamat Siswa</th> <td>$s[alamat]</td></tr>
                             <tr><th scope='row'>RT/RW</th> <td>$s[rt]/$s[rw]</td></tr>

@@ -30,7 +30,7 @@
         }
 
         td, th {
-            border: 1px solid #000;
+            /* border: 1px solid #000; */
             padding: 4px;
             vertical-align: top;
             word-break: break-word;
@@ -39,7 +39,7 @@
         /* ===== STRUKTUR KOLOM ===== */
         .col-label {
             width: 40%;
-            border: 1px solid #000;
+            /* border: 1px solid #000; */
             padding-left: 8px;
         }
 
@@ -54,19 +54,19 @@
 
         .col-val {
             width: 44%;
-            border: 1px solid #000;
+            /* border: 1px solid #000; */
             padding-left: 4px;
         }
 
         .col-unit {
             width: 15%;
-            border: 1px solid #000;
+            /* border: 1px solid #000; */
             padding-left: 4px;
         }
 
         .col-alamat {
             width: 20%;
-            border: 1px solid #000;
+            /* border: 1px solid #000; */
             padding-left: 4px;
         }
 

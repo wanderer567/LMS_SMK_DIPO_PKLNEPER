@@ -33,7 +33,7 @@
 
         td,
         th {
-            border: 1px solid #000;
+            /* border: 1px solid #000; */
             padding: 4px 6px;
             vertical-align: top;
         }
@@ -776,7 +776,7 @@ $row = mysql_fetch_array($siswa);
                 G. KETERANGAN SETELAH SELESAI PENDIDIKAN
             </td>
             <td style="width: 30%;">
-                <div style="border: none; width: 130px;"></div>
+                <div style="border: none; width: 140px;"></div>
             </td>
         </tr>
 

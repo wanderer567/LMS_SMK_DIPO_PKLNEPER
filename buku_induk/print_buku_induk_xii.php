@@ -135,13 +135,13 @@ $kelas_xii = $r['angkatan'] + 2;
             <th rowspan="2" width="4%">No</th>
             <th rowspan="2" width="26%">Mata Pelajaran</th>
             <th colspan="2">KELAS</th>
-            <th colspan="2">10 (Sepuluh)</th>
+            <th colspan="2">12 (Dua Belas)</th>
             <th colspan="2">SEMESTER</th>
             <th colspan="2">1 (Ganjil)</th>
 
 
             <th colspan="2">KELAS</th>
-            <th colspan="2">10 (Sepuluh)</th>
+            <th colspan="2">12 (Dua Belas)</th>
             <th colspan="2">SEMESTER</th>
             <th colspan="2">2 (Genap)</th>
         </tr>

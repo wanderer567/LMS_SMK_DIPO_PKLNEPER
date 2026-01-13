@@ -76,7 +76,7 @@
         .section-title {
             font-weight: bold;
             background-color: #f2f2f2;
-            text-align: center;
+            text-align: left;
             padding: 6px;
         }
 
@@ -482,8 +482,8 @@ $row = mysql_fetch_array($siswa);
             <td colspan="3" class="section-title">
                 E. KETERANGAN ORANG TUA KANDUNG
             </td>
-            <td rowspan="28" class="photo-cell">
-            </td>
+            <td class="col-label"></td>
+            <td class="col-value"></td>
         </tr>
 
         <!-- Ayah -->

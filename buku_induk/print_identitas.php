@@ -694,7 +694,7 @@ $row = mysql_fetch_array($siswa);
         </tr>
     </table>
 
-    <div class="page-break"></div>
+    <!-- <div class="page-break"></div> -->
 
     <!-- HALAMAN 3 -->
     <table>

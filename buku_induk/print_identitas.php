@@ -476,6 +476,7 @@ $row = mysql_fetch_array($siswa);
         </tr>
     </table>
 
+    <div class="page-break"></div>
     <table>
         <!-- Bagian E: KETERANGAN ORANG TUA KANDUNG -->
         <tr>
@@ -694,7 +695,7 @@ $row = mysql_fetch_array($siswa);
         </tr>
     </table>
 
-    <div class="page-break"></div>
+    <!-- <div class="page-break"></div> -->
 
     <!-- HALAMAN 3 -->
     <table>

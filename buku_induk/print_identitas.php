@@ -704,7 +704,7 @@ $row = mysql_fetch_array($siswa);
                 F. KETERANGAN PERKEMBANGAN PESERTA DIDIK
             </td>
             <td style="width: 30%;">
-                <div style="border: none; width: 140px;"></div>
+                <div style="border: none; width: 130px;"></div>
             </td>
         </tr>
 
@@ -776,7 +776,7 @@ $row = mysql_fetch_array($siswa);
                 G. KETERANGAN SETELAH SELESAI PENDIDIKAN
             </td>
             <td style="width: 30%;">
-                <div style="border: none; width: 140px;"></div>
+                <div style="border: none; width: 130px;"></div>
             </td>
         </tr>
 

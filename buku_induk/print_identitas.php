@@ -483,7 +483,7 @@ $row = mysql_fetch_array($siswa);
                 E. KETERANGAN ORANG TUA KANDUNG
             </td>
             <td style="width: 30%;">
-                <div style="border: 1px solid #000; height: 100px; width: 100%;"></div>
+                <div style="border: none; width: 120px;"></div>
             </td>
             <td class="col-value"></td>
         </tr>

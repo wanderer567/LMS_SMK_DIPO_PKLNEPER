@@ -485,7 +485,6 @@ $row = mysql_fetch_array($siswa);
             <td style="width: 30%;">
                 <div style="border: none; width: 120px;"></div>
             </td>
-            <td class="col-value"></td>
         </tr>
 
         <!-- Ayah -->
@@ -704,14 +703,8 @@ $row = mysql_fetch_array($siswa);
             <td colspan="3" class="section-title">
                 F. KETERANGAN PERKEMBANGAN PESERTA DIDIK
             </td>
-             <td rowspan="12" class="photo-cell">
-                <div class="photo-box">
-                    Pas Foto<br>3 x 4
-                </div>
-                <div class="signature">
-                    <div>Tanda Tangan</div>
-                    <div style="margin-top: 30px;">(.....................)</div>
-                </div>
+            <td style="width: 30%;">
+                <div style="border: none; width: 120px;"></div>
             </td>
         </tr>
 
@@ -782,14 +775,8 @@ $row = mysql_fetch_array($siswa);
             <td colspan="3" class="section-title">
                 G. KETERANGAN SETELAH SELESAI PENDIDIKAN
             </td>
-             <td rowspan="12" class="photo-cell">
-                <div class="photo-box">
-                    Pas Foto<br>3 x 4
-                </div>
-                <div class="signature">
-                    <div>Tanda Tangan</div>
-                    <div style="margin-top: 30px;">(.....................)</div>
-                </div>
+            <td style="width: 30%;">
+                <div style="border: none; width: 120px;"></div>
             </td>
         </tr>
 

@@ -482,7 +482,7 @@ $row = mysql_fetch_array($siswa);
             <td colspan="3" class="section-title">
                 E. KETERANGAN ORANG TUA KANDUNG
             </td>
-            <td class="col-label"></td>
+            <td style="width: 30%;"></td>
             <td class="col-value"></td>
         </tr>
 

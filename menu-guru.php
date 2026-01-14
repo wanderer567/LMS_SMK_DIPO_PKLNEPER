@@ -36,7 +36,7 @@
     if ($guruMapelIsBk) {
       echo "<li>
             <a href='https://bk.smki-diponegoro.com/bk/login?nip=" . $idGuru . "'>
-                <i class='fa fa-user'></i> <span>Halaman Bimbingan Konseling (BK)</span>
+                <i class='fa fa-user'></i> <span>Halaman (BK)</span>
             </a>
           </li>";
     }

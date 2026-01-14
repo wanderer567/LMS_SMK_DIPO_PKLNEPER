@@ -2,7 +2,11 @@
   <!-- Sidebar user panel -->
   <div class="user-panel">
     <div class="pull-left image">
-      <img src="<?php echo $foto; ?>" class="img-circle" alt="User Image">
+      <img src="<?php
+
+                use Dom\Mysql;
+
+                echo $foto; ?>" class="img-circle" alt="User Image">
     </div>
     <div class="pull-left info">
       <p><?php echo $nama; ?></p>
@@ -16,6 +20,18 @@
       <?php echo $level; ?>
     </li>
     <li><a href="index.php"><i class="fa fa-dashboard"></i> <span>Dashboard</span></a></li>
+    <?php
+    $nisn = $_SESSION['id'];
+    $isPkl = mysql_query("SELECT * FROM rb_anggota_kelompok_pkl akl WHERE akl.nisn = '$nisn'");
+
+    if (mysql_num_rows($isPkl) > 0) {
+      echo "<li><a href='https://pkl.smki-diponegoro.com/siswa/login'><i class='fa fa-dashboard'></i> <span>Halaman PKL</span></a></li>";
+    }
+    ?>
+
+    <li><a href='https://bk.smki-diponegoro.com/siswa/login'><i class='fa fa-user'></i> <span>Halaman BK</span></a></li>
+
+
     <!-- <li><a href="index.php?view=penilaiandirisiswa"><i class="fa fa-list"></i> <span>Penilaian Diri</span></a></li>
     <li><a href="index.php?view=penilaiantemansiswa"><i class="fa fa-list"></i> <span>Penilaian Teman</span></a></li> -->
     <li><a href="index.php?view=bahantugas&act=listbahantugassiswa"><i class="fa fa-file"></i><span>Bahan dan

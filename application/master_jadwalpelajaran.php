@@ -209,7 +209,9 @@
           NULL,
           '$_POST[kktp]',
           '$_POST[k]'
-      )");
+      )") or die("MySQL Error: " . mysql_error());
+
+    
 
     if ($query1) {
       $kodejdwl = mysql_insert_id();

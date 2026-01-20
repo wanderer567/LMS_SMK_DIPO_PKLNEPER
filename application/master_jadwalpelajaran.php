@@ -236,7 +236,7 @@
           die("Gagal menyisipkan data ke tabel rb_jadwal_hari_pelajaran: " . mysql_error());
         }
       }
-      echo "Data berhasil disimpan ke kedua tabel.";
+      echo "<script>alert('Data berhasil disimpan ke kedua tabel.');</script>";
     } else {
       die("Gagal menyisipkan data ke tabel rb_jadwal_pelajaran: " . mysql_error());
     }

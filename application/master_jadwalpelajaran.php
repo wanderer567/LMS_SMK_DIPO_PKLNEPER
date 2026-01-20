@@ -211,7 +211,6 @@
           '$_POST[k]'
       )") or die("MySQL Error: " . mysql_error());
 
-    exit;
 
     if ($query1) {
       $kodejdwl = mysql_insert_id();

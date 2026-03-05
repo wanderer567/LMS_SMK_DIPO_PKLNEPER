@@ -40,6 +40,21 @@
             </a>
           </li>";
     }
+
+
+    // Cek Kesiswaan
+    $guruMapelIsKesiswaan = $_SESSION['is_kesiswaan'];
+    $idGuru = $_SESSION['id'];
+
+    if ($guruMapelIsKesiswaan) {
+      echo "<li>
+            <a href='https://bk.smki-diponegoro.com/kesiswaan/login?nip=" . $idGuru . "'>
+                <i class='fa fa-user'></i> <span>Halaman (BK)</span>
+            </a>
+          </li>";
+    }
+
+
     ?>
     <?php
 

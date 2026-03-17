@@ -98,7 +98,7 @@
                                         <td style="width:70px !important">
                                             <center>
                                                 <a class="btn btn-success btn-xs"
-                                                    href="index.php?view=rekapabsenkelas&act=tampilabsen&id=<?php echo $r['kode_kelas']; ?>">
+                                                    href="index.php?view=rekapabsenkelas&act=tampil_kelas&id=<?php echo $r['kode_kelas']; ?>">
                                                     Tampilkan
                                                 </a>
                                             </center>
@@ -147,7 +147,7 @@
         </div>
     </div>
 <?php
-} elseif ($_GET['act'] == 'tampilabsen') {
+} elseif ($_GET['act'] == 'tampil_kelas') {
 
     // --- Fetch class and subject info
     $d = mysql_fetch_array(mysql_query("SELECT * FROM rb_kelas WHERE kode_kelas='" . mysql_real_escape_string($_GET['id']) . "'"));
@@ -182,7 +182,7 @@
                     <div class='col-md-12'>
                         <form method='GET' action=''>
                             <input type='hidden' name='view' value='rekapabsenkelas'>
-                            <input type='hidden' name='act' value='tampilabsen'>
+                            <input type='hidden' name='act' value='tampil_kelas'>
                             <input type='hidden' name='id' value='{$_GET['id']}'>
                             <input type='hidden' name='kd' value='{$_GET['kd']}'>
                             <input type='hidden' name='jdwl' value='{$_GET['jdwl']}'>
@@ -302,7 +302,7 @@
 
 ?>
 <?php
-} elseif ($_GET['act'] == 'tampilabsen_pertemuan') {
+} elseif ($_GET['act'] == 'tampil_kelas_pertemuan') {
 
     // Fetch class and subject information
     $d = mysql_fetch_array(mysql_query("SELECT * FROM rb_kelas WHERE kode_kelas='{$_GET['id']}'"));

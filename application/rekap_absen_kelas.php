@@ -167,6 +167,11 @@
     $jumlahHari = cal_days_in_month(CAL_GREGORIAN, $filterBulan, $filterTahun);
 
     // --- Ambil semua absensi di bulan & tahun ini (1x query)
+
+    $DataSiswa = mysql_fetch_array(mysql_query("SELECT * FROM rb_siswa WHERE kode_kelas='" . mysql_real_escape_string($_GET['id']) . "' AND status_siswa='Aktif'"));
+
+    var_dump($DataSiswa);
+    exit;
     $qAbsensi = mysql_query("
         SELECT nisn, tanggal, kode_kehadiran 
         FROM rb_absensi_siswa 

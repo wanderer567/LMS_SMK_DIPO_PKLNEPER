@@ -168,21 +168,35 @@
 
     // --- Ambil semua absensi di bulan & tahun ini (1x query)
 
-    $DataSiswa = mysql_fetch_array(mysql_query("SELECT * FROM rb_siswa WHERE kode_kelas='" . mysql_real_escape_string($_GET['id']) . "' AND status_siswa='Aktif'"));
+    // --- Ambil semua siswa aktif di kelas
+    $qSiswa = mysql_query("
+    SELECT nisn, nama 
+    FROM rb_siswa 
+    WHERE kode_kelas='" . mysql_real_escape_string($_GET['id']) . "'
+      AND status_siswa='Aktif'
+");
 
-    var_dump($DataSiswa);
-    exit;
+    $dataSiswa = [];
+    while ($s = mysql_fetch_assoc($qSiswa)) {
+        $dataSiswa[$s['nisn']] = $s['nama'];
+    }
+
+    // --- Ambil absensi
     $qAbsensi = mysql_query("
-        SELECT nisn, tanggal, kode_kehadiran 
-        FROM rb_absensi_siswa 
-        WHERE kodejdwl='" . mysql_real_escape_string($_GET['jdwl']) . "'
-          AND MONTH(tanggal)='" . mysql_real_escape_string($filterBulan) . "'
-          AND YEAR(tanggal)='" . mysql_real_escape_string($filterTahun) . "'
-    ");
+    SELECT nisn, tanggal, kode_kehadiran 
+    FROM rb_absensi_siswa 
+    WHERE kodejdwl='" . mysql_real_escape_string($_GET['jdwl']) . "'
+      AND MONTH(tanggal)='" . mysql_real_escape_string($filterBulan) . "'
+      AND YEAR(tanggal)='" . mysql_real_escape_string($filterTahun) . "'
+");
 
     $absensiData = [];
     while ($row = mysql_fetch_assoc($qAbsensi)) {
-        $absensiData[$row['nisn']][$row['tanggal']] = $row['kode_kehadiran'];
+
+        // ✅ hanya ambil absensi yang NISN nya ada di data siswa
+        if (isset($dataSiswa[$row['nisn']])) {
+            $absensiData[$row['nisn']][$row['tanggal']] = $row['kode_kehadiran'];
+        }
     }
 
     // --- Tampilkan HTML

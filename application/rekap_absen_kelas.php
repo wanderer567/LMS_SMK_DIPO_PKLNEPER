@@ -44,6 +44,38 @@
             </div>
             <div class="box-body">
                 <div class="table-responsive">
+                    <?php
+                    // ================= PAGINATION =================
+                    $limit = 10;
+                    $page  = isset($_GET['page']) ? (int)$_GET['page'] : 1;
+                    if ($page < 1) $page = 1;
+
+                    $start = ($page - 1) * $limit;
+
+                    // hitung total data
+                    $totalQuery = mysql_query("
+    SELECT COUNT(*) as total
+    FROM rb_kelas 
+    WHERE aktif = 'Ya'
+") or die(mysql_error());
+
+                    $totalData  = mysql_fetch_array($totalQuery);
+                    $totalRows  = $totalData['total'];
+                    $totalPages = ceil($totalRows / $limit);
+
+                    // ================= QUERY DATA =================
+                    $tampil = mysql_query("
+    SELECT k.kode_kelas, k.nama_kelas, g.nama_guru
+    FROM rb_kelas k
+    LEFT JOIN rb_guru g ON k.nip = g.nip
+    WHERE k.aktif = 'Ya'
+    ORDER BY k.nama_kelas ASC
+    LIMIT $start, $limit
+") or die(mysql_error());
+
+                    $no = $start + 1;
+                    ?>
+
                     <table id="example" class="table table-bordered table-striped">
                         <thead>
                             <tr>
@@ -56,46 +88,62 @@
                             </tr>
                         </thead>
                         <tbody>
+                            <?php while ($r = mysql_fetch_array($tampil)) { ?>
+                                <tr>
+                                    <td><?php echo $no; ?></td>
+                                    <td><?php echo $r['nama_kelas']; ?></td>
+                                    <td><?php echo !empty($r['nama_guru']) ? $r['nama_guru'] : '-'; ?></td>
+
+                                    <?php if ($_SESSION['level'] != 'kepala') { ?>
+                                        <td style="width:70px !important">
+                                            <center>
+                                                <a class="btn btn-success btn-xs"
+                                                    href="index.php?view=rekapabsensiswa&act=tampilabsen&id=<?php echo $r['kode_kelas']; ?>">
+                                                    Tampilkan
+                                                </a>
+                                            </center>
+                                        </td>
+                                    <?php } ?>
+                                </tr>
                             <?php
-                            $tampil = mysql_query("
-    SELECT k.kode_kelas, k.nama_kelas, g.nama_guru
-    FROM rb_kelas k
-    LEFT JOIN rb_guru g ON k.nip = g.nip
-    WHERE k.aktif = 'Ya'
-    ORDER BY k.nama_kelas ASC
-") or die(mysql_error());
-
-                            $no = 1;
-                            while ($r = mysql_fetch_array($tampil)) {
-                                echo "<tr>
-        <td>$no</td>
-        <td>$r[nama_kelas]</td>
-        <td>" . (!empty($r['nama_guru']) ? $r['nama_guru'] : '-') . "</td>";
-
-                                if ($_SESSION['level'] != 'kepala') {
-                                    echo "<td style='width:70px !important'>
-                <center>
-                    <a class='btn btn-success btn-xs' 
-                       href='index.php?view=rekapabsensiswa&act=tampilabsen&id=$r[kode_kelas]'>
-                       Tampilkan
-                    </a>
-                </center>
-              </td>";
-                                }
-
-                                echo "</tr>";
                                 $no++;
-                            }
-                            ?>
+                            } ?>
                         </tbody>
                     </table>
+
+                    <!-- ================= PAGINATION UI ================= -->
+                    <div style="margin-top:15px;">
+                        <ul class="pagination">
+
+                            <!-- Prev -->
+                            <?php if ($page > 1) { ?>
+                                <li>
+                                    <a href="?view=rekapabsensiswa&page=<?php echo $page - 1; ?>">&laquo;</a>
+                                </li>
+                            <?php } ?>
+
+                            <!-- Number -->
+                            <?php for ($i = 1; $i <= $totalPages; $i++) { ?>
+                                <li>
+                                    <a href="?view=rekapabsensiswa&page=<?php echo $i; ?>"
+                                        style="<?php echo ($i == $page) ? 'font-weight:bold;background:#ddd;' : ''; ?>">
+                                        <?php echo $i; ?>
+                                    </a>
+                                </li>
+                            <?php } ?>
+
+                            <!-- Next -->
+                            <?php if ($page < $totalPages) { ?>
+                                <li>
+                                    <a href="?view=rekapabsensiswa&page=<?php echo $page + 1; ?>">&raquo;</a>
+                                </li>
+                            <?php } ?>
+
+                        </ul>
+                    </div>
                 </div>
             </div><!-- /.box-body -->
-            <?php
-            if ($_GET[kelas] == '' and $_GET[tahun] == '') {
-                echo "<center style='padding:60px; color:red'>Silahkan Memilih Tahun akademik dan Kelas Terlebih dahulu...</center>";
-            }
-            ?>
+
         </div>
     </div>
 <?php

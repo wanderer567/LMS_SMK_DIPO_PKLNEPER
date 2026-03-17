@@ -22,23 +22,13 @@
                 <form method="GET" action="" style="margin-top:10px;">
                     <input type="hidden" name="view" value="rekapabsenkelas">
 
-                    <!-- Dropdown Kelas -->
-                    <select name="kelas" style="padding:5px;" onchange="this.form.submit()">
-                        <option value="">- Semua Kelas -</option>
-                        <?php
-                        $qKelas = mysql_query("SELECT * FROM rb_kelas ORDER BY nama_kelas ASC");
-                        while ($k = mysql_fetch_array($qKelas)) {
-                            $selected = ($_GET['kelas'] == $k['kode_kelas']) ? 'selected' : '';
-                            echo "<option value='$k[kode_kelas]' $selected>$k[nama_kelas]</option>";
-                        }
-                        ?>
-                    </select>
+                    <!-- Search Nama Kelas -->
+                    <input type="text" name="search_kelas"
+                        placeholder="Cari nama kelas..."
+                        value="<?php echo isset($_GET['search_kelas']) ? $_GET['search_kelas'] : ''; ?>"
+                        style="padding:5px; width:200px;">
 
-                    <!-- <input type="text" name="search" placeholder="Cari mapel / guru..."
-                        value="<?php echo isset($_GET['search']) ? $_GET['search'] : ''; ?>"
-                        style="padding:5px; margin-left:10px;"> -->
-
-                    <button type="submit" class="btn btn-primary btn-sm">Filter</button>
+                    <button type="submit" class="btn btn-primary btn-sm">Cari</button>
                 </form>
 
             </div>

@@ -169,7 +169,25 @@
     // --- Ambil semua absensi di bulan & tahun ini (1x query)
 
     // --- Ambil semua siswa aktif di kelas
-    // --- Ambil absensi (urut dari paling awal)
+    // --- Ambil semua siswa aktif di kelas
+    $qSiswa = mysql_query("
+    SELECT nisn, nama 
+    FROM rb_siswa 
+    WHERE kode_kelas='" . mysql_real_escape_string($_GET['id']) . "'
+      AND status_siswa='Aktif'
+");
+
+    $dataSiswa = [];
+    $nisnList = [];
+
+    while ($s = mysql_fetch_assoc($qSiswa)) {
+        $dataSiswa[$s['nisn']] = $s['nama'];
+        $nisnList[] = "'" . mysql_real_escape_string($s['nisn']) . "'";
+    }
+
+    $nisnString = !empty($nisnList) ? implode(",", $nisnList) : "''";
+
+    // --- Ambil absensi (urut dari yang paling awal)
     $qAbsensi = mysql_query("
     SELECT nisn, tanggal, kode_kehadiran, waktu_input
     FROM rb_absensi_siswa 
@@ -179,6 +197,7 @@
     ORDER BY waktu_input ASC
 ");
 
+    // --- Mapping sesuai rule
     $absensiData = [];
 
     while ($row = mysql_fetch_assoc($qAbsensi)) {
@@ -188,21 +207,17 @@
         $statusBaru = $row['kode_kehadiran'];
 
         if (!isset($absensiData[$nisn][$tanggal])) {
-            // pertama kali (pasti paling awal)
+            // pertama kali masuk (pasti paling awal)
             $absensiData[$nisn][$tanggal] = $statusBaru;
         } else {
-
             $statusLama = $absensiData[$nisn][$tanggal];
 
-            // 🔥 PRIORITAS 1: A selalu menang
-            if ($statusBaru == 'A') {
-                $absensiData[$nisn][$tanggal] = 'A';
-            }
-            // 🔥 PRIORITAS 2: kalau belum A dan lama masih H → ambil non-H pertama (I/S)
-            elseif ($statusLama == 'H' && ($statusBaru == 'I' || $statusBaru == 'S')) {
+            // kalau yang lama masih H dan yang baru bukan H → replace
+            if ($statusLama == 'H' && $statusBaru != 'H') {
                 $absensiData[$nisn][$tanggal] = $statusBaru;
             }
-            // selain itu → biarin (biar tetap yang pertama)
+
+            // kalau sudah non-H → jangan diubah (biar tetap yang pertama)
         }
     }
 

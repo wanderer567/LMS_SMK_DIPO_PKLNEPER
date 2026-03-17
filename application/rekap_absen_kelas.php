@@ -187,7 +187,7 @@
 
     $nisnString = !empty($nisnList) ? implode(",", $nisnList) : "''";
 
-    // --- Ambil absensi (urut dari yang paling awal)
+    // --- Ambil absensi (urut dari awal → nanti kita replace jadi yang terakhir kalau perlu)
     $qAbsensi = mysql_query("
     SELECT nisn, tanggal, kode_kehadiran, waktu_input
     FROM rb_absensi_siswa 
@@ -197,7 +197,6 @@
     ORDER BY waktu_input ASC
 ");
 
-    // --- Mapping sesuai rule
     $absensiData = [];
 
     while ($row = mysql_fetch_assoc($qAbsensi)) {
@@ -207,17 +206,26 @@
         $statusBaru = $row['kode_kehadiran'];
 
         if (!isset($absensiData[$nisn][$tanggal])) {
-            // pertama kali masuk (pasti paling awal)
             $absensiData[$nisn][$tanggal] = $statusBaru;
         } else {
+
             $statusLama = $absensiData[$nisn][$tanggal];
 
-            // kalau yang lama masih H dan yang baru bukan H → replace
-            if ($statusLama == 'H' && $statusBaru != 'H') {
-                $absensiData[$nisn][$tanggal] = $statusBaru;
+            // 🔥 PRIORITAS 1: A selalu menang
+            if ($statusBaru == 'A') {
+                $absensiData[$nisn][$tanggal] = 'A';
             }
 
-            // kalau sudah non-H → jangan diubah (biar tetap yang pertama)
+            // 🔥 PRIORITAS 2: jika belum ada A
+            elseif ($statusLama != 'A') {
+
+                // kalau status baru bukan H → replace (ambil yang terakhir S/I)
+                if ($statusBaru != 'H') {
+                    $absensiData[$nisn][$tanggal] = $statusBaru;
+                }
+
+                // kalau status baru H → abaikan
+            }
         }
     }
 

@@ -518,6 +518,13 @@ if (isset($_SESSION['id'])) {
             echo "<div class='row'>";
             include "application/industri_mitra.php";
             echo "</div>";
+          } elseif ($_GET[view] == 'rekapabsenkelas') {
+            // if($_SESSION['is_kesiswaan'] == true){
+            // cek_session_guru();
+            echo "<div class='row'>";
+            include "application/rekap_absen_kelas.php";
+            echo "</div>";
+            // }
           } elseif ($_GET[view] == 'rekapabsensiswa') {
             // if($_SESSION['is_kesiswaan'] == true){
             // cek_session_guru();

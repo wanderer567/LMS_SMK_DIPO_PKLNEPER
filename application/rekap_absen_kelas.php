@@ -184,8 +184,8 @@
         $nisnList[] = "'" . mysql_real_escape_string($s['nisn']) . "'";
     }
 
-    // --- Gabungkan NISN jadi string IN(...)
-    $nisnString = implode(",", $nisnList);
+    // --- Handle jika tidak ada siswa
+    $nisnString = !empty($nisnList) ? implode(",", $nisnList) : "''";
 
     // --- Ambil absensi berdasarkan NISN siswa
     $qAbsensi = mysql_query("
@@ -196,14 +196,32 @@
       AND YEAR(tanggal)='" . mysql_real_escape_string($filterTahun) . "'
 ");
 
+    // --- Mapping absensi dengan prioritas:
+    // A > terakhir (S/I/H)
     $absensiData = [];
+
     while ($row = mysql_fetch_assoc($qAbsensi)) {
 
-        // ✅ hanya ambil absensi yang NISN nya ada di data siswa
-        if (isset($dataSiswa[$row['nisn']])) {
-            $absensiData[$row['nisn']][$row['tanggal']] = $row['kode_kehadiran'];
+        $nisn = $row['nisn'];
+        $tanggal = $row['tanggal'];
+        $statusBaru = $row['kode_kehadiran'];
+
+        if (!isset($absensiData[$nisn][$tanggal])) {
+            $absensiData[$nisn][$tanggal] = $statusBaru;
+        } else {
+            $statusLama = $absensiData[$nisn][$tanggal];
+
+            // prioritas A
+            if ($statusBaru == 'A') {
+                $absensiData[$nisn][$tanggal] = 'A';
+            }
+            // jika tidak ada A, ambil yang terakhir
+            elseif ($statusLama != 'A') {
+                $absensiData[$nisn][$tanggal] = $statusBaru;
+            }
         }
     }
+
 
     // --- Tampilkan HTML
     echo "<div class='col-md-12 print-page'>

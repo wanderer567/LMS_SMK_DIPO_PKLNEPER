@@ -19,7 +19,7 @@
     if ($_SESSION[level] == 'guru') {
       echo "<li><a href='index.php'><i class='fa fa-dashboard'></i> <span>Dashboard</span></a></li>";
     }
-    ?>
+    ?> 
       <!-- <li><a href="index.php?view=rekapabsensiswa"><i class="fa fa-clipboard"></i> <span>Rekap Absensi Siswa</span></a></li> -->
       <li><a href="index.php?view=rekapabsenkelas"><i class="fa fa-clipboard"></i> <span>Rekap Per Kelas</span></a></li>
       

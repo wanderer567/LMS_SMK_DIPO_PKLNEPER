@@ -98,7 +98,7 @@
                                         <td style="width:70px !important">
                                             <center>
                                                 <a class="btn btn-success btn-xs"
-                                                    href="index.php?view=rekapabsensiswa&act=tampilabsen&id=<?php echo $r['kode_kelas']; ?>">
+                                                    href="index.php?view=rekapabsenkelas&act=tampilabsen&id=<?php echo $r['kode_kelas']; ?>">
                                                     Tampilkan
                                                 </a>
                                             </center>
@@ -118,14 +118,14 @@
                             <!-- Prev -->
                             <?php if ($page > 1) { ?>
                                 <li>
-                                    <a href="?view=rekapabsensiswa&page=<?php echo $page - 1; ?>">&laquo;</a>
+                                    <a href="?view=rekapabsenkelas&page=<?php echo $page - 1; ?>">&laquo;</a>
                                 </li>
                             <?php } ?>
 
                             <!-- Number -->
                             <?php for ($i = 1; $i <= $totalPages; $i++) { ?>
                                 <li>
-                                    <a href="?view=rekapabsensiswa&page=<?php echo $i; ?>"
+                                    <a href="?view=rekapabsenkelas&page=<?php echo $i; ?>"
                                         style="<?php echo ($i == $page) ? 'font-weight:bold;background:#ddd;' : ''; ?>">
                                         <?php echo $i; ?>
                                     </a>
@@ -181,7 +181,7 @@
                 <div class='box-body'>
                     <div class='col-md-12'>
                         <form method='GET' action=''>
-                            <input type='hidden' name='view' value='rekapabsensiswa'>
+                            <input type='hidden' name='view' value='rekapabsenkelas'>
                             <input type='hidden' name='act' value='tampilabsen'>
                             <input type='hidden' name='id' value='{$_GET['id']}'>
                             <input type='hidden' name='kd' value='{$_GET['kd']}'>

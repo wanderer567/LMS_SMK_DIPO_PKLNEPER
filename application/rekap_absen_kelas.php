@@ -34,10 +34,9 @@
                         ?>
                     </select>
 
-                    <!-- Search -->
-                    <input type="text" name="search" placeholder="Cari mapel / guru..."
+                    <!-- <input type="text" name="search" placeholder="Cari mapel / guru..."
                         value="<?php echo isset($_GET['search']) ? $_GET['search'] : ''; ?>"
-                        style="padding:5px; margin-left:10px;">
+                        style="padding:5px; margin-left:10px;"> -->
 
                     <button type="submit" class="btn btn-primary btn-sm">Filter</button>
                 </form>
@@ -45,59 +44,39 @@
             </div>
             <div class="box-body">
                 <div class="table-responsive">
-                    <table id="example" class="table table-bordered table-striped">
-                        <thead>
-                            <tr>
-                                <th style='width:20px'>No</th>
-                                <th>Jadwal Pelajaran</th>
-                                <th>Kelas</th>
-                                <th>Guru</th>
-                                <th>Hari</th>
-                                <th>Mulai</th>
-                                <th>Selesai</th>
-                                <th>Ruangan</th>
-                                <th>Semester</th>
-                                <?php if ($_SESSION['level'] != 'kepala') { ?>
-                                    <th>Action</th>
-                                <?php } ?>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <?php
-                            if (isset($_GET['kelas']) && isset($_GET['tahun'])) {
-                                $tampil = mysql_query("SELECT a.*, e.nama_kelas, b.namamatapelajaran, b.kode_pelajaran, b.kode_kurikulum, 
-                              c.nama_guru, d.nama_ruangan 
-                       FROM rb_jadwal_pelajaran a 
-                       LEFT JOIN rb_mata_pelajaran b ON a.kode_pelajaran=b.kode_pelajaran
-                       LEFT JOIN rb_guru c ON a.nip=c.nip 
-                       LEFT JOIN rb_ruangan d ON a.kode_ruangan=d.kode_ruangan
-                       LEFT JOIN rb_kelas e ON a.kode_kelas=e.kode_kelas 
-                       WHERE a.kode_kelas='" . mysql_real_escape_string($_GET['kelas']) . "' 
-                         AND a.id_tahun_akademik='" . mysql_real_escape_string($_GET['tahun']) . "' 
-                         AND b.kode_kurikulum='" . mysql_real_escape_string($kurikulum['kode_kurikulum']) . "' 
-                       ORDER BY a.hari DESC
-") or die("MySQL Error: " . mysql_error());
+                    <tbody>
+                        <?php
+                        $tampil = mysql_query("
+                            SELECT k.kode_kelas, k.nama_kelas, g.nama_guru
+                            FROM rb_kelas k
+                            LEFT JOIN rb_guru g ON k.nip = g.nip
+                            WHERE k.aktif = 'Ya'
+                            ORDER BY k.nama_kelas ASC
+                        ") or die(mysql_error());
+
+                        $no = 1;
+                        while ($r = mysql_fetch_array($tampil)) {
+                            echo "<tr>
+        <td>$no</td>
+        <td>$r[nama_kelas]</td>
+        <td>" . (!empty($r['nama_guru']) ? $r['nama_guru'] : '-') . "</td>";
+
+                            if ($_SESSION['level'] != 'kepala') {
+                                echo "<td style='width:70px !important'>
+                <center>
+                    <a class='btn btn-success btn-xs' 
+                       href='index.php?view=rekapabsensiswa&act=tampilabsen&id=$r[kode_kelas]'>
+                       Tampilkan
+                    </a>
+                </center>
+              </td>";
                             }
-                            $no = 1;
-                            while ($r = mysql_fetch_array($tampil)) {
-                                echo "<tr><td>$no</td>
-                            <td>$r[namamatapelajaran]</td>
-                            <td>$r[nama_kelas]</td>
-                            <td>$r[nama_guru]</td>
-                            <td>$r[hari]</td>
-                            <td>$r[jam_mulai]</td>
-                            <td>$r[jam_selesai]</td>
-                            <td>$r[nama_ruangan]</td>
-                            <td>$r[id_tahun_akademik]</td>";
-                                echo "<td style='width:70px !important'><center>
-                                <a class='btn btn-success btn-xs' title='Tampil List Absensi' href='index.php?view=rekapabsensiswa&act=tampilabsen&id=$r[kode_kelas]&kd=$r[kode_pelajaran]&jdwl=$r[kodejdwl]&bulan=" . date('m') . "&tahun=" . date('y') . "'><span class='glyphicon glyphicon-th'></span> Tampilkan</a>
-                            </center></td>";
-                                echo "</tr>";
-                                $no++;
-                            }
-                            ?>
-                        </tbody>
-                    </table>
+
+                            echo "</tr>";
+                            $no++;
+                        }
+                        ?>
+                    </tbody>
                 </div>
             </div><!-- /.box-body -->
             <?php

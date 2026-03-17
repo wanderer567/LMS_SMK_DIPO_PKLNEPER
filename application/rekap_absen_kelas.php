@@ -177,15 +177,21 @@
 ");
 
     $dataSiswa = [];
+    $nisnList = [];
+
     while ($s = mysql_fetch_assoc($qSiswa)) {
         $dataSiswa[$s['nisn']] = $s['nama'];
+        $nisnList[] = "'" . mysql_real_escape_string($s['nisn']) . "'";
     }
 
-    // --- Ambil absensi
+    // --- Gabungkan NISN jadi string IN(...)
+    $nisnString = implode(",", $nisnList);
+
+    // --- Ambil absensi berdasarkan NISN siswa
     $qAbsensi = mysql_query("
     SELECT nisn, tanggal, kode_kehadiran 
     FROM rb_absensi_siswa 
-    WHERE kodejdwl='" . mysql_real_escape_string($_GET['jdwl']) . "'
+    WHERE nisn IN ($nisnString)
       AND MONTH(tanggal)='" . mysql_real_escape_string($filterBulan) . "'
       AND YEAR(tanggal)='" . mysql_real_escape_string($filterTahun) . "'
 ");

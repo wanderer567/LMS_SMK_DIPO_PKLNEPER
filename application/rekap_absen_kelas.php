@@ -20,7 +20,7 @@
 
                 <!-- FILTER -->
                 <form method="GET" action="" style="margin-top:10px;">
-                    <input type="hidden" name="view" value="rekapabsensiswa">
+                    <input type="hidden" name="view" value="rekapabsenkelas">
 
                     <!-- Dropdown Kelas -->
                     <select name="kelas" style="padding:5px;" onchange="this.form.submit()">
@@ -54,10 +54,10 @@
 
                     // hitung total data
                     $totalQuery = mysql_query("
-    SELECT COUNT(*) as total
-    FROM rb_kelas 
-    WHERE aktif = 'Ya'
-") or die(mysql_error());
+                        SELECT COUNT(*) as total
+                        FROM rb_kelas 
+                        WHERE aktif = 'Ya'
+                    ") or die(mysql_error());
 
                     $totalData  = mysql_fetch_array($totalQuery);
                     $totalRows  = $totalData['total'];
@@ -65,13 +65,13 @@
 
                     // ================= QUERY DATA =================
                     $tampil = mysql_query("
-    SELECT k.kode_kelas, k.nama_kelas, g.nama_guru
-    FROM rb_kelas k
-    LEFT JOIN rb_guru g ON k.nip = g.nip
-    WHERE k.aktif = 'Ya'
-    ORDER BY k.nama_kelas ASC
-    LIMIT $start, $limit
-") or die(mysql_error());
+                    SELECT k.kode_kelas, k.nama_kelas, g.nama_guru
+                    FROM rb_kelas k
+                    LEFT JOIN rb_guru g ON k.nip = g.nip
+                    WHERE k.aktif = 'Ya'
+                    ORDER BY k.nama_kelas ASC
+                    LIMIT $start, $limit
+                ") or die(mysql_error());
 
                     $no = $start + 1;
                     ?>
@@ -135,7 +135,7 @@
                             <!-- Next -->
                             <?php if ($page < $totalPages) { ?>
                                 <li>
-                                    <a href="?view=rekapabsensiswa&page=<?php echo $page + 1; ?>">&raquo;</a>
+                                    <a href="?view=rekapabsenkelas&page=<?php echo $page + 1; ?>">&raquo;</a>
                                 </li>
                             <?php } ?>
 

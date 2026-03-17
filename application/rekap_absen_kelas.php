@@ -44,25 +44,36 @@
             </div>
             <div class="box-body">
                 <div class="table-responsive">
-                    <tbody>
-                        <?php
-                        $tampil = mysql_query("
-                            SELECT k.kode_kelas, k.nama_kelas, g.nama_guru
-                            FROM rb_kelas k
-                            LEFT JOIN rb_guru g ON k.nip = g.nip
-                            WHERE k.aktif = 'Ya'
-                            ORDER BY k.nama_kelas ASC
-                        ") or die(mysql_error());
+                    <table id="example" class="table table-bordered table-striped">
+                        <thead>
+                            <tr>
+                                <th style='width:20px'>No</th>
+                                <th>Kelas</th>
+                                <th>Wali Kelas</th>
+                                <?php if ($_SESSION['level'] != 'kepala') { ?>
+                                    <th>Action</th>
+                                <?php } ?>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php
+                            $tampil = mysql_query("
+    SELECT k.kode_kelas, k.nama_kelas, g.nama_guru
+    FROM rb_kelas k
+    LEFT JOIN rb_guru g ON k.nip = g.nip
+    WHERE k.aktif = 'Ya'
+    ORDER BY k.nama_kelas ASC
+") or die(mysql_error());
 
-                        $no = 1;
-                        while ($r = mysql_fetch_array($tampil)) {
-                            echo "<tr>
+                            $no = 1;
+                            while ($r = mysql_fetch_array($tampil)) {
+                                echo "<tr>
         <td>$no</td>
         <td>$r[nama_kelas]</td>
         <td>" . (!empty($r['nama_guru']) ? $r['nama_guru'] : '-') . "</td>";
 
-                            if ($_SESSION['level'] != 'kepala') {
-                                echo "<td style='width:70px !important'>
+                                if ($_SESSION['level'] != 'kepala') {
+                                    echo "<td style='width:70px !important'>
                 <center>
                     <a class='btn btn-success btn-xs' 
                        href='index.php?view=rekapabsensiswa&act=tampilabsen&id=$r[kode_kelas]'>
@@ -70,13 +81,14 @@
                     </a>
                 </center>
               </td>";
-                            }
+                                }
 
-                            echo "</tr>";
-                            $no++;
-                        }
-                        ?>
-                    </tbody>
+                                echo "</tr>";
+                                $no++;
+                            }
+                            ?>
+                        </tbody>
+                    </table>
                 </div>
             </div><!-- /.box-body -->
             <?php

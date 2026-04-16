@@ -18,10 +18,9 @@ if ($xlsx = SimpleXLSX::parse($file)) {
 
         $kodejdwl = isset($rows[$i][0]) ? mysql_real_escape_string(trim($rows[$i][0])) : '';
         $nisn     = isset($rows[$i][1]) ? mysql_real_escape_string(trim($rows[$i][1])) : '';
-        $nilai    = isset($rows[$i][3]) ? trim($rows[$i][2]) : '';
-        $deskripsi= isset($rows[$i][4]) ? mysql_real_escape_string(trim($rows[$i][3])) : '';
+        $nilai    = isset($rows[$i][3]) ? trim($rows[$i][3]) : '';
+        $deskripsi= isset($rows[$i][4]) ? mysql_real_escape_string(trim($rows[$i][4])) : '';
 
-        exit;
         
         // 🔥 SKIP kalau data penting kosong / nilai bukan angka
         if ($kodejdwl === "" || $nisn === "" || $nilai === '' || !is_numeric($nilai)) {

@@ -33,7 +33,9 @@ if ($_FILES['excel_file']['error'] == 0) {
             $deskripsi_tertinggi = mysql_real_escape_string(trim($rows[$i][4]));
             $deskripsi_terendah  = mysql_real_escape_string(trim($rows[$i][5]));
 
-            if ($kodejdwl == "" || $nisn == "") continue;
+            if ($kodejdwl == "" || $nisn == "" || $nilai == "" || !is_numeric($nilai)) {
+                continue;
+            }
 
             // Cek data sudah ada?
             $cek = mysql_query("SELECT * FROM rb_nilai_sas 

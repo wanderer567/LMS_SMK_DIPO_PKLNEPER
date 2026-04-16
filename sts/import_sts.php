@@ -58,6 +58,7 @@ if ($xlsx = SimpleXLSX::parse($file)) {
 
         if (!mysql_query($query)) {
             echo "Gagal menyimpan data baris ke-$i: " . mysql_error() . "<br>";
+            exit;
         }
     }
 

@@ -2,11 +2,11 @@
 error_reporting(E_ALL);
 ini_set('display_errors', 1);
 
+// var_dump(function_exists('simplexml_load_string'));
+// die();
 
 echo "<small style='color:gray'>[DEBUG START]</small><br>";
 
-var_dump(function_exists('simplexml_load_string'));
-die();
 // =====================
 // STEP 1: CEK GET
 // =====================

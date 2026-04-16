@@ -61,7 +61,7 @@ if ($_FILES['excel_file']['error'] == 0) {
 
             if (!mysql_query($query)) {
                 echo "Gagal menyimpan data baris ke-$i: " . mysql_error() . "<br>";
-            }
+                exit;
         }
 
         echo "<script>alert('Import berhasil!'); history.back();</script>";

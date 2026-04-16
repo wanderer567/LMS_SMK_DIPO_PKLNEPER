@@ -9,6 +9,9 @@ if (!isset($_FILES['excel_file']) || $_FILES['excel_file']['error'] !== 0) {
 
 $file = $_FILES['excel_file']['tmp_name'];
 
+var_dump($file);
+exit;
+
 if ($xlsx = SimpleXLSX::parse($file)) {
 
     $rows = $xlsx->rows();

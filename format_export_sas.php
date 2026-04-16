@@ -13,7 +13,7 @@ $kode_kelas = mysql_real_escape_string($_GET['kode_kelas']);
 $kodejdwl   = mysql_real_escape_string($_GET['kodejdwl']);
 $kelas      = mysql_real_escape_string($_GET['kelas']);
 
-$query = mysql_query("SELECT * FROM rb_siswa WHERE kode_kelas='$kode_kelas' status_siswa = 'Aktif' ORDER BY nama ASC ");
+$query = mysql_query("SELECT * FROM rb_siswa WHERE kode_kelas='$kode_kelas' AND status_siswa = 'Aktif' ORDER BY nama ASC ");
 
 $rows = [
     ['kodejdwl','NISN','Nama','Nilai SAS','Deskripsi Tertinggi','Deskripsi Terendah']

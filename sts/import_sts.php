@@ -22,6 +22,8 @@ if ($xlsx = SimpleXLSX::parse($file)) {
         $deskripsi= isset($rows[$i][3]) ? mysql_real_escape_string(trim($rows[$i][3])) : '';
 
         echo "SKIP BARIS $i | nilai: [$nilai]<br>";
+        exit;
+        
         // 🔥 SKIP kalau data penting kosong / nilai bukan angka
         if ($kodejdwl === "" || $nisn === "" || $nilai === '' || !is_numeric($nilai)) {
             continue;

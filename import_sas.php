@@ -24,7 +24,7 @@ echo "kode_kelas: " . $_GET['kode_kelas'] . "<br><hr>";
 // =====================
 echo "<b>STEP 2: LOAD LIBRARY</b><br>";
 
-$pathXLSX = __DIR__ . '/../Classes/SimpleXLSX.php';
+$pathXLSX = __DIR__ . '/Classes/SimpleXLSX.php';
 
 if (!file_exists($pathXLSX)) {
     die("❌ ERROR: SimpleXLSX.php tidak ditemukan di: $pathXLSX");

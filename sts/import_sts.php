@@ -44,21 +44,21 @@ if ($xlsx = SimpleXLSX::parse($file)) {
             $query = "UPDATE rb_nilai_uts SET 
                         angka_pengetahuan='$nilai',
                         deskripsi='$deskripsi',
-                        waktu_input=NOW()
+                        waktu_input_uts=NOW()
                       WHERE kodejdwl='$kodejdwl' AND nisn='$nisn'";
 
         } else {
 
             // INSERT
             $query = "INSERT INTO rb_nilai_uts 
-                        (kodejdwl, nisn, angka_pengetahuan, deskripsi, waktu_input)
+                        (kodejdwl, nisn, angka_pengetahuan, deskripsi, waktu_input_uts)
                       VALUES 
                         ('$kodejdwl', '$nisn', '$nilai', '$deskripsi', NOW())";
         }
 
         if (!mysql_query($query)) {
             echo "Gagal menyimpan data baris ke-$i: " . mysql_error() . "<br>";
-            exit;
+            // exit;
         }
     }
 

@@ -569,7 +569,7 @@ class SimpleXLSX
 
             $_old_uie = libxml_use_internal_errors(true);
 
-            $entry_xmlobj = simplexml_load_string($entry_xml, 'SimpleXMLElement', LIBXML_COMPACT | LIBXML_PARSEHUGE);
+            $entry_xmlobj = \simplexml_load_string($entry_xml, 'SimpleXMLElement', LIBXML_COMPACT | LIBXML_PARSEHUGE);
 
             libxml_use_internal_errors($_old_uie);
 

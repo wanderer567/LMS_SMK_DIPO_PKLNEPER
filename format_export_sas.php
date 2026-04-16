@@ -30,7 +30,7 @@ while ($d = mysql_fetch_assoc($query)) {
     ];
 }
 
-$filename = "format_nilai_STS_" . str_replace(' ', '_', $kelas) . ".xlsx";
+$filename = "format_nilai_SAS_" . str_replace(' ', '_', $kelas) . ".xlsx";
 
 header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
 header("Content-Disposition: attachment; filename=\"$filename\"");

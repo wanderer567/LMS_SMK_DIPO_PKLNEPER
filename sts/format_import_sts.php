@@ -18,7 +18,7 @@ $kodejdwl   = mysql_real_escape_string($_GET['kodejdwl']);
 $kelas      = mysql_real_escape_string($_GET['kelas']);
 
 // Ambil data siswa
-$query  = "SELECT * FROM rb_siswa WHERE kode_kelas = '$kode_kelas' ORDER BY nama ASC";
+$query  = "SELECT * FROM rb_siswa WHERE kode_kelas = '$kode_kelas' AND status_siswa = 'Aktif' ORDER BY nama ASC";
 $result = mysql_query($query);
 if (!$result) {
     die("Query gagal: " . mysql_error());

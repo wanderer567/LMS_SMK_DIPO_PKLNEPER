@@ -14,7 +14,7 @@ $kelas      = mysql_real_escape_string($_GET['kelas']);
 
 // Ambil data siswa dari database
 $query = "SELECT * FROM rb_nilai_uts sa 
-          LEFT JOIN rb_siswa si ON sa.nisn=si.nisn 
+          LEFT JOIN rb_siswa si ON sa.nisn=si.nisn AND si.status_siswa = 'Aktif'
           WHERE sa.kodejdwl = '$kodejdwl'
           ORDER BY si.nama ASC";
 $result = mysql_query($query);

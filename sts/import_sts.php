@@ -23,7 +23,7 @@ if ($xlsx = SimpleXLSX::parse($file)) {
 
         if ($kodejdwl_row === "" || $nisn === "") continue;
 
-        $cek = mysql_query("SELECT * FROM rb_nilai_sas WHERE kodejdwl='$kodejdwl_row' AND nisn='$nisn'");
+        $cek = mysql_query("SELECT * FROM rb_nilai_sas WHERE kodejdwl='$kodejdwl_row' AND nisn='$nisn' AND status_siswa = 'Aktif'");
         if (!$cek) die("Query cek gagal: " . mysql_error());
 
         if (mysql_num_rows($cek) > 0) {

@@ -33,7 +33,7 @@ if ($_FILES['excel_file']['error'] == 0) {
             $deskripsi_tertinggi = mysql_real_escape_string(trim($rows[$i][4]));
             $deskripsi_terendah  = mysql_real_escape_string(trim($rows[$i][5]));
 
-            if ($kodejdwl == "" || $nisn == "" || $nilai == "" || !is_numeric($nilai)) {
+          if ($kodejdwl == "" || $nisn == "" || $nilai_sas == "" || !is_numeric($nilai_sas)) {
                 continue;
             }
 

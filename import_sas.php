@@ -4,7 +4,14 @@ if (!isset($_GET['kodejdwl']) || !isset($_GET['kode_kelas'])) {
     exit;
 }
 
-require_once 'Classes/SimpleXLSX.php';
+$pathXLSX = __DIR__ . '/../Classes/SimpleXLSX.php';
+
+if (!file_exists($pathXLSX)) {
+    die("❌ ERROR: SimpleXLSX.php tidak ditemukan di: $pathXLSX");
+}
+
+require_once $pathXLSX;
+
 require_once 'config/koneksi.php'; // koneksi MySQL
 use Shuchkin\SimpleXLSX;
 
@@ -41,7 +48,6 @@ if ($_FILES['excel_file']['error'] == 0) {
                             deskripsi_terendah='$deskripsi_terendah',
                             waktu_input=NOW()
                           WHERE kodejdwl='$kodejdwl' AND nisn='$nisn'";
-
             } else {
 
                 // Insert
@@ -57,11 +63,9 @@ if ($_FILES['excel_file']['error'] == 0) {
         }
 
         echo "<script>alert('Import berhasil!'); history.back();</script>";
-
     } else {
         echo "<script>alert('File tidak bisa dibaca! Format XLSX salah.'); history.back();</script>";
     }
-
 } else {
     echo "<script>alert('Upload gagal.'); history.back();</script>";
 }

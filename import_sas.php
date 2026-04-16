@@ -3,7 +3,7 @@ if (!isset($_GET['kodejdwl']) || !isset($_GET['kode_kelas'])) {
     echo "<script>document.location='index.php';</script>";
     exit;
 }
-
+ use Shuchkin\SimpleXLSX;
 require_once 'Classes/SimpleXLSX.php';
 require_once 'config/koneksi.php'; // koneksi MySQL
 

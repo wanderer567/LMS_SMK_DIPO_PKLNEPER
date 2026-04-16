@@ -4,8 +4,12 @@ if (!isset($_GET['kodejdwl']) || !isset($_GET['kode_kelas'])) {
     exit;
 }
  use Shuchkin\SimpleXLSX;
-require_once 'Classes/SimpleXLSX.php';
+ require_once __DIR__ . '/../Classes/SimpleXLSX.php';
 require_once 'config/koneksi.php'; // koneksi MySQL
+
+var_dump(class_exists('SimpleXLSX'));
+var_dump(class_exists('Shuchkin\SimpleXLSX'));
+die();
 
 if ($_FILES['excel_file']['error'] == 0) {
 

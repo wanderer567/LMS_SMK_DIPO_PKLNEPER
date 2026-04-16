@@ -4,7 +4,7 @@ if (!isset($_GET['kodejdwl']) || !isset($_GET['kode_kelas'])) {
     exit;
 }
 
-$pathXLSX = __DIR__ . '/../Classes/SimpleXLSX.php';
+$pathXLSX = __DIR__ . '/Classes/SimpleXLSX.php';
 
 if (!file_exists($pathXLSX)) {
     die("❌ ERROR: SimpleXLSX.php tidak ditemukan di: $pathXLSX");

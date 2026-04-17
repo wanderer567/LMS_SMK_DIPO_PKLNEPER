@@ -67,19 +67,7 @@ if ($_GET[act] == '') {
                 $tampil = mysql_fetch_array(mysql_query("SELECT * FROM rb_kelas ke JOIN rb_guru gu ON ke.nip=gu.nip WHERE ke.nip='$_SESSION[id]'"));
               }
             ?>
-              <select name='kelas' class='form-control'>
-                <?php
-                echo "<option value=''>- Pilih Kelas -</option>";
-                $kelas = mysql_query("SELECT * FROM rb_kelas");
-                while ($k = mysql_fetch_array($kelas)) {
-                  if ($_GET['kelas'] == $k['kode_kelas']) {
-                    echo "<option value='$k[kode_kelas]' selected>$k[kode_kelas] - $k[nama_kelas]</option>";
-                  } else {
-                    echo "<option value='$k[kode_kelas]'>$k[kode_kelas] - $k[nama_kelas]</option>";
-                  }
-                }
-                ?>
-              </select>
+              <input type="hidden" name="kelas" value="<?php echo $tampil['kode_kelas']; ?>">
               <select name='tahun' class='form-control'>
                 <?php
                 echo "<option value=''>- Pilih Tahun Akademik -</option>";

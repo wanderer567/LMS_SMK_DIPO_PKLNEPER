@@ -6,7 +6,6 @@ if (isset($_POST['simpan-pengetahuan'])) {
 $jumls = mysql_num_rows(
     mysql_query("SELECT * FROM rb_siswa 
                  WHERE kode_kelas = '$kelas_id' 
-                   AND angkatan = $_GET[angkatan]
                    AND status_siswa = 'Aktif'")
 );
 
@@ -137,6 +136,7 @@ echo "<div class='col-md-12'>
                               // --- Ambil data siswa ---
                               $tampil = mysql_query("SELECT * FROM rb_siswa 
                                                       WHERE kode_kelas='" . $_GET['id'] . "' 
+                                                        AND angkatan='" . $_GET['angkatan'] . "'
                                                       ORDER BY id_siswa")
                                         or die("Error tampil siswa: " . mysql_error());
                               

@@ -256,7 +256,7 @@ echo "<div class='col-md-12'>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 
 <script>
-  function exportTableToExcel(tableID = 'nilaiRaport', filename = 'nilai_rapor_<?php echo str_replace(' ', '_', $d['nama_kelas']); ?>_.xlsx') {
+  function exportTableToExcel(tableID = 'nilaiRaport', filename = 'nilai_rapor_<?php echo str_replace(' ', '_', $d['nama_kelas']); ?>_' + '<?php echo str_replace(' ', '_', $m['namamatapelajaran']); ?>' + '_.xlsx') {
     const table = document.getElementById(tableID);
     const data = [];
 

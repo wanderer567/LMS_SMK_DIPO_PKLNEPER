@@ -3,11 +3,12 @@ if (isset($_POST['simpan-pengetahuan'])) {
   // Koneksi database harus sudah dibuat sebelumnya
 
   $kelas_id = mysql_real_escape_string($_GET['id']);
-  $jumls = mysql_num_rows(
-    mysql_query("SELECT * FROM rb_siswa 
-                 WHERE kode_kelas = '$kelas_id' 
-                   AND status_siswa = 'Aktif'")
-  );
+$jumls = mysql_num_rows(
+  mysql_query("SELECT * FROM rb_siswa 
+               WHERE kode_kelas = '$kelas_id' 
+                 AND status_siswa = 'Aktif'
+                 AND angkatan = '$_GET[angkatan]'")
+);
 
   $kode_jdwl = mysql_real_escape_string($_GET['jdwl']);
   $user_akses = mysql_real_escape_string($_SESSION['id']);

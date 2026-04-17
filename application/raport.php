@@ -43,6 +43,19 @@ if ($_GET[act] == '') {
                 }
                 ?>
               </select>
+
+            <select name='angkatan' style='padding:4px'>
+            <option value=''>- Pilih Angkatan -</option>
+            <?php
+            // Menampilkan opsi angkatan dari database
+            $angkatan_query = mysql_query("SELECT * FROM rb_angkatan");
+            while ($angkatan = mysql_fetch_array($angkatan_query)) {
+              // Menambahkan logika untuk menjaga pilihan yang dipilih
+              $selected = ($_GET['angkatan'] == $angkatan['tahun_angkatan']) ? 'selected' : '';
+              echo "<option value='$angkatan[tahun_angkatan]' $selected>$angkatan[tahun_angkatan]</option>";
+            }
+            ?>
+          </select>
               <input type="submit" class='btn btn-success btn-sm' value='Lihat'>
             <?php } ?>
           </div>
@@ -96,7 +109,9 @@ if ($_GET[act] == '') {
       //       var_dump($_SESSION);
       // exit;
         // Jika bukan wali kelas
-        echo "<a class='btn btn-success btn-xs' title='Lihat Nilai Pengetahuan Siswa' href='index.php?view=raport&act=listsiswaadmin&jdwl=$r[kodejdwl]&kd=$r[kode_pelajaran]&id=$r[kode_kelas]&tahun=$_GET[tahun]'><span class='glyphicon glyphicon-th-list'></span> Input Nilai Raport</a>";
+        echo "<a class='btn btn-success btn-xs' title='Lihat Nilai Pengetahuan Siswa' 
+href='index.php?view=raport&act=listsiswaadmin&jdwl=$r[kodejdwl]&kd=$r[kode_pelajaran]&id=$r[kode_kelas]&tahun=$_GET[tahun]&angkatan=$_GET[angkatan]'>
+<span class='glyphicon glyphicon-th-list'></span> Input Nilai Raport</a>";
     }
 
     echo "</center></td>";

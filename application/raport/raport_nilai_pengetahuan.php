@@ -6,6 +6,7 @@ if (isset($_POST['simpan-pengetahuan'])) {
 $jumls = mysql_num_rows(
     mysql_query("SELECT * FROM rb_siswa 
                  WHERE kode_kelas = '$kelas_id' 
+                   AND angkatan = $_GET[angkatan]
                    AND status_siswa = 'Aktif'")
 );
 

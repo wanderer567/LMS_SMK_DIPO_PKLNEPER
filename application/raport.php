@@ -44,7 +44,7 @@ if ($_GET[act] == '') {
                 ?>
               </select>
 
-            <select name='angkatan' style='padding:4px'>
+            <!-- <select name='angkatan' style='padding:4px'>
             <option value=''>- Pilih Angkatan -</option>
             <?php
             // Menampilkan opsi angkatan dari database
@@ -55,7 +55,7 @@ if ($_GET[act] == '') {
               echo "<option value='$angkatan[tahun_angkatan]' $selected>$angkatan[tahun_angkatan]</option>";
             }
             ?>
-          </select>
+          </select> -->
               <input type="submit" class='btn btn-success btn-sm' value='Lihat'>
             <?php } ?>
           </div>

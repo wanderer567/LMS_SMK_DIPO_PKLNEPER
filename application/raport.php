@@ -57,7 +57,53 @@ if ($_GET[act] == '') {
             ?>
           </select> -->
               <input type="submit" class='btn btn-success btn-sm' value='Lihat'>
+              
             <?php } ?>
+
+            <?php 
+             if (isset($_SESSION['walikelas']) && $_SESSION['walikelas'] == true) { ?>
+              <select name='tahun' class='form-control'>
+                <?php
+                echo "<option value=''>- Pilih Tahun Akademik -</option>";
+                $tahun = mysql_query("SELECT * FROM rb_tahun_akademik");
+                while ($k = mysql_fetch_array($tahun)) {
+                  if ($_GET['tahun'] == $k['id_tahun_akademik']) {
+                    echo "<option value='$k[id_tahun_akademik]' selected>$k[nama_tahun]</option>";
+                  } else {
+                    echo "<option value='$k[id_tahun_akademik]'>$k[nama_tahun]</option>";
+                  }
+                }
+                ?>
+              </select>
+              <!-- <select name='kelas' class='form-control'>
+                <?php
+                echo "<option value=''>- Pilih Kelas -</option>";
+                $kelas = mysql_query("SELECT * FROM rb_kelas");
+                while ($k = mysql_fetch_array($kelas)) {
+                  if ($_GET['kelas'] == $k['kode_kelas']) {
+                    echo "<option value='$k[kode_kelas]' selected>$k[kode_kelas] - $k[nama_kelas]</option>";
+                  } else {
+                    echo "<option value='$k[kode_kelas]'>$k[kode_kelas] - $k[nama_kelas]</option>";
+                  }
+                }
+                ?>
+              </select> -->
+
+            <select name='angkatan' style='padding:4px'>
+            <option value=''>- Pilih Angkatan -</option>
+            <?php
+            // Menampilkan opsi angkatan dari database
+            $angkatan_query = mysql_query("SELECT * FROM rb_angkatan");
+            while ($angkatan = mysql_fetch_array($angkatan_query)) {
+              // Menambahkan logika untuk menjaga pilihan yang dipilih
+              $selected = ($_GET['angkatan'] == $angkatan['tahun_angkatan']) ? 'selected' : '';
+              echo "<option value='$angkatan[tahun_angkatan]' $selected>$angkatan[tahun_angkatan]</option>";
+            }
+            ?>
+          </select>
+              <input type="submit" class='btn btn-success btn-sm' value='Lihat'>
+            <?php } ?>
+
           </div>
         </form>
       </div><!-- /.box-header -->
@@ -104,7 +150,7 @@ if ($_GET[act] == '') {
     // Jika wali kelas
     if (isset($_SESSION['walikelas']) && $_SESSION['walikelas'] == true) {
 
-        echo "<a class='btn btn-warning btn-xs' title='Lihat Nilai Raport Siswa' href='index.php?view=raport&act=listsiswa&jdwl=$r[kodejdwl]&kd=$r[kode_pelajaran]&id=$r[kode_kelas]&tahun=$_GET[tahun]'><span class='glyphicon glyphicon-th-list'></span> Input Raport Wali</a>";
+        echo "<a class='btn btn-warning btn-xs' title='Lihat Nilai Raport Siswa' href='index.php?view=raport&act=listsiswa&jdwl=$r[kodejdwl]&kd=$r[kode_pelajaran]&id=$r[kode_kelas]&tahun=$_GET[tahun]&angkatan=$_GET[angkatan]'><span class='glyphicon glyphicon-th-list'></span> Input Raport Wali</a>";
     } elseif($_SESSION['level'] == 'superuser' || $_SESSION['is_penjamin_mutu'] == true || $_SESSION['level'] == 'kepala' || $_SESSION['is_kurikulum'] == true || $_SESSION['is_kesiswaan'] == true) {
       //       var_dump($_SESSION);
       // exit;

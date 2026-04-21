@@ -313,11 +313,11 @@
                  <button type='button' class='btn btn-success' data-toggle='modal' data-target='#importModal'>
                     Import Excel
                 </button>";
-               echo "<a href='https://{$_SERVER['HTTP_HOST']}/export_nilai_absen.php?kodejdwl={$_GET['jdwl']}&kode_kelas={$_GET['kode_kelas']}&kelas={$d['nama_kelas']}' class='btn btn-success'>Export Data</a>";
+               echo "<a href='https://{$_SERVER['HTTP_HOST']}/absensi/export_nilai_absen.php?kodejdwl={$_GET['jdwl']}&kode_kelas={$_GET['kode_kelas']}&kelas={$d['nama_kelas']}' class='btn btn-success'>Export Data</a>";
                 echo "<!-- Modal Import -->
 <div class='modal fade' id='importModal' tabindex='-1' role='dialog' aria-labelledby='importModalLabel' aria-hidden='true'>
   <div class='modal-dialog' role='document'>
-    <form action='import_absen.php?kodejdwl=<?php echo $_GET[jdwl]; ?>&kode_kelas=<?php echo $_GET[kode_kelas]; ?>' method='POST' enctype='multipart/form-data'>
+    <form action='https://{$_SERVER['HTTP_HOST']}/absensi/import_absen.php?kodejdwl=<?php echo $_GET[jdwl]; ?>&kode_kelas=<?php echo $_GET[kode_kelas]; ?>' method='POST' enctype='multipart/form-data'>
       <div class='modal-content'>
         <div class='modal-header'>
           <h5 class='modal-title' id='importModalLabel'>Import Data Excel</h5>
@@ -332,7 +332,7 @@
           </div>
         </div>
         <div class='modal-footer'>
-          <a href='https://lms.smki-diponegoro.com/format_export_nilai_absen.php?kodejdwl=<?php echo $_GET[jdwl]; ?>&kode_kelas=<?php echo $_GET[kode_kelas]; ?>&kelas=<?php echo $d[nama_kelas]; ?>' class='btn btn-success'>Unduh Format</a>
+          <a href='https://{$_SERVER['HTTP_HOST']}/absensi/format_export_nilai_absen.php?kodejdwl=<?php echo $_GET[jdwl]; ?>&kode_kelas=<?php echo $_GET[kode_kelas]; ?>&kelas=<?php echo $d[nama_kelas]; ?>' class='btn btn-success'>Unduh Format</a>
 
           <button type='submit' class='btn btn-primary'>Import</button>
           <button type='button' class='btn btn-secondary' data-dismiss='modal'>Batal</button>

@@ -37,8 +37,8 @@ ORDER BY s.nama ASC
 
 $result = mysql_query($query);
 
-var_dump($result);
-exit;
+// var_dump($result);
+// exit;
 
 // Buat Excel
 $writer = new XLSXWriter();

@@ -31,10 +31,14 @@ FROM rb_absensi_siswa a
 LEFT JOIN rb_siswa s ON a.nisn = s.nisn
 LEFT JOIN rb_journal_list j ON a.kodejdwl = j.kodejdwl
 WHERE j.tujuan_pembelajaran = '$tujuan'
+AND a.tanggal = '$tgl'
 ORDER BY s.nama ASC
 ";
 
 $result = mysql_query($query);
+
+var_dump($result);
+exit;
 
 // Buat Excel
 $writer = new XLSXWriter();

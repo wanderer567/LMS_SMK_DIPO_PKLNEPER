@@ -39,6 +39,13 @@ $header = [
     'id_tahun_akademik'  => 'string'
 ];
 
+// Ambil id tahun akademik yang terakhir/tertinggi
+$query_tahun = "SELECT id_tahun_akademik FROM rb_tahun_akademik ORDER BY id_tahun_akademik DESC LIMIT 1";
+$result_tahun = mysql_query($query_tahun) or die(mysql_error());
+$row_tahun = mysql_fetch_assoc($result_tahun);
+$id_tahun_akademik = $row_tahun['id_tahun_akademik'];
+
+
 $writer->writeSheetHeader('Format Absensi', $header);
 
 // Isi data
@@ -53,7 +60,7 @@ while ($data = mysql_fetch_assoc($result)) {
         '', // nilai_keterampilan
         '', // total
         '', // tanggal
-        ''  // id_tahun_akademik
+        $id_tahun_akademik
     ]);
 }
 

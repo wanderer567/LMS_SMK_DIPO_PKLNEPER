@@ -34,8 +34,6 @@ $header = [
     'nilai_sikap'        => 'string',
     'nilai_pengetahuan'  => 'string',
     'nilai_keterampilan' => 'string',
-    'total'              => 'string',
-    'tanggal'            => 'string',
     'id_tahun_akademik'  => 'string'
 ];
 
@@ -58,8 +56,6 @@ while ($data = mysql_fetch_assoc($result)) {
         '', // nilai_sikap
         '', // nilai_pengetahuan
         '', // nilai_keterampilan
-        '', // total
-        '', // tanggal
         $id_tahun_akademik
     ]);
 }

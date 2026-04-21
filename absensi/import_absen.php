@@ -2,68 +2,124 @@
 require_once '../Classes/SimpleXLSX.php';
 include '../config/koneksi.php';
 
-if (!isset($_FILES['excel_file']) || $_FILES['excel_file']['error'] !== 0) {
-    echo "<script>alert('Upload gagal atau file tidak ada.'); history.back();</script>";
-    exit;
-}
+use Shuchkin\SimpleXLSX;
 
 $file = $_FILES['excel_file']['tmp_name'];
-use Shuchkin\SimpleXLSX;
+
+// Ambil tahun akademik terbaru
+$tahun = mysql_fetch_array(mysql_query("SELECT * FROM rb_tahun_akademik ORDER BY id_tahun_akademik DESC LIMIT 1"));
+$id_tahun_akademik = $tahun['id_tahun_akademik'];
+
 if ($xlsx = SimpleXLSX::parse($file)) {
 
     $rows = $xlsx->rows();
-    $total = count($rows);
 
-    for ($i = 1; $i < $total; $i++) {
+    for ($i = 1; $i < count($rows); $i++) {
 
-        $kodejdwl = isset($rows[$i][0]) ? mysql_real_escape_string(trim($rows[$i][0])) : '';
-        $nisn     = isset($rows[$i][1]) ? mysql_real_escape_string(trim($rows[$i][1])) : '';
-        $nilai    = isset($rows[$i][3]) ? trim($rows[$i][3]) : '';
-        $deskripsi= isset($rows[$i][4]) ? mysql_real_escape_string(trim($rows[$i][4])) : '';
+        $kodejdwl = mysql_real_escape_string($rows[$i][0]);
+        $nisn     = mysql_real_escape_string($rows[$i][1]);
+        $kehadiran= mysql_real_escape_string($rows[$i][3]);
+        $sikap    = is_numeric($rows[$i][4]) ? $rows[$i][4] : 0;
+        $pengetahuan = is_numeric($rows[$i][5]) ? $rows[$i][5] : 0;
+        $keterampilan = is_numeric($rows[$i][6]) ? $rows[$i][6] : 0;
+        $tanggal  = date('Y-m-d', strtotime($rows[$i][8]));
 
-        
-        // 🔥 SKIP kalau data penting kosong / nilai bukan angka
-        if ($kodejdwl === "" || $nisn === "" || $nilai === '' || !is_numeric($nilai)) {
-            continue;
-        }
+        if ($kodejdwl == '' || $nisn == '' || $tanggal == '') continue;
 
-        $nilai = intval($nilai);
+        // 🔥 HITUNG NILAI
+        $total_nilai = round(($sikap + $pengetahuan + $keterampilan) / 3);
 
-        // CEK DATA
-        $cek = mysql_query("SELECT * FROM rb_nilai_uts 
-                            WHERE kodejdwl='$kodejdwl' AND nisn='$nisn'");
+        // 🔥 AMBIL DATA JOURNAL
+        $j = mysql_fetch_array(mysql_query("
+            SELECT * FROM rb_journal_list 
+            WHERE kodejdwl='$kodejdwl' 
+            AND tanggal='$tanggal'
+        "));
 
-        if (!$cek) {
-            echo "Query cek gagal: " . mysql_error() . "<br>";
-            continue;
-        }
+        // 🔥 CEK DATA EXIST
+        $cek = mysql_query("
+            SELECT * FROM rb_absensi_siswa 
+            WHERE kodejdwl='$kodejdwl' 
+            AND nisn='$nisn' 
+            AND tanggal='$tanggal'
+        ");
 
         if (mysql_num_rows($cek) > 0) {
 
-            // UPDATE
-            $query = "UPDATE rb_nilai_uts SET 
-                        angka_pengetahuan='$nilai',
-                        deskripsi='$deskripsi',
-                        waktu_input_uts=NOW()
-                      WHERE kodejdwl='$kodejdwl' AND nisn='$nisn'";
+            // ================= UPDATE =================
+            mysql_query("
+                UPDATE rb_absensi_siswa SET
+                    kode_kehadiran='$kehadiran',
+                    nilai_sikap='$sikap',
+                    nilai_pengetahuan='$pengetahuan',
+                    nilai_keterampilan='$keterampilan',
+                    total='$total_nilai',
+                    id_tahun_akademik='$id_tahun_akademik'
+                WHERE kodejdwl='$kodejdwl'
+                AND nisn='$nisn'
+                AND tanggal='$tanggal'
+            ");
 
         } else {
 
-            // INSERT
-            $query = "INSERT INTO rb_nilai_uts 
-                        (kodejdwl, nisn, angka_pengetahuan, deskripsi, waktu_input_uts)
-                      VALUES 
-                        ('$kodejdwl', '$nisn', '$nilai', '$deskripsi', NOW())";
+            // ================= INSERT =================
+            mysql_query("
+                INSERT INTO rb_absensi_siswa VALUES (
+                    NULL,
+                    '$kodejdwl',
+                    '$nisn',
+                    '$kehadiran',
+                    '$sikap',
+                    '$pengetahuan',
+                    '$keterampilan',
+                    '$total_nilai',
+                    '$tanggal',
+                    '$id_tahun_akademik',
+                    NOW()
+                )
+            ");
         }
 
-        if (!mysql_query($query)) {
-            echo "Gagal menyimpan data baris ke-$i: " . mysql_error() . "<br>";
-            // exit;
+        // ================= 🔥 HANDLE PARENT =================
+        if ($j['id_parent_journal']) {
+
+            $parent = mysql_fetch_array(mysql_query("
+                SELECT * FROM rb_journal_list 
+                WHERE id_journal='$j[id_parent_journal]'
+            "));
+
+            $dataParent = mysql_fetch_array(mysql_query("
+                SELECT * FROM rb_absensi_siswa 
+                WHERE nisn='$nisn' 
+                AND kodejdwl='$kodejdwl' 
+                AND tanggal='$parent[tanggal]'
+            "));
+
+            if ($dataParent) {
+
+                // Tambah nilai (bukan replace)
+                $nilai_sikap = $dataParent['nilai_sikap'] + $sikap;
+                $nilai_pengetahuan = $dataParent['nilai_pengetahuan'] + $pengetahuan;
+                $nilai_keterampilan = $dataParent['nilai_keterampilan'] + $keterampilan;
+
+                $total_parent = round(($nilai_sikap + $nilai_pengetahuan + $nilai_keterampilan) / 3);
+
+                mysql_query("
+                    UPDATE rb_absensi_siswa SET
+                        nilai_sikap='$nilai_sikap',
+                        nilai_pengetahuan='$nilai_pengetahuan',
+                        nilai_keterampilan='$nilai_keterampilan',
+                        total='$total_parent'
+                    WHERE nisn='$nisn'
+                    AND kodejdwl='$kodejdwl'
+                    AND tanggal='$parent[tanggal]'
+                ");
+            }
         }
     }
 
-    echo "<script>alert('Import UTS berhasil!'); history.back();</script>";
+    echo "<script>alert('Import berhasil (dengan parent logic)!'); history.back();</script>";
 
 } else {
-    echo "<script>alert('File XLSX tidak bisa dibaca.'); history.back();</script>";
+    echo "<script>alert('File tidak valid'); history.back();</script>";
 }

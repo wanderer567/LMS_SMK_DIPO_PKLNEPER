@@ -21,7 +21,7 @@ FROM rb_absensi_siswa a
 LEFT JOIN rb_siswa s ON a.nisn = s.nisn
 WHERE a.kodejdwl = '$kodejdwl'
 AND a.tanggal = '$tgl'
-AND a.status_siswa='Aktif'
+AND s.status_siswa='Aktif'
 ORDER BY s.nama ASC
 ";
 

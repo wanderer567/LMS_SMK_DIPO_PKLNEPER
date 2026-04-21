@@ -35,7 +35,18 @@ AND a.tanggal = '$tgl'
 ORDER BY s.nama ASC
 ";
 
+
 $result = mysql_query($query);
+
+echo '<pre>';
+
+$data_debug = [];
+while ($row = mysql_fetch_assoc($result)) {
+    $data_debug[] = $row;
+}
+
+var_dump($data_debug);
+exit;
 
 // var_dump($result);
 // exit;

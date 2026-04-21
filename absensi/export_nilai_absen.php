@@ -5,19 +5,9 @@ cek_session_guru();
 
 // Ambil parameter
 $kodejdwl = mysql_real_escape_string($_GET['idjr']);
-$tgl = mysql_real_escape_string($_GET['tgl']);
+$tgl      = mysql_real_escape_string($_GET['tgl']);
 
-// Ambil tujuan pembelajaran dari jurnal
-$j = mysql_fetch_array(mysql_query("
-    SELECT * FROM rb_journal_list 
-    WHERE kodejdwl='$kodejdwl' 
-    AND tanggal='$tgl' 
-    AND jam_ke='$_GET[jam]'
-"));
-
-$tujuan = mysql_real_escape_string($j['tujuan_pembelajaran']);
-
-// Query relasi langsung
+// Query ambil data absensi berdasarkan kodejdwl + tanggal
 $query = "
 SELECT 
     a.kodejdwl,
@@ -29,18 +19,12 @@ SELECT
     a.nilai_sikap
 FROM rb_absensi_siswa a
 LEFT JOIN rb_siswa s ON a.nisn = s.nisn
-LEFT JOIN rb_journal_list j 
-    ON a.kodejdwl = j.kodejdwl 
-    AND a.tanggal = j.tanggal
-WHERE j.tujuan_pembelajaran = '$tujuan'
+WHERE a.kodejdwl = '$kodejdwl'
 AND a.tanggal = '$tgl'
 ORDER BY s.nama ASC
 ";
 
-$result = mysql_query($query);
-
-// var_dump($result);
-// exit;
+$result = mysql_query($query) or die(mysql_error());
 
 // Buat Excel
 $writer = new XLSXWriter();
@@ -48,13 +32,13 @@ $writer->setAuthor('Sistem Akademik');
 
 // Header
 $header = [
-    'Kode Jadwal' => 'string',
-    'Tanggal' => 'string',
-    'NISN' => 'string',
-    'Nama' => 'string',
-    'Keterampilan' => 'string',
-    'Pengetahuan' => 'string',
-    'Sikap' => 'string'
+    'Kode Jadwal'   => 'string',
+    'Tanggal'       => 'string',
+    'NISN'          => 'string',
+    'Nama'          => 'string',
+    'Keterampilan'  => 'string',
+    'Pengetahuan'   => 'string',
+    'Sikap'         => 'string'
 ];
 
 $writer->writeSheetHeader('Data Absensi', $header);
@@ -73,7 +57,7 @@ while ($data = mysql_fetch_assoc($result)) {
 }
 
 // Nama file
-$filename = "export_absensi.xlsx";
+$filename = "export_absensi_{$kodejdwl}_{$tgl}.xlsx";
 
 // Bersihkan buffer
 while (ob_get_level()) {

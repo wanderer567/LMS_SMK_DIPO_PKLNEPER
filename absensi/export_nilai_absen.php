@@ -29,24 +29,15 @@ SELECT
     a.nilai_sikap
 FROM rb_absensi_siswa a
 LEFT JOIN rb_siswa s ON a.nisn = s.nisn
-LEFT JOIN rb_journal_list j ON a.kodejdwl = j.kodejdwl
+LEFT JOIN rb_journal_list j 
+    ON a.kodejdwl = j.kodejdwl 
+    AND a.tanggal = j.tanggal
 WHERE j.tujuan_pembelajaran = '$tujuan'
 AND a.tanggal = '$tgl'
 ORDER BY s.nama ASC
 ";
 
-
 $result = mysql_query($query);
-
-echo '<pre>';
-
-$data_debug = [];
-while ($row = mysql_fetch_assoc($result)) {
-    $data_debug[] = $row;
-}
-
-var_dump($data_debug);
-exit;
 
 // var_dump($result);
 // exit;

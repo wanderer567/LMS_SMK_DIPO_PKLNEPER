@@ -34,7 +34,6 @@ $header = [
     'nilai_sikap'        => 'string',
     'nilai_pengetahuan'  => 'string',
     'nilai_keterampilan' => 'string',
-    'id_tahun_akademik'  => 'string'
 ];
 
 

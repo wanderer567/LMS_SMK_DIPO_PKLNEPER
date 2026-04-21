@@ -4,7 +4,7 @@ include "../config/koneksi.php";
 cek_session_guru();
 
 // Ambil parameter
-$kodejdwl = mysql_real_escape_string($_GET['idjr']);
+$kodejdwl = mysql_real_escape_string($_GET['kodejdwl']);
 $tgl      = mysql_real_escape_string($_GET['tgl']);
 
 // Query ambil data absensi berdasarkan kodejdwl + tanggal

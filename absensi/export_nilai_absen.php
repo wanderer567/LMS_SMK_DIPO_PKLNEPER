@@ -5,12 +5,13 @@ cek_session_guru();
 
 // Ambil parameter
 $kodejdwl = mysql_real_escape_string($_GET['idjr']);
+$tgl = mysql_real_escape_string($_GET['tgl']);
 
 // Ambil tujuan pembelajaran dari jurnal
 $j = mysql_fetch_array(mysql_query("
     SELECT * FROM rb_journal_list 
     WHERE kodejdwl='$kodejdwl' 
-    AND tanggal='$_GET[tgl]' 
+    AND tanggal='$tgl' 
     AND jam_ke='$_GET[jam]'
 "));
 

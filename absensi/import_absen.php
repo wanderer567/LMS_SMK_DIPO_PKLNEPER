@@ -36,19 +36,43 @@ if ($xlsx = SimpleXLSX::parse($file)) {
         $nisn     = mysql_real_escape_string($rows[$i][1]);
         $kehadiran= mysql_real_escape_string($rows[$i][3]);
 
-        $sikap = is_numeric($rows[$i][4]) ? $rows[$i][4] : 0;
-        $pengetahuan = is_numeric($rows[$i][5]) ? $rows[$i][5] : 0;
-        $keterampilan = is_numeric($rows[$i][6]) ? $rows[$i][6] : 0;
+        $raw_sikap = $rows[$i][4];
+        $raw_pengetahuan = $rows[$i][5];
+        $raw_keterampilan = $rows[$i][6];
 
-        // ================= VALIDASI =================
+        // ================= SKIP TOTAL KOSONG =================
+        if (
+            $kehadiran == '' &&
+            $raw_sikap == '' &&
+            $raw_pengetahuan == '' &&
+            $raw_keterampilan == ''
+        ) {
+            continue;
+        }
+
+        // ================= VALIDASI WAJIB =================
         if ($kodejdwl == '' || $nisn == '') {
             continue;
         }
 
-        // ================= HITUNG NILAI =================
-        $total_nilai = round(($sikap + $pengetahuan + $keterampilan) / 3);
+        // ================= CONVERT NILAI =================
+        $sikap = ($raw_sikap !== '' && is_numeric($raw_sikap)) ? $raw_sikap : NULL;
+        $pengetahuan = ($raw_pengetahuan !== '' && is_numeric($raw_pengetahuan)) ? $raw_pengetahuan : NULL;
+        $keterampilan = ($raw_keterampilan !== '' && is_numeric($raw_keterampilan)) ? $raw_keterampilan : NULL;
 
-        // ================= CEK ABSENSI =================
+        // ================= HITUNG TOTAL DINAMIS =================
+        $nilai_array = [];
+
+        if ($sikap !== NULL) $nilai_array[] = $sikap;
+        if ($pengetahuan !== NULL) $nilai_array[] = $pengetahuan;
+        if ($keterampilan !== NULL) $nilai_array[] = $keterampilan;
+
+        $total_nilai = NULL;
+        if (count($nilai_array) > 0) {
+            $total_nilai = round(array_sum($nilai_array) / count($nilai_array));
+        }
+
+        // ================= CEK DATA =================
         $cek = mysql_query("
             SELECT * FROM rb_absensi_siswa 
             WHERE kodejdwl='$kodejdwl' 
@@ -62,10 +86,10 @@ if ($xlsx = SimpleXLSX::parse($file)) {
             mysql_query("
                 UPDATE rb_absensi_siswa SET
                     kode_kehadiran='$kehadiran',
-                    nilai_sikap='$sikap',
-                    nilai_pengetahuan='$pengetahuan',
-                    nilai_keterampilan='$keterampilan',
-                    total='$total_nilai',
+                    nilai_sikap=" . ($sikap !== NULL ? "'$sikap'" : "NULL") . ",
+                    nilai_pengetahuan=" . ($pengetahuan !== NULL ? "'$pengetahuan'" : "NULL") . ",
+                    nilai_keterampilan=" . ($keterampilan !== NULL ? "'$keterampilan'" : "NULL") . ",
+                    total=" . ($total_nilai !== NULL ? "'$total_nilai'" : "NULL") . ",
                     id_tahun_akademik='$id_tahun_akademik'
                 WHERE kodejdwl='$kodejdwl'
                 AND nisn='$nisn'
@@ -81,10 +105,10 @@ if ($xlsx = SimpleXLSX::parse($file)) {
                     '$kodejdwl',
                     '$nisn',
                     '$kehadiran',
-                    '$sikap',
-                    '$pengetahuan',
-                    '$keterampilan',
-                    '$total_nilai',
+                    " . ($sikap !== NULL ? "'$sikap'" : "NULL") . ",
+                    " . ($pengetahuan !== NULL ? "'$pengetahuan'" : "NULL") . ",
+                    " . ($keterampilan !== NULL ? "'$keterampilan'" : "NULL") . ",
+                    " . ($total_nilai !== NULL ? "'$total_nilai'" : "NULL") . ",
                     '$tanggal',
                     '$id_tahun_akademik',
                     NOW()
@@ -118,18 +142,30 @@ if ($xlsx = SimpleXLSX::parse($file)) {
 
                 if ($dataParent) {
 
-                    $nilai_sikap = $dataParent['nilai_sikap'] + $sikap;
-                    $nilai_pengetahuan = $dataParent['nilai_pengetahuan'] + $pengetahuan;
-                    $nilai_keterampilan = $dataParent['nilai_keterampilan'] + $keterampilan;
+                    $nilai_sikap = $dataParent['nilai_sikap'];
+                    $nilai_pengetahuan = $dataParent['nilai_pengetahuan'];
+                    $nilai_keterampilan = $dataParent['nilai_keterampilan'];
 
-                    $total_parent = round(($nilai_sikap + $nilai_pengetahuan + $nilai_keterampilan) / 3);
+                    if ($sikap !== NULL) $nilai_sikap += $sikap;
+                    if ($pengetahuan !== NULL) $nilai_pengetahuan += $pengetahuan;
+                    if ($keterampilan !== NULL) $nilai_keterampilan += $keterampilan;
+
+                    $arr = [];
+                    if ($nilai_sikap !== NULL) $arr[] = $nilai_sikap;
+                    if ($nilai_pengetahuan !== NULL) $arr[] = $nilai_pengetahuan;
+                    if ($nilai_keterampilan !== NULL) $arr[] = $nilai_keterampilan;
+
+                    $total_parent = NULL;
+                    if (count($arr) > 0) {
+                        $total_parent = round(array_sum($arr) / count($arr));
+                    }
 
                     mysql_query("
                         UPDATE rb_absensi_siswa SET
-                            nilai_sikap='$nilai_sikap',
-                            nilai_pengetahuan='$nilai_pengetahuan',
-                            nilai_keterampilan='$nilai_keterampilan',
-                            total='$total_parent'
+                            nilai_sikap=" . ($nilai_sikap !== NULL ? "'$nilai_sikap'" : "NULL") . ",
+                            nilai_pengetahuan=" . ($nilai_pengetahuan !== NULL ? "'$nilai_pengetahuan'" : "NULL") . ",
+                            nilai_keterampilan=" . ($nilai_keterampilan !== NULL ? "'$nilai_keterampilan'" : "NULL") . ",
+                            total=" . ($total_parent !== NULL ? "'$total_parent'" : "NULL") . "
                         WHERE nisn='$nisn'
                         AND kodejdwl='$kodejdwl'
                         AND tanggal='$parent[tanggal]'

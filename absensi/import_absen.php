@@ -34,7 +34,7 @@ if ($xlsx = SimpleXLSX::parse($file)) {
         // ================= MAPPING =================
         $kodejdwl = mysql_real_escape_string($rows[$i][0]);
         $nisn     = mysql_real_escape_string($rows[$i][1]);
-        $kehadiran= mysql_real_escape_string($rows[$i][3]);
+        $kehadiran = mysql_real_escape_string($rows[$i][3]);
 
         $raw_sikap = $rows[$i][4];
         $raw_pengetahuan = $rows[$i][5];
@@ -95,7 +95,6 @@ if ($xlsx = SimpleXLSX::parse($file)) {
                 AND nisn='$nisn'
                 AND tanggal='$tanggal'
             ");
-
         } else {
 
             // ================= INSERT =================
@@ -175,8 +174,9 @@ if ($xlsx = SimpleXLSX::parse($file)) {
         }
     }
 
-    echo "<script>alert('Import berhasil!'); history.back();</script>";
-
+    echo "<script>
+document.location='index.php?view=rekapsrl&id=" . $_GET['kode_kelas'] . "&kd=" . $_GET['pelajaran'] . "&idjr=" . $_GET['kodejdwl'] . "&tgl=" . $_GET['tgl'] . "&jam=" . $_GET['jam'] . "&tahun=" . $_GET['tahun'] . "&id_journal=" . $_GET['id_journal'] . "&absen=true';
+</script>";
 } else {
     echo "<script>alert('File tidak bisa dibaca'); history.back();</script>";
 }

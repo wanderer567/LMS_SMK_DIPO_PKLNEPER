@@ -317,7 +317,7 @@
                 echo "<!-- Modal Import -->
 <div class='modal fade' id='importModal' tabindex='-1' role='dialog' aria-labelledby='importModalLabel' aria-hidden='true'>
   <div class='modal-dialog' role='document'>
-    <form action='https://{$_SERVER['HTTP_HOST']}/absensi/import_absen.php?kodejdwl=$_GET[idjr]&kode_kelas=$_GET[id]&tgl=$_GET[tgl]' method='POST' enctype='multipart/form-data'>
+    <form action='https://{$_SERVER['HTTP_HOST']}/absensi/import_absen.php?kodejdwl=$_GET[idjr]&kode_kelas=$_GET[id]&tgl=$_GET[tgl]&jam=$_GET[jam]&id_journal=$_GET[id_journal]&pelajaran=$_GET[kd]&tahun=$_GET[tahun]' method='POST' enctype='multipart/form-data'>
       <div class='modal-content'>
         <div class='modal-header'>
           <h5 class='modal-title' id='importModalLabel'>Import Data Excel</h5>

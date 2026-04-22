@@ -40,24 +40,19 @@ if ($xlsx = SimpleXLSX::parse($file)) {
         $raw_pengetahuan = $rows[$i][5];
         $raw_keterampilan = $rows[$i][6];
 
-        // ================= SKIP JIKA SEMUA KOSONG =================
-        if (
-            $kehadiran == '' &&
-            $raw_sikap == '' &&
-            $raw_pengetahuan == '' &&
-            $raw_keterampilan == ''
-        ) {
+        // ================= SKIP JIKA TIDAK ADA NILAI =================
+        if ($raw_sikap == '' && $raw_pengetahuan == '' && $raw_keterampilan == '') {
             continue;
         }
 
         if ($kodejdwl == '' || $nisn == '') continue;
 
-        // ================= NILAI (NULL JIKA KOSONG) =================
+        // ================= NILAI =================
         $sikap = ($raw_sikap !== '' && is_numeric($raw_sikap)) ? $raw_sikap : NULL;
         $pengetahuan = ($raw_pengetahuan !== '' && is_numeric($raw_pengetahuan)) ? $raw_pengetahuan : NULL;
         $keterampilan = ($raw_keterampilan !== '' && is_numeric($raw_keterampilan)) ? $raw_keterampilan : NULL;
 
-        // ================= HITUNG TOTAL (SELALU BAGI 3) =================
+        // ================= TOTAL (SELALU BAGI 3) =================
         $s = ($sikap !== NULL) ? $sikap : 0;
         $p = ($pengetahuan !== NULL) ? $pengetahuan : 0;
         $k = ($keterampilan !== NULL) ? $keterampilan : 0;
@@ -74,21 +69,47 @@ if ($xlsx = SimpleXLSX::parse($file)) {
 
         if (mysql_num_rows($cek) > 0) {
 
-            mysql_query("
-                UPDATE rb_absensi_siswa SET
-                    kode_kehadiran='$kehadiran',
-                    nilai_sikap=" . ($sikap !== NULL ? "'$sikap'" : "NULL") . ",
-                    nilai_pengetahuan=" . ($pengetahuan !== NULL ? "'$pengetahuan'" : "NULL") . ",
-                    nilai_keterampilan=" . ($keterampilan !== NULL ? "'$keterampilan'" : "NULL") . ",
-                    total='$total_nilai',
-                    id_tahun_akademik='$id_tahun_akademik'
-                WHERE kodejdwl='$kodejdwl'
-                AND nisn='$nisn'
-                AND tanggal='$tanggal'
-            ");
+            // 🔥 UPDATE HANYA FIELD YANG ADA ISINYA
+            $update = [];
+
+            if ($kehadiran !== '') {
+                $update[] = "kode_kehadiran='$kehadiran'";
+            }
+
+            if ($sikap !== NULL) {
+                $update[] = "nilai_sikap='$sikap'";
+            }
+
+            if ($pengetahuan !== NULL) {
+                $update[] = "nilai_pengetahuan='$pengetahuan'";
+            }
+
+            if ($keterampilan !== NULL) {
+                $update[] = "nilai_keterampilan='$keterampilan'";
+            }
+
+            // total update jika ada nilai
+            if ($sikap !== NULL || $pengetahuan !== NULL || $keterampilan !== NULL) {
+                $update[] = "total='$total_nilai'";
+            }
+
+            $update[] = "id_tahun_akademik='$id_tahun_akademik'";
+
+            if (!empty($update)) {
+                $query_update = "
+                    UPDATE rb_absensi_siswa SET
+                    " . implode(", ", $update) . "
+                    WHERE kodejdwl='$kodejdwl'
+                    AND nisn='$nisn'
+                    AND tanggal='$tanggal'
+                ";
+
+                mysql_query($query_update);
+            }
 
         } else {
 
+            // ================= INSERT =================
             mysql_query("
                 INSERT INTO rb_absensi_siswa VALUES (
                     NULL,
@@ -106,14 +127,14 @@ if ($xlsx = SimpleXLSX::parse($file)) {
             ");
         }
 
-        // ================= AMBIL JOURNAL =================
+        // ================= JOURNAL =================
         $j = mysql_fetch_array(mysql_query("
             SELECT * FROM rb_journal_list 
             WHERE kodejdwl='$kodejdwl' 
             AND tanggal='$tanggal'
         "));
 
-        // ================= HANDLE PARENT =================
+        // ================= PARENT =================
         if ($j && $j['id_parent_journal']) {
 
             $parent = mysql_fetch_array(mysql_query("

@@ -308,9 +308,11 @@
                       <div class='glyphicon glyphicon-tasks' style='font-size:28px; margin-right:5px;'></div>
                       <div class='' style='font-size:14px;'>Remedial</div>
                     </div>
-                 </a>
+                 </a>";
+                 
+        
 
-                 <button type='button' class='btn btn-success' data-toggle='modal' data-target='#importModal'>
+                 echo"<button type='button' class='btn btn-success' data-toggle='modal' data-target='#importModal'>
                     Import Excel
                 </button>";
                echo "<a href='https://{$_SERVER['HTTP_HOST']}/absensi/export_nilai_absen.php?kodejdwl={$_GET['idjr']}&kode_kelas={$_GET['id']}&tgl={$_GET['tgl']}&jam={$_GET['jam']}' class='btn btn-success'>Export Data</a>";

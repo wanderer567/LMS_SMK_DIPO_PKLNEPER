@@ -37,6 +37,7 @@ $header = [
     'Tanggal'       => 'string',
     'NISN'          => 'string',
     'Nama'          => 'string',
+    'Kode Kehadiran'          => 'string',
     'Keterampilan'  => 'string',
     'Pengetahuan'   => 'string',
     'Sikap'         => 'string'
@@ -51,6 +52,7 @@ while ($data = mysql_fetch_assoc($result)) {
         $data['tanggal'],
         $data['nisn'],
         $data['nama'],
+        $data['kode_kehadiran'],
         $data['nilai_keterampilan'],
         $data['nilai_pengetahuan'],
         $data['nilai_sikap']

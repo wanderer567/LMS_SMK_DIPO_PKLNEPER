@@ -40,11 +40,6 @@ if ($xlsx = SimpleXLSX::parse($file)) {
         $raw_pengetahuan = $rows[$i][5];
         $raw_keterampilan = $rows[$i][6];
 
-        // ================= SKIP JIKA TIDAK ADA NILAI =================
-        if ($raw_sikap == '' && $raw_pengetahuan == '' && $raw_keterampilan == '') {
-            continue;
-        }
-
         if ($kodejdwl == '' || $nisn == '') continue;
 
         // ================= NILAI =================
@@ -69,7 +64,7 @@ if ($xlsx = SimpleXLSX::parse($file)) {
 
         if (mysql_num_rows($cek) > 0) {
 
-            // 🔥 UPDATE HANYA FIELD YANG ADA ISINYA
+            // ================= UPDATE (TIDAK TIMPA NULL) =================
             $update = [];
 
             if ($kehadiran !== '') {
@@ -88,7 +83,7 @@ if ($xlsx = SimpleXLSX::parse($file)) {
                 $update[] = "nilai_keterampilan='$keterampilan'";
             }
 
-            // total update jika ada nilai
+            // total hanya update jika ada nilai
             if ($sikap !== NULL || $pengetahuan !== NULL || $keterampilan !== NULL) {
                 $update[] = "total='$total_nilai'";
             }
@@ -96,20 +91,18 @@ if ($xlsx = SimpleXLSX::parse($file)) {
             $update[] = "id_tahun_akademik='$id_tahun_akademik'";
 
             if (!empty($update)) {
-                $query_update = "
+                mysql_query("
                     UPDATE rb_absensi_siswa SET
                     " . implode(", ", $update) . "
                     WHERE kodejdwl='$kodejdwl'
                     AND nisn='$nisn'
                     AND tanggal='$tanggal'
-                ";
-
-                mysql_query($query_update);
+                ");
             }
 
         } else {
 
-            // ================= INSERT =================
+            // ================= INSERT (NULL MASUK) =================
             mysql_query("
                 INSERT INTO rb_absensi_siswa VALUES (
                     NULL,

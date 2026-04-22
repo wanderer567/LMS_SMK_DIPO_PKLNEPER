@@ -42,7 +42,7 @@ if ($xlsx = SimpleXLSX::parse($file)) {
 
         if ($kodejdwl == '' || $nisn == '') continue;
 
-        // ================= NILAI =================
+        // ================= NILAI (KOSONG = NULL) =================
         $sikap = ($raw_sikap !== '' && is_numeric($raw_sikap)) ? $raw_sikap : NULL;
         $pengetahuan = ($raw_pengetahuan !== '' && is_numeric($raw_pengetahuan)) ? $raw_pengetahuan : NULL;
         $keterampilan = ($raw_keterampilan !== '' && is_numeric($raw_keterampilan)) ? $raw_keterampilan : NULL;
@@ -64,45 +64,23 @@ if ($xlsx = SimpleXLSX::parse($file)) {
 
         if (mysql_num_rows($cek) > 0) {
 
-            // ================= UPDATE (TIDAK TIMPA NULL) =================
-            $update = [];
-
-            if ($kehadiran !== '') {
-                $update[] = "kode_kehadiran='$kehadiran'";
-            }
-
-            if ($sikap !== NULL) {
-                $update[] = "nilai_sikap='$sikap'";
-            }
-
-            if ($pengetahuan !== NULL) {
-                $update[] = "nilai_pengetahuan='$pengetahuan'";
-            }
-
-            if ($keterampilan !== NULL) {
-                $update[] = "nilai_keterampilan='$keterampilan'";
-            }
-
-            // total hanya update jika ada nilai
-            if ($sikap !== NULL || $pengetahuan !== NULL || $keterampilan !== NULL) {
-                $update[] = "total='$total_nilai'";
-            }
-
-            $update[] = "id_tahun_akademik='$id_tahun_akademik'";
-
-            if (!empty($update)) {
-                mysql_query("
-                    UPDATE rb_absensi_siswa SET
-                    " . implode(", ", $update) . "
-                    WHERE kodejdwl='$kodejdwl'
-                    AND nisn='$nisn'
-                    AND tanggal='$tanggal'
-                ");
-            }
+            // ================= UPDATE FULL =================
+            mysql_query("
+                UPDATE rb_absensi_siswa SET
+                    kode_kehadiran='$kehadiran',
+                    nilai_sikap=" . ($sikap !== NULL ? "'$sikap'" : "NULL") . ",
+                    nilai_pengetahuan=" . ($pengetahuan !== NULL ? "'$pengetahuan'" : "NULL") . ",
+                    nilai_keterampilan=" . ($keterampilan !== NULL ? "'$keterampilan'" : "NULL") . ",
+                    total='$total_nilai',
+                    id_tahun_akademik='$id_tahun_akademik'
+                WHERE kodejdwl='$kodejdwl'
+                AND nisn='$nisn'
+                AND tanggal='$tanggal'
+            ");
 
         } else {
 
-            // ================= INSERT (NULL MASUK) =================
+            // ================= INSERT =================
             mysql_query("
                 INSERT INTO rb_absensi_siswa VALUES (
                     NULL,

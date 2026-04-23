@@ -47,7 +47,8 @@ if ($xlsx = SimpleXLSX::parse($file)) {
         if (in_array($kehadiran_raw, $allowed)) {
             $kehadiran = mysql_real_escape_string($kehadiran_raw);
         } else {
-            $kehadiran = NULL;
+            echo "<script>alert('Kode kehadiran yang diperbolehkan hanya huruf H, I, S, A, Periksa Kembali Data Anda'); history.back();</script>";
+            exit;
         }
 
         // ================= VALIDASI NILAI =================

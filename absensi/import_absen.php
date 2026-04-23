@@ -20,7 +20,7 @@ $tanggal  = mysql_real_escape_string($_GET['tgl']);
 $kodejdwl_param = mysql_real_escape_string($_GET['kodejdwl']);
 $jam_param      = mysql_real_escape_string($_GET['jam']);
 
-// 🔥 FLAG AGAR GURU HANYA SEKALI
+// ================= FLAG GURU =================
 $absensi_guru_done = false;
 
 // ================= TAHUN AKADEMIK =================
@@ -41,9 +41,9 @@ if ($xlsx = SimpleXLSX::parse($file)) {
         $nisn     = mysql_real_escape_string($rows[$i][1]);
         $kehadiran= mysql_real_escape_string($rows[$i][3]);
 
-        $raw_sikap = $rows[$i][4];
-        $raw_pengetahuan = $rows[$i][5];
-        $raw_keterampilan = $rows[$i][6];
+        $raw_sikap         = $rows[$i][4];
+        $raw_pengetahuan   = $rows[$i][5];
+        $raw_keterampilan  = $rows[$i][6];
 
         if ($kodejdwl == '' || $nisn == '') continue;
 
@@ -52,7 +52,7 @@ if ($xlsx = SimpleXLSX::parse($file)) {
         $pengetahuan = ($raw_pengetahuan !== '' && is_numeric($raw_pengetahuan)) ? $raw_pengetahuan : NULL;
         $keterampilan = ($raw_keterampilan !== '' && is_numeric($raw_keterampilan)) ? $raw_keterampilan : NULL;
 
-        // ================= TOTAL =================
+        // ================= TOTAL (÷3) =================
         $s = ($sikap !== NULL) ? $sikap : 0;
         $p = ($pengetahuan !== NULL) ? $pengetahuan : 0;
         $k = ($keterampilan !== NULL) ? $keterampilan : 0;
@@ -69,6 +69,7 @@ if ($xlsx = SimpleXLSX::parse($file)) {
 
         if (mysql_num_rows($cek) > 0) {
 
+            // UPDATE
             mysql_query("
                 UPDATE rb_absensi_siswa SET
                     kode_kehadiran='$kehadiran',
@@ -84,6 +85,7 @@ if ($xlsx = SimpleXLSX::parse($file)) {
 
         } else {
 
+            // INSERT
             mysql_query("
                 INSERT INTO rb_absensi_siswa VALUES (
                     NULL,
@@ -126,9 +128,9 @@ if ($xlsx = SimpleXLSX::parse($file)) {
 
                 if ($dataParent) {
 
-                    $nilai_sikap = isset($dataParent['nilai_sikap']) ? $dataParent['nilai_sikap'] : 0;
-                    $nilai_pengetahuan = isset($dataParent['nilai_pengetahuan']) ? $dataParent['nilai_pengetahuan'] : 0;
-                    $nilai_keterampilan = isset($dataParent['nilai_keterampilan']) ? $dataParent['nilai_keterampilan'] : 0;
+                    $nilai_sikap = $dataParent['nilai_sikap'] ?? 0;
+                    $nilai_pengetahuan = $dataParent['nilai_pengetahuan'] ?? 0;
+                    $nilai_keterampilan = $dataParent['nilai_keterampilan'] ?? 0;
 
                     if ($sikap !== NULL) $nilai_sikap += $sikap;
                     if ($pengetahuan !== NULL) $nilai_pengetahuan += $pengetahuan;
@@ -150,7 +152,7 @@ if ($xlsx = SimpleXLSX::parse($file)) {
             }
         }
 
-        // ================= ABSENSI GURU =================
+        // ================= ABSENSI GURU (1x SAJA) =================
         if (!$absensi_guru_done) {
 
             $getGuru = mysql_fetch_array(mysql_query("
@@ -158,7 +160,7 @@ if ($xlsx = SimpleXLSX::parse($file)) {
                 WHERE kodejdwl='$kodejdwl_param'
             "));
 
-            $nip = isset($getGuru['nip']) ? $getGuru['nip'] : '';
+            $nip = $getGuru['nip'];
             $kdhadir = 'H';
 
             $cekGuru = mysql_query("
@@ -179,19 +181,17 @@ if ($xlsx = SimpleXLSX::parse($file)) {
                         '$jam_param',
                         '$tanggal',
                         NOW()
-                    ");
+                    "
+                );
             }
 
             $absensi_guru_done = true;
         }
     }
 
-    // ================= REDIRECT =================
-    $host = $_SERVER['HTTP_HOST'];
-
     echo "<script>
-    document.location='https://$host/index.php?view=rekapsrl&id=".$_GET['kode_kelas']."&kd=".$_GET['pelajaran']."&idjr=".$_GET['kodejdwl']."&tgl=".$_GET['tgl']."&jam=".$_GET['jam']."&tahun=".$_GET['tahun']."&id_journal=".$_GET['id_journal']."&absen=true';
-    </script>";
+document.location='https://{$_SERVER['HTTP_HOST']}/index.php?view=rekapsrl&id=" . $_GET['kode_kelas'] . "&kd=" . $_GET['pelajaran'] . "&idjr=" . $_GET['kodejdwl'] . "&tgl=" . $_GET['tgl'] . "&jam=" . $_GET['jam'] . "&tahun=" . $_GET['tahun'] . "&id_journal=" . $_GET['id_journal'] . "&absen=true';
+</script>";
 
 } else {
     echo "<script>alert('File tidak bisa dibaca'); history.back();</script>";

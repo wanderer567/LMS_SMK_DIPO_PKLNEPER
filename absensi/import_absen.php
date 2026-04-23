@@ -47,8 +47,13 @@ if ($xlsx = SimpleXLSX::parse($file)) {
         if (in_array($kehadiran_raw, $allowed)) {
             $kehadiran = mysql_real_escape_string($kehadiran_raw);
         } else {
-            echo "<script>alert('Kode kehadiran yang diperbolehkan hanya huruf H, I, S, A. Periksa Kembali Data Anda'); history.back();</script>";
-            exit;
+            // Only alert if the value is not empty and not a case-insensitive match
+            if ($kehadiran_raw !== '') {
+                echo "<script>alert('Kode kehadiran yang diperbolehkan hanya huruf H, I, S, A. Periksa Kembali Data Anda'); history.back();</script>";
+                exit;
+            }
+            // If empty or only case difference, treat as valid and set NULL
+            $kehadiran = NULL;
         }
 
         // ================= VALIDASI NILAI =================

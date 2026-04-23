@@ -181,8 +181,8 @@ if ($xlsx = SimpleXLSX::parse($file)) {
                         '$jam_param',
                         '$tanggal',
                         NOW()
-                    "
-                );
+                    )
+                ");
             }
 
             $absensi_guru_done = true;

@@ -397,10 +397,10 @@
 
     $a = mysql_fetch_array(mysql_query("SELECT * FROM rb_absensi_siswa 
                                     WHERE kodejdwl='" . mysql_real_escape_string($_GET['idjr']) . "' 
-                                    AND DATE(waktu_input)='" . mysql_real_escape_string($_GET['tgl']) . "' 
+                                    AND tanggal='" . mysql_real_escape_string($_GET['tgl']) . "' 
                                     AND nisn='" . mysql_real_escape_string($r['nisn']) . "'"));
-    var_dump($a);
-    exit;
+    // var_dump($a);
+    // exit;
 
                                     
 

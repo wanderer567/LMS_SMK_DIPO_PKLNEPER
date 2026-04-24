@@ -36,8 +36,8 @@ while ($row = mysql_fetch_assoc($jadwal)) {
 
     $absensi = mysql_query("
         SELECT * FROM rb_absensi_siswa 
-        WHERE kodejdwl='$row[kodejdwl]' 
-        AND tanggal='$row[tanggal]'
+        WHERE kodejdwl='".$row['kodejdwl']."' 
+        AND tanggal='".$row['tanggal']."'
     ");
 
     while ($absen = mysql_fetch_assoc($absensi)) {
@@ -62,18 +62,23 @@ $sikap_set = false;
 $pengetahuan_set = false;
 $keterampilan_set = false;
 
-if ($j['id_parent_journal']) {
+// hanya kalau SUB
+if (!empty($j['id_parent_journal'])) {
 
-    if ($sikap_kosong != $total_data) {
-        $sikap_set = true;
-    }
+    if ($total_data > 0) {
 
-    if ($pengetahuan_kosong != $total_data) {
-        $pengetahuan_set = true;
-    }
+        if ($sikap_kosong != $total_data) {
+            $sikap_set = true;
+        }
 
-    if ($keterampilan_kosong != $total_data) {
-        $keterampilan_set = true;
+        if ($pengetahuan_kosong != $total_data) {
+            $pengetahuan_set = true;
+        }
+
+        if ($keterampilan_kosong != $total_data) {
+            $keterampilan_set = true;
+        }
+
     }
 }
 
@@ -97,16 +102,16 @@ $header = [
     'kode_kehadiran' => 'string',
 ];
 
-if (!$j['id_parent_journal']) {
+// BUKAN SUB → tampil semua
+if (empty($j['id_parent_journal'])) {
 
-    // bukan sub → semua tampil
     $header['nilai_sikap'] = 'string';
     $header['nilai_pengetahuan'] = 'string';
     $header['nilai_keterampilan'] = 'string';
 
 } else {
 
-    // sub → hanya yang belum diisi
+    // SUB → hanya kolom yang belum diisi
     if (!$sikap_set) {
         $header['nilai_sikap'] = 'string';
     }
@@ -132,15 +137,16 @@ while ($siswa = mysql_fetch_assoc($query)) {
         ''
     ];
 
-    if (!$j['id_parent_journal']) {
+    // bukan sub → semua kolom
+    if (empty($j['id_parent_journal'])) {
 
-        // semua kolom tampil
         $row[] = '';
         $row[] = '';
         $row[] = '';
 
     } else {
 
+        // hanya kolom yang belum diisi
         if (!$sikap_set) {
             $row[] = '';
         }
@@ -160,7 +166,7 @@ while ($siswa = mysql_fetch_assoc($query)) {
 // ================= OUTPUT =================
 while (ob_get_level()) ob_end_clean();
 
-$filename = "format_absensi_{$kodejdwl}.xlsx";
+$filename = "format_absensi_".$kodejdwl.".xlsx";
 
 header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
 header("Content-Disposition: attachment; filename=\"$filename\"");

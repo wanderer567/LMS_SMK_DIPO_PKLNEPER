@@ -8,28 +8,42 @@ include '../config/koneksi.php';
 echo "<pre>";
 
 // ================= VALIDASI =================
-if (!isset($_GET['kodejdwl']) || !isset($_GET['kode_kelas'])) {
+if (
+    !isset($_GET['kodejdwl']) || 
+    !isset($_GET['kode_kelas']) || 
+    !isset($_GET['id_journal'])
+) {
     echo "PARAMETER TIDAK LENGKAP\n";
     exit;
 }
 
 $kode_kelas = mysql_real_escape_string($_GET['kode_kelas']);
 $kodejdwl   = mysql_real_escape_string($_GET['kodejdwl']);
+$id_journal = mysql_real_escape_string($_GET['id_journal']);
 
 echo "kodejdwl: $kodejdwl\n";
-echo "kode_kelas: $kode_kelas\n\n";
+echo "kode_kelas: $kode_kelas\n";
+echo "id_journal: $id_journal\n\n";
 
-// ================= AMBIL JOURNAL =================
+// ================= AMBIL JOURNAL (FIX) =================
 $j = mysql_fetch_array(mysql_query("
     SELECT * FROM rb_journal_list 
-    WHERE kodejdwl='$kodejdwl'
+    WHERE id_journal='$id_journal'
 "));
 
 echo "=== JOURNAL ===\n";
 var_dump($j);
 
-// cek sub atau tidak
-$is_sub = isset($j['id_parent_journal']) && $j['id_parent_journal'] != '' && $j['id_parent_journal'] != 0;
+// VALIDASI JOURNAL
+if (!$j) {
+    echo "\n❌ JOURNAL TIDAK DITEMUKAN\n";
+    exit;
+}
+
+// ================= CEK SUB =================
+$is_sub = isset($j['id_parent_journal']) 
+    && $j['id_parent_journal'] != '' 
+    && $j['id_parent_journal'] != 0;
 
 echo "\nIS SUB? ";
 var_dump($is_sub);
@@ -52,7 +66,7 @@ $keterampilan_kosong = 0;
 while ($row = mysql_fetch_assoc($jadwal)) {
 
     echo "\n--- CEK JADWAL ---\n";
-    var_dump($row['kodejdwl'], $row['tanggal']);
+    echo "kodejdwl: ".$row['kodejdwl']." | tanggal: ".$row['tanggal']."\n";
 
     $absensi = mysql_query("
         SELECT * FROM rb_absensi_siswa 

@@ -334,7 +334,7 @@
           </div>
         </div>
         <div class='modal-footer'>
-          <a href='https://{$_SERVER['HTTP_HOST']}/absensi/format_import_absen.php?kodejdwl=$_GET[idjr]&kode_kelas=$_GET[id]' class='btn btn-success'>Unduh Format</a>
+          <a href='https://{$_SERVER['HTTP_HOST']}/absensi/format_import_absen.php?kodejdwl=$_GET[idjr]&kode_kelas=$_GET[id]&id_journal=$_GET[id_journal]' class='btn btn-success'>Unduh Format</a>
 
           <button type='submit' class='btn btn-primary'>Import</button>
           <button type='button' class='btn btn-secondary' data-dismiss='modal'>Batal</button>

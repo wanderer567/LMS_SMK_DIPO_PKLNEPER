@@ -4,6 +4,7 @@ include '../config/koneksi.php';
 
 use Shuchkin\SimpleXLSX;
 
+// ================= VALIDASI =================
 if (!isset($_FILES['excel_file']) || $_FILES['excel_file']['error'] !== 0) {
     echo "<script>alert('Upload gagal'); history.back();</script>";
     exit;
@@ -21,12 +22,14 @@ $jam_param      = mysql_real_escape_string($_GET['jam']);
 
 $absensi_guru_done = false;
 
+// ================= TAHUN AKADEMIK =================
 $tahun = mysql_fetch_array(mysql_query("
 SELECT * FROM rb_tahun_akademik 
 ORDER BY id_tahun_akademik DESC LIMIT 1
 "));
 $id_tahun_akademik = $tahun['id_tahun_akademik'];
 
+// ================= PARSE EXCEL =================
 if ($xlsx = SimpleXLSX::parse($file)) {
 
     $rows = $xlsx->rows();
@@ -40,8 +43,7 @@ if ($xlsx = SimpleXLSX::parse($file)) {
 
         // ================= KEHADIRAN =================
         $kehadiran_raw = isset($rows[$i][3]) ? strtoupper(trim($rows[$i][3])) : '';
-        $allowed = array('H','I','S','A');
-
+        $allowed = ['H','I','S','A'];
         $kehadiran = in_array($kehadiran_raw, $allowed) ? "'$kehadiran_raw'" : "NULL";
 
         // ================= NILAI =================
@@ -53,14 +55,14 @@ if ($xlsx = SimpleXLSX::parse($file)) {
         $pengetahuan = ($pengetahuan_val !== NULL) ? "'$pengetahuan_val'" : "NULL";
         $keterampilan = ($keterampilan_val !== NULL) ? "'$keterampilan_val'" : "NULL";
 
-        // ================= TOTAL =================
+        // ================= TOTAL CHILD =================
         $s = ($sikap_val !== NULL) ? $sikap_val : 0;
         $p = ($pengetahuan_val !== NULL) ? $pengetahuan_val : 0;
         $k = ($keterampilan_val !== NULL) ? $keterampilan_val : 0;
 
         $total_nilai = round(($s + $p + $k) / 3);
 
-        // ================= CEK =================
+        // ================= INSERT / UPDATE CHILD =================
         $cek = mysql_query("
             SELECT * FROM rb_absensi_siswa 
             WHERE kodejdwl='$kodejdwl' 
@@ -105,7 +107,7 @@ if ($xlsx = SimpleXLSX::parse($file)) {
             ");
         }
 
-        // ================= UPDATE PARENT =================
+        // ================= UPDATE KE PARENT =================
         $j = mysql_fetch_array(mysql_query("
             SELECT * FROM rb_journal_list 
             WHERE kodejdwl='$kodejdwl' 
@@ -133,24 +135,31 @@ if ($xlsx = SimpleXLSX::parse($file)) {
 
                 if (mysql_num_rows($cekParent) > 0) {
 
-                    $update = [];
+                    $dataParent = mysql_fetch_array($cekParent);
 
-                    if ($sikap_val !== NULL) $update[] = "nilai_sikap='$sikap_val'";
-                    if ($pengetahuan_val !== NULL) $update[] = "nilai_pengetahuan='$pengetahuan_val'";
-                    if ($keterampilan_val !== NULL) $update[] = "nilai_keterampilan='$keterampilan_val'";
+                    // ambil nilai lama
+                    $s_parent = ($dataParent['nilai_sikap'] !== NULL) ? $dataParent['nilai_sikap'] : 0;
+                    $p_parent = ($dataParent['nilai_pengetahuan'] !== NULL) ? $dataParent['nilai_pengetahuan'] : 0;
+                    $k_parent = ($dataParent['nilai_keterampilan'] !== NULL) ? $dataParent['nilai_keterampilan'] : 0;
 
-                    if (!empty($update)) {
+                    // update jika ada nilai baru
+                    if ($sikap_val !== NULL) $s_parent = $sikap_val;
+                    if ($pengetahuan_val !== NULL) $p_parent = $pengetahuan_val;
+                    if ($keterampilan_val !== NULL) $k_parent = $keterampilan_val;
 
-                        $update_query = implode(", ", $update);
+                    // ================= HITUNG TOTAL PARENT =================
+                    $total_parent = round(($s_parent + $p_parent + $k_parent) / 3);
 
-                        mysql_query("
-                            UPDATE rb_absensi_siswa SET
-                            $update_query
-                            WHERE kodejdwl='$parent_kode'
-                            AND nisn='$nisn'
-                            AND tanggal='$parent_tgl'
-                        ");
-                    }
+                    mysql_query("
+                        UPDATE rb_absensi_siswa SET
+                            nilai_sikap='$s_parent',
+                            nilai_pengetahuan='$p_parent',
+                            nilai_keterampilan='$k_parent',
+                            total='$total_parent'
+                        WHERE kodejdwl='$parent_kode'
+                        AND nisn='$nisn'
+                        AND tanggal='$parent_tgl'
+                    ");
                 }
             }
         }
@@ -174,8 +183,7 @@ if ($xlsx = SimpleXLSX::parse($file)) {
             if (mysql_num_rows($cekGuru) == 0) {
 
                 mysql_query("
-                    INSERT INTO rb_absensi_guru 
-                    VALUES (
+                    INSERT INTO rb_absensi_guru VALUES (
                         NULL,
                         '$kodejdwl_param',
                         '$nip',
@@ -191,6 +199,7 @@ if ($xlsx = SimpleXLSX::parse($file)) {
         }
     }
 
+    // ================= REDIRECT =================
     $host = $_SERVER['HTTP_HOST'];
 
     echo "<script>

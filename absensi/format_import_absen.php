@@ -5,15 +5,13 @@ ini_set('display_errors', 1);
 require_once '../Classes/xlsxwriter.class.php';
 include '../config/koneksi.php';
 
-echo "<pre>";
-
 // ================= VALIDASI =================
 if (
     !isset($_GET['kodejdwl']) || 
     !isset($_GET['kode_kelas']) || 
     !isset($_GET['id_journal'])
 ) {
-    echo "PARAMETER TIDAK LENGKAP\n";
+    echo "<script>document.location='index.php';</script>";
     exit;
 }
 
@@ -21,22 +19,14 @@ $kode_kelas = mysql_real_escape_string($_GET['kode_kelas']);
 $kodejdwl   = mysql_real_escape_string($_GET['kodejdwl']);
 $id_journal = mysql_real_escape_string($_GET['id_journal']);
 
-echo "kodejdwl: $kodejdwl\n";
-echo "kode_kelas: $kode_kelas\n";
-echo "id_journal: $id_journal\n\n";
-
-// ================= AMBIL JOURNAL (FIX) =================
+// ================= AMBIL JOURNAL =================
 $j = mysql_fetch_array(mysql_query("
     SELECT * FROM rb_journal_list 
     WHERE id_journal='$id_journal'
 "));
 
-echo "=== JOURNAL ===\n";
-var_dump($j);
-
-// VALIDASI JOURNAL
 if (!$j) {
-    echo "\n❌ JOURNAL TIDAK DITEMUKAN\n";
+    echo "Journal tidak ditemukan!";
     exit;
 }
 
@@ -45,12 +35,7 @@ $is_sub = isset($j['id_parent_journal'])
     && $j['id_parent_journal'] != '' 
     && $j['id_parent_journal'] != 0;
 
-echo "\nIS SUB? ";
-var_dump($is_sub);
-
 $tujuan = mysql_real_escape_string($j['tujuan_pembelajaran']);
-
-echo "\nTUJUAN: $tujuan\n";
 
 // ================= CEK GLOBAL NILAI =================
 $jadwal = mysql_query("
@@ -64,9 +49,6 @@ $pengetahuan_kosong = 0;
 $keterampilan_kosong = 0;
 
 while ($row = mysql_fetch_assoc($jadwal)) {
-
-    echo "\n--- CEK JADWAL ---\n";
-    echo "kodejdwl: ".$row['kodejdwl']." | tanggal: ".$row['tanggal']."\n";
 
     $absensi = mysql_query("
         SELECT * FROM rb_absensi_siswa 
@@ -92,12 +74,6 @@ while ($row = mysql_fetch_assoc($jadwal)) {
     }
 }
 
-echo "\n=== HASIL GLOBAL ===\n";
-echo "TOTAL DATA: $total_data\n";
-echo "sikap_kosong: $sikap_kosong\n";
-echo "pengetahuan_kosong: $pengetahuan_kosong\n";
-echo "keterampilan_kosong: $keterampilan_kosong\n";
-
 // ================= STATUS KOLOM =================
 $sikap_set = false;
 $pengetahuan_set = false;
@@ -118,36 +94,91 @@ if ($is_sub && $total_data > 0) {
     }
 }
 
-echo "\n=== STATUS KOLOM ===\n";
-var_dump([
-    'sikap_set' => $sikap_set,
-    'pengetahuan_set' => $pengetahuan_set,
-    'keterampilan_set' => $keterampilan_set
-]);
+// ================= AMBIL SISWA =================
+$query = mysql_query("
+    SELECT * FROM rb_siswa 
+    WHERE kode_kelas='$kode_kelas' 
+    AND status_siswa='Aktif'
+    ORDER BY nama ASC
+");
 
-// ================= HEADER =================
+// ================= EXCEL =================
+$writer = new XLSXWriter();
+$writer->setAuthor('Sistem Akademik');
+
+// ================= HEADER DINAMIS =================
 $header = [
-    'kodejdwl',
-    'nisn',
-    'nama',
-    'kode_kehadiran',
+    'kodejdwl' => 'string',
+    'nisn' => 'string',
+    'nama' => 'string',
+    'kode_kehadiran' => 'string',
 ];
 
 if (!$is_sub) {
 
-    $header[] = 'nilai_sikap';
-    $header[] = 'nilai_pengetahuan';
-    $header[] = 'nilai_keterampilan';
+    $header['nilai_sikap'] = 'string';
+    $header['nilai_pengetahuan'] = 'string';
+    $header['nilai_keterampilan'] = 'string';
 
 } else {
 
-    if (!$sikap_set) $header[] = 'nilai_sikap';
-    if (!$pengetahuan_set) $header[] = 'nilai_pengetahuan';
-    if (!$keterampilan_set) $header[] = 'nilai_keterampilan';
+    if (!$sikap_set) {
+        $header['nilai_sikap'] = 'string';
+    }
+
+    if (!$pengetahuan_set) {
+        $header['nilai_pengetahuan'] = 'string';
+    }
+
+    if (!$keterampilan_set) {
+        $header['nilai_keterampilan'] = 'string';
+    }
 }
 
-echo "\n=== HEADER FINAL ===\n";
-print_r($header);
+$writer->writeSheetHeader('Format Absensi', $header);
 
-echo "\n=== DEBUG SELESAI ===\n";
+// ================= LOOP SISWA =================
+while ($siswa = mysql_fetch_assoc($query)) {
+
+    $row = [
+        $kodejdwl,
+        $siswa['nisn'],
+        $siswa['nama'],
+        ''
+    ];
+
+    if (!$is_sub) {
+
+        $row[] = '';
+        $row[] = '';
+        $row[] = '';
+
+    } else {
+
+        if (!$sikap_set) {
+            $row[] = '';
+        }
+
+        if (!$pengetahuan_set) {
+            $row[] = '';
+        }
+
+        if (!$keterampilan_set) {
+            $row[] = '';
+        }
+    }
+
+    $writer->writeSheetRow('Format Absensi', $row);
+}
+
+// ================= OUTPUT =================
+while (ob_get_level()) ob_end_clean();
+
+$filename = "format_absensi_".$kodejdwl.".xlsx";
+
+header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+header("Content-Disposition: attachment; filename=\"$filename\"");
+header('Cache-Control: max-age=0');
+
+$writer->writeToStdOut();
 exit;

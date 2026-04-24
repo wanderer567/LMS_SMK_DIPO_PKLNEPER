@@ -214,7 +214,7 @@ if ($xlsx = SimpleXLSX::parse($file)) {
                         NULL,
                         '$kodejdwl_param',
                         '$nip',
-                        'H',
+                        'Hadir',
                         '$jam_param',
                         '$tanggal',
                         NOW()

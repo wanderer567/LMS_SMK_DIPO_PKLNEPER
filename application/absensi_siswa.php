@@ -227,6 +227,7 @@
   $keterampilan_set = false;
   $pengetahuan_set = false;
   $sikap_set = false;
+  $is_import = '';
 
   // Setelah looping selesai
   if ($keterampilan_kosong != $total_data && $j['id_parent_journal']) {
@@ -311,10 +312,15 @@
                  </a>";
                  
         
+if (!($keterampilan_set && $sikap_set && $pengetahuan_set && $j['id_parent_journal'] != null)) {
+    echo "<button type='button' class='btn btn-success' data-toggle='modal' data-target='#importModal'>
+              Import Excel
+          </button>";
+}
 
-                 echo"<button type='button' class='btn btn-success' data-toggle='modal' data-target='#importModal'>
-                    Import Excel
-                </button>";
+                //  echo"<button type='button' class='btn btn-success' data-toggle='modal' data-target='#importModal'>
+                //     Import Excel
+                // </button>";
                echo "<a href='https://{$_SERVER['HTTP_HOST']}/absensi/export_nilai_absen.php?kodejdwl={$_GET['idjr']}&kode_kelas={$_GET['id']}&tgl={$_GET['tgl']}&jam={$_GET['jam']}' class='btn btn-success'>Export Data</a>";
                 echo "<!-- Modal Import -->
 <div class='modal fade' id='importModal' tabindex='-1' role='dialog' aria-labelledby='importModalLabel' aria-hidden='true'>

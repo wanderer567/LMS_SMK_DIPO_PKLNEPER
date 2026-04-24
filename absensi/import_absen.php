@@ -29,33 +29,54 @@ ORDER BY id_tahun_akademik DESC LIMIT 1
 "));
 $id_tahun_akademik = $tahun['id_tahun_akademik'];
 
-// ================= PARSE EXCEL =================
+// ================= PARSE =================
 if ($xlsx = SimpleXLSX::parse($file)) {
 
     $rows = $xlsx->rows();
 
+    // ================= 🔥 MAPPING HEADER =================
+    $header = $rows[0];
+    $map = [];
+
+    foreach ($header as $i => $col) {
+        $col = strtolower(str_replace(' ', '_', trim($col)));
+
+        if ($col == 'kodejdwl') $map['kodejdwl'] = $i;
+        if ($col == 'nisn') $map['nisn'] = $i;
+        if ($col == 'kode_kehadiran') $map['kehadiran'] = $i;
+        if ($col == 'nilai_sikap') $map['sikap'] = $i;
+        if ($col == 'nilai_pengetahuan') $map['pengetahuan'] = $i;
+        if ($col == 'nilai_keterampilan') $map['keterampilan'] = $i;
+    }
+
+    // ================= LOOP =================
     for ($i = 1; $i < count($rows); $i++) {
 
-        $kodejdwl = mysql_real_escape_string($rows[$i][0]);
-        $nisn     = mysql_real_escape_string($rows[$i][1]);
+        $kodejdwl = mysql_real_escape_string($rows[$i][$map['kodejdwl']]);
+        $nisn     = mysql_real_escape_string($rows[$i][$map['nisn']]);
 
         if ($kodejdwl == '' || $nisn == '') continue;
 
         // ================= KEHADIRAN =================
-        $kehadiran_raw = isset($rows[$i][3]) ? strtoupper(trim($rows[$i][3])) : '';
+        $kehadiran_raw = isset($map['kehadiran']) ? strtoupper(trim($rows[$i][$map['kehadiran']])) : '';
         $allowed = ['H','I','S','A'];
         $kehadiran = in_array($kehadiran_raw, $allowed) ? "'$kehadiran_raw'" : "NULL";
 
-        // ================= NILAI =================
-        $sikap_val = (isset($rows[$i][4]) && is_numeric($rows[$i][4])) ? $rows[$i][4] : NULL;
-        $pengetahuan_val = (isset($rows[$i][5]) && is_numeric($rows[$i][5])) ? $rows[$i][5] : NULL;
-        $keterampilan_val = (isset($rows[$i][6]) && is_numeric($rows[$i][6])) ? $rows[$i][6] : NULL;
+        // ================= NILAI DINAMIS =================
+        $sikap_val = (isset($map['sikap']) && is_numeric($rows[$i][$map['sikap']])) 
+            ? $rows[$i][$map['sikap']] : NULL;
+
+        $pengetahuan_val = (isset($map['pengetahuan']) && is_numeric($rows[$i][$map['pengetahuan']])) 
+            ? $rows[$i][$map['pengetahuan']] : NULL;
+
+        $keterampilan_val = (isset($map['keterampilan']) && is_numeric($rows[$i][$map['keterampilan']])) 
+            ? $rows[$i][$map['keterampilan']] : NULL;
 
         $sikap = ($sikap_val !== NULL) ? "'$sikap_val'" : "NULL";
         $pengetahuan = ($pengetahuan_val !== NULL) ? "'$pengetahuan_val'" : "NULL";
         $keterampilan = ($keterampilan_val !== NULL) ? "'$keterampilan_val'" : "NULL";
 
-        // ================= TOTAL CHILD =================
+        // ================= TOTAL CHILD (FIX) =================
         $total = 0;
         $count = 0;
 
@@ -65,7 +86,7 @@ if ($xlsx = SimpleXLSX::parse($file)) {
 
         $total_nilai = $count > 0 ? round($total / $count) : 0;
 
-        // ================= INSERT / UPDATE CHILD =================
+        // ================= INSERT / UPDATE =================
         $cek = mysql_query("
             SELECT * FROM rb_absensi_siswa 
             WHERE kodejdwl='$kodejdwl' 
@@ -110,7 +131,7 @@ if ($xlsx = SimpleXLSX::parse($file)) {
             ");
         }
 
-        // ================= UPDATE KE PARENT =================
+        // ================= UPDATE PARENT =================
         $j = mysql_fetch_array(mysql_query("
             SELECT * FROM rb_journal_list 
             WHERE kodejdwl='$kodejdwl' 
@@ -140,25 +161,21 @@ if ($xlsx = SimpleXLSX::parse($file)) {
 
                     $dataParent = mysql_fetch_array($cekParent);
 
-                    // ambil nilai lama (JANGAN DIUBAH JADI 0)
                     $s_parent = $dataParent['nilai_sikap'];
                     $p_parent = $dataParent['nilai_pengetahuan'];
                     $k_parent = $dataParent['nilai_keterampilan'];
 
-                    // isi hanya jika ada nilai baru
                     if ($sikap_val !== NULL) $s_parent = $sikap_val;
                     if ($pengetahuan_val !== NULL) $p_parent = $pengetahuan_val;
                     if ($keterampilan_val !== NULL) $k_parent = $keterampilan_val;
 
-                    // ================= HITUNG TOTAL PARENT =================
-                    $total_p = 0;
-                    $count_p = 0;
+                    // total parent FIX
+                    $tp = 0; $cp = 0;
+                    if ($s_parent !== NULL) { $tp += $s_parent; $cp++; }
+                    if ($p_parent !== NULL) { $tp += $p_parent; $cp++; }
+                    if ($k_parent !== NULL) { $tp += $k_parent; $cp++; }
 
-                    if ($s_parent !== NULL) { $total_p += $s_parent; $count_p++; }
-                    if ($p_parent !== NULL) { $total_p += $p_parent; $count_p++; }
-                    if ($k_parent !== NULL) { $total_p += $k_parent; $count_p++; }
-
-                    $total_parent = $count_p > 0 ? round($total_p / $count_p) : 0;
+                    $total_parent = $cp > 0 ? round($tp / $cp) : 0;
 
                     mysql_query("
                         UPDATE rb_absensi_siswa SET
@@ -209,8 +226,7 @@ if ($xlsx = SimpleXLSX::parse($file)) {
         }
     }
 
-    // ================= REDIRECT =================
-    $host = $_SERVER['HTTP_HOST'];
+      $host = $_SERVER['HTTP_HOST'];
 
     echo "<script>
     document.location='https://$host/index.php?view=rekapsrl&id=".$_GET['kode_kelas']."&kd=".$_GET['pelajaran']."&idjr=".$_GET['kodejdwl']."&tgl=".$_GET['tgl']."&jam=".$_GET['jam']."&tahun=".$_GET['tahun']."&id_journal=".$_GET['id_journal']."&absen=true';

@@ -56,11 +56,14 @@ if ($xlsx = SimpleXLSX::parse($file)) {
         $keterampilan = ($keterampilan_val !== NULL) ? "'$keterampilan_val'" : "NULL";
 
         // ================= TOTAL CHILD =================
-        $s = ($sikap_val !== NULL) ? $sikap_val : 0;
-        $p = ($pengetahuan_val !== NULL) ? $pengetahuan_val : 0;
-        $k = ($keterampilan_val !== NULL) ? $keterampilan_val : 0;
+        $total = 0;
+        $count = 0;
 
-        $total_nilai = round(($s + $p + $k) / 3);
+        if ($sikap_val !== NULL) { $total += $sikap_val; $count++; }
+        if ($pengetahuan_val !== NULL) { $total += $pengetahuan_val; $count++; }
+        if ($keterampilan_val !== NULL) { $total += $keterampilan_val; $count++; }
+
+        $total_nilai = $count > 0 ? round($total / $count) : 0;
 
         // ================= INSERT / UPDATE CHILD =================
         $cek = mysql_query("
@@ -137,29 +140,36 @@ if ($xlsx = SimpleXLSX::parse($file)) {
 
                     $dataParent = mysql_fetch_array($cekParent);
 
-                    // ambil nilai lama
-                    $s_parent = ($dataParent['nilai_sikap'] !== NULL) ? $dataParent['nilai_sikap'] : 0;
-                    $p_parent = ($dataParent['nilai_pengetahuan'] !== NULL) ? $dataParent['nilai_pengetahuan'] : 0;
-                    $k_parent = ($dataParent['nilai_keterampilan'] !== NULL) ? $dataParent['nilai_keterampilan'] : 0;
+                    // ambil nilai lama (JANGAN DIUBAH JADI 0)
+                    $s_parent = $dataParent['nilai_sikap'];
+                    $p_parent = $dataParent['nilai_pengetahuan'];
+                    $k_parent = $dataParent['nilai_keterampilan'];
 
-                    // update jika ada nilai baru
+                    // isi hanya jika ada nilai baru
                     if ($sikap_val !== NULL) $s_parent = $sikap_val;
                     if ($pengetahuan_val !== NULL) $p_parent = $pengetahuan_val;
                     if ($keterampilan_val !== NULL) $k_parent = $keterampilan_val;
 
                     // ================= HITUNG TOTAL PARENT =================
-                    $total_parent = round(($s_parent + $p_parent + $k_parent) / 3);
+                    $total_p = 0;
+                    $count_p = 0;
+
+                    if ($s_parent !== NULL) { $total_p += $s_parent; $count_p++; }
+                    if ($p_parent !== NULL) { $total_p += $p_parent; $count_p++; }
+                    if ($k_parent !== NULL) { $total_p += $k_parent; $count_p++; }
+
+                    $total_parent = $count_p > 0 ? round($total_p / $count_p) : 0;
 
                     mysql_query("
                         UPDATE rb_absensi_siswa SET
-                            nilai_sikap='$s_parent',
-                            nilai_pengetahuan='$p_parent',
-                            nilai_keterampilan='$k_parent',
+                            nilai_sikap=" . ($s_parent !== NULL ? "'$s_parent'" : "NULL") . ",
+                            nilai_pengetahuan=" . ($p_parent !== NULL ? "'$p_parent'" : "NULL") . ",
+                            nilai_keterampilan=" . ($k_parent !== NULL ? "'$k_parent'" : "NULL") . ",
                             total='$total_parent'
                         WHERE kodejdwl='$parent_kode'
                         AND nisn='$nisn'
                         AND tanggal='$parent_tgl'
-                    ");
+                    );
                 }
             }
         }

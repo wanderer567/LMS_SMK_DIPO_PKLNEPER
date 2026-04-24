@@ -169,7 +169,7 @@ if ($xlsx = SimpleXLSX::parse($file)) {
                         WHERE kodejdwl='$parent_kode'
                         AND nisn='$nisn'
                         AND tanggal='$parent_tgl'
-                    );
+                    ");
                 }
             }
         }

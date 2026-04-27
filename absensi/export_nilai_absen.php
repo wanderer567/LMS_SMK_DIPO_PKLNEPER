@@ -48,8 +48,6 @@ AND s.status_siswa='Aktif'
 ORDER BY s.nama ASC
 ";
 
-$journal = mysql_fetch_array(mysql_query("SELECT * FROM rb_journal_list where kodejdwl="))
-
 $result = mysql_query($query) or die(mysql_error());
 
 // Buat Excel

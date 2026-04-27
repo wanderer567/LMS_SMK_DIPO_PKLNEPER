@@ -10,6 +10,13 @@ if (!isset($_FILES['excel_file']) || $_FILES['excel_file']['error'] !== 0) {
     exit;
 }
 
+// ================= CEK NAMA FILE =================
+$filename = strtolower($_FILES['excel_file']['name']);
+
+if (strpos($filename, 'sub') !== false || strpos($filename, 'utama') !== false) {
+    echo "<script>alert('Format tidak sesuai, silahkan unduh format import terbaru!'); history.back();</script>";
+    exit;
+}
 if (!isset($_GET['tgl']) || empty($_GET['tgl'])) {
     echo "Tanggal tidak ditemukan!";
     exit;

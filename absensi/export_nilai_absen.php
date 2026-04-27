@@ -4,7 +4,6 @@ include "../config/koneksi.php";
 cek_session_guru();
 
 // Ambil parameter
-<?php
 
 if (
     !isset($_GET['kodejdwl']) || empty($_GET['kodejdwl']) ||

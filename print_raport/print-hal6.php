@@ -159,7 +159,8 @@ $skp = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_sikap_semester wher
 
     <!-- Wali Kelas -->
     <div style="width:30%; text-align:left;">
-      Brebes, <?php echo tgl_raport(date("Y-12-19")); ?><br>
+      <!-- Brebes, <?php echo tgl_raport(date("Y-12-19")); ?><br> -->
+      Brebes, <?php echo tgl_raport(date('Y-m-d', strtotime($identitas['tanggal_cetak_identitas_raport']))); ?><br>
       Wali Kelas
       <br><br><br><br><br>
       <b><?php echo $s['walikelas']; ?></b><br>

@@ -135,7 +135,7 @@ echo "<div class='col-md-12'>
                               
                               // --- Ambil data siswa ---
                               $tampil = mysql_query("SELECT * FROM rb_siswa 
-                                                      WHERE kode_kelas='" . $_GET['id'] . "' 
+                                                      WHERE kode_kelas='" . $_GET['id'] . "' and status_siswa='Aktif'
                                                       ORDER BY id_siswa")
                                         or die("Error tampil siswa: " . mysql_error());
 

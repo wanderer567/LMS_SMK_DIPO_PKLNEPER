@@ -137,11 +137,17 @@ $skp = mysql_fetch_array(mysql_query("SELECT * FROM rb_nilai_sikap_semester wher
   ?>
   <?php
   if (strpos($t['nama_tahun'], 'Genap') !== false) {
-    echo "<table border='0' width='100%'>
-            <tr>
+    echo "<table border='0' width='100%'>";
+    if (strpos($s['nama_kelas'], 'XII') !== false) {
+      echo "<tr>
+                <td>Berdasarkan hasil pencapaian kompetensi peserta didik dinyatakan: Lulus / Tidak Lulus</td>
+            </tr>";
+    } else {
+      echo "<tr>
                 <td>Berdasarkan hasil pencapaian kompetensi peserta didik dinyatakan: Naik / Tinggal di Kelas X / XI / XII</td>
-            </tr>
-            <tr>
+            </tr>";
+    }
+    echo "<tr>
                 <td>*) Coret yang tidak perlu.</td>
             </tr>
           </table><br/>";

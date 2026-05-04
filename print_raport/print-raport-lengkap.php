@@ -618,7 +618,7 @@ $logo_path = !empty($identitas['logo']) ? "../images/logo/" . $identitas['logo']
 
     <!-- Wali Kelas -->
     <div style="width:30%; text-align:left;">
-      Brebes, <?php echo tgl_raport(date("Y-12-19")); ?><br>
+      Brebes, <?php echo tgl_raport(date('Y-m-d', strtotime($identitas['tanggal_cetak_identitas_raport']))); ?><br>
       Wali Kelas
       <br><br><br><br><br>
       <b><?php echo $s['walikelas']; ?></b><br>

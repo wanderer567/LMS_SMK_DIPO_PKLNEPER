@@ -510,7 +510,7 @@ $logo_path = !empty($identitas['logo']) ? "../images/logo/" . $identitas['logo']
         <tr><td>NIPD/NISN</td>                 <td> : $s[nipd]/$s[nisn]</td>        <td>Fase </td> <td>: $s[fase]</td></tr>
         <tr><td width=140px>Sekolah</td> <td> : $iden[nama_sekolah] </td>     <td>Semester </td> <td>: $semester</td></tr>
         <tr>   <td>Alamat</td>                <td> : $iden[alamat_sekolah] </td>         <td>Tahun Ajaran </td> <td>: $t[keterangan]</td></tr>
-      </table><br>";  
+      </table><br>";
 
   echo "<b>C. Ektrakulikuler</b>
       <table id='tablemodul1' width=100% border=1>
@@ -597,11 +597,18 @@ $logo_path = !empty($identitas['logo']) ? "../images/logo/" . $identitas['logo']
   ?>
   <?php
   if (strpos($t['nama_tahun'], 'Genap') !== false) {
-    echo "<table border='0' width='100%'>
-            <tr>
+    echo "<table border='0' width='100%'>";
+
+    if (strpos($s['nama_kelas'], 'XII') !== false) {
+      echo "<tr>
+                <td>Berdasarkan hasil pencapaian kompetensi peserta didik dinyatakan: Lulus / Tidak Lulus</td>
+            </tr>";
+    } else {
+      echo "<tr>
                 <td>Berdasarkan hasil pencapaian kompetensi peserta didik dinyatakan: Naik / Tinggal di Kelas X / XI / XII</td>
-            </tr>
-            <tr>
+            </tr>";
+    }
+    echo "<tr>
                 <td>*) Coret yang tidak perlu.</td>
             </tr>
           </table><br/>";

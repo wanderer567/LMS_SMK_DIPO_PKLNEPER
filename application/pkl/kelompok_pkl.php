@@ -220,8 +220,8 @@
 
     if (isset($_POST['tambah'])) {
 
-        var_dump($_POST);
-        exit;
+        // var_dump($_POST);
+        // exit;
         $created_at = date('Y-m-d');
 
         mysql_query("INSERT INTO rb_kelompok_pkl

@@ -219,19 +219,33 @@
 } elseif ($_GET['act'] == 'tambah') {
 
     if (isset($_POST['tambah'])) {
-        mysql_query("INSERT INTO rb_kelompok_pkl
-(tempat_pkl, mulai_pkl, selesai_pkl, nama_instruktur_pkl, nip_guru_pembimbing, id_tahun_akademik)
-VALUES
-('" . $_POST['tempat_pkl'] . "',
-'" . $_POST['mulai_pkl'] . "',
-'" . $_POST['selesai_pkl'] . "',
-'" . $_POST['nama_instruktur_pkl'] . "',
-'" . $_POST['nip_guru_pembimbing'] . "',
-'" . $_POST['id_tahun_akademik'] . "')")
-            or die(mysql_error());
 
-        echo "
-<script>document.location = 'index.php?view=master_kelompok_pkl';</script>";
+        var_dump($_POST);
+        exit;
+        $created_at = date('Y-m-d');
+
+        mysql_query("INSERT INTO rb_kelompok_pkl
+    (
+        tempat_pkl,
+        mulai_pkl,
+        selesai_pkl,
+        nama_instruktur_pkl,
+        nip_guru_pembimbing,
+        id_tahun_akademik,
+        created_at
+    )
+    VALUES
+    (
+        '" . $_POST['tempat_pkl'] . "',
+        '" . $_POST['mulai_pkl'] . "',
+        '" . $_POST['selesai_pkl'] . "',
+        '" . $_POST['nama_instruktur_pkl'] . "',
+        '" . $_POST['nip_guru_pembimbing'] . "',
+        '" . $_POST['id_tahun_akademik'] . "',
+        '" . $created_at . "'
+    )") or die(mysql_error());
+
+        echo "<script>document.location = 'index.php?view=master_kelompok_pkl';</script>";
     }
 
 

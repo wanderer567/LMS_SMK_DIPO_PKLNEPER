@@ -267,8 +267,6 @@ if ($_GET[act] == '') {
     if (!$query) {
     die('MySQL Error: ' . mysql_error());
 }
-     var_dump($_POST[tambah]);
-    exit;
     echo "<script>document.location='index.php?view=siswa&act=detailsiswa&id=" . $_POST[ab] . "';</script>";
   }
 

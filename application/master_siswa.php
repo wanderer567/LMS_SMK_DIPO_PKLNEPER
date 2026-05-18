@@ -231,8 +231,7 @@ if ($_GET[act] == '') {
 } elseif ($_GET[act] == 'tambahsiswa') {
   cek_session_admin();
   if (isset($_POST[tambah])) {
-    var_dump($_POST[tambah]);
-    exit;
+   
     $rtrw = explode('/', $_POST[ai]);
     $rt = $rtrw[0];
     $rw = $rtrw[1];
@@ -252,6 +251,7 @@ if ($_GET[act] == '') {
                                '','$_POST[ae]','$_POST[ag]','0')");
       }
     } else {
+
       mysql_query("INSERT INTO rb_siswa VALUES(NULL,'$_POST[aa]','$_POST[ac]','$_POST[ad]','$_POST[bd]','$_POST[ab]',
                                '$_POST[bb]','$_POST[bc]','$_POST[ba]','$_POST[be]','$_POST[bf]','$_POST[ah]','$rt','$rw',
                                '$_POST[aj]','$_POST[ak]','$_POST[al]','$_POST[am]','$_POST[bg]','$_POST[bh]','$_POST[bi]',
@@ -261,6 +261,8 @@ if ($_GET[act] == '') {
                                '$_POST[cp]','$_POST[cq]','$_POST[cr]','$_POST[cs]','$_POST[af]','$_POST[an]','$_POST[bo]',
                                '','$_POST[ae]','$_POST[ag]','0')");
     }
+     var_dump($_POST[tambah]);
+    exit;
     echo "<script>document.location='index.php?view=siswa&act=detailsiswa&id=" . $_POST[ab] . "';</script>";
   }
 

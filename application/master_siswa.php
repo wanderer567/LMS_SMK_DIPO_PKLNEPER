@@ -241,7 +241,7 @@ if ($_GET[act] == '') {
     $uploadfile = $dir_gambar . $filenamee;
     if ($filename != '') {
       if (move_uploaded_file($_FILES['ao']['tmp_name'], $uploadfile)) {
-        mysql_query("INSERT INTO rb_siswa VALUES(NULL,'$_POST[aa]','$_POST[ac]','$_POST[ad]','$_POST[bd]','$_POST[ab]',
+        $query = mysql_query("INSERT INTO rb_siswa VALUES(NULL,'$_POST[aa]','$_POST[ac]','$_POST[ad]','$_POST[bd]','$_POST[ab]',
                                '$_POST[bb]','$_POST[bc]','$_POST[ba]','$_POST[be]','$_POST[bf]','$_POST[ah]','$rt','$rw',
                                '$_POST[aj]','$_POST[ak]','$_POST[al]','$_POST[am]','$_POST[bg]','$_POST[bh]','$_POST[bi]',
                                '$_POST[bj]','$_POST[bk]','$_POST[bl]','$_POST[bm]','$_POST[bn]','$filenamee','$_POST[ca]',
@@ -249,10 +249,13 @@ if ($_GET[act] == '') {
                                '$_POST[ci]','$_POST[cj]','$_POST[ck]','$_POST[cl]','$_POST[cm]','$_POST[cn]','$_POST[co]',
                                '$_POST[cp]','$_POST[cq]','$_POST[cr]','$_POST[cs]','$_POST[af]','$_POST[an]','$_POST[bo]',
                                '','$_POST[ae]','$_POST[ag]','0')");
+        if (!$query) {
+    die('MySQL Error: ' . mysql_error());
+}
       }
     } else {
 
-      mysql_query("INSERT INTO rb_siswa VALUES(NULL,'$_POST[aa]','$_POST[ac]','$_POST[ad]','$_POST[bd]','$_POST[ab]',
+      $query = mysql_query("INSERT INTO rb_siswa VALUES(NULL,'$_POST[aa]','$_POST[ac]','$_POST[ad]','$_POST[bd]','$_POST[ab]',
                                '$_POST[bb]','$_POST[bc]','$_POST[ba]','$_POST[be]','$_POST[bf]','$_POST[ah]','$rt','$rw',
                                '$_POST[aj]','$_POST[ak]','$_POST[al]','$_POST[am]','$_POST[bg]','$_POST[bh]','$_POST[bi]',
                                '$_POST[bj]','$_POST[bk]','$_POST[bl]','$_POST[bm]','$_POST[bn]','','$_POST[ca]',
@@ -261,6 +264,9 @@ if ($_GET[act] == '') {
                                '$_POST[cp]','$_POST[cq]','$_POST[cr]','$_POST[cs]','$_POST[af]','$_POST[an]','$_POST[bo]',
                                '','$_POST[ae]','$_POST[ag]','0')");
     }
+    if (!$query) {
+    die('MySQL Error: ' . mysql_error());
+}
      var_dump($_POST[tambah]);
     exit;
     echo "<script>document.location='index.php?view=siswa&act=detailsiswa&id=" . $_POST[ab] . "';</script>";

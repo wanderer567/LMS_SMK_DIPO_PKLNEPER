@@ -231,6 +231,8 @@ if ($_GET[act] == '') {
 } elseif ($_GET[act] == 'tambahsiswa') {
   cek_session_admin();
   if (isset($_POST[tambah])) {
+    var_dump($_POST[tambah]);
+    exit;
     $rtrw = explode('/', $_POST[ai]);
     $rt = $rtrw[0];
     $rw = $rtrw[1];

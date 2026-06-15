@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="dist/css/AdminLTE.min.css">
   <!-- iCheck -->
   <link rel="stylesheet" href="plugins/iCheck/square/blue.css">
-</head>
+</head>x
 
 <body class="hold-transition login-page">
   <div class="login-box">
@@ -74,69 +74,96 @@
 </html>
 
 <?php
-
-if (isset($_POST['login'])) {
-
-  $passlain = anti_injection($_POST['b']);
-  $data = md5(anti_injection($_POST['b']));
-  $pass = hash("sha512", $data);
-
-  // Query untuk admin, guru, siswa, dan kurikulum
-  $admin = mysql_query("SELECT * FROM rb_users WHERE username='" . anti_injection($_POST['a']) . "' AND password='$pass'") or die(mysql_error());
-  $guru = mysql_query("SELECT * FROM rb_guru WHERE nip='" . anti_injection($_POST['a']) . "' AND password='$passlain'") or die(mysql_error());
-  $siswa = mysql_query("SELECT * FROM rb_siswa 
-                      WHERE nisn='" . anti_injection($_POST['a']) . "' 
-                        AND password='$passlain' 
-                        AND status_siswa='Aktif'") or die(mysql_error());
-
-  
-  // Pengecekan jumlah hasil query
-  $hitungadmin = mysql_num_rows($admin);
-  $hitungguru = mysql_num_rows($guru);
-  $hitungsiswa = mysql_num_rows($siswa);
-
-//   var_dump($_POST['a']);
-//   var_dump($_POST['b']);
-//   var_dump($admin);
-//   exit;
-
-  if ($hitungadmin >= 1) {
-    $r = mysql_fetch_array($admin);
-    $_SESSION['id'] = $r['id_user'];
-    $_SESSION['namalengkap'] = $r['nama_lengkap'];
-    $_SESSION['level'] = $r['level'];
-    include "config/user_agent.php";
-    mysql_query("INSERT INTO rb_users_aktivitas VALUES(NULL, '" . $r['id_user'] . "', '$ip', '$user_browser $version', '$user_os', '" . $r['level'] . "', '" . date('H:i:s') . "', '" . date('Y-m-d') . "')");
-    echo "<script>document.location='index.php';</script>";
-  } elseif ($hitungguru >= 1) {
-    $r = mysql_fetch_array($guru);
-    $_SESSION['password'] = $r['password'];
-    $_SESSION['id'] = $r['nip'];
-    $_SESSION['namalengkap'] = $r['nama_guru'];
-    $_SESSION['level'] = 'guru';
-    
-    // Tambahan cek untuk kurikulum (id_jenis_ptk = 6)
-    if ($r['id_jenis_ptk'] == 6) {
-      $_SESSION['is_kurikulum'] = true;  // Menandai bahwa guru ini juga merangkap sebagai kurikulum
-    }
-
-    include "config/user_agent.php";
-    mysql_query("INSERT INTO rb_users_aktivitas VALUES(NULL, '" . $r['nip'] . "', '$ip', '$user_browser $version', '$user_os', 'guru', '" . date('H:i:s') . "', '" . date('Y-m-d') . "')");
-    echo "<script>document.location='index.php';</script>";
-  } elseif ($hitungsiswa >= 1) {
-    $r = mysql_fetch_array($siswa);
-    $_SESSION['id_siswa'] = $r['id_siswa'];
-    $_SESSION['id'] = $r['nisn'];
-    $_SESSION['namalengkap'] = $r['nama'];
-    $_SESSION['kode_kelas'] = $r['kode_kelas'];
-    $_SESSION['angkatan'] = $r['angkatan'];
-    $_SESSION['level'] = 'siswa';
-    include "config/user_agent.php";
-    mysql_query("INSERT INTO rb_users_aktivitas VALUES(NULL, '" . $r['nisn'] . "', '$ip', '$user_browser $version', '$user_os', 'siswa', '" . date('H:i:s') . "', '" . date('Y-m-d') . "')");
-    echo "<script>document.location='index.php';</script>";
-  } else {
-    echo "<script>alert('Login gagal, silakan coba lagi.');</script>"; 
-  }
+// Pastikan session sudah dimulai di bagian paling atas jika belum ada di file main/index
+if (session_status() == PHP_SESSION_NONE) {
+    session_start();
 }
 
+if (isset($_POST['login'])) {
+    // 1. Amankan dan siapkan variabel input
+    $username = anti_injection($_POST['a']);
+    $pass_raw  = anti_injection($_POST['b']);
+    
+    // Format enkripsi password sesuai bawaan database kamu
+    $data_md5  = md5($pass_raw);
+    $pass_sha  = hash("sha512", $data_md5);
+
+    // Include config user agent sekali saja di awal untuk digunakan di dalam percabangan
+    include "config/user_agent.php";
+    $waktu_sekarang = date('H:i:s');
+    $tanggal_sekarang = date('Y-m-d');
+
+    // ==========================================
+    // OPSI 1: CEK ADMIN (Tabel rb_users)
+    // ==========================================
+    // Cukup ambil kolom yang masuk ke $_SESSION, gunakan LIMIT 1 agar cepat
+    $query_admin = "SELECT id_user, nama_lengkap, level FROM rb_users WHERE username='$username' AND password='$pass_sha' LIMIT 1";
+    $admin = mysql_query($query_admin) or die(mysql_error());
+    
+    if (mysql_num_rows($admin) === 1) {
+        $r = mysql_fetch_array($admin);
+        $_SESSION['id']          = $r['id_user'];
+        $_SESSION['namalengkap'] = $r['nama_lengkap'];
+        $_SESSION['level']       = $r['level'];
+        
+        // Catat aktivitas admin
+        mysql_query("INSERT INTO rb_users_aktivitas VALUES(NULL, '" . $r['id_user'] . "', '$ip', '$user_browser $version', '$user_os', '" . $r['level'] . "', '$waktu_sekarang', '$tanggal_sekarang')");
+        
+        echo "<script>document.location='index.php';</script>";
+        exit; // Menghentikan script di sini. Query Guru & Siswa di bawah TIDAK AKAN dijalankan.
+    }
+
+    // ==========================================
+    // OPSI 2: CEK GURU (Tabel rb_guru)
+    // ==========================================
+    // Hanya dieksekusi jika pengecekan admin di atas gagal/salah
+    $query_guru = "SELECT nip, password, nama_guru, id_jenis_ptk FROM rb_guru WHERE nip='$username' AND password='$pass_raw' LIMIT 1";
+    $guru = mysql_query($query_guru) or die(mysql_error());
+    
+    if (mysql_num_rows($guru) === 1) {
+        $r = mysql_fetch_array($guru);
+        $_SESSION['password']    = $r['password'];
+        $_SESSION['id']          = $r['nip'];
+        $_SESSION['namalengkap'] = $r['nama_guru'];
+        $_SESSION['level']       = 'guru';
+        
+        if ($r['id_jenis_ptk'] == 6) {
+            $_SESSION['is_kurikulum'] = true;
+        }
+
+        // Catat aktivitas guru
+        mysql_query("INSERT INTO rb_users_aktivitas VALUES(NULL, '" . $r['nip'] . "', '$ip', '$user_browser $version', '$user_os', 'guru', '$waktu_sekarang', '$tanggal_sekarang')");
+        
+        echo "<script>document.location='index.php';</script>";
+        exit; // Menghentikan script. Query Siswa di bawah TIDAK AKAN dijalankan.
+    }
+
+    // ==========================================
+    // OPSI 3: CEK SISWA (Tabel rb_siswa)
+    // ==========================================
+    // Hanya dieksekusi jika pengecekan Admin dan Guru di atas semuanya gagal
+    $query_siswa = "SELECT id_siswa, nisn, nama, kode_kelas, angkatan FROM rb_siswa WHERE nisn='$username' AND password='$pass_raw' AND status_siswa='Aktif' LIMIT 1";
+    $siswa = mysql_query($query_siswa) or die(mysql_error());
+    
+    if (mysql_num_rows($siswa) === 1) {
+        $r = mysql_fetch_array($siswa);
+        $_SESSION['id_siswa']    = $r['id_siswa'];
+        $_SESSION['id']          = $r['nisn'];
+        $_SESSION['namalengkap'] = $r['nama'];
+        $_SESSION['kode_kelas']  = $r['kode_kelas'];
+        $_SESSION['angkatan']    = $r['angkatan'];
+        $_SESSION['level']       = 'siswa';
+        
+        // Catat aktivitas siswa
+        mysql_query("INSERT INTO rb_users_aktivitas VALUES(NULL, '" . $r['nisn'] . "', '$ip', '$user_browser $version', '$user_os', 'siswa', '$waktu_sekarang', '$tanggal_sekarang')");
+        
+        echo "<script>document.location='index.php';</script>";
+        exit;
+    }
+
+    // ==========================================
+    // JIKA SEMUA GAGAL
+    // ==========================================
+    echo "<script>alert('Login gagal, silakan coba lagi.');</script>"; 
+}
 ?>

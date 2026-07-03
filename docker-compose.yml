@@ -1,0 +1,50 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    container_name: lms_web_app
+    ports:
+      - "8080:80"
+    volumes:
+      - .:/var/www/html
+    environment:
+      - DB_HOST=db
+      - DB_USER=diponegoro
+      - DB_PASS=diponegoro@12smk
+      - DB_NAME=diponegoro
+    depends_on:
+      - db
+
+  db:
+    image: mysql:8.0
+    container_name: lms_mysql_db
+    command: --default-authentication-plugin=mysql_native_password --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    platform: linux/amd64
+    ports:
+      - "3306:3306"
+    environment:
+      - MYSQL_DATABASE=diponegoro
+      - MYSQL_USER=diponegoro
+      - MYSQL_PASSWORD=diponegoro@12smk
+      - MYSQL_ROOT_PASSWORD=root_password_dipo
+    volumes:
+      - db_data:/var/lib/mysql
+      # Otomatis import database saat kontainer db pertama kali dinyalakan
+      - ./diponegoro_db.sql:/docker-entrypoint-initdb.d/init.sql
+    restart: always
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: lms_phpmyadmin
+    ports:
+      - "8081:80"
+    environment:
+      - PMA_HOST=db
+      - PMA_USER=root
+      - PMA_PASSWORD=root_password_dipo
+    depends_on:
+      - db
+
+volumes:
+  db_data:

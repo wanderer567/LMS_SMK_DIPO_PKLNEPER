@@ -18,10 +18,10 @@ $password2 = "diponegoro@123smk";
 $database2 = "diponegoro_db";
 
 // DEVELOPMENT VPS
-$server3 = "127.0.0.1";
-$username3 = "diponegoro";
-$password3 = "diponegoro@12smk";
-$database3 = "diponegoro";
+$server3 = getenv('DB_HOST') ?: "127.0.0.1";
+$username3 = getenv('DB_USER') ?: "diponegoro";
+$password3 = getenv('DB_PASS') ?: "diponegoro@12smk";
+$database3 = getenv('DB_NAME') ?: "diponegoro";
 
 $mode = "dev";
 

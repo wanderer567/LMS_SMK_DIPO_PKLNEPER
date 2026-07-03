@@ -241,13 +241,18 @@ if ($_GET[act] == '') {
     $uploadfile = $dir_gambar . $filenamee;
     if ($filename != '') {
       if (move_uploaded_file($_FILES['ao']['tmp_name'], $uploadfile)) {
+        // Sanitize integer year fields (default to 0 if empty)
+        $tahun_lahir_ayah = empty($_POST['cb']) ? 0 : intval($_POST['cb']);
+        $tahun_lahir_ibu = empty($_POST['ci']) ? 0 : intval($_POST['ci']);
+        $tahun_lahir_wali = empty($_POST['cp']) ? 0 : intval($_POST['cp']);
+
         $query = mysql_query("INSERT INTO rb_siswa VALUES(NULL,'$_POST[aa]','$_POST[ac]','$_POST[ad]','$_POST[bd]','$_POST[ab]',
                                '$_POST[bb]','$_POST[bc]','$_POST[ba]','$_POST[be]','$_POST[bf]','$_POST[ah]','$rt','$rw',
                                '$_POST[aj]','$_POST[ak]','$_POST[al]','$_POST[am]','$_POST[bg]','$_POST[bh]','$_POST[bi]',
                                '$_POST[bj]','$_POST[bk]','$_POST[bl]','$_POST[bm]','$_POST[bn]','$filenamee','$_POST[ca]',
-                               '$_POST[cb]','$_POST[cc]','$_POST[cd]','$_POST[ce]','$_POST[cf]','$_POST[cg]','$_POST[ch]',
-                               '$_POST[ci]','$_POST[cj]','$_POST[ck]','$_POST[cl]','$_POST[cm]','$_POST[cn]','$_POST[co]',
-                               '$_POST[cp]','$_POST[cq]','$_POST[cr]','$_POST[cs]','$_POST[af]','$_POST[an]','$_POST[bo]',
+                               $tahun_lahir_ayah,'$_POST[cc]','$_POST[cd]','$_POST[ce]','$_POST[cf]','$_POST[cg]','$_POST[ch]',
+                               $tahun_lahir_ibu,'$_POST[cj]','$_POST[ck]','$_POST[cl]','$_POST[cm]','$_POST[cn]','$_POST[co]',
+                               $tahun_lahir_wali,'$_POST[cq]','$_POST[cr]','$_POST[cs]','$_POST[af]','$_POST[an]','$_POST[bo]',
                                '','$_POST[ae]','$_POST[ag]','0')");
         if (!$query) {
     die('MySQL Error: ' . mysql_error());
@@ -508,30 +513,34 @@ if ($_GET[act] == '') {
     echo "<script>document.location='index.php?view=siswa&act=editsiswa&id=" . $_GET['id'] . "';</script>";
   }
 
-  if (isset($_POST[update2])) {
-    mysql_query("UPDATE rb_siswa SET 
-                               nama_ayah        = '$_POST[ca]',
-                               tahun_lahir_ayah   = '$_POST[cb]',
-                               pendidikan_ayah         = '$_POST[cc]',
-                               pekerjaan_ayah       = '$_POST[cd]',
-                               penghasilan_ayah    = '$_POST[ce]',
-                               kebutuhan_khusus_ayah   = '$_POST[cf]',
-                               no_telpon_ayah   = '$_POST[cg]',
+  if (isset($_POST['update2'])) {
+    // Handle empty integer fields by defaulting to 0
+    $tahun_lahir_ayah = empty($_POST['cb']) ? 0 : intval($_POST['cb']);
+    $tahun_lahir_ibu = empty($_POST['ci']) ? 0 : intval($_POST['ci']);
+    $tahun_lahir_wali = empty($_POST['cp']) ? 0 : intval($_POST['cp']);
 
-                               nama_ibu        = '$_POST[ch]',
-                               tahun_lahir_ibu   = '$_POST[ci]',
-                               pendidikan_ibu         = '$_POST[cj]',
-                               pekerjaan_ibu       = '$_POST[ck]',
-                               penghasilan_ibu    = '$_POST[cl]',
-                               kebutuhan_khusus_ibu   = '$_POST[cm]',
-                               no_telpon_ibu   = '$_POST[cn]',
+    mysql_query("UPDATE rb_siswa SET
+        nama_ayah = '$_POST[ca]',
+        tahun_lahir_ayah = $tahun_lahir_ayah,
+        pendidikan_ayah = '$_POST[cc]',
+        pekerjaan_ayah = '$_POST[cd]',
+        penghasilan_ayah = '$_POST[ce]',
+        kebutuhan_khusus_ayah = '$_POST[cf]',
+        no_telpon_ayah = '$_POST[cg]',
 
-                               nama_wali        = '$_POST[co]',
-                               tahun_lahir_wali   = '$_POST[cp]',
-                               pendidikan_wali         = '$_POST[cq]',
-                               pekerjaan_wali       = '$_POST[cr]',
-                               penghasilan_wali    = '$_POST[cs]' where nisn='$_POST[nisn]'");
+        nama_ibu = '$_POST[ch]',
+        tahun_lahir_ibu = $tahun_lahir_ibu,
+        pendidikan_ibu = '$_POST[cj]',
+        pekerjaan_ibu = '$_POST[ck]',
+        penghasilan_ibu = '$_POST[cl]',
+        kebutuhan_khusus_ibu = '$_POST[cm]',
+        no_telpon_ibu = '$_POST[cn]',
 
+        nama_wali = '$_POST[co]',
+        tahun_lahir_wali = $tahun_lahir_wali,
+        pendidikan_wali = '$_POST[cq]',
+        pekerjaan_wali = '$_POST[cr]',
+        penghasilan_wali = '$_POST[cs]' where nisn='$_POST[nisn]'");
     echo "<script>document.location='index.php?view=siswa&act=editsiswa&id=" . $_POST[nisn] . "';</script>";
   }
   if ($_SESSION[level] == 'siswa') {

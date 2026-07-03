@@ -1,6 +1,7 @@
 <?php
-echo '<!DOCTYPE html>';
+// phpinfo();
 session_start();
+echo '<!DOCTYPE html>';
 error_reporting(0);
 include "config/koneksi.php";
 include "config/library.php";

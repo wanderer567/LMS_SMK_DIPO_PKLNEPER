@@ -1,9 +1,9 @@
 <?php
 date_default_timezone_set('Asia/Jakarta');
-$server = "127.0.0.1";
-$username = "diponegoro";
-$password = "diponegoro@12smk";
-$database = "diponegoro";
+$server = getenv('DB_HOST') ?: "127.0.0.1";
+$username = getenv('DB_USER') ?: "diponegoro";
+$password = getenv('DB_PASS') ?: "diponegoro@12smk";
+$database = getenv('DB_NAME') ?: "diponegoro";
 
 mysql_connect($server,$username,$password);
 mysql_select_db($database);
